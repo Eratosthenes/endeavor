@@ -1,0 +1,15 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      type="topic"
+      id="support">
+
+  <info>
+    <link type="guide" xref="index#contribute"/>
+  </info>
+
+  <title>Getting support</title>
+
+  <p>In the <link href="https://wiki.gnome.org/apps/todo">wiki</link> of GNOME To Do you can read more.</p>
+  <p>When you have questions, ask them on <link href="https://discourse.gnome.org/tag/todo">gnome discourse</link>.</p>
+  <p>You can also get in conversation with the developers of GNOME To Do by joining the <link href="https://gnome.element.io/#/room/#gnome-todo:gnome.org">matrix channel</link>.</p>
+
+</page>

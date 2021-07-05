@@ -173,6 +173,7 @@ subdir('src')
 subdir('data')
 subdir('po')
 subdir('tests')
+subdir('help')
 
 enable_documentation = get_option('documentation')
 if enable_documentation

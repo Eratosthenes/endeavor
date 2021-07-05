@@ -63,6 +63,10 @@ static void           gtd_application_quit                        (GSimpleAction
                                                                    GVariant             *parameter,
                                                                    gpointer              user_data);
 
+static void           gtd_application_show_help                        (GSimpleAction        *simple,
+                                                                   GVariant             *parameter,
+                                                                   gpointer              user_data);
+
 G_DEFINE_TYPE (GtdApplication, gtd_application, GTK_TYPE_APPLICATION)
 
 static GOptionEntry cmd_options[] = {
@@ -75,7 +79,8 @@ static const GActionEntry gtd_application_entries[] = {
   { "activate", gtd_application_activate_action },
   { "start-client", gtd_application_start_client },
   { "about",  gtd_application_show_about },
-  { "quit",   gtd_application_quit }
+  { "quit",   gtd_application_quit },
+  { "help",   gtd_application_show_help }
 };
 
 static void
@@ -143,6 +148,15 @@ gtd_application_quit (GSimpleAction *simple,
   GtdApplication *self = GTD_APPLICATION (user_data);
 
   gtk_window_destroy (self->window);
+}
+
+static void
+gtd_application_show_help (GSimpleAction *simple,
+                           GVariant      *parameter,
+                           gpointer       user_data)
+{
+  GtdApplication *self = GTD_APPLICATION (user_data);
+  gtk_show_uri (GTK_WINDOW (self->window) , "help:gnome-todo", GDK_CURRENT_TIME);
 }
 
 GtdApplication *
