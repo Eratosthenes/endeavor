@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-06-08 15:54+0000\n"
-"PO-Revision-Date: 2021-06-15 11:50+0300\n"
+"POT-Creation-Date: 2021-07-04 15:59+0000\n"
+"PO-Revision-Date: 2021-08-06 23:13+0300\n"
 "Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Türkçe <gnome-turk@gnome.org>\n"
 "Language: tr\n"
@@ -117,6 +117,18 @@ msgstr "Kenar çubuğu belirgin"
 #: data/org.gnome.todo.gschema.xml:32
 msgid "Whether the sidebar is revealed or not"
 msgstr "Kenar çubuğunun belirgin olup olmaması"
+
+#: data/org.gnome.todo.gschema.xml:40
+msgid "Style Variant"
+msgstr "Biçem Türevi"
+
+#: data/org.gnome.todo.gschema.xml:41
+msgid ""
+"Use the light or dark variant of the GTK theme and/or GtkSourceView style "
+"scheme."
+msgstr ""
+"GTK gövdesinin ve/veya GtkSourceView biçem şemasının aydınlık veya karanlık "
+"türevini kullan."
 
 #: src/gui/gtd-application.c:69
 msgid "Quit GNOME To Do"
@@ -338,7 +350,15 @@ msgstr "Yarın"
 msgid "Yesterday"
 msgstr "Dün"
 
-#: src/gui/gtd-window.c:109
+#: src/gui/gtd-theme-selector.ui:21
+msgid "Light style"
+msgstr "Aydınlık biçem"
+
+#: src/gui/gtd-theme-selector.ui:34
+msgid "Dark style"
+msgstr "Karanlık biçem"
+
+#: src/gui/gtd-window.c:111
 msgid ""
 "This is a development build of To Do. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -346,11 +366,11 @@ msgstr ""
 "Bu, Yapılacaklarʼın geliştirme inşasıdır. Hatalar, yanlış davranışlar ve "
 "veri kaybı yaşayabilirsiniz."
 
-#: src/gui/gtd-window.c:338
+#: src/gui/gtd-window.c:340
 msgid "Details"
 msgstr "Ayrıntılar"
 
-#: src/gui/gtd-window.ui:141
+#: src/gui/menus.ui:13
 msgid "_About To Do"
 msgstr "Yapılacaklar _Hakkında"
 
