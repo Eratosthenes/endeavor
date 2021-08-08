@@ -8,10 +8,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: gnome-todo\n"
+"Project-Id-Version: gnome-todo gnome-40\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2020-12-02 18:42+0000\n"
-"PO-Revision-Date: 2021-01-13 21:23+0100\n"
+"POT-Creation-Date: 2021-07-02 15:49+0000\n"
+"PO-Revision-Date: 2021-08-08 14:53+0200\n"
 "Last-Translator: Marek Černocký <marek@manet.cz>\n"
 "Language-Team: čeština <gnome-cs-list@gnome.org>\n"
 "Language: cs\n"
@@ -23,7 +23,7 @@ msgstr ""
 "X-Project-Style: gnome\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:142
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:125
 #: src/gui/gtd-omni-area.ui:44 src/main.c:38
 msgid "To Do"
 msgstr "Úkoly"
@@ -45,28 +45,16 @@ msgstr ""
 "cloudovými službami. Využijte zásuvné moduly k přizpůsobení svým potřebám."
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:25
-msgid "GNOME To Do with the dark theme variant"
-msgstr "Úkoly GNOME ve verzi s tmavým motivem"
+msgid "Welcome screen"
+msgstr "Uvítací obrazovka"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:29
-msgid "Editing a tasklist with GNOME To Do"
-msgstr "Úkoly GNOME ve verzi s tmavým motivem"
+msgid "Empty state"
+msgstr "V prázdném stavu"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:33
-msgid "Task lists displayed on grid mode"
-msgstr "Seznam úkolů zobrazený v mřížce"
-
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:37
-msgid "Task lists displayed on list mode"
-msgstr "Seznam úkolů zobrazený jako seznam"
-
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:41
-msgid "Available plugins for GNOME To Do"
-msgstr "Dostupné zásuvné moduly pro Úkoly GNOME"
-
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:45
-msgid "Visualizing tasks for today on GNOME To Do’s Today panel"
-msgstr "Zobrazení úkolů pro dnešní den v panelu Dnes v Úkolech GNOME"
+msgid "Task lists"
+msgstr "Seznamy úkolů"
 
 #: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your personal tasks"
@@ -128,19 +116,19 @@ msgstr "Odhalený postranní panel"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Zda je postranní panel odhalený, či nikoliv"
 
-#: src/gui/gtd-application.c:75
+#: src/gui/gtd-application.c:69
 msgid "Quit GNOME To Do"
 msgstr "Ukončit Úkoly GNOME"
 
-#: src/gui/gtd-application.c:76
+#: src/gui/gtd-application.c:70
 msgid "Enable debug messages"
 msgstr "Zapnout ladicí zprávy"
 
-#: src/gui/gtd-application.c:146
+#: src/gui/gtd-application.c:129
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "Copyright © 2015 – 2020 autoři programu Úkoly"
 
-#: src/gui/gtd-application.c:151
+#: src/gui/gtd-application.c:134
 msgid "translator-credits"
 msgstr ""
 "Zdeněk Hataš <zdenek.hatas@gmail.com>\n"
@@ -178,54 +166,58 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Žádné"
 
-#: src/gui/gtd-empty-list-widget.c:51
+#: src/gui/gtd-empty-list-widget.c:50
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:53
 msgid "No more tasks left"
 msgstr "Nezbývá žádný další úkol"
 
-#: src/gui/gtd-empty-list-widget.c:52
+#: src/gui/gtd-empty-list-widget.c:51
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:54
 msgid "Nothing else to do here"
 msgstr "Zde již není potřeba nic dělat"
 
-#: src/gui/gtd-empty-list-widget.c:53
+#: src/gui/gtd-empty-list-widget.c:52
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:55
 msgid "You made it!"
 msgstr "Splnili jste to!"
 
-#: src/gui/gtd-empty-list-widget.c:54
+#: src/gui/gtd-empty-list-widget.c:53
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:56
 msgid "Looks like there’s nothing else left here"
 msgstr "Vypadá to, že zde již nic nezbývá"
 
-#: src/gui/gtd-empty-list-widget.c:59
+#: src/gui/gtd-empty-list-widget.c:58
 msgid "Get some rest now"
 msgstr "Trochu si odpočiňte"
 
-#: src/gui/gtd-empty-list-widget.c:60
+#: src/gui/gtd-empty-list-widget.c:59
 msgid "Enjoy the rest of your day"
 msgstr "Užívejte si zbytek dne"
 
-#: src/gui/gtd-empty-list-widget.c:61
+#: src/gui/gtd-empty-list-widget.c:60
 msgid "Good job!"
 msgstr "Dobrá práce!"
 
-#: src/gui/gtd-empty-list-widget.c:62
+#: src/gui/gtd-empty-list-widget.c:61
 msgid "Meanwhile, spread the love"
 msgstr "Mezi tím můžete šířit dobro a lásku"
 
-#: src/gui/gtd-empty-list-widget.c:63
+#: src/gui/gtd-empty-list-widget.c:62
 #: src/plugins/peace/gtd-peace-omni-area-addin.c:78
 msgid "Working hard is always rewarded"
 msgstr "Tvrdá práce se vždy vyplatí"
 
-#: src/gui/gtd-empty-list-widget.c:74
-msgid "No tasks found"
-msgstr "Žádné úkoly nebyly nalezeny"
+#: src/gui/gtd-empty-list-widget.c:72
+msgid "Tasks Will Appear Here"
+msgstr "Úkoly se objeví zde"
 
-#: src/gui/gtd-empty-list-widget.c:75
-msgid "You can add tasks using the <b>+</b> above"
-msgstr "Úkoly můžete přidat pomocí <b>+</b> níže"
+#: src/gui/gtd-empty-list-widget.c:74
+msgid "Add Tasks…"
+msgstr "Přidat úkoly…"
+
+#: src/gui/gtd-empty-list-widget.c:85
+msgid "Add More Tasks…"
+msgstr "Přídat více úkolů…"
 
 #: src/gui/gtd-initial-setup-window.ui:20
 msgid "Welcome"
@@ -239,7 +231,7 @@ msgstr "Přihlášení k účtům on-line pro přístup k vašim úkolům"
 msgid "To Do Setup"
 msgstr "Nastavení aplikace Úkoly"
 
-#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:43
+#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
 msgid "_Cancel"
 msgstr "_Zrušit"
 
@@ -261,35 +253,19 @@ msgstr "Při vytváření úkolu se vyskytla chyba"
 msgid "New task…"
 msgstr "Nový úkol…"
 
-#: src/gui/gtd-plugin-dialog-row.c:97
-msgid "Error loading extension"
-msgstr "Chyba při načítaní rozšíření"
-
-#: src/gui/gtd-plugin-dialog-row.c:97
-msgid "Error unloading extension"
-msgstr "Chyba při uzavírání rozšíření"
-
-#: src/gui/gtd-plugin-dialog.ui:58
-msgid "Extensions"
-msgstr "Rozšíření"
-
-#: src/gui/gtd-plugin-dialog.ui:96
-msgid "No extensions found"
-msgstr "Nebylo nalezeno žádné rozšíření"
-
 #: src/gui/gtd-provider-popover.c:97
 msgid "An error occurred while creating a task list"
 msgstr "Při vytváření seznamu úkolů se vyskytla chyba"
 
-#: src/gui/gtd-provider-popover.ui:26
+#: src/gui/gtd-provider-popover.ui:25
 msgid "Create _List"
 msgstr "Vytvořit _seznam"
 
-#: src/gui/gtd-provider-popover.ui:56
+#: src/gui/gtd-provider-popover.ui:55
 msgid "List Name"
 msgstr "Název seznamu"
 
-#: src/gui/gtd-provider-popover.ui:133
+#: src/gui/gtd-provider-popover.ui:115
 msgid "Select a storage location"
 msgstr "Vyberte místo uložení"
 
@@ -325,40 +301,40 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Nebo můžete své úkoly jednoduše ukládat na tomto počítači."
 
-#: src/gui/gtd-task-list-view.c:459
+#: src/gui/gtd-task-list-view.c:463
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Úkol <b>%s</b> byl odstraněn"
 
-#: src/gui/gtd-task-list-view.c:478
+#: src/gui/gtd-task-list-view.c:482
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Zpět"
 
-#: src/gui/gtd-task-row.c:131
+#: src/gui/gtd-task-row.c:127
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:133
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:152
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
 #: src/plugins/today-panel/gtd-panel-today.c:177
 #: src/plugins/today-panel/gtd-panel-today.c:295
-#: src/plugins/welcome/gtd-welcome-workspace.ui:57
+#: src/plugins/welcome/gtd-welcome-workspace.ui:56
 msgid "Today"
 msgstr "Dnes"
 
-#: src/gui/gtd-task-row.c:135
+#: src/gui/gtd-task-row.c:131
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:137
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:156
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
 msgid "Tomorrow"
 msgstr "Zítra"
 
-#: src/gui/gtd-task-row.c:139
+#: src/gui/gtd-task-row.c:135
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:129
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
 msgid "Yesterday"
 msgstr "Včera"
 
-#: src/gui/gtd-window.c:112
+#: src/gui/gtd-window.c:109
 msgid ""
 "This is a development build of To Do. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -366,11 +342,11 @@ msgstr ""
 "Jedná se o vývojové sestavení aplikace Úkoly. Proto se můžete setkat s "
 "chybami, nesprávným chováním a ztrátou dat."
 
-#: src/gui/gtd-window.c:424
+#: src/gui/gtd-window.c:338
 msgid "Details"
 msgstr "Podrobnosti"
 
-#: src/gui/gtd-window.ui:158
+#: src/gui/gtd-window.ui:141
 msgid "_About To Do"
 msgstr "O _aplikaci Úkoly"
 
@@ -456,15 +432,15 @@ msgstr "Na tomto počítači"
 msgid "Local"
 msgstr "Místní"
 
-#: src/plugins/eds/gtd-task-list-eds.c:499
-#: src/plugins/eds/gtd-task-list-eds.c:526
-#: src/plugins/eds/gtd-task-list-eds.c:550
+#: src/plugins/eds/gtd-task-list-eds.c:407
+#: src/plugins/eds/gtd-task-list-eds.c:434
+#: src/plugins/eds/gtd-task-list-eds.c:458
 msgid "Error fetching tasks from list"
 msgstr "Chyba při získávání úkolů ze seznamu"
 
-#: src/plugins/eds/gtd-task-list-eds.c:932
+#: src/plugins/eds/gtd-task-list-eds.c:828
 #: src/plugins/inbox-panel/gtd-inbox-panel.c:111
-#: src/plugins/welcome/gtd-welcome-workspace.ui:48
+#: src/plugins/welcome/gtd-welcome-workspace.ui:47
 msgid "Inbox"
 msgstr "Doručené"
 
@@ -599,7 +575,7 @@ msgstr "Odstranit"
 msgid "Task Lists"
 msgstr "Seznamy úkolů"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:43
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:48
 msgid "New List"
 msgstr "Nový seznam"
 
@@ -754,6 +730,7 @@ msgstr "Přejeme uživateli %s dobré odpoledne"
 msgid "Good Evening, %s"
 msgstr "Přejeme uživateli %s dobrý večer"
 
-#: src/plugins/welcome/gtd-welcome-workspace.c:198
+#: src/plugins/welcome/gtd-welcome-workspace.c:206
 msgid "Home"
 msgstr "Domovská stránka"
+
