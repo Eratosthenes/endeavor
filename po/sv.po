@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-05-10 14:17+0000\n"
-"PO-Revision-Date: 2021-06-04 23:25+0200\n"
+"POT-Creation-Date: 2021-07-11 21:41+0000\n"
+"PO-Revision-Date: 2021-08-14 13:46+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -116,6 +116,18 @@ msgstr "Sidofält visas"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Huruvida sidofältet visas eller inte"
 
+#: data/org.gnome.todo.gschema.xml:40
+msgid "Style Variant"
+msgstr "Stilvariant"
+
+#: data/org.gnome.todo.gschema.xml:41
+msgid ""
+"Use the light or dark variant of the GTK theme and/or GtkSourceView style "
+"scheme."
+msgstr ""
+"Använd den ljusa eller mörka varianten av GTK-temat och/eller GtkSourceViews "
+"stilschema."
+
 #: src/gui/gtd-application.c:69
 msgid "Quit GNOME To Do"
 msgstr "Avsluta GNOME Uppgifter"
@@ -133,6 +145,7 @@ msgid "translator-credits"
 msgstr ""
 "Marcus Gisslén <marcus.gisslen@gmail.com>\n"
 "Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
+"Luna Jernberg <droidbittin@gmail.com>\n"
 "\n"
 "Skicka synpunkter på översättningen till\n"
 "<tp-sv@listor.tp-sv.se>."
@@ -338,7 +351,15 @@ msgstr "Imorgon"
 msgid "Yesterday"
 msgstr "Igår"
 
-#: src/gui/gtd-window.c:109
+#: src/gui/gtd-theme-selector.ui:21
+msgid "Light style"
+msgstr "Ljus stil"
+
+#: src/gui/gtd-theme-selector.ui:34
+msgid "Dark style"
+msgstr "Mörk stil"
+
+#: src/gui/gtd-window.c:111
 msgid ""
 "This is a development build of To Do. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -346,11 +367,11 @@ msgstr ""
 "Detta är ett utvecklingsbygge av Uppgifter. Du kan uppleva fel, felaktigt "
 "beteende samt dataförlust."
 
-#: src/gui/gtd-window.c:338
+#: src/gui/gtd-window.c:340
 msgid "Details"
 msgstr "Detaljer"
 
-#: src/gui/gtd-window.ui:141
+#: src/gui/menus.ui:13
 msgid "_About To Do"
 msgstr "_Om Uppgifter"
 
