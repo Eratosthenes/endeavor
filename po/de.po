@@ -10,13 +10,14 @@
 # Tim Sabsch <tim@sabsch.com>, 2018-2019.
 # Philipp Kiemle <philipp.kiemle@gmail.com>, 2021.
 #
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-07-13 20:14+0000\n"
-"PO-Revision-Date: 2021-08-12 21:58+0200\n"
-"Last-Translator: Tim Sabsch <tim@sabsch.com>\n"
+"POT-Creation-Date: 2021-08-24 15:54+0000\n"
+"PO-Revision-Date: 2021-08-25 18:20+0200\n"
+"Last-Translator: Philipp Kiemle <philipp.kiemle@gmail.com>\n"
 "Language-Team: Deutsch <gnome-de@gnome.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -27,7 +28,7 @@ msgstr ""
 "X-Project-Style: gnome\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:125
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
 #: src/gui/gtd-omni-area.ui:44 src/main.c:38
 msgid "To Do"
 msgstr "Aufgaben"
@@ -133,19 +134,19 @@ msgstr ""
 "Die helle oder dunkle Variante des GTK-Themas und/oder des GtkSourceView-"
 "Stil-Schemas verwenden."
 
-#: src/gui/gtd-application.c:69
+#: src/gui/gtd-application.c:73
 msgid "Quit GNOME To Do"
 msgstr "GNOME Aufgaben beenden"
 
-#: src/gui/gtd-application.c:70
+#: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Diagnosemeldungen aktivieren"
 
-#: src/gui/gtd-application.c:129
+#: src/gui/gtd-application.c:134
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "Copyright © 2015–2020 Die Aufgaben-Autoren"
 
-#: src/gui/gtd-application.c:134
+#: src/gui/gtd-application.c:139
 msgid "translator-credits"
 msgstr ""
 "Friedrich Herbst <friedrich-herbst@gmx.de>, 2015\n"
@@ -375,6 +376,10 @@ msgid "Details"
 msgstr "Details"
 
 #: src/gui/menus.ui:13
+msgid "_Help"
+msgstr "_Hilfe"
+
+#: src/gui/menus.ui:17
 msgid "_About To Do"
 msgstr "_Info zu Aufgaben"
 
