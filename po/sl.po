@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-07-13 09:25+0000\n"
-"PO-Revision-Date: 2021-07-13 22:06+0200\n"
+"POT-Creation-Date: 2021-08-29 11:21+0000\n"
+"PO-Revision-Date: 2021-08-30 21:08+0200\n"
 "Last-Translator: Matej Urbančič <mateju@src.gnome.org>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -22,7 +22,7 @@ msgstr ""
 "X-Generator: Poedit 2.4.2\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:125
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
 #: src/gui/gtd-omni-area.ui:44 src/main.c:38
 msgid "To Do"
 msgstr "Naloge"
@@ -125,19 +125,19 @@ msgid ""
 "scheme."
 msgstr "Uporabi svetlo ali temno temo GTK in shemo GtkSourceView."
 
-#: src/gui/gtd-application.c:69
+#: src/gui/gtd-application.c:73
 msgid "Quit GNOME To Do"
 msgstr "Končaj GNOME ToDo"
 
-#: src/gui/gtd-application.c:70
+#: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Omogoči sporočila za razhroščevanje"
 
-#: src/gui/gtd-application.c:129
+#: src/gui/gtd-application.c:134
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "Avtorske pravice © 2015–2020 Avtorji programa To Do"
 
-#: src/gui/gtd-application.c:134
+#: src/gui/gtd-application.c:139
 msgid "translator-credits"
 msgstr "Matej Urbančič <mateju@src.gnome.org>"
 
@@ -362,6 +362,10 @@ msgid "Details"
 msgstr "Podrobnosti"
 
 #: src/gui/menus.ui:13
+msgid "_Help"
+msgstr "_Pomoč"
+
+#: src/gui/menus.ui:17
 msgid "_About To Do"
 msgstr "_O Programu"
 
