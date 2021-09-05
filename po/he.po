@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-07-04 15:59+0000\n"
-"PO-Revision-Date: 2021-08-08 08:56+0300\n"
+"POT-Creation-Date: 2021-09-04 17:01+0000\n"
+"PO-Revision-Date: 2021-09-05 16:43+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <yoseforb@gmail.com>\n"
 "Language: he\n"
@@ -21,7 +21,7 @@ msgstr ""
 "X-Generator: Poedit 3.0\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:125
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
 #: src/gui/gtd-omni-area.ui:44 src/main.c:38
 msgid "To Do"
 msgstr "מנהל משימות"
@@ -124,19 +124,19 @@ msgstr ""
 "להשתמש בהגוון הבהיר או הכהה של ערכת העיצוב של GTK ו/או בסכמת הסגנון של "
 "GtkSourceView."
 
-#: src/gui/gtd-application.c:69
+#: src/gui/gtd-application.c:73
 msgid "Quit GNOME To Do"
 msgstr "Quit GNOME To Do"
 
-#: src/gui/gtd-application.c:70
+#: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Enable debug messages"
 
-#: src/gui/gtd-application.c:129
+#: src/gui/gtd-application.c:134
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "כל הזכויות שמורות © 2015–2020 יוצרי מנהל המשימות"
 
-#: src/gui/gtd-application.c:134
+#: src/gui/gtd-application.c:139
 msgid "translator-credits"
 msgstr ""
 "יוסף אור בוצ׳קו <yoseforb@gmail.com>\n"
@@ -363,6 +363,10 @@ msgid "Details"
 msgstr "פרטים"
 
 #: src/gui/menus.ui:13
+msgid "_Help"
+msgstr "ע_זרה"
+
+#: src/gui/menus.ui:17
 msgid "_About To Do"
 msgstr "על _אודות מנהל המשימות"
 
