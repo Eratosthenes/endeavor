@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo gnome-3-18\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-07-04 15:59+0000\n"
-"PO-Revision-Date: 2021-07-05 21:01+0300\n"
+"POT-Creation-Date: 2021-09-04 17:01+0000\n"
+"PO-Revision-Date: 2021-09-05 11:50+0200\n"
 "Last-Translator: Florentina Mușat <florentina.musat.28@gmail.com>\n"
 "Language-Team: Romanian <gnomero-list@lists.sourceforge.net>\n"
 "Language: ro\n"
@@ -24,7 +24,7 @@ msgstr ""
 "X-Project-Style: gnome\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:125
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
 #: src/gui/gtd-omni-area.ui:44 src/main.c:38
 msgid "To Do"
 msgstr "To Do"
@@ -129,19 +129,19 @@ msgstr ""
 "Utilizați varianta luminoasă sau întunecată a temei GTK și/sau a schemei "
 "stilului GtkSourceView."
 
-#: src/gui/gtd-application.c:69
+#: src/gui/gtd-application.c:73
 msgid "Quit GNOME To Do"
 msgstr "Ieșire din To Do GNOME"
 
-#: src/gui/gtd-application.c:70
+#: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Activează mesajele de depanare"
 
-#: src/gui/gtd-application.c:129
+#: src/gui/gtd-application.c:134
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "Drepturi de autor © 2015–2020 Autorii To Do"
 
-#: src/gui/gtd-application.c:134
+#: src/gui/gtd-application.c:139
 msgid "translator-credits"
 msgstr ""
 "Adrian Gabor <raziel_theripper [at] yahoo [dot] com>\n"
@@ -178,7 +178,7 @@ msgstr "Ș_terge"
 #: src/gui/gtd-edit-pane.ui:158
 msgctxt "taskdate"
 msgid "None"
-msgstr "Nespecificat"
+msgstr "Nespecificată"
 
 #: src/gui/gtd-empty-list-widget.c:50
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:53
@@ -370,6 +370,10 @@ msgid "Details"
 msgstr "Detalii"
 
 #: src/gui/menus.ui:13
+msgid "_Help"
+msgstr "_Ajutor"
+
+#: src/gui/menus.ui:17
 msgid "_About To Do"
 msgstr "_Despre To Do"
 
