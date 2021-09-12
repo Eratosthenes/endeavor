@@ -8,7 +8,7 @@
   </info>
 
   <title>
-    <media type="image" its:translatable="no" src="figures/org.gnome.Todo.svg" width="48" height="48"></media>
+    <media type="image" its:translate="no" src="figures/org.gnome.Todo.svg" width="48" height="48"></media>
     <span>GNOME To Do</span>
   </title>
 
