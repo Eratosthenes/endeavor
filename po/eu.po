@@ -46,7 +46,7 @@ msgstr "Egoera hutsa"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:33
 msgid "Task lists"
-msgstr "Zeregin-zerrendak"
+msgstr "Zereginen zerrendak"
 
 #: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your personal tasks"
@@ -720,7 +720,7 @@ msgstr "Egun on, %s"
 #: src/plugins/welcome/gtd-welcome-workspace.c:70
 #, c-format
 msgid "Good Afternoon, %s"
-msgstr "Arratsalde onmm %s"
+msgstr "Arratsalde on, %s"
 
 #: src/plugins/welcome/gtd-welcome-workspace.c:72
 #, c-format
