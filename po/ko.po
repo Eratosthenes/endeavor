@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-08-24 15:54+0000\n"
-"PO-Revision-Date: 2021-08-30 17:52+0900\n"
+"POT-Creation-Date: 2021-09-11 14:10+0000\n"
+"PO-Revision-Date: 2021-09-12 17:21+0900\n"
 "Last-Translator: Seong-ho Cho <shcho@gnome.org>\n"
 "Language-Team: 한국어 <gnome-kr@googlegroups.com>\n"
 "Language: ko\n"
@@ -464,7 +464,7 @@ msgstr "일정 초과"
 
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:388
 msgid "Next 7 Days"
-msgstr "7일 후"
+msgstr "다음 7일간"
 
 #: src/plugins/peace/gtd-peace-omni-area-addin.c:56
 msgid "Did you drink some water today?"
