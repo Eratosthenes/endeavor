@@ -6,15 +6,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
-"POT-Creation-Date: 2021-09-11 16:27+0000\n"
-"PO-Revision-Date: 2021-09-13 11:25+0200\n"
+"POT-Creation-Date: 2021-09-14 13:57+0000\n"
+"PO-Revision-Date: 2021-09-14 21:28+0200\n"
+"Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
+"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "X-Generator: Poedit 3.0\n"
 
 #. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
@@ -34,28 +34,10 @@ msgstr ""
 "utföras. Du kan också synkronisera dina uppgifter genom dina nätkonton så "
 "att du kan se dem på alla dina enheter."
 
-#. (itstool) path: title/media
-#. This is a reference to an external file such as an image or video. When
-#. the file changes, the md5 hash will change to let you know you need to
-#. update your localized copy. The msgstr is not used at all. Set it to
-#. whatever you like once you have updated your copy of the file.
-#: C/index.page:11
-msgctxt "_"
-msgid ""
-"external ref='figures/org.gnome.Todo.svg' "
-"md5='9e1744fd1202132056fcdd4b6d012067'"
-msgstr ""
-"external ref='figures/org.gnome.Todo.svg' "
-"md5='9e1744fd1202132056fcdd4b6d012067'"
-
 #. (itstool) path: page/title
 #: C/index.page:10
-msgid ""
-"<media type=\"image\" its:translatable=\"no\" src=\"figures/org.gnome.Todo."
-"svg\" width=\"48\" height=\"48\"/> <span>GNOME To Do</span>"
-msgstr ""
-"<media type=\"image\" its:translatable=\"no\" src=\"figures/org.gnome.Todo."
-"svg\" width=\"48\" height=\"48\"/> <span>GNOME Uppgifter</span>"
+msgid "<_:media-1/> <span>GNOME To Do</span>"
+msgstr "<_:media-1/> <span>GNOME Uppgifter</span>"
 
 #. (itstool) path: page/p
 #: C/index.page:15
@@ -613,3 +595,18 @@ msgstr "3. Utförande"
 #: C/workflow.page:40
 msgid "Executing a task is what leads the task to its conclusion."
 msgstr "Utförande av en uppgift är vad som leder till att uppgiften löses."
+
+#~ msgctxt "_"
+#~ msgid ""
+#~ "external ref='figures/org.gnome.Todo.svg' "
+#~ "md5='9e1744fd1202132056fcdd4b6d012067'"
+#~ msgstr ""
+#~ "external ref='figures/org.gnome.Todo.svg' "
+#~ "md5='9e1744fd1202132056fcdd4b6d012067'"
+
+#~ msgid ""
+#~ "<media type=\"image\" its:translatable=\"no\" src=\"figures/org.gnome."
+#~ "Todo.svg\" width=\"48\" height=\"48\"/> <span>GNOME To Do</span>"
+#~ msgstr ""
+#~ "<media type=\"image\" its:translatable=\"no\" src=\"figures/org.gnome."
+#~ "Todo.svg\" width=\"48\" height=\"48\"/> <span>GNOME Uppgifter</span>"
