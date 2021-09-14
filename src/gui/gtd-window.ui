@@ -29,45 +29,41 @@
             <property name="hexpand">true</property>
 
             <child>
-              <object class="GtkBox" id="headerbar_box">
+              <object class="AdwHeaderBar" id="headerbar">
+                <property name="hexpand">1</property>
+                <property name="show-end-title-buttons">1</property>
+
+                <!-- Workspace Button -->
                 <child>
-                  <object class="AdwHeaderBar" id="headerbar">
-                    <property name="hexpand">1</property>
-                    <property name="show-end-title-buttons">1</property>
+                  <object class="GtdMenuButton" id="workspaces_menu_button">
+                    <property name="visible">false</property>
+                    <property name="can_focus">1</property>
+                    <property name="popover">workspaces_popover</property>
+                  </object>
+                </child>
 
-                    <!-- Workspace Button -->
-                    <child>
-                      <object class="GtdMenuButton" id="workspaces_menu_button">
-                        <property name="visible">false</property>
-                        <property name="can_focus">1</property>
-                        <property name="popover">workspaces_popover</property>
-                      </object>
-                    </child>
+                <child>
+                  <object class="GtkBox" id="workspace_box_start">
+                    <property name="spacing">6</property>
+                  </object>
+                </child>
 
-                    <child>
-                      <object class="GtkBox" id="workspace_box_start">
-                        <property name="spacing">6</property>
-                      </object>
-                    </child>
-
-                    <!-- Omni Area -->
-                    <child type="title">
-                      <object class="GtdOmniArea" id="omni_area">
-                      </object>
-                    </child>
+                <!-- Omni Area -->
+                <child type="title">
+                  <object class="GtdOmniArea" id="omni_area">
+                  </object>
+                </child>
 
 
-                    <child type="end">
-                      <object class="GtkMenuButton" id="primary_menu_button">
-                        <property name="icon-name">open-menu-symbolic</property>
-                      </object>
-                    </child>
+                <child type="end">
+                  <object class="GtkMenuButton" id="primary_menu_button">
+                    <property name="icon-name">open-menu-symbolic</property>
+                  </object>
+                </child>
 
-                    <child type="end">
-                      <object class="GtkBox" id="workspace_box_end">
-                        <property name="spacing">6</property>
-                      </object>
-                    </child>
+                <child type="end">
+                  <object class="GtkBox" id="workspace_box_end">
+                    <property name="spacing">6</property>
                   </object>
                 </child>
               </object>

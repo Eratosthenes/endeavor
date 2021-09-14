@@ -60,7 +60,6 @@ struct _GtdWindow
   AdwApplicationWindow application;
 
   AdwHeaderBar       *headerbar;
-  GtkBox             *headerbar_box;
   GtkStack           *stack;
   GtkMenuButton      *primary_menu_button;
   GtkBox             *workspace_box_end;
@@ -561,7 +560,6 @@ gtd_window_class_init (GtdWindowClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-window.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, headerbar);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, headerbar_box);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, notification_widget);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, primary_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, stack);
