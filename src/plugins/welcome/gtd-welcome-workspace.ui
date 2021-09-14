@@ -5,11 +5,19 @@
       <object class="GtkBinLayout" />
     </property>
 
-    <!-- Background Image -->
     <child>
-      <object class="GtkImage" id="background_image">
-        <property name="hexpand">true</property>
-        <property name="vexpand">true</property>
+      <object class="AdwHeaderBar">
+        <property name="valign">start</property>
+        <property name="show-start-title-buttons">True</property>
+        <property name="show-end-title-buttons">True</property>
+        <style>
+          <class name="flat" />
+        </style>
+        <property name="title-widget">
+          <object class="AdwWindowTitle">
+            <property name="visible">False</property>
+          </object>
+        </property>
       </object>
     </child>
 
