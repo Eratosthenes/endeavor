@@ -175,11 +175,6 @@ subdir('po')
 subdir('tests')
 subdir('help')
 
-enable_documentation = get_option('documentation')
-if enable_documentation
-  subdir('doc/reference')
-endif
-
 summary({
   'Source': meson.source_root(),
   'Prefix': gnome_todo_prefix,
@@ -188,7 +183,6 @@ summary({
 summary({
   'Debug': gnome_todo_debug,
   'Tracing': gnome_todo_tracing,
-  'Documentation': enable_documentation,
 }, section: 'Development')
 
 summary({
