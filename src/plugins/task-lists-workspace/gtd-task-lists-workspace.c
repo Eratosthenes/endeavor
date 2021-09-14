@@ -36,14 +36,16 @@ struct _GtdTaskListsWorkspace
   GtkBox              parent;
 
   GtkWidget          *back_button;
+  GtkWidget          *content_box;
   GtkMenuButton      *gear_menu_button;
+  AdwLeaflet         *leaflet;
   GtkWidget          *new_list_button;
   GtkBox             *panel_box_end;
   GtkBox             *panel_box_start;
   GtkMenuButton      *primary_menu_button;
   GtkStack           *stack;
   GtdSidebar         *sidebar;
-  GtkWidget          *toggle_sidebar_button;
+  GtkWidget          *sidebar_box;
 
   GtdPanel           *active_panel;
   GtdPanel           *task_list_panel;
@@ -175,6 +177,7 @@ on_action_activate_panel_activated_cb (GSimpleAction *simple,
   gtd_panel_activate (panel, panel_parameters);
 
   gtk_stack_set_visible_child (self->stack, GTK_WIDGET (panel));
+  adw_leaflet_set_visible_child (self->leaflet, self->content_box);
 }
 
 static void
@@ -190,6 +193,13 @@ on_action_toggle_archive_activated_cb (GSimpleAction *simple,
 
   gtk_widget_set_visible (self->new_list_button, !archive_visible);
   gtd_sidebar_set_archive_visible (self->sidebar, archive_visible);
+}
+
+static void
+on_back_sidebar_button_clicked_cb (GtkButton             *button,
+                                   GtdTaskListsWorkspace *self)
+{
+  adw_leaflet_set_visible_child (self->leaflet, self->sidebar_box);
 }
 
 static void
@@ -365,14 +375,8 @@ static void
 gtd_task_lists_workspace_constructed (GObject *object)
 {
   GtdTaskListsWorkspace *self = (GtdTaskListsWorkspace *)object;
-  GtdManager *manager;
-
-  self = GTD_TASK_LISTS_WORKSPACE (object);
 
   G_OBJECT_CLASS (gtd_task_lists_workspace_parent_class)->constructed (object);
-
-  /* Add plugins' header widgets, and setup for new plugins */
-  manager = gtd_manager_get_default ();
 
   /* Add loaded panels */
   self->panels_set = peas_extension_set_new (peas_engine_get_default (),
@@ -385,12 +389,6 @@ gtd_task_lists_workspace_constructed (GObject *object)
 
   g_signal_connect (self->panels_set, "extension-added", G_CALLBACK (on_panel_added_cb), self);
   g_signal_connect (self->panels_set, "extension-removed", G_CALLBACK (on_panel_removed_cb), self);
-
-  g_settings_bind (gtd_manager_get_settings (manager),
-                   "sidebar-revealed",
-                   self->toggle_sidebar_button,
-                   "active",
-                   G_SETTINGS_BIND_DEFAULT);
 }
 
 static void
@@ -486,16 +484,19 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/plugins/task-lists-workspace/gtd-task-lists-workspace.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, back_button);
+  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, content_box);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, gear_menu_button);
+  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, leaflet);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, new_list_button);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, panel_box_end);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, panel_box_start);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, primary_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, sidebar);
+  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, sidebar_box);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, stack);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, toggle_sidebar_button);
 
   gtk_widget_class_bind_template_callback (widget_class, on_back_button_clicked_cb);
+  gtk_widget_class_bind_template_callback (widget_class, on_back_sidebar_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_stack_visible_child_cb);
 }
 
