@@ -35,7 +35,6 @@
 #include "gtd-panel.h"
 #include "gtd-task.h"
 #include "gtd-task-list.h"
-#include "gtd-theme-selector.h"
 #include "gtd-window.h"
 #include "gtd-workspace.h"
 
@@ -59,25 +58,15 @@ struct _GtdWindow
 {
   AdwApplicationWindow application;
 
-  AdwHeaderBar       *headerbar;
   GtkStack           *stack;
-  GtkMenuButton      *primary_menu_button;
-  GtkBox             *workspace_box_end;
-  GtkBox             *workspace_box_start;
-  GtkListBox         *workspaces_listbox;
-  GtdMenuButton      *workspaces_menu_button;
 
   GtdNotificationWidget *notification_widget;
-
-  GPtrArray          *workspace_header_widgets;
 
   GtdWorkspace       *current_workspace;
   GListStore         *workspaces;
   GVariant           *parameters;
 
   PeasExtensionSet   *workspaces_set;
-
-  guint               toggle_headerbar_revealer_id;
 };
 
 typedef struct
@@ -215,31 +204,6 @@ remove_workspace (GtdWindow    *self,
   g_list_store_remove (self->workspaces, position);
 }
 
-static void
-remove_all_workspace_header_widgets (GtdWindow *self)
-{
-  GtkWidget *parent;
-  GtkWidget *widget;
-  guint i;
-
-  GTD_ENTRY;
-
-  /* remove from the header */
-  for (i = 0; i < self->workspace_header_widgets->len; i++)
-    {
-      widget = g_ptr_array_index (self->workspace_header_widgets, i);
-      parent = gtk_widget_get_parent (widget);
-
-      g_assert (parent == GTK_WIDGET (self->workspace_box_start) ||
-                parent == GTK_WIDGET (self->workspace_box_end));
-      gtk_box_remove (GTK_BOX (parent), widget);
-    }
-
-  g_ptr_array_set_size (self->workspace_header_widgets, 0);
-
-  GTD_EXIT;
-}
-
 
 /*
  * Callbacks
@@ -289,8 +253,6 @@ on_stack_visible_child_cb (GtkStack   *stack,
 
   GTD_ENTRY;
 
-  remove_all_workspace_header_widgets (self);
-
   if (self->current_workspace)
     gtd_workspace_deactivate (self->current_workspace);
 
@@ -302,9 +264,6 @@ on_stack_visible_child_cb (GtkStack   *stack,
 
   parameters = g_steal_pointer (&self->parameters);
   gtd_workspace_activate (new_workspace, parameters);
-
-  workspace_icon = gtd_workspace_get_icon (new_workspace);
-  gtd_menu_button_set_gicon (self->workspaces_menu_button, workspace_icon);
 
 out:
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_CURRENT_WORKSPACE]);
@@ -381,21 +340,6 @@ on_workspace_removed_cb (PeasExtensionSet *extension_set,
   remove_workspace (self, workspace);
 
   GTD_EXIT;
-}
-
-static void
-on_workspaces_listbox_row_activated_cb (GtkListBox    *workspaces_listbox,
-                                        GtkListBoxRow *row,
-                                        GtdWindow     *self)
-{
-  g_autoptr (GtdWorkspace) workspace = NULL;
-
-  workspace = g_list_model_get_item (G_LIST_MODEL (self->workspaces),
-                                     gtk_list_box_row_get_index (row));
-
-  gtk_stack_set_visible_child (self->stack, GTK_WIDGET (workspace));
-
-  gtd_menu_button_popdown (self->workspaces_menu_button);
 }
 
 static GtkWidget*
@@ -475,7 +419,6 @@ gtd_window_finalize (GObject *object)
 {
   GtdWindow *self = GTD_WINDOW (object);
 
-  g_clear_handle_id (&self->toggle_headerbar_revealer_id, g_source_remove);
   g_clear_object (&self->workspaces);
 
   G_OBJECT_CLASS (gtd_window_parent_class)->finalize (object);
@@ -559,26 +502,15 @@ gtd_window_class_init (GtdWindowClass *klass)
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-window.ui");
 
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, headerbar);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, notification_widget);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, primary_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, stack);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, workspace_box_end);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, workspace_box_start);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, workspaces_menu_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, workspaces_listbox);
 
   gtk_widget_class_bind_template_callback (widget_class, on_stack_visible_child_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_workspaces_listbox_row_activated_cb);
 }
 
 static void
 gtd_window_init (GtdWindow *self)
 {
-  GtkApplication *application;
-  GtkPopover *popover;
-  GMenu *primary_menu;
-
   static const GActionEntry entries[] = {
     { "activate-workspace", on_action_activate_workspace_activated_cb, "(sv)" },
   };
@@ -588,26 +520,10 @@ gtd_window_init (GtdWindow *self)
                                    G_N_ELEMENTS (entries),
                                    self);
 
-  self->workspace_header_widgets = g_ptr_array_new_with_free_func (g_object_unref);
   self->workspaces = g_list_store_new (GTD_TYPE_WORKSPACE);
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  gtk_list_box_bind_model (self->workspaces_listbox,
-                           G_LIST_MODEL (self->workspaces),
-                           create_workspace_row_func,
-                           self,
-                           NULL);
-
-  /* Fancy primary menu */
-  application = GTK_APPLICATION (g_application_get_default ());
-  primary_menu = gtk_application_get_menu_by_id (application, "primary-menu");
-  gtk_menu_button_set_menu_model (self->primary_menu_button, G_MENU_MODEL (primary_menu));
-
-  popover = gtk_menu_button_get_popover (self->primary_menu_button);
-  gtk_popover_menu_add_child (GTK_POPOVER_MENU (popover),
-                              gtd_theme_selector_new (),
-                              "theme");
   /* Development build */
   if (is_development_build ())
     setup_development_build (self);
@@ -651,48 +567,6 @@ gtd_window_cancel_notification (GtdWindow       *self,
   g_return_if_fail (GTD_IS_WINDOW (self));
 
   gtd_notification_widget_cancel (self->notification_widget, notification);
-}
-
-/**
- * gtd_window_embed_widget_in_header:
- * @self: a #GtdWindow
- * @widget: a #GtkWidget
- * @position: either @GTK_POS_LEFT or @GTK_POS_RIGHT
- *
- * Embeds @widget into @self's header bar.
- */
-void
-gtd_window_embed_widget_in_header (GtdWindow       *self,
-                                   GtkWidget       *widget,
-                                   GtkPositionType  position)
-{
-  g_return_if_fail (GTD_IS_WINDOW (self));
-  g_return_if_fail (GTK_IS_WIDGET (widget));
-
-  GTD_ENTRY;
-
-  /* add to header */
-  switch (position)
-    {
-    case GTK_POS_RIGHT:
-      gtk_box_append (self->workspace_box_end, widget);
-      break;
-
-    case GTK_POS_LEFT:
-      gtk_box_append (self->workspace_box_start, widget);
-      break;
-
-    case GTK_POS_TOP:
-    case GTK_POS_BOTTOM:
-    default:
-      g_warning ("Invalid position passed");
-      return;
-    }
-
-  g_ptr_array_add (self->workspace_header_widgets, g_object_ref (widget));
-
-  GTD_EXIT;
-
 }
 
 GtdWorkspace*

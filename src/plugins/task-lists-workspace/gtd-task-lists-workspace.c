@@ -26,6 +26,7 @@
 #include "task-lists-workspace.h"
 #include "gtd-sidebar.h"
 #include "gtd-task-list-panel.h"
+#include "gtd-theme-selector.h"
 
 #include <libpeas/peas.h>
 #include <glib/gi18n.h>
@@ -35,13 +36,12 @@ struct _GtdTaskListsWorkspace
   GtkBox              parent;
 
   GtkWidget          *back_button;
-  GtkWidget          *end_box;
   GtkMenuButton      *gear_menu_button;
   GtkWidget          *new_list_button;
   GtkBox             *panel_box_end;
   GtkBox             *panel_box_start;
+  GtkMenuButton      *primary_menu_button;
   GtkStack           *stack;
-  GtkWidget          *start_box;
   GtdSidebar         *sidebar;
   GtkWidget          *toggle_sidebar_button;
 
@@ -320,10 +320,6 @@ gtd_task_lists_workspace_activate (GtdWorkspace *workspace,
                                    GVariant     *parameters)
 {
   GtdTaskListsWorkspace *self = GTD_TASK_LISTS_WORKSPACE (workspace);
-  GtdWindow *window = GTD_WINDOW (gtk_widget_get_root (GTK_WIDGET (self)));
-
-  gtd_window_embed_widget_in_header (window, self->start_box, GTK_POS_LEFT);
-  gtd_window_embed_widget_in_header (window, self->end_box, GTK_POS_RIGHT);
 
   if (parameters)
     {
@@ -490,14 +486,13 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/plugins/task-lists-workspace/gtd-task-lists-workspace.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, back_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, end_box);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, gear_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, new_list_button);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, panel_box_end);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, panel_box_start);
+  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, primary_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, sidebar);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, stack);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, start_box);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, toggle_sidebar_button);
 
   gtk_widget_class_bind_template_callback (widget_class, on_back_button_clicked_cb);
@@ -507,6 +502,10 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
 static void
 gtd_task_lists_workspace_init (GtdTaskListsWorkspace *self)
 {
+  GtkApplication *application;
+  GtkPopover *popover;
+  GMenu *primary_menu;
+
   static const GActionEntry entries[] = {
     { "activate-panel", on_action_activate_panel_activated_cb, "(sv)" },
     { "toggle-archive", on_action_toggle_archive_activated_cb, "b" },
@@ -533,6 +532,16 @@ gtd_task_lists_workspace_init (GtdTaskListsWorkspace *self)
   gtd_sidebar_connect (self->sidebar, GTK_WIDGET (self));
   gtd_sidebar_set_panel_stack (self->sidebar, self->stack);
   gtd_sidebar_set_task_list_panel (self->sidebar, self->task_list_panel);
+
+  /* Fancy primary menu */
+  application = GTK_APPLICATION (g_application_get_default ());
+  primary_menu = gtk_application_get_menu_by_id (application, "primary-menu");
+  gtk_menu_button_set_menu_model (self->primary_menu_button, G_MENU_MODEL (primary_menu));
+
+  popover = gtk_menu_button_get_popover (self->primary_menu_button);
+  gtk_popover_menu_add_child (GTK_POPOVER_MENU (popover),
+                              gtd_theme_selector_new (),
+                              "theme");
 
 }
 

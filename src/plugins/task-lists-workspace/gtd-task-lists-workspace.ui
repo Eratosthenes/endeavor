@@ -1,6 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <template class="GtdTaskListsWorkspace" parent="GtkBox">
+    <property name="orientation">vertical</property>
+
+    <child>
+      <object class="AdwHeaderBar" id="headerbar">
+        <property name="hexpand">1</property>
+        <property name="show-end-title-buttons">1</property>
+
+        <!-- New List -->
+        <child>
+          <object class="GtkMenuButton" id="new_list_button">
+            <property name="can_focus">1</property>
+            <property name="label" translatable="yes">New List</property>
+            <property name="receives_default">1</property>
+            <property name="popover">new_list_popover</property>
+            <property name="halign">start</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="back_button">
+            <property name="visible" bind-source="new_list_button" bind-property="visible" bind-flags="sync-create|invert-boolean" />
+            <property name="can_focus">1</property>
+            <property name="receives_default">1</property>
+            <property name="halign">start</property>
+            <property name="icon-name">go-previous-symbolic</property>
+            <signal name="clicked" handler="on_back_button_clicked_cb" object="GtdTaskListsWorkspace" swapped="no" />
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkToggleButton" id="toggle_sidebar_button">
+            <property name="can_focus">1</property>
+            <property name="icon-name">builder-view-left-pane-symbolic</property>
+            <property name="active" bind-source="flap" bind-property="reveal-flap" bind-flags="sync-create|bidirectional"/>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkBox" id="panel_box_start">
+            <property name="spacing">6</property>
+          </object>
+        </child>
+
+        <!-- Omni Area -->
+        <child type="title">
+          <object class="GtdOmniArea" id="omni_area">
+          </object>
+        </child>
+
+        <child type="end">
+          <object class="GtkMenuButton" id="primary_menu_button">
+            <property name="icon-name">open-menu-symbolic</property>
+          </object>
+        </child>
+
+        <child type="end">
+          <object class="GtkMenuButton" id="gear_menu_button">
+            <property name="can_focus">1</property>
+            <property name="icon-name">view-more-symbolic</property>
+          </object>
+        </child>
+
+        <child type="end">
+          <object class="GtkBox" id="panel_box_end">
+            <property name="spacing">6</property>
+          </object>
+        </child>
+
+      </object>
+    </child>
 
     <child>
       <object class="AdwFlap" id="flap">
@@ -36,65 +106,6 @@
     </child>
 
   </template>
-
-  <!-- Start -->
-  <object class="GtkBox" id="start_box">
-    <property name="spacing">6</property>
-
-    <!-- New List -->
-    <child>
-      <object class="GtkMenuButton" id="new_list_button">
-        <property name="can_focus">1</property>
-        <property name="label" translatable="yes">New List</property>
-        <property name="receives_default">1</property>
-        <property name="popover">new_list_popover</property>
-        <property name="halign">start</property>
-      </object>
-    </child>
-
-    <child>
-      <object class="GtkButton" id="back_button">
-        <property name="visible" bind-source="new_list_button" bind-property="visible" bind-flags="sync-create|invert-boolean" />
-        <property name="can_focus">1</property>
-        <property name="receives_default">1</property>
-        <property name="halign">start</property>
-        <property name="icon-name">go-previous-symbolic</property>
-        <signal name="clicked" handler="on_back_button_clicked_cb" object="GtdTaskListsWorkspace" swapped="no" />
-      </object>
-    </child>
-
-    <child>
-      <object class="GtkToggleButton" id="toggle_sidebar_button">
-        <property name="can_focus">1</property>
-        <property name="icon-name">builder-view-left-pane-symbolic</property>
-        <property name="active" bind-source="flap" bind-property="reveal-flap" bind-flags="sync-create|bidirectional"/>
-      </object>
-    </child>
-
-    <child>
-      <object class="GtkBox" id="panel_box_start">
-        <property name="spacing">6</property>
-      </object>
-    </child>
-  </object>
-
-  <!-- End -->
-  <object class="GtkBox" id="end_box">
-    <property name="spacing">6</property>
-
-    <child>
-      <object class="GtkMenuButton" id="gear_menu_button">
-        <property name="can_focus">1</property>
-        <property name="icon-name">view-more-symbolic</property>
-      </object>
-    </child>
-
-    <child>
-      <object class="GtkBox" id="panel_box_end">
-        <property name="spacing">6</property>
-      </object>
-    </child>
-  </object>
 
   <object class="GtdProviderPopover" id="new_list_popover">
     <property name="position">bottom</property>
