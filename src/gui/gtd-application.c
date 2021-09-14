@@ -127,9 +127,8 @@ gtd_application_show_about (GSimpleAction *simple,
 
   self = GTD_APPLICATION (user_data);
 
-  g_autofree gchar *program_name = g_strconcat (_("To Do"), NAME_SUFFIX, NULL);
   gtk_show_about_dialog (GTK_WINDOW (self->window),
-                         "program-name", program_name,
+                         "program-name", _("To Do"),
                          "version", GTD_VCS_TAG,
                          "copyright", _("Copyright \xC2\xA9 2015–2020 The To Do authors"),
                          "license-type", GTK_LICENSE_GPL_3_0,

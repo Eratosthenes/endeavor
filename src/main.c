@@ -27,7 +27,6 @@ main (gint    argc,
       gchar **argv)
 {
   g_autoptr (GtdApplication) app = NULL;
-  g_autofree gchar *program_name = NULL;
 
   gtd_ensure_types ();
 
@@ -35,8 +34,7 @@ main (gint    argc,
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
 
-  program_name = g_strconcat (_("To Do"), NAME_SUFFIX, NULL);
-  g_set_application_name (program_name);
+  g_set_application_name (_("To Do"));
 
   app = gtd_application_new ();
   g_application_set_default (G_APPLICATION (app));

@@ -39,7 +39,6 @@ cc = meson.get_compiler('c')
 
 if get_option('profile') == 'development'
   profile = 'Devel'
-  name_suffix = ' (Development)'
   application_id = 'org.gnome.Todo.Devel'
 else
   profile = ''
@@ -63,7 +62,6 @@ config_h.set('NDEBUG', not gnome_todo_debug)
 set_defines = [
   ['APPLICATION_ID', application_id],
   ['AUTOSTART_FILE', application_id + '.Autostart.desktop'],
-  ['NAME_SUFFIX', name_suffix],
   ['PACKAGE', meson.project_name()],
   ['PACKAGE_BUGREPORT', 'https://gitlab.gnome.org/GNOME/' + meson.project_name() + '/issues/new'],
   ['PACKAGE_NAME', meson.project_name()],
