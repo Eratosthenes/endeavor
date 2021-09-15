@@ -8,9 +8,6 @@
         <property name="max-width-chars">35</property>
       </object>
     </property>
-    <style>
-      <class name="sidebar"/>
-    </style>
 
     <child>
       <object class="GtkShortcutController">
