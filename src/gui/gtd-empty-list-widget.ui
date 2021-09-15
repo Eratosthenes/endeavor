@@ -29,16 +29,17 @@
             </child>
             <child>
               <object class="GtkLabel" id="title_label">
-                <attributes>
-                  <attribute name="weight" value="bold"></attribute>
-                  <attribute name="scale" value="1.44"></attribute>
-                </attributes>
+                <style>
+                  <class name="title"/>
+                  <class name="large-title"/>
+                </style>
               </object>
             </child>
             <child>
               <object class="GtkLabel" id="subtitle_label">
                 <style>
-                  <class name="dim-label"/>
+                  <class name="body"/>
+                  <class name="description"/>
                 </style>
               </object>
             </child>
@@ -46,10 +47,12 @@
             <!-- Add Tasks button -->
             <child>
               <object class="GtkButton" id="add_button">
+                <property name="halign">center</property>
                 <property name="margin-top">24</property>
                 <signal name="clicked" handler="on_add_button_clicked_cb" object="GtdEmptyListWidget" swapped="no" />
                 <style>
                   <class name="suggested-action"/>
+                  <class name="pill"/>
                 </style>
               </object>
             </child>
