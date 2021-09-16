@@ -1,7 +1,7 @@
 project(
      'gnome-todo',
               'c',
-          version: '41.0',
+          version: '42.alpha',
           license: 'GPL3+',
   default_options: [ 'buildtype=debugoptimized', 'warning_level=1' ],
     meson_version: '>= 0.53.0'
