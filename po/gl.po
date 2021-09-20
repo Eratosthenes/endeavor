@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: gnome-toto 3.18\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
 "POT-Creation-Date: 2021-09-10 18:46+0000\n"
-"PO-Revision-Date: 2021-09-20 20:06+0200\n"
+"PO-Revision-Date: 2021-09-20 20:07+0200\n"
 "Last-Translator: Fran Dieguez <frandieguez@gnome.org>\n"
 "Language-Team: Galician <proxecto@trasno.gal>\n"
 "Language: gl\n"
@@ -210,15 +210,15 @@ msgstr "O traballo duro sempre é recompensado"
 
 #: src/gui/gtd-empty-list-widget.c:72
 msgid "Tasks Will Appear Here"
-msgstr ""
+msgstr "As tarefas aparecerán por aquí"
 
 #: src/gui/gtd-empty-list-widget.c:74
 msgid "Add Tasks…"
-msgstr ""
+msgstr "Engadir tarefas…"
 
 #: src/gui/gtd-empty-list-widget.c:85
 msgid "Add More Tasks…"
-msgstr ""
+msgstr "Engadir máis tarefas…"
 
 #: src/gui/gtd-initial-setup-window.ui:20
 msgid "Welcome"
