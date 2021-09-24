@@ -151,11 +151,11 @@ msgstr ""
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:140
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
 msgid "No date set"
-msgstr "Nebylo nastaveno datum"
+msgstr "Bez data"
 
 #: src/gui/gtd-edit-pane.ui:16
 msgid "D_ue Date"
-msgstr "Dat_um splnění"
+msgstr "Dat_um dokončení"
 
 #: src/gui/gtd-edit-pane.ui:30
 msgid "_Today"
@@ -191,7 +191,7 @@ msgstr "Zde již není potřeba nic dělat"
 #: src/gui/gtd-empty-list-widget.c:52
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:55
 msgid "You made it!"
-msgstr "Splnili jste to!"
+msgstr "Dokončili jste to!"
 
 #: src/gui/gtd-empty-list-widget.c:53
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:56
@@ -569,7 +569,7 @@ msgstr "Není žádný archivní seznam"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
 msgid "Unarchive"
-msgstr "Zrušit archivaci"
+msgstr "Vrátit z archivu"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:48
@@ -589,7 +589,7 @@ msgstr "Přejmenovat"
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:39
 #: src/plugins/unscheduled-panel/unscheduled-panel/__init__.py:62
 msgid "Clear completed tasks…"
-msgstr "Vymazat splněné úkoly…"
+msgstr "Vymazat dokončené úkoly…"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:54
 msgid "Delete"
@@ -742,17 +742,17 @@ msgstr "Neplánováno (%d)"
 #: src/plugins/welcome/gtd-welcome-workspace.c:68
 #, c-format
 msgid "Good Morning, %s"
-msgstr "Přejeme uživateli %s dobré ráno"
+msgstr "Přejeme dobré ráno uživateli %s"
 
 #: src/plugins/welcome/gtd-welcome-workspace.c:70
 #, c-format
 msgid "Good Afternoon, %s"
-msgstr "Přejeme uživateli %s dobré odpoledne"
+msgstr "Přejeme dobré odpoledne uživateli %s"
 
 #: src/plugins/welcome/gtd-welcome-workspace.c:72
 #, c-format
 msgid "Good Evening, %s"
-msgstr "Přejeme uživateli %s dobrý večer"
+msgstr "Přejeme dobrý večer uživateli %s"
 
 #: src/plugins/welcome/gtd-welcome-workspace.c:206
 msgid "Home"
