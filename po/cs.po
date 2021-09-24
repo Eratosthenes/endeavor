@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: gnome-todo gnome-41\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
 "POT-Creation-Date: 2021-08-24 15:54+0000\n"
-"PO-Revision-Date: 2021-08-26 14:37+0200\n"
+"PO-Revision-Date: 2021-09-24 22:19+0200\n"
 "Last-Translator: Marek Černocký <marek@manet.cz>\n"
 "Language-Team: čeština <gnome-cs-list@gnome.org>\n"
 "Language: cs\n"
@@ -466,7 +466,7 @@ msgstr "Chyba při získávání úkolů ze seznamu"
 #: src/plugins/inbox-panel/gtd-inbox-panel.c:111
 #: src/plugins/welcome/gtd-welcome-workspace.ui:47
 msgid "Inbox"
-msgstr "Doručené"
+msgstr "Příchozí"
 
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:148
 #: src/plugins/today-panel/gtd-panel-today.c:168
