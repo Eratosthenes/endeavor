@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-07-04 15:59+0000\n"
-"PO-Revision-Date: 2021-07-23 22:09+0200\n"
+"POT-Creation-Date: 2021-09-24 19:56+0000\n"
+"PO-Revision-Date: 2021-09-25 06:56+0200\n"
 "Last-Translator: Fabio Tomat <f.t.public@gmail.com>\n"
 "Language-Team: Friulian <fur@li.org>\n"
 "Language: fur\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:125
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
 #: src/gui/gtd-omni-area.ui:44 src/main.c:38
 msgid "To Do"
 msgstr "Di fâ"
@@ -125,19 +125,19 @@ msgstr ""
 "Dopre la variante clare o scure dal teme GTK e/o il scheme di stîl di "
 "GtkSourceView."
 
-#: src/gui/gtd-application.c:69
+#: src/gui/gtd-application.c:73
 msgid "Quit GNOME To Do"
 msgstr "Jes di GNOME Di fâ"
 
-#: src/gui/gtd-application.c:70
+#: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Abilite messaçs di debug"
 
-#: src/gui/gtd-application.c:129
+#: src/gui/gtd-application.c:134
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "Copyright © 2015–2020 i autôrs di Di fâ"
 
-#: src/gui/gtd-application.c:134
+#: src/gui/gtd-application.c:139
 msgid "translator-credits"
 msgstr "Fabio Tomat <f.t.public@gmail.com>"
 
@@ -363,6 +363,10 @@ msgid "Details"
 msgstr "Detais"
 
 #: src/gui/menus.ui:13
+msgid "_Help"
+msgstr "_Jutori"
+
+#: src/gui/menus.ui:17
 msgid "_About To Do"
 msgstr "_Informazions su Di fâ"
 
