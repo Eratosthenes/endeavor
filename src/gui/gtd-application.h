@@ -21,13 +21,13 @@
 
 #include "gtd-types.h"
 
-#include <gtk/gtk.h>
+#include <adwaita.h>
 
 G_BEGIN_DECLS
 
 #define GTD_TYPE_APPLICATION (gtd_application_get_type())
 
-G_DECLARE_FINAL_TYPE (GtdApplication, gtd_application, GTD, APPLICATION, GtkApplication)
+G_DECLARE_FINAL_TYPE (GtdApplication, gtd_application, GTD, APPLICATION, AdwApplication)
 
 GtdApplication*                 gtd_application_new                     (void);
 

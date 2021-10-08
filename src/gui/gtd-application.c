@@ -39,7 +39,7 @@
 
 struct _GtdApplication
 {
-  GtkApplication         application;
+  AdwApplication         application;
 
   GtdThemeManager       *theme_manager;
 
@@ -67,7 +67,7 @@ static void           gtd_application_show_help                        (GSimpleA
                                                                    GVariant             *parameter,
                                                                    gpointer              user_data);
 
-G_DEFINE_TYPE (GtdApplication, gtd_application, GTK_TYPE_APPLICATION)
+G_DEFINE_TYPE (GtdApplication, gtd_application, ADW_TYPE_APPLICATION)
 
 static GOptionEntry cmd_options[] = {
   { "quit", 'q', 0, G_OPTION_ARG_NONE, NULL, N_("Quit GNOME To Do"), NULL },
@@ -254,8 +254,6 @@ gtd_application_startup (GApplication *application)
                                    self);
 
   G_APPLICATION_CLASS (gtd_application_parent_class)->startup (application);
-
-  adw_init ();
 
   /* CSS provider */
   gtd_theme_manager_add_resources (self->theme_manager, "resource:///org/gnome/todo");
