@@ -33,6 +33,7 @@
         </key>
         <key name="style-variant" type="s">
           <choices>
+            <choice value="system"/>
             <choice value="light"/>
             <choice value="dark"/>
           </choices>
