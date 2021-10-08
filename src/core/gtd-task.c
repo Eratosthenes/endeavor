@@ -658,7 +658,7 @@ gtd_task_set_description (GtdTask     *task,
  * The value is referenced for thread safety. Returns %NULL if
  * no date is set.
  *
- * Returns: (transfer full): the internal #GDateTime referenced
+ * Returns: (transfer full) (nullable): the internal #GDateTime referenced
  * for thread safety, or %NULL. Unreference it after use.
  */
 GDateTime*

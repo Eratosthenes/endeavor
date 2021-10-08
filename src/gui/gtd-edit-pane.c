@@ -78,7 +78,7 @@ update_date_widgets (GtdEditPane *self)
 
   g_return_if_fail (GTD_IS_EDIT_PANE (self));
 
-  dt = self->task ? g_date_time_ref (gtd_task_get_due_date (self->task)) : NULL;
+  dt = self->task ? gtd_task_get_due_date (self->task) : NULL;
   text = dt ? g_date_time_format (dt, "%x") : NULL;
 
   g_signal_handlers_block_by_func (self->calendar, on_date_selected_cb, self);
