@@ -87,9 +87,9 @@ print_task (GString *output,
             GtdTask *task)
 {
   GtdTaskList *list;
-  GDateTime *dt;
-  GDateTime *completion_dt;
-  GDateTime *creation_dt;
+  g_autoptr (GDateTime) dt = NULL;
+  g_autoptr (GDateTime) completion_dt = NULL;
+  g_autoptr (GDateTime) creation_dt = NULL;
   const gchar *description;
   gint depth;
   gboolean is_complete;
