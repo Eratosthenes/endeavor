@@ -286,8 +286,8 @@ get_tasks_for_today (guint *n_events)
 
       for (j = 0; j < g_list_model_get_n_items (list); j++)
         {
-          GDateTime *due_date;
-          GtdTask *task;
+          g_autoptr (GtdTask) task = NULL;
+          g_autoptr (GDateTime) due_date = NULL;
 
           task = g_list_model_get_item (list, j);
 
@@ -310,13 +310,13 @@ get_tasks_for_today (guint *n_events)
 static void
 send_notification (GtdPluginBackground *self)
 {
-  GNotification *notification;
+  g_autoptr (GNotification) notification = NULL;
   GApplication *app;
   GtdWindow *window;
   guint n_tasks;
-  GList *tasks;
-  gchar *title;
-  gchar *body;
+  g_autoptr (GList) tasks = NULL;
+  g_autofree char *title = NULL;
+  g_autofree char *body = NULL;
 
   window = GTD_WINDOW (get_window ());
 
@@ -352,9 +352,6 @@ send_notification (GtdPluginBackground *self)
   g_notification_set_default_action (notification, "app.activate");
 
   g_application_send_notification (app, AUTOSTART_NOTIFICATION_ID, notification);
-
-  g_clear_pointer (&tasks, g_list_free);
-  g_clear_object (&notification);
 }
 
 /*
