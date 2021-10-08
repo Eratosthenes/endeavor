@@ -64,6 +64,12 @@
         </child>
 
         <child>
+          <object class="GtkSeparator">
+            <property name="orientation">vertical</property>
+          </object>
+        </child>
+
+        <child>
           <object class="GtkBox" id="content_box">
             <property name="orientation">vertical</property>
             <property name="hexpand">true</property>
