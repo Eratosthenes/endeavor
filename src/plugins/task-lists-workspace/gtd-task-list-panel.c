@@ -83,7 +83,7 @@ enum
 static guint signals[N_SIGNALS] = { 0, };
 
 /*
- * Auxilary methods
+ * Auxiliary methods
  */
 
 static const gchar * const colors[] =
