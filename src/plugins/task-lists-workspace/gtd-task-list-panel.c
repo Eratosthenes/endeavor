@@ -205,7 +205,7 @@ update_archive_button (GtdTaskListPanel *self)
 
   archived = gtd_task_list_get_archived (list);
   g_object_set (self->archive_button,
-                "label", archived ? _("Unarchive") : _("Archive"),
+                "text", archived ? _("Unarchive") : _("Archive"),
                 NULL);
 
   GTD_EXIT;

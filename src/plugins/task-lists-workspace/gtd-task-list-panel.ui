@@ -8,6 +8,10 @@
   <object class="GtkPopover" id="popover">
     <property name="visible">0</property>
     <signal name="hide" handler="on_popover_hidden_cb" object="GtdTaskListPanel" swapped="no"/>
+    <style>
+      <class name="menu" />
+    </style>
+
     <child>
       <object class="GtkStack" id="popover_stack">
 
@@ -44,8 +48,8 @@
                   <object class="GtkSeparator"/>
                 </child>
                 <child>
-                  <object class="GtkButton" id="archive_button">
-                    <property name="label" translatable="yes">Archive</property>
+                  <object class="GtkModelButton" id="archive_button">
+                    <property name="text" translatable="yes">Archive</property>
                     <signal name="clicked" handler="on_archive_button_clicked_cb" object="GtdTaskListPanel" swapped="no"/>
                   </object>
                 </child>
