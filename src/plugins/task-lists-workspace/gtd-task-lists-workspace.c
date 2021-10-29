@@ -177,7 +177,7 @@ on_action_activate_panel_activated_cb (GSimpleAction *simple,
   gtd_panel_activate (panel, panel_parameters);
 
   gtk_stack_set_visible_child (self->stack, GTK_WIDGET (panel));
-  adw_leaflet_set_visible_child (self->leaflet, self->content_box);
+  adw_leaflet_navigate (self->leaflet, ADW_NAVIGATION_DIRECTION_FORWARD);
 }
 
 static void
@@ -199,7 +199,7 @@ static void
 on_back_sidebar_button_clicked_cb (GtkButton             *button,
                                    GtdTaskListsWorkspace *self)
 {
-  adw_leaflet_set_visible_child (self->leaflet, self->sidebar_box);
+  adw_leaflet_navigate (self->leaflet, ADW_NAVIGATION_DIRECTION_BACK);
 }
 
 static void
