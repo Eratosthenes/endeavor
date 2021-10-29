@@ -5,10 +5,10 @@
     <property name="can_focus">1</property>
     <child>
       <object class="GtkBox">
-        <property name="margin-top">10</property>
-        <property name="margin-bottom">10</property>
-        <property name="margin-start">10</property>
-        <property name="margin-end">10</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
+        <property name="margin-start">6</property>
+        <property name="margin-end">6</property>
         <property name="spacing">6</property>
         <child>
           <object class="GtkImage" id="color_icon">
@@ -29,10 +29,8 @@
         </child>
         <child>
           <object class="GtkLabel" id="tasks_counter_label">
-            <attributes>
-              <attribute name="scale" value="0.88"></attribute>
-            </attributes>
             <style>
+              <class name="caption"/>
               <class name="dim-label"/>
             </style>
           </object>
