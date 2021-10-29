@@ -51,7 +51,7 @@
             <property name="vexpand">true</property>
             <property name="hhomogeneous">true</property>
             <property name="vhomogeneous">false</property>
-            <property name="transition-type">slide-left-right</property>
+            <property name="transition-type">crossfade</property>
 
             <!-- Main Listbox -->
             <child>
