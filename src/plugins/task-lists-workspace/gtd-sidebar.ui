@@ -123,30 +123,12 @@
                     </style>
 
                     <child type="placeholder">
-                      <object class="GtkBox">
-                        <property name="halign">center</property>
-                        <property name="valign">center</property>
-                        <property name="hexpand">1</property>
-                        <property name="vexpand">1</property>
-                        <property name="orientation">vertical</property>
-                        <property name="spacing">18</property>
-                        <child>
-                          <object class="GtkImage">
-                            <property name="pixel_size">64</property>
-                            <property name="icon_name">folder-symbolic</property>
-                            <style>
-                              <class name="dim-label"/>
-                            </style>
-                          </object>
-                        </child>
-                        <child>
-                          <object class="GtkLabel">
-                            <property name="label" translatable="yes">No archived lists</property>
-                            <style>
-                              <class name="dim-label"/>
-                            </style>
-                          </object>
-                        </child>
+                      <object class="AdwStatusPage">
+                        <property name="title" translatable="yes">No archived lists</property>
+                        <property name="icon_name">folder-symbolic</property>
+                        <style>
+                          <class name="compact"/>
+                        </style>
                       </object>
                     </child>
                   </object>
