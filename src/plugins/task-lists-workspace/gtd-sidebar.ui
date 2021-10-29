@@ -124,7 +124,7 @@
 
                     <child type="placeholder">
                       <object class="AdwStatusPage">
-                        <property name="title" translatable="yes">No archived lists</property>
+                        <property name="title" translatable="yes">No Archived Lists</property>
                         <property name="icon_name">folder-symbolic</property>
                         <style>
                           <class name="compact"/>
