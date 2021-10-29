@@ -12,9 +12,6 @@
           <object class="GtkBox" id="sidebar_box">
             <property name="orientation">vertical</property>
             <property name="hexpand">False</property>
-            <style>
-              <class name="sidebar"/>
-            </style>
 
             <child>
               <object class="AdwHeaderBar" id="start_headerbar">
