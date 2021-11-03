@@ -795,11 +795,16 @@ gtd_provider_eds_create_task_list (GtdProvider         *provider,
   source = NULL;
 
   /* Create an ESource */
-  if (GTD_PROVIDER_EDS_CLASS (G_OBJECT_GET_CLASS (provider))->create_source)
-    source = GTD_PROVIDER_EDS_CLASS (G_OBJECT_GET_CLASS (provider))->create_source (self);
-
-  if (!source)
+  if (!GTD_PROVIDER_EDS_CLASS (G_OBJECT_GET_CLASS (provider))->create_source) {
+    g_debug ("Can't create task list: not supported by %s", G_OBJECT_TYPE_NAME (provider));
     return;
+  }
+
+  source = GTD_PROVIDER_EDS_CLASS (G_OBJECT_GET_CLASS (provider))->create_source (self);
+  if (!source) {
+    g_debug ("Can't create task list: create_source() returned NULL");
+    return;
+  }
 
   /* EDS properties */
   e_source_set_display_name (source, name);
