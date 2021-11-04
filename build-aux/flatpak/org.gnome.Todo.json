@@ -18,8 +18,7 @@
         "--talk-name=org.gnome.evolution.dataserver.Calendar8",
         "--talk-name=org.gnome.evolution.dataserver.Sources5",
         "--talk-name=org.gnome.evolution.dataserver.Subprocess.Backend.*",
-        "--talk-name=org.gnome.OnlineAccounts",
-        "--talk-name=org.gnome.SettingsDaemon.Color"
+        "--talk-name=org.gnome.OnlineAccounts"
     ],
     "x-run-args" : [
         "--debug"
