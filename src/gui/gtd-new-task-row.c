@@ -33,7 +33,7 @@
 
 struct _GtdNewTaskRow
 {
-  GtkWidget           parent;
+  GtkListBoxRow       parent;
 
   GtkEntry           *entry;
   GtdTaskListPopover *tasklist_popover;
@@ -41,7 +41,7 @@ struct _GtdNewTaskRow
   gboolean            show_list_selector;
 };
 
-G_DEFINE_TYPE (GtdNewTaskRow, gtd_new_task_row, GTK_TYPE_WIDGET)
+G_DEFINE_TYPE (GtdNewTaskRow, gtd_new_task_row, GTK_TYPE_LIST_BOX_ROW)
 
 enum
 {
