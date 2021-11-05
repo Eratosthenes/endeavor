@@ -289,12 +289,9 @@ create_row_for_task_cb (gpointer item,
                         gpointer user_data)
 {
   GtdTaskListView *self;
-  GtkWidget *listbox_row;
   GtkWidget *row;
 
   self = GTD_TASK_LIST_VIEW (user_data);
-
-  listbox_row = gtk_list_box_row_new ();
 
   if (GTD_IS_TASK (item))
     {
@@ -314,17 +311,11 @@ create_row_for_task_cb (gpointer item,
 
       g_signal_connect_swapped (row, "enter", G_CALLBACK (on_new_task_row_entered_cb), self);
       g_signal_connect_swapped (row, "exit", G_CALLBACK (on_new_task_row_exited_cb), self);
-
-      gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (listbox_row), FALSE);
     }
-
-  gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (listbox_row), row);
-
-  g_object_bind_property (row, "visible", listbox_row, "visible", G_BINDING_BIDIRECTIONAL);
 
   g_hash_table_insert (self->task_to_row, item, row);
 
-  return listbox_row;
+  return row;
 }
 
 static gboolean
