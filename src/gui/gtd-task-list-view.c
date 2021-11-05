@@ -165,17 +165,6 @@ enum {
  * Auxiliary methods
  */
 
-static inline GtdTaskRow*
-task_row_from_row (GtkListBoxRow *row)
-{
-  GtkWidget *child = gtk_list_box_row_get_child (row);
-
-  if (!GTD_IS_TASK_ROW (child))
-    return NULL;
-
-  return GTD_TASK_ROW (child);
-}
-
 static void
 set_active_row (GtdTaskListView *self,
                 GtdTaskRow      *row)
@@ -438,7 +427,7 @@ on_undo_remove_task_action_cb (GtdNotification *notification,
   data = user_data;
 
   /*
-   * Readd task to the list. This will emit GListModel:items-changed (since
+   * Re-add task to the list. This will emit GListModel:items-changed (since
    * GtdTaskList implements GListModel) and the row will be added back.
    */
   list = gtd_task_get_list (data->task);
@@ -514,10 +503,10 @@ on_listbox_row_activated_cb (GtkListBox      *listbox,
 
   GTD_ENTRY;
 
-  task_row = task_row_from_row (row);
-
-  if (!task_row)
+  if (!GTD_IS_TASK_ROW (row))
     GTD_RETURN ();
+
+  task_row = GTD_TASK_ROW (row);
 
   /* Toggle the row */
   if (gtd_task_row_get_active (task_row))
@@ -547,14 +536,14 @@ internal_header_func (GtkListBoxRow   *row,
 
   row_task = before_task = NULL;
 
-  if (!task_row_from_row (row))
+  if (!GTD_IS_TASK_ROW (row))
     return;
 
   if (row)
-    row_task = gtd_task_row_get_task (task_row_from_row (row));
+    row_task = gtd_task_row_get_task (GTD_TASK_ROW (row));
 
   if (before)
-      before_task = gtd_task_row_get_task (task_row_from_row (before));
+      before_task = gtd_task_row_get_task (GTD_TASK_ROW (row));
 
   header = self->header_func (row_task, before_task, self->header_user_data);
 
@@ -649,9 +638,9 @@ update_row_drag_highlight (GtdTaskListView *self,
     }
 
   /* Don't add drag highlights to the new task row */
-  if (top_highlight && !GTD_IS_TASK_ROW (task_row_from_row (top_highlight)))
+  if (top_highlight && !GTD_IS_TASK_ROW (top_highlight))
     top_highlight = NULL;
-  if (bottom_highlight && !GTD_IS_TASK_ROW (task_row_from_row (bottom_highlight)))
+  if (bottom_highlight && !GTD_IS_TASK_ROW (bottom_highlight))
     bottom_highlight = NULL;
 
   /* Unhighlight previously highlighted rows */
@@ -680,7 +669,7 @@ get_drop_row_at_y (GtdTaskListView *self,
 
   /* Small optimization when hovering the first row */
   if (gtk_list_box_row_get_index (hovered_row) == 0)
-    return hovered_row;
+    return GTD_IS_TASK_ROW (hovered_row) ? hovered_row : NULL;
 
   drop_row = NULL;
   task_row = hovered_row;
@@ -713,7 +702,7 @@ get_drop_row_at_y (GtdTaskListView *self,
       drop_row = task_row;
     }
 
-  return task_row_from_row (drop_row) ? drop_row : NULL;
+  return GTD_IS_TASK_ROW (drop_row) ? drop_row : NULL;
 }
 
 static inline gboolean
@@ -839,7 +828,6 @@ on_drop_target_drag_drop_cb (GtkDropTarget   *drop_target,
                              GtdTaskListView *self)
 {
   GtkListBoxRow *drop_row;
-  GtdTaskRow *hovered_row;
   GtkWidget *row;
   GtdTask *hovered_task;
   GtdTask *source_task;
@@ -878,8 +866,7 @@ on_drop_target_drag_drop_cb (GtkDropTarget   *drop_target,
       GTD_RETURN (FALSE);
     }
 
-  hovered_row = task_row_from_row (drop_row);
-  hovered_task = gtd_task_row_get_task (hovered_row);
+  hovered_task = gtd_task_row_get_task (GTD_TASK_ROW (drop_row));
   new_position = gtd_task_get_position (hovered_task);
   current_position = gtd_task_get_position (source_task);
 

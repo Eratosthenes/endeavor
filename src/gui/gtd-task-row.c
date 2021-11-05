@@ -37,7 +37,7 @@
 
 struct _GtdTaskRow
 {
-  GtdWidget           parent;
+  GtkListBoxRow       parent;
 
   /*<private>*/
   GtkWidget          *content_box;
@@ -77,7 +77,7 @@ static void          on_star_widget_activated_cb                 (GtdStarWidget 
                                                                   GParamSpec         *pspec,
                                                                   GtdTaskRow         *self);
 
-G_DEFINE_TYPE (GtdTaskRow, gtd_task_row, GTD_TYPE_WIDGET)
+G_DEFINE_TYPE (GtdTaskRow, gtd_task_row, GTK_TYPE_LIST_BOX_ROW)
 
 enum
 {
