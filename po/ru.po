@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo gnome-3-18\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-08-24 15:54+0000\n"
-"PO-Revision-Date: 2021-08-30 17:29+0300\n"
+"POT-Creation-Date: 2021-11-04 22:30+0000\n"
+"PO-Revision-Date: 2021-11-05 18:35+0200\n"
 "Last-Translator: Alexey Rubtsov <rushills@gmail.com>\n"
 "Language-Team: Russian <kde-i18n-doc@kde.org>\n"
 "Language: ru\n"
@@ -23,8 +23,8 @@ msgstr ""
 "X-Generator: Poedit 3.0\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
-#: src/gui/gtd-omni-area.ui:44 src/main.c:38
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
+#: src/gui/gtd-omni-area.ui:44 src/main.c:37
 msgid "To Do"
 msgstr "To Do"
 
@@ -116,11 +116,11 @@ msgstr "Показывать боковую панель"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Определяет отображается боковая панель или нет"
 
-#: data/org.gnome.todo.gschema.xml:40
+#: data/org.gnome.todo.gschema.xml:41
 msgid "Style Variant"
 msgstr "Вариант стиля"
 
-#: data/org.gnome.todo.gschema.xml:41
+#: data/org.gnome.todo.gschema.xml:42
 msgid ""
 "Use the light or dark variant of the GTK theme and/or GtkSourceView style "
 "scheme."
@@ -136,11 +136,11 @@ msgstr "Выйти из GNOME To Do"
 msgid "Enable debug messages"
 msgstr "Включить отладочные сообщения"
 
-#: src/gui/gtd-application.c:134
+#: src/gui/gtd-application.c:133
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "Copyright © 2015–2020 Авторы приложения To Do"
 
-#: src/gui/gtd-application.c:139
+#: src/gui/gtd-application.c:138
 msgid "translator-credits"
 msgstr ""
 "Stas Solovey <whats_up@tut.by>, 2015\n"
@@ -331,7 +331,7 @@ msgstr "Отменить"
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
 #: src/plugins/today-panel/gtd-panel-today.c:177
 #: src/plugins/today-panel/gtd-panel-today.c:295
-#: src/plugins/welcome/gtd-welcome-workspace.ui:56
+#: src/plugins/welcome/gtd-welcome-workspace.ui:64
 msgid "Today"
 msgstr "Сегодня"
 
@@ -348,15 +348,19 @@ msgstr "Завтра"
 msgid "Yesterday"
 msgstr "Вчера"
 
-#: src/gui/gtd-theme-selector.ui:21
+#: src/gui/gtd-theme-selector.ui:22
+msgid "Use system style"
+msgstr "Используйте системный стиль"
+
+#: src/gui/gtd-theme-selector.ui:41
 msgid "Light style"
 msgstr "Светлый стиль"
 
-#: src/gui/gtd-theme-selector.ui:34
+#: src/gui/gtd-theme-selector.ui:61
 msgid "Dark style"
 msgstr "Тёмный стиль"
 
-#: src/gui/gtd-window.c:111
+#: src/gui/gtd-window.c:99
 msgid ""
 "This is a development build of To Do. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -364,7 +368,7 @@ msgstr ""
 "Это разрабатываемая версия программы. Могут встречаться ошибки, нелогичное "
 "поведение, а также потеря данных."
 
-#: src/gui/gtd-window.c:340
+#: src/gui/gtd-window.c:298
 msgid "Details"
 msgstr "Подробности"
 
@@ -466,7 +470,7 @@ msgstr "Ошибка получения задач из списка"
 
 #: src/plugins/eds/gtd-task-list-eds.c:828
 #: src/plugins/inbox-panel/gtd-inbox-panel.c:111
-#: src/plugins/welcome/gtd-welcome-workspace.ui:47
+#: src/plugins/welcome/gtd-welcome-workspace.ui:55
 msgid "Inbox"
 msgstr "Входящие"
 
@@ -556,17 +560,17 @@ msgstr "Запланировано"
 msgid "Task list <b>%s</b> removed"
 msgstr "Список задач <b>%s</b> удалён"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:69
+#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
 msgid "Loading…"
 msgstr "Загрузка…"
 
 #. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:94
+#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
 msgid "Archived"
 msgstr "Архивировано"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:146
-msgid "No archived lists"
+#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
+msgid "No Archived Lists"
 msgstr "Нет списков в архиве"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
@@ -574,7 +578,7 @@ msgid "Unarchive"
 msgstr "Разархивировать"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:48
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
 msgid "Archive"
 msgstr "Архивировать"
 
@@ -582,26 +586,26 @@ msgstr "Архивировать"
 msgid "An error occurred while updating a task"
 msgstr "Ошибка при обновлении задачи"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:33
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:77
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:92
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
 msgid "Rename"
 msgstr "Переименовать"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:39
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
 #: src/plugins/unscheduled-panel/unscheduled-panel/__init__.py:62
 msgid "Clear completed tasks…"
 msgstr "Очистить завершённые задачи…"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:54
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
 msgid "Delete"
 msgstr "Удалить"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:303
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:313
 msgid "Task Lists"
 msgstr "Списки задач"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:48
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:26
 msgid "New List"
 msgstr "Создать список"
 
