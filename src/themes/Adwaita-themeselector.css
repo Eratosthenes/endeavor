@@ -1,51 +1,46 @@
-themeselector checkbutton radio {
+themeselector button {
   -gtk-icon-source: none;
   background: none;
   box-shadow: none;
   padding: 12px;
-  min-height: 24px;
-  min-width: 24px;
   margin: 2px;
+  border-radius: 100%;
   border: solid 1px @light_4;
 }
 
-themeselector checkbutton image {
+themeselector button image {
   margin: 0;
   padding: 2px;
-  margin-top: 24px;
-  margin-left: -24px;
-  min-width: 24px;
-  min-height: 24px;
   background-color: @accent_bg_color;
   color: @accent_fg_color;
   border-radius: 100%;
   opacity: 0;
-  transform: scale(0.75) translate(-1px, -1px);
+  transform: scale(0.75) translate(24px, 24px);
 }
 
 /* Checked */
-themeselector checkbutton radio:checked {
+themeselector button:checked {
   margin: 0;
   border-width: 3px;
   border-color: @accent_bg_color;
 }
 
-themeselector checkbutton:checked image {
+themeselector button:checked image {
   opacity: 1;
 }
 
 /* Individual styles */
-themeselector checkbutton.system radio {
+themeselector button.system {
   color: #1e1e1e;
   background: linear-gradient(135deg, @light_1 0%, @light_1 49%, @dark_3 51%, @dark_3 100%);
 }
 
-themeselector checkbutton.light radio {
+themeselector button.light {
   color: @dark_3;
   background-color: @light_1;
 }
 
-themeselector checkbutton.dark radio {
+themeselector button.dark {
   color: @light_1;
   background-color: @dark_3;
 }
