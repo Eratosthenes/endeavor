@@ -4,10 +4,6 @@
 welcome-workspace > box {
   padding: 32px;
 }
-welcome-workspace label.welcome-title {
-  font-size: 2rem;
-  font-weight: 300;
-}
 
 /* Card */
 

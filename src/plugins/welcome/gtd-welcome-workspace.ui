@@ -82,7 +82,7 @@
             <property name="justify">center</property>
             <property name="margin-top">24</property>
             <style>
-              <class name="welcome-title" />
+              <class name="large-title" />
             </style>
           </object>
         </child>
