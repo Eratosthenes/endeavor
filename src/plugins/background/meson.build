@@ -1,7 +1,7 @@
 plugins_ldflags += ['-Wl,--undefined=gtd_plugin_background_register_types']
 
 plugins_deps += [
-  dependency('libportal'),
+  dependency('libportal-gtk4'),
 ]
 
 plugins_sources += files(
