@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <template class="GtdWelcomeActionCard" parent="GtkButton">
+    <style>
+      <class name="activatable" />
+      <class name="card" />
+    </style>
 
     <child>
       <object class="GtkCenterBox">
