@@ -21,7 +21,7 @@ welcome-action-card {
 }
 
 welcome-action-card.empty {
-  opacity: 0.4;
+  opacity: 0.5;
 }
 
 welcome-action-card label.title {
