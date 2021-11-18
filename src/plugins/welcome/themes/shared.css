@@ -23,12 +23,3 @@ welcome-action-card {
 welcome-action-card.empty {
   opacity: 0.5;
 }
-
-welcome-action-card label.title {
-  font-size: 1.4rem;
-}
-
-welcome-action-card label.counter {
-  font-size: 48px;
-  font-weight: 300;
-}
