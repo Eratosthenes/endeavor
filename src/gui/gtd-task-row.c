@@ -29,6 +29,7 @@
 #include "gtd-task-list.h"
 #include "gtd-task-list-view.h"
 #include "gtd-utils-private.h"
+#include "gtd-utils.h"
 #include "gtd-widget.h"
 
 #include <glib/gi18n.h>
@@ -52,6 +53,7 @@ struct _GtdTaskRow
   /* task widgets */
   GtkLabel           *task_date_label;
   GtkLabel           *task_list_label;
+  GtkImage           *color_icon;
 
   /* dnd widgets */
   GtkWidget          *dnd_box;
@@ -569,6 +571,7 @@ gtd_task_row_class_init (GtdTaskRowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdTaskRow, main_box);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskRow, star_widget);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskRow, task_date_label);
+  gtk_widget_class_bind_template_child (widget_class, GtdTaskRow, color_icon);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskRow, task_list_label);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskRow, title_entry);
 
@@ -726,7 +729,15 @@ gtd_task_row_set_list_name_visible (GtdTaskRow *row,
 {
   g_return_if_fail (GTD_IS_TASK_ROW (row));
 
+  g_autoptr (GdkPaintable) paintable = NULL;
+  g_autoptr (GdkRGBA) color = NULL;
+
+  color = gtd_task_list_get_color (gtd_task_get_list (row->task));
+  paintable = gtd_create_circular_paintable (color, 12);
+  gtk_image_set_from_paintable (row->color_icon, paintable);
+
   gtk_widget_set_visible (GTK_WIDGET (row->task_list_label), show_list_name);
+  gtk_widget_set_visible (GTK_WIDGET (row->color_icon), show_list_name);
 }
 
 /**
