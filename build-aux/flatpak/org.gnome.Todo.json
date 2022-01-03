@@ -144,7 +144,8 @@
             "name" : "libportal",
             "buildsystem" : "meson",
             "config-opts" : [
-                "-Dbackends=gtk4"
+                "-Dbackends=gtk4",
+                "-Ddocs=false"
             ],
             "sources" : [
                 {
