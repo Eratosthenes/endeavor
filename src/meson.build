@@ -163,6 +163,8 @@ sources += files(
 # Resources #
 #############
 
+sources += compile_schemas
+
 sources += gnome.compile_resources(
   'gtd-resources',
   'todo.gresource.xml',

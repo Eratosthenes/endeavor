@@ -26,6 +26,8 @@ service = configure_file(
   configuration: service_conf
 )
 
+compile_schemas = gnome.compile_schemas()
+
 install_data(
   'org.gnome.todo.gschema.xml',
   install_dir: endeavour_schemadir
