@@ -7,7 +7,7 @@
 # Bernd Homuth <dev@hmt.im>, 2016.
 # Christian Stadelmann <gnomel10n@genodeftest.de>, 2017.
 # Mario Blättermann <mario.blaettermann@gmail.com>, 2016-2018.
-# Tim Sabsch <tim@sabsch.com>, 2018-2019.
+# Tim Sabsch <tim@sabsch.com>, 2018-2019, 2022.
 # Philipp Kiemle <philipp.kiemle@gmail.com>, 2021.
 #
 #
@@ -15,21 +15,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-08-24 15:54+0000\n"
-"PO-Revision-Date: 2021-08-25 18:20+0200\n"
-"Last-Translator: Philipp Kiemle <philipp.kiemle@gmail.com>\n"
+"POT-Creation-Date: 2022-03-04 11:45+0000\n"
+"PO-Revision-Date: 2022-03-07 19:15+0100\n"
+"Last-Translator: Tim Sabsch <tim@sabsch.com>\n"
 "Language-Team: Deutsch <gnome-de@gnome.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.0\n"
+"X-Generator: Poedit 3.0.1\n"
 "X-Project-Style: gnome\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
-#: src/gui/gtd-omni-area.ui:44 src/main.c:38
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
+#: src/gui/gtd-omni-area.ui:44 src/main.c:37
 msgid "To Do"
 msgstr "Aufgaben"
 
@@ -122,11 +122,11 @@ msgstr "Seitenleiste enthüllt"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Ob die Seitenleiste enthüllt ist oder nicht"
 
-#: data/org.gnome.todo.gschema.xml:40
+#: data/org.gnome.todo.gschema.xml:41
 msgid "Style Variant"
 msgstr "Stil-Variante"
 
-#: data/org.gnome.todo.gschema.xml:41
+#: data/org.gnome.todo.gschema.xml:42
 msgid ""
 "Use the light or dark variant of the GTK theme and/or GtkSourceView style "
 "scheme."
@@ -142,11 +142,11 @@ msgstr "GNOME Aufgaben beenden"
 msgid "Enable debug messages"
 msgstr "Diagnosemeldungen aktivieren"
 
-#: src/gui/gtd-application.c:134
+#: src/gui/gtd-application.c:133
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "Copyright © 2015–2020 Die Aufgaben-Autoren"
 
-#: src/gui/gtd-application.c:139
+#: src/gui/gtd-application.c:138
 msgid "translator-credits"
 msgstr ""
 "Friedrich Herbst <friedrich-herbst@gmx.de>, 2015\n"
@@ -270,7 +270,7 @@ msgstr "%1$s \t <small>%2$s</small>"
 msgid "An error occurred while creating a task"
 msgstr "Beim Erstellen einer Aufgabe ist ein Fehler aufgetreten"
 
-#: src/gui/gtd-new-task-row.ui:13
+#: src/gui/gtd-new-task-row.ui:14
 msgid "New task…"
 msgstr "Neue Aufgabe …"
 
@@ -322,12 +322,12 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Sie können Ihre Aufgaben auch einfach auf diesem Rechner speichern"
 
-#: src/gui/gtd-task-list-view.c:463
+#: src/gui/gtd-task-list-view.c:443
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Aufgabe <b>%s</b> entfernt"
 
-#: src/gui/gtd-task-list-view.c:482
+#: src/gui/gtd-task-list-view.c:462
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Rückgängig"
@@ -338,7 +338,7 @@ msgstr "Rückgängig"
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
 #: src/plugins/today-panel/gtd-panel-today.c:177
 #: src/plugins/today-panel/gtd-panel-today.c:295
-#: src/plugins/welcome/gtd-welcome-workspace.ui:56
+#: src/plugins/welcome/gtd-welcome-workspace.ui:64
 msgid "Today"
 msgstr "Heute"
 
@@ -355,15 +355,19 @@ msgstr "Morgen"
 msgid "Yesterday"
 msgstr "Gestern"
 
-#: src/gui/gtd-theme-selector.ui:21
+#: src/gui/gtd-theme-selector.ui:22
+msgid "Use system style"
+msgstr "Systemstil folgen"
+
+#: src/gui/gtd-theme-selector.ui:35
 msgid "Light style"
 msgstr "Heller Stil"
 
-#: src/gui/gtd-theme-selector.ui:34
+#: src/gui/gtd-theme-selector.ui:49
 msgid "Dark style"
 msgstr "Dunkler Stil"
 
-#: src/gui/gtd-window.c:111
+#: src/gui/gtd-window.c:99
 msgid ""
 "This is a development build of To Do. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -371,7 +375,7 @@ msgstr ""
 "Dies ist eine Entwicklerversion von GNOME Aufgabe. Es könnte zu Fehler, "
 "unerwünschtem Verhalten und Datenverlust kommen."
 
-#: src/gui/gtd-window.c:340
+#: src/gui/gtd-window.c:298
 msgid "Details"
 msgstr "Details"
 
@@ -473,7 +477,7 @@ msgstr "Fehler beim Abrufen von Aufgaben aus der Liste"
 
 #: src/plugins/eds/gtd-task-list-eds.c:828
 #: src/plugins/inbox-panel/gtd-inbox-panel.c:111
-#: src/plugins/welcome/gtd-welcome-workspace.ui:47
+#: src/plugins/welcome/gtd-welcome-workspace.ui:55
 msgid "Inbox"
 msgstr "Eingang"
 
@@ -563,17 +567,17 @@ msgstr "Geplant"
 msgid "Task list <b>%s</b> removed"
 msgstr "Aufgabenliste <b>%s</b> entfernt"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:69
+#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
 msgid "Loading…"
 msgstr "Laden …"
 
 #. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:94
+#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
 msgid "Archived"
 msgstr "Archiviert"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:146
-msgid "No archived lists"
+#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
+msgid "No Archived Lists"
 msgstr "Keine archivierten Listen"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
@@ -581,7 +585,7 @@ msgid "Unarchive"
 msgstr "Archivierung aufheben"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:48
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
 msgid "Archive"
 msgstr "Archivieren"
 
@@ -589,26 +593,26 @@ msgstr "Archivieren"
 msgid "An error occurred while updating a task"
 msgstr "Beim Aktualisieren einer Aufgabe ist ein Fehler aufgetreten"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:33
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:77
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:92
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
 msgid "Rename"
 msgstr "Umbenennen"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:39
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
 #: src/plugins/unscheduled-panel/unscheduled-panel/__init__.py:62
 msgid "Clear completed tasks…"
 msgstr "Abgeschlossene Aufgaben entfernen …"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:54
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
 msgid "Delete"
 msgstr "Löschen"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:303
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:313
 msgid "Task Lists"
 msgstr "Aufgabenliste"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:48
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:26
 msgid "New List"
 msgstr "Neue Liste"
 
