@@ -169,7 +169,7 @@ msgid ""
 "date."
 msgstr ""
 "Klik pada tombol berlabel <gui style=\"button\">Hari Ini</gui>, <gui style="
-"\"button\">Besok<gui>, atau dengan ikon panah untuk menugaskan tanggal lain."
+"\"button\">Besok</gui>, atau dengan ikon panah untuk menugaskan tanggal lain."
 
 #. (itstool) path: page/p
 #: C/assign-date.page:16
