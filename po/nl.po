@@ -4,13 +4,13 @@
 #
 # Justin van Steijn <jvs@fsfe.org>, 2015, 2016, 2017.
 # Hannie Dumoleyn <hannie@ubuntu-nl.org>, 2015, 2016, 2017, 2018, 2020, 2021.
-# Nathan Follens <nfollens@gnome.org>, 2016, 2018-2019, 2021.
+# Nathan Follens <nfollens@gnome.org>, 2016, 2018-2019, 2021-2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-08-31 12:49+0000\n"
-"PO-Revision-Date: 2021-09-02 17:09+0200\n"
+"POT-Creation-Date: 2021-11-04 22:30+0000\n"
+"PO-Revision-Date: 2022-03-25 10:51+0100\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
 "Language-Team: Dutch <gnome-nl-list@gnome.org>\n"
 "Language: nl\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.0\n"
+"X-Generator: Poedit 3.0.1\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
-#: src/gui/gtd-omni-area.ui:44 src/main.c:38
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
+#: src/gui/gtd-omni-area.ui:44 src/main.c:37
 msgid "To Do"
 msgstr "Taken"
 
@@ -116,11 +116,11 @@ msgstr "Zijpaneel getoond"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Is het zijpaneel zichtbaar of niet"
 
-#: data/org.gnome.todo.gschema.xml:40
+#: data/org.gnome.todo.gschema.xml:41
 msgid "Style Variant"
 msgstr "Stijlvariant"
 
-#: data/org.gnome.todo.gschema.xml:41
+#: data/org.gnome.todo.gschema.xml:42
 msgid ""
 "Use the light or dark variant of the GTK theme and/or GtkSourceView style "
 "scheme."
@@ -136,11 +136,11 @@ msgstr "Gnome Taken afsluiten"
 msgid "Enable debug messages"
 msgstr "Debug-berichten inschakelen"
 
-#: src/gui/gtd-application.c:134
+#: src/gui/gtd-application.c:133
 msgid "Copyright © 2015–2020 The To Do authors"
 msgstr "Copyright © 2015–2020 De auteurs van Taken"
 
-#: src/gui/gtd-application.c:139
+#: src/gui/gtd-application.c:138
 msgid "translator-credits"
 msgstr ""
 "Justin van Steijn\n"
@@ -334,7 +334,7 @@ msgstr "Ongedaan maken"
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
 #: src/plugins/today-panel/gtd-panel-today.c:177
 #: src/plugins/today-panel/gtd-panel-today.c:295
-#: src/plugins/welcome/gtd-welcome-workspace.ui:56
+#: src/plugins/welcome/gtd-welcome-workspace.ui:64
 msgid "Today"
 msgstr "Vandaag"
 
@@ -351,15 +351,19 @@ msgstr "Morgen"
 msgid "Yesterday"
 msgstr "Gisteren"
 
-#: src/gui/gtd-theme-selector.ui:21
+#: src/gui/gtd-theme-selector.ui:22
+msgid "Use system style"
+msgstr "Systeemstijl gebruiken"
+
+#: src/gui/gtd-theme-selector.ui:41
 msgid "Light style"
 msgstr "Lichte stijl"
 
-#: src/gui/gtd-theme-selector.ui:34
+#: src/gui/gtd-theme-selector.ui:61
 msgid "Dark style"
 msgstr "Donkere stijl"
 
-#: src/gui/gtd-window.c:111
+#: src/gui/gtd-window.c:99
 msgid ""
 "This is a development build of To Do. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -367,7 +371,7 @@ msgstr ""
 "Dit is een ontwikkelversie van Taken. Het kan zijn dat u stuit op fouten, "
 "verkeerd gedrag en verlies van gegevens."
 
-#: src/gui/gtd-window.c:340
+#: src/gui/gtd-window.c:298
 msgid "Details"
 msgstr "Details"
 
@@ -468,7 +472,7 @@ msgstr "Fout bij het ophalen van taken uit lijst"
 
 #: src/plugins/eds/gtd-task-list-eds.c:828
 #: src/plugins/inbox-panel/gtd-inbox-panel.c:111
-#: src/plugins/welcome/gtd-welcome-workspace.ui:47
+#: src/plugins/welcome/gtd-welcome-workspace.ui:55
 msgid "Inbox"
 msgstr "Postvak IN"
 
@@ -559,17 +563,17 @@ msgstr "Gepland"
 msgid "Task list <b>%s</b> removed"
 msgstr "Takenlijst <b>%s</b> verwijderd"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:69
+#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
 msgid "Loading…"
 msgstr "Laden…"
 
 #. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:94
+#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
 msgid "Archived"
 msgstr "Gearchiveerd"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:146
-msgid "No archived lists"
+#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
+msgid "No Archived Lists"
 msgstr "Geen gearchiveerde lijsten"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
@@ -577,7 +581,7 @@ msgid "Unarchive"
 msgstr "Dearchiveren"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:48
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
 msgid "Archive"
 msgstr "Archiveren"
 
@@ -585,26 +589,26 @@ msgstr "Archiveren"
 msgid "An error occurred while updating a task"
 msgstr "Er is een fout opgetreden bij het bijwerken van een taak"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:33
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:77
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:92
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
 msgid "Rename"
 msgstr "Hernoemen"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:39
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
 #: src/plugins/unscheduled-panel/unscheduled-panel/__init__.py:62
 msgid "Clear completed tasks…"
 msgstr "Voltooide taken wissen…"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:54
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:303
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:313
 msgid "Task Lists"
 msgstr "Takenlijsten"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:48
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:26
 msgid "New List"
 msgstr "Nieuwe lijst"
 
