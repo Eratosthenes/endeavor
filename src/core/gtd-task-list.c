@@ -43,6 +43,12 @@
 
 typedef struct
 {
+  GtdTask *task;
+  GTask   *gtask;
+} ImportingTaskData;
+
+typedef struct
+{
   GtdProvider         *provider;
   GdkRGBA             *color;
 
@@ -190,6 +196,29 @@ remove_task (GtdTaskList *self,
  */
 
 static void
+on_import_old_task_removed_cb (GObject      *object,
+                               GAsyncResult *result,
+                               gpointer      user_data)
+{
+  GtdTask *new_task;
+  GTask *gtask;
+  g_autoptr (GError) error = NULL;
+  
+  gtask = user_data;
+
+  gtd_provider_remove_task_finish (GTD_PROVIDER (object), result, &error);
+
+  if (error)
+    {
+      g_warning ("Error removing task: %s", error->message);
+      return;
+    }
+
+  new_task = g_task_get_task_data (gtask);
+  g_task_return_pointer (gtask, g_object_ref (new_task), g_object_unref);
+}
+
+static void
 on_task_updated_cb (GObject      *object,
                     GAsyncResult *result,
                     gpointer      user_data)
@@ -203,6 +232,56 @@ on_task_updated_cb (GObject      *object,
       g_warning ("Error updating task: %s", error->message);
       return;
     }
+}
+
+static void
+on_import_new_task_added_cb (GObject      *object,
+                             GAsyncResult *result,
+                             gpointer      user_data)
+{
+  g_autoptr (GtdTask) new_task = NULL;
+  g_autoptr (GError) error = NULL;
+  GTask *gtask;
+  GtdProvider *provider;
+  GtdTask *importing_task;
+  GtdTaskList *list;
+  ImportingTaskData *data;
+
+  GTD_ENTRY;
+
+  data = user_data;
+  gtask = data->gtask;
+  importing_task = data->task;
+
+  new_task = gtd_provider_create_task_finish (GTD_PROVIDER (object), result, &error);
+  g_task_set_task_data (gtask, g_object_ref (new_task), g_object_unref);
+  list = gtd_task_get_list (new_task);
+
+  if (error)
+    {
+      g_warning ("Error creating task: %s", error->message);
+      GTD_RETURN ();
+    }
+  
+  gtd_task_set_complete (new_task, gtd_task_get_complete (importing_task));
+  gtd_task_set_description (new_task, gtd_task_get_description (importing_task));
+  gtd_task_set_due_date (new_task, gtd_task_get_due_date (importing_task));
+  gtd_task_set_important (new_task, gtd_task_get_important (importing_task));
+  gtd_task_set_title (new_task, gtd_task_get_title (importing_task));
+
+  gtd_task_list_update_task (list, new_task);
+
+  provider = gtd_task_get_provider (importing_task);
+
+  gtd_provider_remove_task (provider,
+                            importing_task,
+                            NULL,
+                            on_import_old_task_removed_cb,
+                            gtask);
+
+  g_free (data);
+  
+  GTD_EXIT;
 }
 
 static gint
@@ -439,6 +518,7 @@ gtd_task_list_class_init (GtdTaskListClass *klass)
                                                     "Whether the list is archived or not",
                                                     FALSE,
                                                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
   /**
    * GtdTaskList::color:
    *
@@ -999,6 +1079,56 @@ gtd_task_list_set_archived (GtdTaskList *self,
 
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_ARCHIVED]);
 }
+
+/**
+ * gtd_task_list_import_task:
+ * @self: a #GtdTaskList
+ * @task: a #GtdTask
+ *
+ * Imports task into @self
+ */
+void
+gtd_task_list_import_task (GtdTaskList         *self,
+                           GtdTask             *task,
+                           GCancellable        *cancellable,
+                           GAsyncReadyCallback  callback,
+                           gpointer             user_data)
+{
+  g_autoptr (GTask) gtask = NULL;
+  GtdProvider *provider;
+  ImportingTaskData *data;
+
+  g_return_if_fail (GTD_IS_TASK_LIST (self));
+
+  gtask = g_task_new (self, cancellable, callback, user_data);
+  g_task_set_source_tag (gtask, gtd_task_list_import_task);
+
+  provider = gtd_task_get_provider (task);
+
+  data = g_new0 (ImportingTaskData, 1);
+  data->gtask = g_object_ref (gtask);
+  data->task = g_object_ref (task);
+
+  gtd_provider_create_task (provider,
+                            self,
+                            gtd_task_get_title (task),
+                            gtd_task_get_due_date (task),
+                            NULL,
+                            on_import_new_task_added_cb,
+                            data);
+}
+
+GTask *
+gtd_task_list_import_task_finish (GtdTaskList   *self,
+                                  GAsyncResult  *result,
+                                  GError       **error)
+{
+  g_return_val_if_fail (g_task_is_valid (result, self), NULL);
+  g_return_val_if_fail (g_task_get_source_tag (G_TASK (result)) == gtd_task_list_import_task, NULL);
+
+  return g_task_propagate_pointer (G_TASK (result), error);
+}
+
 
 /**
  * gtd_task_list_is_inbox:

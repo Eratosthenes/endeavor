@@ -21,6 +21,7 @@
 
 #include <glib-object.h>
 #include <gtk/gtk.h>
+#include <glib.h>
 
 #include "gtd-object.h"
 #include "gtd-types.h"
@@ -99,6 +100,16 @@ gboolean                gtd_task_list_get_archived              (GtdTaskList    
 
 void                    gtd_task_list_set_archived              (GtdTaskList            *self,
                                                                  gboolean                archived);
+
+void                    gtd_task_list_import_task               (GtdTaskList            *self,
+                                                                 GtdTask                *task,
+                                                                 GCancellable           *cancellable,
+                                                                 GAsyncReadyCallback     callback,
+                                                                 gpointer                user_data);
+
+GTask *                 gtd_task_list_import_task_finish        (GtdTaskList            *self,
+                                                                 GAsyncResult           *result,
+                                                                 GError                **error);
 
 gboolean                gtd_task_list_is_inbox                  (GtdTaskList            *self);
 
