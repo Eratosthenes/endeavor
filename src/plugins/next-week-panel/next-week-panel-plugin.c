@@ -22,7 +22,7 @@
 
 #include "gtd-next-week-panel.h"
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 G_MODULE_EXPORT void
 next_week_panel_plugin_register_types (PeasObjectModule *module)

@@ -27,7 +27,7 @@
 
 /**
  * The #GtdPluginTodoTxt is a class that loads Todo.txt
- * provider of GNOME To Do.
+ * provider of Endeavour.
  */
 
 struct _GtdPluginTodoTxt

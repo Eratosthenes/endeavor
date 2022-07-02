@@ -20,7 +20,7 @@
 
 #include "gtd-today-omni-area-addin.h"
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 #include "config.h"
 
 #include <glib/gi18n.h>

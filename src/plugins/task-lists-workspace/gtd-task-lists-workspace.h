@@ -22,7 +22,7 @@
 
 #include <gtk/gtk.h>
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 G_BEGIN_DECLS
 

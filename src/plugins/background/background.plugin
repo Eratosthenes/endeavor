@@ -1,10 +1,10 @@
 [Plugin]
 Name = Run in background
 Module = background
-Description = Let GNOME To Do run in background and send notifications
+Description = Let Endeavour run in background and send notifications
 Version = @VERSION@
 Authors = Georges Basile Stavracas Neto <gbsneto@gnome.org>
-Copyright = Copyleft © The To Do maintainers
+Copyright = Copyleft © The Endeavour maintainers
 Website = https://wiki.gnome.org/Apps/Todo
 Builtin = true
 License = GPL

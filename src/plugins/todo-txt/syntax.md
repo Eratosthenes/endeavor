@@ -1,15 +1,15 @@
 # Syntax For Todo.txt
 
 This document describes the syntax that users should follow when manually 
-editing a Todo.txt managed by GNOME To Do. The rules are based on general
+editing a Todo.txt managed by Endeavour. The rules are based on general
 todo.txt rules. Any deviation from the same is clearly mentioned.
-The deviation from common todo.txt rules is due to GNOME To Do specific
+The deviation from common todo.txt rules is due to Endeavour specific
 features and behaviour.
 
 ## Line Type
 
 Currently we have general lines with task desctiption and custom
-lines with GNOME To Do specific descriptions. The custom lines
+lines with Endeavour specific descriptions. The custom lines
 start with h:1 and are intended not to be edited by the users.
 
   1) The task line describing a task
@@ -28,7 +28,7 @@ indent x (Priority) Creation-Date Completion-Date title due:date note:"descripti
 	:Priority 	          - (Optional) Should appear in closed parenthesis, can be 
 						     A(high), B(medium), C(low) and any other character is taken as 
 						     default no priority
-						     (GNOME To Do Supports 3 priority level High, Medium and low)
+						     (Endeavour Supports 3 priority level High, Medium and low)
 	:Creation-Date        - (Optional) Date on which the task was created
 	:Completion-Date      - (Optional) Should be mentioned if Creation Date is mentioned
 	:title                - (Required) Title describing the task
@@ -36,11 +36,11 @@ indent x (Priority) Creation-Date Completion-Date title due:date note:"descripti
 	:note:"description"   - (Optional) Long Description for the task
 	:@List                - (Required) The Context of the task. Although todo.txt doesn't
 						    requires a context to be mentioned but since every task in
-						    GNOME To Do belongs to a list and hence it is necessary.
+						    Endeavour belongs to a list and hence it is necessary.
 
 ## Custom Lines
 
-Custom Lines appears the end of todo.txt and starts with h:1. At the present To Do specifies
+Custom Lines appears the end of todo.txt and starts with h:1. At the present Endeavour specifies
 two custom lines for storing tasklists and their color.
 
 ### List Line
@@ -54,7 +54,7 @@ and Shopping
 
 ### Color Line
 
-The Color line describes background color for GNOME To Do list. It starts with a
+The Color line describes background color for Endeavour list. It starts with a
 prefix h:1 Colors and color desciption appears as listname:hexcode and are separated
 by space.
 

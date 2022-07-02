@@ -110,7 +110,7 @@ main (gint   argc,
   GtkWindow *window;
 
   g_set_prgname ("test-colorbutton");
-  g_set_application_name ("GNOME To Do | Widget Test");
+  g_set_application_name ("Endeavour | Widget Test");
 
   gtk_init ();
 

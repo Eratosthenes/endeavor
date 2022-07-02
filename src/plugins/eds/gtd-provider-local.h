@@ -19,7 +19,7 @@
 #ifndef GTD_PROVIDER_LOCAL_H
 #define GTD_PROVIDER_LOCAL_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 #include "gtd-provider-eds.h"
 
 #include <glib.h>

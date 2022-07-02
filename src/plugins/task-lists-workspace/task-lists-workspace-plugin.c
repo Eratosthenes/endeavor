@@ -18,7 +18,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include "gtd-task-lists-workspace.h"
 

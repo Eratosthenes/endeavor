@@ -20,7 +20,7 @@
 
 #pragma once
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 G_BEGIN_DECLS
 

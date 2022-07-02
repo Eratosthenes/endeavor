@@ -225,7 +225,7 @@ setup_engine (GtdPluginManager *self)
   plugin_dir = g_build_filename (g_get_home_dir (),
                                  ".local",
                                  "lib",
-                                 "gnome-todo",
+                                 "endeavour",
                                  "plugins",
                                  NULL);
 

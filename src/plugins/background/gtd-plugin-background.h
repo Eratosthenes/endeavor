@@ -19,7 +19,7 @@
 #ifndef GTD_PLUGIN_BACKGROUND_H
 #define GTD_PLUGIN_BACKGROUND_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include <glib.h>
 

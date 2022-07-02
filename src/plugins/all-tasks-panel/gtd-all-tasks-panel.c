@@ -23,7 +23,7 @@
 
 #include "gtd-all-tasks-panel.h"
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include "gtd-debug.h"
 

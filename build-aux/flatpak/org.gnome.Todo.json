@@ -3,7 +3,7 @@
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "master",
     "sdk" : "org.gnome.Sdk",
-    "command" : "gnome-todo",
+    "command" : "endeavour",
     "tags" : [
         "devel"
     ],
@@ -169,7 +169,7 @@
             ]
         },
         {
-            "name" : "gnome-todo",
+            "name" : "endeavour",
             "buildsystem" : "meson",
             "config-opts" : [
                 "-Dtracing=true",

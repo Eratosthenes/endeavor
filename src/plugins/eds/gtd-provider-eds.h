@@ -18,7 +18,7 @@
 
 #pragma once
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include "gtd-eds.h"
 

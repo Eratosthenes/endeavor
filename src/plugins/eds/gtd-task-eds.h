@@ -19,7 +19,7 @@
 #ifndef GTD_TASK_EDS_H
 #define GTD_TASK_EDS_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include "gtd-eds.h"
 

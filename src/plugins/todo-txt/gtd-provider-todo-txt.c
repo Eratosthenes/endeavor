@@ -294,7 +294,7 @@ parse_task (GtdProviderTodoTxt  *self,
 
   /*
    * Create the list if it doesn't exist yet; this might happen with todo.txt files
-   * that are not saved from GNOME To Do.
+   * that are not saved from Endeavour.
    */
   if (!g_hash_table_contains (self->lists, list_name))
     {

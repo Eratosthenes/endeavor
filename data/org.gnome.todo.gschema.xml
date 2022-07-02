@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="gnome-todo">
+<schemalist gettext-domain="endeavour">
     <schema id="org.gnome.todo" path="/org/gnome/todo/">
         <key name="window-maximized" type="b">
             <default>true</default>
@@ -13,8 +13,8 @@
         </key>
         <key name="first-run" type="b">
             <default>true</default>
-            <summary>First run of GNOME To Do</summary>
-            <description>Whether it’s the first run of GNOME To Do (to run the initial setup) or not</description>
+            <summary>First run of Endeavour</summary>
+            <description>Whether it’s the first run of Endeavour (to run the initial setup) or not</description>
         </key>
         <key name="default-provider" type="s">
             <default>"local"</default>

@@ -86,7 +86,7 @@ get_window (void)
 }
 
 static gboolean
-is_gnome_todo_active (void)
+is_endeavour_active (void)
 {
   GListModel *toplevels;
   guint i;
@@ -137,7 +137,7 @@ update_background_portal (GtdPluginBackground *self)
   if (self->autostart)
     {
       commandline = g_ptr_array_new_with_free_func (g_free);
-      g_ptr_array_add (commandline, g_strdup ("gnome-todo"));
+      g_ptr_array_add (commandline, g_strdup ("endeavour"));
       g_ptr_array_add (commandline, g_strdup ("--gapplication-service"));
 
       background_flags |= XDP_BACKGROUND_FLAG_AUTOSTART;
@@ -178,7 +178,7 @@ start_update (GtdPluginBackground *self)
   GTD_ENTRY;
 
   window = get_window ();
-  if (gtk_widget_get_visible (GTK_WIDGET (window)) && is_gnome_todo_active ())
+  if (gtk_widget_get_visible (GTK_WIDGET (window)) && is_endeavour_active ())
     {
       update_background_portal (self);
     }
@@ -321,7 +321,7 @@ send_notification (GtdPluginBackground *self)
   window = GTD_WINDOW (get_window ());
 
   /*
-   * If the user already focused To Do's window, we don't have to
+   * If the user already focused Endeavour's window, we don't have to
    * notify about the number of tasks.
    */
   if (gtk_window_is_active (GTK_WINDOW (window)))

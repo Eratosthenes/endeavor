@@ -37,17 +37,17 @@
 
 /**
  * SECTION:gtd-manager
- * @short_description:bridge between plugins and GNOME To Do
+ * @short_description:bridge between plugins and Endeavour
  * @title:GtdManager
  * @stability:Unstable
  * @see_also:#GtdNotification,#GtdActivatable
  *
  * The #GtdManager object is a singleton object that exposes all the data
- * inside the plugin to GNOME To Do, and vice-versa. From here, plugins have
+ * inside the plugin to Endeavour, and vice-versa. From here, plugins have
  * access to all the tasklists, tasks and panels of the other plugins.
  *
- * Objects can use gtd_manager_emit_error_message() to send errors to GNOME
- * To Do. This will create a #GtdNotification internally.
+ * Objects can use gtd_manager_emit_error_message() to send errors to
+ * Endeavour. This will create a #GtdNotification internally.
  */
 
 struct _GtdManager
@@ -337,7 +337,7 @@ gtd_manager_class_init (GtdManagerClass *klass)
   /**
    * GtdManager::clock:
    *
-   * The underlying clock of GNOME To Do.
+   * The underlying clock of Endeavour.
    */
   g_object_class_install_property (
         object_class,
@@ -729,7 +729,7 @@ gtd_manager_get_settings (GtdManager *self)
  *
  * Retrieves the 'first-run' setting.
  *
- * Returns: %TRUE if GNOME To Do was never run before, %FALSE otherwise.
+ * Returns: %TRUE if Endeavour was never run before, %FALSE otherwise.
  */
 gboolean
 gtd_manager_get_is_first_run (GtdManager *self)

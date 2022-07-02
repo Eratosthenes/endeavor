@@ -16,7 +16,7 @@ libgtd_tests = static_library(
            'gtd_tests',
               sources : sources,
   include_directories : tests_incs,
-         dependencies : gnome_todo_deps,
+         dependencies : endeavour_deps,
                c_args : cflags,
 )
 
@@ -59,7 +59,7 @@ foreach static_test : static_tests
               static_test,
                    source,
                   c_args : static_test_cflags,
-            dependencies : gnome_todo_deps,
+            dependencies : endeavour_deps,
                      pie : true,
                link_with : tests_libs,
      include_directories : tests_incs,
@@ -93,7 +93,7 @@ foreach interactive_test : interactive_tests
   interactive_test_name,
                  source,
    include_directories: tests_incs,
-          dependencies: gnome_todo_deps,
+          dependencies: endeavour_deps,
                 c_args: cflags,
              link_with: tests_libs,
   )

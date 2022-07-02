@@ -8,7 +8,7 @@ sources = files(
   'gtd-' + plugin_name + '-preferences-panel.c'
 )
 
-todoist_deps = gnome_todo_deps + [
+todoist_deps = endeavour_deps + [
   dependency('rest-0.7'),
   dependency('json-glib-1.0')
 ]

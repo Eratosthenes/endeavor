@@ -21,7 +21,7 @@
 
 #define GOA_API_IS_SUBJECT_TO_CHANGE
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include <glib.h>
 #include <goa/goa.h>

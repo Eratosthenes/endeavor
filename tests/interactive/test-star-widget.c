@@ -32,7 +32,7 @@ main (gint   argc,
   GtkWindow *window = NULL;
 
   g_set_prgname ("test-star-widget");
-  g_set_application_name ("GNOME To Do | Star Widget");
+  g_set_application_name ("Endeavour | Star Widget");
 
   gtk_init ();
   gtd_log_init ();

@@ -21,7 +21,7 @@
 
 #define INDENT_LEN 4
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 #include "gtd-task-todo-txt.h"
 
 #include <glib.h>

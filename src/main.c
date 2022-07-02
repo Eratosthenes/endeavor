@@ -2,12 +2,12 @@
  * main.c
  * Copyright (C) 2015-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
- * gnome-todo is free software: you can redistribute it and/or modify it
+ * endeavour is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * gnome-todo is distributed in the hope that it will be useful, but
+ * endeavour is distributed in the hope that it will be useful, but
  * WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  * See the GNU General Public License for more details.
@@ -34,7 +34,7 @@ main (gint    argc,
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
 
-  g_set_application_name (_("To Do"));
+  g_set_application_name (_("Endeavour"));
 
   app = gtd_application_new ();
   g_application_set_default (G_APPLICATION (app));

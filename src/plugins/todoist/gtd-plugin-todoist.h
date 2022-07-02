@@ -19,7 +19,7 @@
 #ifndef GTD_TODOIST_PLUGIN_H
 #define GTD_TODOIST_PLUGIN_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include <glib.h>
 

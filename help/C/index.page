@@ -4,12 +4,12 @@
       id="index">
 
   <info>
-    <desc>GNOME To Do is a simple app, with that you can create, process and manage your tasks, to raise your productivity. Also you can synchronize your tasks through your online accounts, so you can check them on all your devices.</desc>
+    <desc>Endeavour is a simple app, with that you can create, process and manage your tasks, to raise your productivity. Also you can synchronize your tasks through your online accounts, so you can check them on all your devices.</desc>
   </info>
 
   <title>
     <media type="image" its:translate="no" src="figures/org.gnome.Todo.svg" width="48" height="48"></media>
-    <span>GNOME To Do</span>
+    <span>Endeavour</span>
   </title>
 
   <p>A simple to-do app for GNOME.</p>

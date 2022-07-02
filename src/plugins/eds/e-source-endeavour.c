@@ -16,16 +16,16 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "e-source-gnome-todo.h"
+#include "e-source-endeavour.h"
 
-struct _ESourceGnomeTodo
+struct _ESourceEndeavour
 {
   ESourceExtension    parent;
 
   guint               api_version;
 };
 
-G_DEFINE_TYPE (ESourceGnomeTodo, e_source_gnome_todo, E_TYPE_SOURCE_EXTENSION)
+G_DEFINE_TYPE (ESourceEndeavour, e_source_endeavour, E_TYPE_SOURCE_EXTENSION)
 
 enum
 {
@@ -42,12 +42,12 @@ static GParamSpec *properties [N_PROPS] = { NULL, };
  */
 
 static void
-e_source_gnome_todo_get_property (GObject    *object,
+e_source_endeavour_get_property (GObject    *object,
                                   guint       prop_id,
                                   GValue     *value,
                                   GParamSpec *pspec)
 {
-  ESourceGnomeTodo *self = E_SOURCE_GNOME_TODO (object);
+  ESourceEndeavour *self = E_SOURCE_ENDEAVOUR (object);
 
   switch (prop_id)
     {
@@ -61,12 +61,12 @@ e_source_gnome_todo_get_property (GObject    *object,
 }
 
 static void
-e_source_gnome_todo_set_property (GObject      *object,
+e_source_endeavour_set_property (GObject      *object,
                                   guint         prop_id,
                                   const GValue *value,
                                   GParamSpec   *pspec)
 {
-  ESourceGnomeTodo *self = E_SOURCE_GNOME_TODO (object);
+  ESourceEndeavour *self = E_SOURCE_ENDEAVOUR (object);
 
   switch (prop_id)
     {
@@ -80,15 +80,15 @@ e_source_gnome_todo_set_property (GObject      *object,
 }
 
 static void
-e_source_gnome_todo_class_init (ESourceGnomeTodoClass *klass)
+e_source_endeavour_class_init (ESourceEndeavourClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   ESourceExtensionClass *extension_class = E_SOURCE_EXTENSION_CLASS (klass);
 
-  object_class->get_property = e_source_gnome_todo_get_property;
-  object_class->set_property = e_source_gnome_todo_set_property;
+  object_class->get_property = e_source_endeavour_get_property;
+  object_class->set_property = e_source_endeavour_set_property;
 
-  extension_class->name = E_SOURCE_EXTENSION_GNOME_TODO;
+  extension_class->name = E_SOURCE_EXTENSION_ENDEAVOUR;
 
   properties[PROP_API_VERSION] = g_param_spec_uint ("api-version",
                                                     "API Version",
@@ -101,24 +101,24 @@ e_source_gnome_todo_class_init (ESourceGnomeTodoClass *klass)
 }
 
 static void
-e_source_gnome_todo_init (ESourceGnomeTodo *self)
+e_source_endeavour_init (ESourceEndeavour *self)
 {
   self->api_version = 0;
 }
 
 guint
-e_source_gnome_todo_get_api_version (ESourceGnomeTodo *self)
+e_source_endeavour_get_api_version (ESourceEndeavour *self)
 {
-  g_return_val_if_fail (E_IS_SOURCE_GNOME_TODO (self), 0);
+  g_return_val_if_fail (E_IS_SOURCE_ENDEAVOUR (self), 0);
 
   return self->api_version;
 }
 
 void
-e_source_gnome_todo_set_api_version (ESourceGnomeTodo *self,
+e_source_endeavour_set_api_version (ESourceEndeavour *self,
                                      guint             api_version)
 {
-  g_return_if_fail (E_IS_SOURCE_GNOME_TODO (self));
+  g_return_if_fail (E_IS_SOURCE_ENDEAVOUR (self));
 
   e_source_extension_property_lock (E_SOURCE_EXTENSION (self));
   self->api_version = api_version;

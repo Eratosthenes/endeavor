@@ -22,14 +22,14 @@
 
 G_BEGIN_DECLS
 
-#define E_SOURCE_EXTENSION_GNOME_TODO "GNOME To Do"
+#define E_SOURCE_EXTENSION_ENDEAVOUR "Endeavour"
 
-#define E_TYPE_SOURCE_GNOME_TODO (e_source_gnome_todo_get_type())
-G_DECLARE_FINAL_TYPE (ESourceGnomeTodo, e_source_gnome_todo, E, SOURCE_GNOME_TODO, ESourceExtension)
+#define E_TYPE_SOURCE_ENDEAVOUR (e_source_endeavour_get_type())
+G_DECLARE_FINAL_TYPE (ESourceEndeavour, e_source_endeavour, E, SOURCE_ENDEAVOUR, ESourceExtension)
 
-guint                e_source_gnome_todo_get_api_version         (ESourceGnomeTodo   *self);
+guint                e_source_endeavour_get_api_version         (ESourceEndeavour   *self);
 
-void                 e_source_gnome_todo_set_api_version         (ESourceGnomeTodo   *self,
+void                 e_source_endeavour_set_api_version         (ESourceEndeavour   *self,
                                                                   guint               api_version);
 
 G_END_DECLS

@@ -216,7 +216,7 @@ main (gint   argc,
   GtkWidget *vbox = NULL;
 
   g_set_prgname ("test-filter-sort");
-  g_set_application_name ("GNOME To Do | Filter & Sort Test");
+  g_set_application_name ("Endeavour | Filter & Sort Test");
 
   gtk_init ();
   gtd_log_init ();

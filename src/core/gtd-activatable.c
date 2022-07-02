@@ -29,18 +29,18 @@
  * @stability:Unstable
  *
  * The #GtdActivatable interface is the interface plugins must
- * implement in order to be seen by GNOME To Do.
+ * implement in order to be seen by Endeavour.
  *
  * When plugins are loaded, the gtd_activatable_activate() vfunc
- * is called. Use this vfunc to load anything that depends on GNOME
- * To Do.
+ * is called. Use this vfunc to load anything that depends on
+ * Endeavour.
  *
  * When plugins are unloaded, the gtd_activatable_deactivate() vfunc
  * if called. Ideally, the implementation should undo everything that
  * was done on gtd_activatable_activate().
  *
  * A plugin implementation may expose one or more #GtdProvider instances,
- * which are the data sources of GNOME To Do. See the 'eds' plugin for
+ * which are the data sources of Endeavour. See the 'eds' plugin for
  * a reference on how to expose one ('local') and multiple (Online Accounts)
  * providers.
  *

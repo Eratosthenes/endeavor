@@ -21,7 +21,7 @@
 #ifndef GTD_TODOIST_PREFERENCES_PANEL_H
 #define GTD_TODOIST_PREFERENCES_PANEL_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include <glib.h>
 #include <goa/goa.h>

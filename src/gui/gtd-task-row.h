@@ -19,7 +19,7 @@
 #ifndef GTD_TASK_ROW_H
 #define GTD_TASK_ROW_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 G_BEGIN_DECLS
 

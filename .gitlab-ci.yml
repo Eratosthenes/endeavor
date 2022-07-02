@@ -21,7 +21,7 @@ flatpak:master:
         MANIFEST_PATH: "build-aux/flatpak/org.gnome.Todo.json"
         RUNTIME_REPO: "https://nightly.gnome.org/gnome-nightly.flatpakrepo"
         # Replace with your application name, as written in the manifest
-        FLATPAK_MODULE: "gnome-todo"
+        FLATPAK_MODULE: "endeavour"
         # Make sure to keep this in sync with the Flatpak manifest, all arguments
         # are passed except the config-args because we build it ourselves
         MESON_ARGS: "-Dtracing=true -Dprofile=development"

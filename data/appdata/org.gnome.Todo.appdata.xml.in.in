@@ -4,12 +4,12 @@
   <id>@appid@</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
-  <name>To Do</name>
+  <name>Endeavour</name>
   <summary>Task manager for GNOME</summary>
 
   <description>
     <p>
-      GNOME To Do is a task management application designed to integrate with GNOME. Save and order your todos.
+      Endeavour is a task management application designed to integrate with GNOME. Save and order your todos.
       Manage multiple todo lists. Keep your todos on your computer or sync them with cloud providers.
       Customize your experience with plugins.
     </p>

@@ -21,7 +21,7 @@
 #include "gtd-eds-autoptr.h"
 #include "gtd-task-eds.h"
 
-#define ICAL_X_GNOME_TODO_POSITION "X-GNOME-TODO-POSITION"
+#define ICAL_X_ENDEAVOUR_POSITION "X-ENDEAVOUR-POSITION"
 
 struct _GtdTaskEds
 {
@@ -428,7 +428,7 @@ gtd_task_eds_get_position (GtdTask *task)
   self = GTD_TASK_EDS (task);
   ical_comp = e_cal_component_get_icalcomponent (self->new_component);
 
-  value = e_cal_util_component_dup_x_property (ical_comp, ICAL_X_GNOME_TODO_POSITION);
+  value = e_cal_util_component_dup_x_property (ical_comp, ICAL_X_ENDEAVOUR_POSITION);
   if (value)
     position = g_ascii_strtoll (value, NULL, 10);
 
@@ -448,7 +448,7 @@ gtd_task_eds_set_position (GtdTask *task,
     value = g_strdup_printf ("%" G_GINT64_FORMAT, position);
   ical_comp = e_cal_component_get_icalcomponent (self->new_component);
 
-  e_cal_util_component_set_x_property (ical_comp, ICAL_X_GNOME_TODO_POSITION, value);
+  e_cal_util_component_set_x_property (ical_comp, ICAL_X_ENDEAVOUR_POSITION, value);
 }
 
 static const gchar*

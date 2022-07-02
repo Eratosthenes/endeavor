@@ -119,7 +119,7 @@ main (gint   argc,
   GtkWidget *listbox = NULL;
 
   g_set_prgname ("test-task-model");
-  g_set_application_name ("GNOME To Do | Task Model Test");
+  g_set_application_name ("Endeavour | Task Model Test");
 
   gtk_init ();
   gtd_log_init ();

@@ -14,7 +14,7 @@ vcs_tag = vcs_tag(
 
 vcs_identifier_h = declare_dependency(sources: vcs_tag)
 
-gnome_todo_deps += vcs_identifier_h
+endeavour_deps += vcs_identifier_h
 
 ###########
 # Plugins #
@@ -38,7 +38,7 @@ subdir('plugins')
 # Dependencies #
 ################
 
-gtd_deps = gnome_todo_deps + [
+gtd_deps = endeavour_deps + [
   plugins_dep,
 ]
 
@@ -98,7 +98,7 @@ headers = files(
   'models/gtd-list-store.h',
   'gtd-types.h',
   'gtd-utils.h',
-  'gnome-todo.h'
+  'endeavour.h'
 )
 
 install_headers(headers, subdir: meson.project_name())
@@ -184,11 +184,11 @@ sources += gnome.compile_resources(
 )
 
 cflags = [
-  '-DPACKAGE_DATA_DIR="@0@"'.format(gnome_todo_pkgdatadir),
-  '-DPACKAGE_LIB_DIR="@0@"'.format(gnome_todo_pkglibdir),
-  '-DPACKAGE_LOCALE_DIR="@0@"'.format(gnome_todo_localedir),
+  '-DPACKAGE_DATA_DIR="@0@"'.format(endeavour_pkgdatadir),
+  '-DPACKAGE_LIB_DIR="@0@"'.format(endeavour_pkglibdir),
+  '-DPACKAGE_LOCALE_DIR="@0@"'.format(endeavour_localedir),
   '-DPACKAGE_SRC_DIR="@0@"'.format(meson.current_source_dir()),
-  '-DUI_DATA_DIR="@0@"'.format(join_paths(gnome_todo_pkgdatadir, 'style'))
+  '-DUI_DATA_DIR="@0@"'.format(join_paths(endeavour_pkgdatadir, 'style'))
 ]
 
 ldflags = [ '-Wl,--export-dynamic' ]
@@ -200,7 +200,7 @@ ldflags = [ '-Wl,--export-dynamic' ]
 
 debug_conf = configuration_data()
 debug_conf.set('BUGREPORT_URL', 'https://gitlab.gnome.org/GNOME/gnome-todo/issues/new')
-debug_conf.set10('ENABLE_TRACING', gnome_todo_tracing)
+debug_conf.set10('ENABLE_TRACING', endeavour_tracing)
 
 
 sources += configure_file(
@@ -211,10 +211,10 @@ sources += configure_file(
 
 
 ##############
-# gnome-todo #
+# endeavour #
 ##############
 
-gnome_todo = executable(
+endeavour = executable(
   meson.project_name(),
                sources,
   include_directories: incs,
@@ -222,7 +222,7 @@ gnome_todo = executable(
                c_args: cflags,
             link_args: ldflags,
               install: true,
-          install_dir: gnome_todo_bindir
+          install_dir: endeavour_bindir
 )
 
 
@@ -252,13 +252,13 @@ libgtd_dep = declare_dependency(
 
 pkg.generate(
     libraries: libgtd,
-      version: gnome_todo_version,
-         name: 'GNOME To Do',
-  description: 'Header and path for GNOME Todo Plugins',
+      version: endeavour_version,
+         name: 'Endeavour',
+  description: 'Header and path for Endeavour Plugins',
      filebase: meson.project_name(),
       subdirs: meson.project_name(),
-    variables: 'exec_prefix=' + gnome_todo_libexecdir,
-  install_dir: join_paths(gnome_todo_libdir, 'pkgconfig')
+    variables: 'exec_prefix=' + endeavour_libexecdir,
+  install_dir: join_paths(endeavour_libdir, 'pkgconfig')
 )
 
 
@@ -323,16 +323,16 @@ if get_option('introspection')
 
   gir_extra_args = '--warn-all'
 
-  gir_dir = join_paths(gnome_todo_datadir, '@0@-@1@'.format('gir', gnome_todo_gir_version))
-  typelib_dir = join_paths(gnome_todo_libdir, '@0@-@1@'.format('girepository', gnome_todo_gir_version))
+  gir_dir = join_paths(endeavour_datadir, '@0@-@1@'.format('gir', endeavour_gir_version))
+  typelib_dir = join_paths(endeavour_libdir, '@0@-@1@'.format('girepository', endeavour_gir_version))
 
   gnome.generate_gir(
                  libgtd,
                 sources: gir_sources,
-              namespace: gnome_todo_gir_namespace,
-              nsversion: gnome_todo_gir_version,
-      identifier_prefix: gnome_todo_gir_namespace,
-          symbol_prefix: gnome_todo_gir_namespace.to_lower(),
+              namespace: endeavour_gir_namespace,
+              nsversion: endeavour_gir_version,
+      identifier_prefix: endeavour_gir_namespace,
+          symbol_prefix: endeavour_gir_namespace.to_lower(),
                includes: gir_incs,
     include_directories: incs,
              extra_args: gir_extra_args,

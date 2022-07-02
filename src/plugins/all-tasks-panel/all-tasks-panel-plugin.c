@@ -21,7 +21,7 @@
 
 #define G_LOG_DOMAIN "GtdPluginAllTasksPanel"
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include "gtd-all-tasks-panel.h"
 

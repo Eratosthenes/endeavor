@@ -29,7 +29,7 @@
 
 /**
  * The #GtdPluginTodoist is a class that loads Todoist
- * provider of GNOME To Do.
+ * provider of Endeavour.
  */
 
 struct _GtdPluginTodoist
@@ -106,7 +106,7 @@ static void
 emit_connection_error (void)
 {
   gtd_manager_emit_error_message (gtd_manager_get_default (),
-                                  _("GNOME To Do cannot connect to Todoist due to network issue"),
+                                  _("Endeavour cannot connect to Todoist due to network issue"),
                                   _("Not able to communicate with Todoist. Please check your internet connectivity."),
                                   NULL,
                                   NULL);

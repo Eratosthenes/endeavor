@@ -49,7 +49,7 @@
                     <child>
                       <object class="GtkLabel">
                         <property name="hexpand">1</property>
-                        <property name="label" translatable="yes">Run To Do automatically when you log in</property>
+                        <property name="label" translatable="yes">Run Endeavour automatically when you log in</property>
                         <property name="xalign">0</property>
                         <style>
                           <class name="dim-label"/>
@@ -109,7 +109,7 @@
                     <child>
                       <object class="GtkLabel">
                         <property name="hexpand">1</property>
-                        <property name="label" translatable="yes">When To Do runs, show a startup notification</property>
+                        <property name="label" translatable="yes">When Endeavour runs, show a startup notification</property>
                         <property name="xalign">0</property>
                         <style>
                           <class name="dim-label"/>

@@ -18,7 +18,7 @@
 
 #define G_LOG_DOMAIN "GtdTaskListEds"
 
-#include "e-source-gnome-todo.h"
+#include "e-source-endeavour.h"
 #include "gtd-debug.h"
 #include "gtd-eds-autoptr.h"
 #include "gtd-provider-eds.h"
@@ -175,7 +175,7 @@ static void
 maybe_migrate_todo_api_version (GtdTaskListEds *self)
 {
   g_autoptr (GHashTable) changed_tasks = NULL;
-  ESourceGnomeTodo *gnome_todo_extension;
+  ESourceEndeavour *endeavour_extension;
   gboolean api_version_changed;
   guint api_version;
   guint i;
@@ -186,14 +186,14 @@ maybe_migrate_todo_api_version (GtdTaskListEds *self)
    * Ensure the type so that it is available for introspection when
    * calling e_source_get_extension().
    */
-  g_type_ensure (E_TYPE_SOURCE_GNOME_TODO);
+  g_type_ensure (E_TYPE_SOURCE_ENDEAVOUR);
 
   api_version_changed = FALSE;
-  gnome_todo_extension = e_source_get_extension (self->source, E_SOURCE_EXTENSION_GNOME_TODO);
-  api_version = e_source_gnome_todo_get_api_version (gnome_todo_extension);
+  endeavour_extension = e_source_get_extension (self->source, E_SOURCE_EXTENSION_ENDEAVOUR);
+  api_version = e_source_endeavour_get_api_version (endeavour_extension);
   changed_tasks = g_hash_table_new (g_direct_hash, g_direct_equal);
 
-  g_debug ("%s: GNOME To Do API version %u",
+  g_debug ("%s: Endeavour API version %u",
            gtd_task_list_get_name (GTD_TASK_LIST (self)),
            api_version);
 
@@ -204,11 +204,11 @@ maybe_migrate_todo_api_version (GtdTaskListEds *self)
       if (api_version > migration_vtable[i].api_version)
         continue;
 
-      g_debug ("  Migrating task list to GNOME To Do API v%u", new_api_version);
+      g_debug ("  Migrating task list to Endeavour API v%u", new_api_version);
 
       migration_vtable[i].migrate (self, changed_tasks);
 
-      e_source_gnome_todo_set_api_version (gnome_todo_extension, new_api_version);
+      e_source_endeavour_set_api_version (endeavour_extension, new_api_version);
       api_version_changed = TRUE;
     }
 

@@ -43,7 +43,7 @@ main (gint   argc,
   guint i;
 
   g_set_prgname ("test-colorbutton");
-  g_set_application_name ("GNOME To Do | Color Button Test");
+  g_set_application_name ("Endeavour | Color Button Test");
 
   gtk_init ();
 

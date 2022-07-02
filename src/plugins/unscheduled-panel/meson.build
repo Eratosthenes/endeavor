@@ -1,6 +1,6 @@
 plugin_name = 'unscheduled-panel'
 
-plugin_dir = join_paths(gnome_todo_pluginsdir, plugin_name)
+plugin_dir = join_paths(endeavour_pluginsdir, plugin_name)
 
 install_data(
   join_paths(plugin_name, '__init__.py'),

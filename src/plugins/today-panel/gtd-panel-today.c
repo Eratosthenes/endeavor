@@ -18,7 +18,7 @@
 
 #define G_LOG_DOMAIN "GtdPanelToday"
 
-#include <gnome-todo.h>
+#include <endeavour.h>
 #include "gtd-panel-today.h"
 
 #include <glib/gi18n.h>

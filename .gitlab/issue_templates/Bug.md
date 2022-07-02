@@ -3,7 +3,7 @@ with images showing the issue.
 
 Steps to reproduce:
 
-1. Open GNOME To Do
+1. Open Endeavour
 2. Create a task
 3. ...
 

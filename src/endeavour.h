@@ -1,4 +1,4 @@
-/* gnome-todo.h
+/* endeavour.h
  *
  * Copyright (C) 2015-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef GNOME_TODO_H
-#define GNOME_TODO_H
+#ifndef ENDEAVOUR_H
+#define ENDEAVOUR_H
 
 #include <libpeas/peas.h>
 
@@ -53,4 +53,4 @@
 #include "gtd-window.h"
 #include "gtd-workspace.h"
 
-#endif /* GNOME_TODO_H */
+#endif /* ENDEAVOUR_H */

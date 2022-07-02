@@ -1,10 +1,10 @@
 [Plugin]
 Name = Todo.Txt
 Module = todo-txt
-Description = Todo.txt plugin for GNOME To Do (Experimental)
+Description = Todo.txt plugin for Endeavour (Experimental)
 Version = @VERSION@
 Authors = Rohit Kaushik <kaushikrohit325@gmail.com>
-Copyright = Copyleft © The To Do maintainers
+Copyright = Copyleft © The Endeavour maintainers
 Website = https://wiki.gnome.org/Apps/Todo
 Builtin = true
 License = GPL

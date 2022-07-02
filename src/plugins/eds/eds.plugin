@@ -1,10 +1,10 @@
 [Plugin]
 Name = Core
 Module = eds
-Description = Evolution-data-server plugin for GNOME To Do
+Description = Evolution-data-server plugin for Endeavour
 Version = @VERSION@
 Authors = Georges Basile Stavracas Neto <gbsneto@gnome.org>
-Copyright = Copyleft © The To Do maintainers
+Copyright = Copyleft © The Endeavour maintainers
 Website = https://wiki.gnome.org/Apps/Todo
 Builtin = true
 Hidden = true

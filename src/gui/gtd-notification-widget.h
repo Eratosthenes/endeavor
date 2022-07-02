@@ -19,7 +19,7 @@
 #ifndef GTD_NOTIFICATION_WIDGET_H
 #define GTD_NOTIFICATION_WIDGET_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 G_BEGIN_DECLS
 

@@ -23,7 +23,7 @@
 
 #include "gtd-inbox-panel.h"
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include <glib/gi18n.h>
 #include <math.h>

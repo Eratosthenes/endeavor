@@ -10,7 +10,7 @@ plugins_deps += [
 ]
 
 plugins_sources += files(
-  'e-source-gnome-todo.c',
+  'e-source-endeavour.c',
   'gtd-plugin-eds.c',
   'gtd-provider-eds.c',
   'gtd-provider-goa.c',

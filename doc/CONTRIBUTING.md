@@ -1,6 +1,6 @@
-# Contributing to GNOME To Do
+# Contributing to Endeavour
 
-When contributing to the development of GNOME To Do, please first discuss the change
+When contributing to the development of Endeavour, please first discuss the change
 you wish to make via issue, email, or any other method with the maintainers before
 making a change.
 
@@ -16,8 +16,8 @@ your interactions with the project.
 
 # Issues, issues and more issues!
 
-There are many ways you can contribute to GNOME To Do, and all of them involve creating issues
-in [GNOME To Do issue tracker](https://gitlab.gnome.org/GNOME/gnome-todo/issues). This is the
+There are many ways you can contribute to Endeavour, and all of them involve creating issues
+in [Endeavour issue tracker](https://gitlab.gnome.org/GNOME/gnome-todo/issues). This is the
 entry point for your contribution.
 
 To create an effective and high quality ticket, try to put the following information on your
@@ -41,7 +41,7 @@ If it's an issue, add the steps to reproduce like this:
 
 Steps to reproduce:
 
-1. Open GNOME To Do
+1. Open Endeavour
 2. Create a task
 3. ...
 
@@ -112,7 +112,7 @@ This is how it would look with a maximum width of 650px:
 
 # Code of Conduct
 
-GNOME To Do is a project developed based on GNOME Code of Conduct. You can read it below:
+Endeavour is a project developed based on GNOME Code of Conduct. You can read it below:
 
 ## Summary
 

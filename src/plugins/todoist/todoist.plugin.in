@@ -1,10 +1,10 @@
 [Plugin]
 Name = Todoist
 Module = todoist
-Description = Todoist integration for GNOME To Do (Experimental)
+Description = Todoist integration for Endeavour (Experimental)
 Version = @VERSION@
 Authors = Rohit Kaushik <kaushikrohit325@gmail.com>
-Copyright = Copyleft © The To Do maintainers
+Copyright = Copyleft © The Endeavour maintainers
 Website = https://wiki.gnome.org/Apps/Todo
 Builtin = true
 License = GPL

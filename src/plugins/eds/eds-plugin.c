@@ -18,7 +18,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 #include "gtd-plugin-eds.h"
 
 G_MODULE_EXPORT void

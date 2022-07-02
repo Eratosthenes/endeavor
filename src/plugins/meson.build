@@ -4,13 +4,13 @@ plugins_incs = [
 ]
 
 plugins_sources = []
-plugins_deps = [ gnome_todo_deps ]
+plugins_deps = [ endeavour_deps ]
 plugins_ldflags = []
 plugins_libs = []
 plugins_confs = []
 
 plugins_conf = configuration_data()
-plugins_conf.set('VERSION', gnome_todo_version)
+plugins_conf.set('VERSION', endeavour_version)
 
 subdir('all-tasks-panel')
 subdir('background')

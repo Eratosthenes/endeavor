@@ -1,13 +1,13 @@
 # Style
 
-GNOME To Do has a coding style based on GTK Coding Style, but with a few more
+Endeavour has a coding style based on GTK Coding Style, but with a few more
 rules. Please read them carefully and, if in doubt, ask a maintainer for directions.
 
 ## General
 
 The most important rule is: **see the surrounding code, and copy its style**.
 
-GNOME To Do's line length is 120 columns.
+Endeavour's line length is 120 columns.
 
 Another rule that applies to function declarations is that all parameters are
 aligned by the last '*'. There are plenty of examples below.
@@ -97,7 +97,7 @@ on_size_allocated_cb (GtkWidget     *widget,
 
 ### Line Splitting
 
-GNOME To Do's line length is 120 columns.
+Endeavour's line length is 120 columns.
 
 Line splitting works following the GTK code style, but legibility comes over above
 all. If a function call looks unbalanced following the GTK style, it is fine to

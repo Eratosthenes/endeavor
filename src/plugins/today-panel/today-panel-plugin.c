@@ -16,7 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <gnome-todo.h>
+#include <endeavour.h>
 
 #include "gtd-panel-today.h"
 #include "gtd-today-omni-area-addin.h"

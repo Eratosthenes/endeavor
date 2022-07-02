@@ -26,8 +26,8 @@ from gi.repository import Gio, GLib, GObject, Gtd, Gtk, Peas
 
 try:
     import gettext
-    gettext.bindtextdomain('gnome-todo')
-    gettext.textdomain('gnome-todo')
+    gettext.bindtextdomain('endeavour')
+    gettext.textdomain('endeavour')
     _ = gettext.gettext
 except Exception:
     def _(s):

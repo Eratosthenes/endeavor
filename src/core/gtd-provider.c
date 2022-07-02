@@ -25,11 +25,11 @@
 
 /**
  * SECTION:gtd-provider
- * @short_description:data sources for GNOME To do
+ * @short_description:data sources for Endeavour
  * @title: GtdProvider
  * @stability:Unstable
  *
- * The #GtdProvider is the interface that GNOME To Do uses to
+ * The #GtdProvider is the interface that Endeavour uses to
  * connect to data sources. It must provide ways to create, update
  * and remove tasks and tasklists.
  *

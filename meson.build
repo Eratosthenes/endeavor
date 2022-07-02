@@ -1,5 +1,5 @@
 project(
-     'gnome-todo',
+     'endeavour',
               'c',
           version: '42.alpha',
           license: 'GPL3+',
@@ -7,33 +7,33 @@ project(
     meson_version: '>= 0.53.0'
 )
 
-gnome_todo_version = meson.project_version()
+endeavour_version = meson.project_version()
 
-gnome_todo_gir_namespace = 'Gtd'
-gnome_todo_gir_version = '1.0'
+endeavour_gir_namespace = 'Gtd'
+endeavour_gir_version = '1.0'
 
-gnome_todo_prefix = get_option('prefix')
-gnome_todo_bindir = join_paths(gnome_todo_prefix, get_option('bindir'))
-gnome_todo_datadir = join_paths(gnome_todo_prefix, get_option('datadir'))
-gnome_todo_includedir = join_paths(gnome_todo_prefix, get_option('includedir'))
-gnome_todo_libdir = join_paths(gnome_todo_prefix, get_option('libdir'))
-gnome_todo_libexecdir = join_paths(gnome_todo_prefix, get_option('libexecdir'))
-gnome_todo_localedir = join_paths(gnome_todo_prefix, get_option('localedir'))
+endeavour_prefix = get_option('prefix')
+endeavour_bindir = join_paths(endeavour_prefix, get_option('bindir'))
+endeavour_datadir = join_paths(endeavour_prefix, get_option('datadir'))
+endeavour_includedir = join_paths(endeavour_prefix, get_option('includedir'))
+endeavour_libdir = join_paths(endeavour_prefix, get_option('libdir'))
+endeavour_libexecdir = join_paths(endeavour_prefix, get_option('libexecdir'))
+endeavour_localedir = join_paths(endeavour_prefix, get_option('localedir'))
 
-gnome_todo_pkgdatadir = join_paths(gnome_todo_datadir, meson.project_name())
-gnome_todo_pkgincludedir = join_paths(gnome_todo_includedir, meson.project_name())
-gnome_todo_pkglibdir = join_paths(gnome_todo_libdir, meson.project_name())
+endeavour_pkgdatadir = join_paths(endeavour_datadir, meson.project_name())
+endeavour_pkgincludedir = join_paths(endeavour_includedir, meson.project_name())
+endeavour_pkglibdir = join_paths(endeavour_libdir, meson.project_name())
 
-gnome_todo_pluginsdir = join_paths(gnome_todo_pkglibdir, 'plugins')
-gnome_todo_schemadir = join_paths(gnome_todo_datadir, 'glib-2.0', 'schemas')
+endeavour_pluginsdir = join_paths(endeavour_pkglibdir, 'plugins')
+endeavour_schemadir = join_paths(endeavour_datadir, 'glib-2.0', 'schemas')
 
 soversion = 0
 current = 0
 revision = 0
 libversion = '@0@.@1@.@2@'.format(soversion, current, revision)
 
-gnome_todo_debug = get_option('buildtype').contains('debug')
-gnome_todo_tracing = get_option('tracing')
+endeavour_debug = get_option('buildtype').contains('debug')
+endeavour_tracing = get_option('tracing')
 
 cc = meson.get_compiler('c')
 
@@ -54,9 +54,9 @@ config_h.set_quoted('GETTEXT_PACKAGE', meson.project_name())
 config_h.set('DEVELOPMENT_BUILD', profile == 'Devel')
 
 # debug options
-config_h.set('GNOME_TODO_ENABLE_DEBUG', gnome_todo_debug)
-config_h.set('ENABLE_TRACING', gnome_todo_tracing)
-config_h.set('NDEBUG', not gnome_todo_debug)
+config_h.set('ENDEAVOUR_ENABLE_DEBUG', endeavour_debug)
+config_h.set('ENABLE_TRACING', endeavour_tracing)
+config_h.set('NDEBUG', not endeavour_debug)
 
 # package
 set_defines = [
@@ -65,7 +65,7 @@ set_defines = [
   ['PACKAGE', meson.project_name()],
   ['PACKAGE_BUGREPORT', 'https://gitlab.gnome.org/GNOME/' + meson.project_name() + '/issues/new'],
   ['PACKAGE_NAME', meson.project_name()],
-  ['PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), gnome_todo_version)],
+  ['PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), endeavour_version)],
   ['PACKAGE_TARNAME', meson.project_name()],
   ['PACKAGE_URL', 'https://wiki.gnome.org/Apps/Todo'],
   ['PACKAGE_VERSION', meson.project_version()],
@@ -120,7 +120,7 @@ endforeach
 common_flags = ['-DHAVE_CONFIG_H']
 compiler_flags = []
 
-if gnome_todo_debug
+if endeavour_debug
   test_cflags = [
     '-Wall',
     '-Wextra',
@@ -146,7 +146,7 @@ glib_dep = dependency('glib-2.0', version: '>= 2.58.0')
 gtk_dep = dependency('gtk4', version: '>= 3.92.0')
 libadwaita_dep = dependency('libadwaita-1', fallback: ['libadwaita', 'libadwaita_dep'])
 
-gnome_todo_deps = [
+endeavour_deps = [
   glib_dep,
   gtk_dep,
   libadwaita_dep,
@@ -175,12 +175,12 @@ subdir('help')
 
 summary({
   'Source': meson.source_root(),
-  'Prefix': gnome_todo_prefix,
+  'Prefix': endeavour_prefix,
 })
 
 summary({
-  'Debug': gnome_todo_debug,
-  'Tracing': gnome_todo_tracing,
+  'Debug': endeavour_debug,
+  'Tracing': endeavour_tracing,
 }, section: 'Development')
 
 summary({

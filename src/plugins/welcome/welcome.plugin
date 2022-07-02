@@ -1,9 +1,9 @@
 [Plugin]
 Name = Welcome
 Module = welcome
-Description = Welcome workspace for GNOME To Do
+Description = Welcome workspace for Endeavour
 Authors = Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
-Copyright = Copyleft © The To Do maintainers
+Copyright = Copyleft © The Endeavour maintainers
 Website = https://wiki.gnome.org/Apps/Todo
 Builtin = true
 License = GPL

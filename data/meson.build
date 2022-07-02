@@ -11,24 +11,24 @@ desktop = i18n.merge_file(
   output: '@0@.desktop'.format(application_id),
   po_dir: po_dir,
   install: true,
-  install_dir: join_paths(gnome_todo_datadir, 'applications')
+  install_dir: join_paths(endeavour_datadir, 'applications')
 )
 
 service_conf = configuration_data()
-service_conf.set('bindir', gnome_todo_bindir)
+service_conf.set('bindir', endeavour_bindir)
 service_conf.set('application_id', application_id)
 
 service = configure_file(
   input: 'org.gnome.Todo.service.in',
   output: '@0@.service'.format(application_id),
   install: true,
-  install_dir: join_paths(gnome_todo_datadir, 'dbus-1', 'services'),
+  install_dir: join_paths(endeavour_datadir, 'dbus-1', 'services'),
   configuration: service_conf
 )
 
 install_data(
   'org.gnome.todo.gschema.xml',
-  install_dir: gnome_todo_schemadir
+  install_dir: endeavour_schemadir
 )
 
 subdir('appdata')

@@ -552,7 +552,7 @@ check_post_response_for_errors (RestProxyCall     *call,
               g_set_error (error,
                            GTD_PROVIDER_TODOIST_ERROR,
                            GTD_PROVIDER_TODOIST_ERROR_NOT_ALLOWED,
-                           _("GNOME To Do doesn’t have the necessary permissions to perform this action: %s"),
+                           _("Endeavour doesn’t have the necessary permissions to perform this action: %s"),
                            message);
               break;
 
@@ -560,7 +560,7 @@ check_post_response_for_errors (RestProxyCall     *call,
               g_set_error (error,
                            GTD_PROVIDER_TODOIST_ERROR,
                            GTD_PROVIDER_TODOIST_ERROR_INVALID_RESPONSE,
-                           _("Invalid response received from Todoist servers. Please reload GNOME To Do."));
+                           _("Invalid response received from Todoist servers. Please reload Endeavour."));
             }
         }
     }

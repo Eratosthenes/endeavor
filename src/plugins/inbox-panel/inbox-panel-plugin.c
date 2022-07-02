@@ -20,7 +20,7 @@
 
 #define G_LOG_DOMAIN "GtdPluginInboxPanel"
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 #include "gtd-inbox-panel.h"
 
 G_MODULE_EXPORT void

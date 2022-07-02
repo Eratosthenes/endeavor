@@ -78,7 +78,7 @@
 #include "gtd-timeline.h"
 
 #include "gtd-debug.h"
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 typedef struct
 {

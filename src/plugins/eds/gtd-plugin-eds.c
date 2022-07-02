@@ -27,7 +27,7 @@
 
 /**
  * The #GtdPluginEds is a class that loads all the
- * essential providers of GNOME To Do.
+ * essential providers of Endeavour.
  *
  * It basically loads #ESourceRegistry which provides
  * #GtdProviderLocal. Immediately after that, it loads

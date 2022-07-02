@@ -16,5 +16,5 @@ plugins_sources += gnome.compile_resources(
 
 install_data(
   'org.gnome.todo.background.gschema.xml',
-  install_dir: gnome_todo_schemadir
+  install_dir: endeavour_schemadir
 )

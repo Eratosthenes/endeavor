@@ -1,6 +1,6 @@
-# GNOME To Do
+# Endeavour
 
-GNOME To Do is an intuitive and powerful application to manage your personal tasks. It uses GNOME
+Endeavour is an intuitive and powerful application to manage your personal tasks. It uses GNOME
 technologies and has complete integration with the GNOME desktop environment.
 
 
@@ -28,7 +28,7 @@ code.
 ## Getting In Touch
 
 We use IRC as the main form of real-time communication. Asynchronous communication happens on
-[GNOME To Do GitLab Project][gitlab]. You can join us at the [#gnome-todo][irc-channel] room on
+[Endeavour GitLab Project][gitlab]. You can join us at the [#gnome-todo][irc-channel] room on
 [GNOME IRC servers][irc-wiki-page].
 
 All communications should follow the GNOME Code of Conduct. You can read more at our

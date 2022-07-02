@@ -19,7 +19,7 @@
 #ifndef GTD_PLUGIN_SCHEDULED_PANEL_H
 #define GTD_PLUGIN_SCHEDULED_PANEL_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include <glib.h>
 

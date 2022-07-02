@@ -70,7 +70,7 @@ static void           gtd_application_show_help                        (GSimpleA
 G_DEFINE_TYPE (GtdApplication, gtd_application, ADW_TYPE_APPLICATION)
 
 static GOptionEntry cmd_options[] = {
-  { "quit", 'q', 0, G_OPTION_ARG_NONE, NULL, N_("Quit GNOME To Do"), NULL },
+  { "quit", 'q', 0, G_OPTION_ARG_NONE, NULL, N_("Quit Endeavour"), NULL },
   { "debug", 'd', 0, G_OPTION_ARG_NONE, NULL, N_("Enable debug messages"), NULL },
   { NULL }
 };
@@ -128,9 +128,9 @@ gtd_application_show_about (GSimpleAction *simple,
   self = GTD_APPLICATION (user_data);
 
   gtk_show_about_dialog (GTK_WINDOW (self->window),
-                         "program-name", _("To Do"),
+                         "program-name", _("Endeavour"),
                          "version", GTD_VCS_TAG,
-                         "copyright", _("Copyright \xC2\xA9 2015–2020 The To Do authors"),
+                         "copyright", _("Copyright \xC2\xA9 2015–2020 The Endeavour authors"),
                          "license-type", GTK_LICENSE_GPL_3_0,
                          "authors", authors,
                          "artists", artists,
@@ -155,7 +155,7 @@ gtd_application_show_help (GSimpleAction *simple,
                            gpointer       user_data)
 {
   GtdApplication *self = GTD_APPLICATION (user_data);
-  gtk_show_uri (GTK_WINDOW (self->window) , "help:gnome-todo", GDK_CURRENT_TIME);
+  gtk_show_uri (GTK_WINDOW (self->window) , "help:endeavour", GDK_CURRENT_TIME);
 }
 
 GtdApplication *

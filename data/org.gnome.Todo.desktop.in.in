@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=To Do
+Name=Endeavour
 Comment=Manage your personal tasks
-Exec=gnome-todo
+Exec=endeavour
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=@icon@
 Terminal=false

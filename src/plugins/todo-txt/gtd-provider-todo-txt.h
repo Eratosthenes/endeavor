@@ -19,7 +19,7 @@
 #ifndef GTD_PROVIDER_TODO_TXT_H
 #define GTD_PROVIDER_TODO_TXT_H
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 #include "gtd-task-todo-txt.h"
 
 #include <glib.h>

@@ -48,7 +48,7 @@
  * @stability:Unstable
  * @see_also:#GtdNotification
  *
- * The #GtdWindow is the main application window of GNOME To Do. Objects should
+ * The #GtdWindow is the main application window of Endeavour. Objects should
  * use this class to send notifications (see gtd_window_notify()), cancel notifications
  * (see gtd_window_cancel_notification()), change between selection and normal mode
  * and fine-tune the headerbar.
@@ -96,7 +96,7 @@ setup_development_build (GtdWindow *self)
 {
   GtkStyleContext *context;
 
-  g_message (_("This is a development build of To Do. You may experience errors, wrong behaviors, "
+  g_message (_("This is a development build of Endeavour. You may experience errors, wrong behaviors, "
                "and data loss."));
 
   context = gtk_widget_get_style_context (GTK_WIDGET (self));

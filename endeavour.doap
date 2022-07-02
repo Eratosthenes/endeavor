@@ -4,7 +4,7 @@
          xmlns:gnome="http://api.gnome.org/doap-extensions#"
          xmlns="http://usefulinc.com/ns/doap#">
 
-  <name xml:lang="en">GNOME To Do</name>
+  <name xml:lang="en">Endeavour</name>
   <shortdesc xml:lang="en">Task manager for GNOME</shortdesc>
   <description>Personal task manager for GNOME</description>
   <homepage rdf:resource="https://wiki.gnome.org/Apps/Todo" />

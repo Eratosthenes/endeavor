@@ -13,12 +13,12 @@ plugins_libs += static_library(
   'todotxt',
               sources: sources,
   include_directories: plugins_incs,
-         dependencies: gnome_todo_deps
+         dependencies: endeavour_deps
 )
 
 install_data(
   'org.gnome.todo.txt.gschema.xml',
-  install_dir: gnome_todo_schemadir
+  install_dir: endeavour_schemadir
 )
 
 plugin_data = plugin_name + '.plugin'

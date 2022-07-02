@@ -18,7 +18,7 @@
 
 #define G_LOG_DOMAIN "GtdPanelScheduled"
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include "gtd-panel-scheduled.h"
 

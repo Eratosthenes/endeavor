@@ -20,7 +20,7 @@
 
 #define G_LOG_DOMAIN "DummyProvider"
 
-#include "gnome-todo.h"
+#include "endeavour.h"
 
 #include "gtd-debug.h"
 #include "dummy-provider.h"
