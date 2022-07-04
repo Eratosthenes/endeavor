@@ -17,7 +17,7 @@ your interactions with the project.
 # Issues, issues and more issues!
 
 There are many ways you can contribute to Endeavour, and all of them involve creating issues
-in [Endeavour issue tracker](https://gitlab.gnome.org/GNOME/gnome-todo/issues). This is the
+in [Endeavour issue tracker](https://gitlab.gnome.org/World/Endeavour/issues). This is the
 entry point for your contribution.
 
 To create an effective and high quality ticket, try to put the following information on your
@@ -69,11 +69,11 @@ When using a very wide window, task rows grow super wide currently, because they
 always take up the entire width of the window. This is not great for window sizes
 larger than about 600px.
 
-<img src="https://gitlab.gnome.org/GNOME/gnome-todo/uploads/a414239a44c5b2714634df5cb85a7a78/too-wide.png" width="400px" />
+<img src="https://gitlab.gnome.org/World/Endeavour/uploads/a414239a44c5b2714634df5cb85a7a78/too-wide.png" width="400px" />
 
 This is how it would look with a maximum width of 650px:
 
-<img src="https://gitlab.gnome.org/GNOME/gnome-todo/uploads/7dfc77b1c3cc942cf1977770ea15b198/too-wide-fixed.png" width="400px" />
+<img src="https://gitlab.gnome.org/World/Endeavour/uploads/7dfc77b1c3cc942cf1977770ea15b198/too-wide-fixed.png" width="400px" />
 
 <h3>Design Tasks</h3>
 * [x] Define how much rows should expand horizontally

@@ -16,20 +16,20 @@
   </description>
 
   <url type="homepage">https://wiki.gnome.org/Apps/Todo</url>
-  <url type="bugtracker">https://gitlab.gnome.org/GNOME/gnome-todo/issues</url>
+  <url type="bugtracker">https://gitlab.gnome.org/World/Endeavour/issues</url>
   <project_group>GNOME</project_group>
 
   <screenshots>
     <screenshot width="1920" height="1080">
-      <image>https://gitlab.gnome.org/GNOME/gnome-todo/raw/master/data/appdata/welcome-screen.png</image>
+      <image>https://gitlab.gnome.org/World/Endeavour/raw/master/data/appdata/welcome-screen.png</image>
       <caption>Welcome screen</caption>
     </screenshot>
     <screenshot width="1920" height="1080">
-      <image>https://gitlab.gnome.org/GNOME/gnome-todo/raw/master/data/appdata/no-tasks.png</image>
+      <image>https://gitlab.gnome.org/World/Endeavour/raw/master/data/appdata/no-tasks.png</image>
       <caption>Empty state</caption>
     </screenshot>
     <screenshot width="1920" height="1080">
-      <image>https://gitlab.gnome.org/GNOME/gnome-todo/raw/master/data/appdata/task-list.png</image>
+      <image>https://gitlab.gnome.org/World/Endeavour/raw/master/data/appdata/task-list.png</image>
       <caption>Task lists</caption>
     </screenshot>
   </screenshots>

@@ -178,7 +178,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/gnome-todo.git"
+                    "url" : "https://gitlab.gnome.org/World/Endeavour.git"
                 }
             ]
         }

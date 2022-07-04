@@ -199,7 +199,7 @@ ldflags = [ '-Wl,--export-dynamic' ]
 #########
 
 debug_conf = configuration_data()
-debug_conf.set('BUGREPORT_URL', 'https://gitlab.gnome.org/GNOME/gnome-todo/issues/new')
+debug_conf.set('BUGREPORT_URL', 'https://gitlab.gnome.org/World/Endeavour/issues/new')
 debug_conf.set10('ENABLE_TRACING', endeavour_tracing)
 
 
