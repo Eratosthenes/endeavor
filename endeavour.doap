@@ -19,5 +19,10 @@
       <foaf:mbox rdf:resource="mailto:georges.stavracas@gmail.com" />
       <gnome:userid>gbsneto</gnome:userid>
     </foaf:Person>
+    <foaf:Person>
+      <foaf:name>Jamie Murphy</foaf:name>
+      <foaf:mbox rdf:resource="mailto:hello@itsjamie.dev" />
+      <gnome:userid>ItsJamie9494</gnome:userid>
+    </foaf:Person>
   </maintainer>
 </Project>
