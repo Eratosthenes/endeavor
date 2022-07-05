@@ -2,15 +2,15 @@
 # Copyright (C) 2015 gnome-todo's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-todo package.
 # Arash Mousavi <mousavi.arash@gmail.com>, 2015.
-# Danial Behzadi <dani.behzi@ubuntu.com>, 2016-2021.
+# Danial Behzadi <dani.behzi@ubuntu.com>, 2016-2022.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-11-04 22:30+0000\n"
-"PO-Revision-Date: 2021-11-10 14:50+0330\n"
-"Last-Translator: MohammadSaleh Kamyab <mskf1383@protonmail.com>\n"
+"POT-Creation-Date: 2022-07-04 18:57+0000\n"
+"PO-Revision-Date: 2022-07-05 11:22+0430\n"
+"Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <fa@li.org>\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
@@ -18,13 +18,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "X-DamnedLies-Scope: partial\n"
-"X-Generator: Poedit 2.4.2\n"
+"X-Generator: Poedit 3.1\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
 #: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
 #: src/gui/gtd-omni-area.ui:44 src/main.c:37
-msgid "To Do"
-msgstr "فعالیت‌ها"
+msgid "Endeavour"
+msgstr "اندوور"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:8
 msgid "Task manager for GNOME"
@@ -32,15 +32,14 @@ msgstr "مدیر وظیفه برای گنوم"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:11
 msgid ""
-"GNOME To Do is a task management application designed to integrate with GNOME. "
+"Endeavour is a task management application designed to integrate with GNOME. "
 "Save and order your todos. Manage multiple todo lists. Keep your todos on your "
 "computer or sync them with cloud providers. Customize your experience with "
 "plugins."
 msgstr ""
-"فعالیت‌های گنوم یک برنامه مدیریت وظایف است که برای یکپارچگی با گنوم طراحی شده "
-"است. ذخیره و مرتّب‌سازی فعالیت‌هایتان. مدیریت چندین سیاههٔ فعالیت. نگه‌داری "
-"فعالیت‌هایتان وی رایانه یا همگام‌سازیشان با فراهم‌کنندگان ابرواره. سفارشی‌سازی "
-"تجربه‌تان با افزایه‌ها."
+"اندوور برنامه مدیریت وظایفی است که برای یکپارچگی با گنوم طراحی شده است. ذخیره و "
+"مرتّب‌سازی فعالیت‌هایتان. مدیریت چندین سیاههٔ فعالیت. نگه‌داری فعالیت‌هایتان وی "
+"رایانه یا همگام‌سازیشان با فراهم‌کنندگان ابرواره. سفارشی‌سازی تجربه‌تان با افزایه‌ها."
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:25
 msgid "Welcome screen"
@@ -80,14 +79,12 @@ msgid "Window size (width and height)."
 msgstr "اندازهٔ پنجره (پهنا و بلندا)"
 
 #: data/org.gnome.todo.gschema.xml:16
-msgid "First run of GNOME To Do"
-msgstr "نخستین اجرای فعالیت‌های گنوم"
+msgid "First run of Endeavour"
+msgstr "نخستین اجرای اندوور"
 
 #: data/org.gnome.todo.gschema.xml:17
-msgid ""
-"Whether it’s the first run of GNOME To Do (to run the initial setup) or not"
-msgstr ""
-"این که نخستین اجرای برنامهٔ فعالیت‌هام گنوم است (برای اجرای برپایی نخستین) یا نه"
+msgid "Whether it’s the first run of Endeavour (to run the initial setup) or not"
+msgstr "این که نخستین اجرای اندوور است (برای اجرای برپایی نخستین) یا نه"
 
 #: data/org.gnome.todo.gschema.xml:21
 msgid "Default provider to add new lists to"
@@ -124,16 +121,16 @@ msgid ""
 msgstr "استفاده از دگرگونهٔ تاریک یا روشن زمینهٔ GTK و یا شمای سبک GtkSourceView."
 
 #: src/gui/gtd-application.c:73
-msgid "Quit GNOME To Do"
-msgstr "خروج از فعالیت‌های گنوم"
+msgid "Quit Endeavour"
+msgstr "خروج از اندوور"
 
 #: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "به کار انداختن پیام‌های رفع‌اشکال"
 
 #: src/gui/gtd-application.c:133
-msgid "Copyright © 2015–2020 The To Do authors"
-msgstr "حق رونوشت © ۲۰۱۵–۲۰۲۰ توسعه‌دهندگان فعالیت‌ها"
+msgid "Copyright © 2015–2020 The Endeavour authors"
+msgstr "حق رونوشت © ۲۰۱۵–۲۰۲۰ توسعه‌دهندگان اندوور"
 
 #: src/gui/gtd-application.c:138
 msgid "translator-credits"
@@ -235,8 +232,8 @@ msgid "Log in to online accounts to access your tasks"
 msgstr "برای دسترسی به وظایفتان، وارد حساب‌های برخط شوید"
 
 #: src/gui/gtd-initial-setup-window.ui:53
-msgid "To Do Setup"
-msgstr "برپاسازی فعالیت‌ها"
+msgid "Endeavour Setup"
+msgstr "برپایی اندوور"
 
 #: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
 msgid "_Cancel"
@@ -256,7 +253,7 @@ msgstr "%1$s \t <small>%2$s</small>"
 msgid "An error occurred while creating a task"
 msgstr "خطا هنگام ایجاد یک وظیفه"
 
-#: src/gui/gtd-new-task-row.ui:13
+#: src/gui/gtd-new-task-row.ui:14
 msgid "New task…"
 msgstr "وظیفهٔ جدید…"
 
@@ -308,12 +305,12 @@ msgstr "اکسچنج مایکروسافت"
 msgid "Or you can just store your tasks on this computer"
 msgstr "یا می‌توانید وظایفتان را روی این رایانه ذخیره کنید"
 
-#: src/gui/gtd-task-list-view.c:463
+#: src/gui/gtd-task-list-view.c:443
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "وظیفهٔ <b>%s</b> برداشته شد"
 
-#: src/gui/gtd-task-list-view.c:482
+#: src/gui/gtd-task-list-view.c:462
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "برگردان"
@@ -345,20 +342,20 @@ msgstr "دیروز"
 msgid "Use system style"
 msgstr "استفاده از سبک سامانه"
 
-#: src/gui/gtd-theme-selector.ui:41
+#: src/gui/gtd-theme-selector.ui:35
 msgid "Light style"
 msgstr "سبک روشن"
 
-#: src/gui/gtd-theme-selector.ui:61
+#: src/gui/gtd-theme-selector.ui:49
 msgid "Dark style"
 msgstr "سبک تیره"
 
 #: src/gui/gtd-window.c:99
 msgid ""
-"This is a development build of To Do. You may experience errors, wrong "
+"This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
-"این یک ساخت توسعه از فعالیت‌هاست. ممکن است با خطا، رفتار اشتباه و از بین رفتن "
+"این یک ساخت توسعه از اندوور است. ممکن است با خطا، رفتار اشتباه و از بین رفتن "
 "داده مواجه شوید."
 
 #: src/gui/gtd-window.c:298
@@ -370,8 +367,8 @@ msgid "_Help"
 msgstr "_راهنما"
 
 #: src/gui/menus.ui:17
-msgid "_About To Do"
-msgstr "دربارهٔ فعالیت‌ها"
+msgid "_About Endeavour"
+msgstr "_دربارهٔ اندوور"
 
 #. Translators: This message will never be used with '1 day ago'
 #. * but the singular form is required because some languages do not
@@ -405,36 +402,36 @@ msgstr[0] "برای امروز %Id وظیفه دارید"
 msgstr[1] "شما %Id فعالیت برای امروز دارید"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:6
-msgid "Run To Do on startup"
-msgstr "اجرای فعالیت‌ها در شروع"
+msgid "Run Endeavour on startup"
+msgstr "اجرای اندوور در شروع"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:7
-msgid "Whether GNOME To Do should run on startup"
-msgstr "این که فعالیت‌های گنوم باید هنگام شروع اجرا شود یا نه"
+msgid "Whether Endeavour should run on startup"
+msgstr "این که اندوور باید هنگام شروع اجرا شود یا نه"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:11
 msgid "Show notifications on startup"
 msgstr "نمایش آگاهی‌ها در شروع"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:12
-msgid "Whether GNOME To Do should show notifications or not"
-msgstr "این که فعالیت‌های گنوم باید آگاهی نشان دهد یا نه"
+msgid "Whether Endeavour should show notifications or not"
+msgstr "این که اندوور باید آگاهی نشان دهد یا نه"
 
 #: src/plugins/background/ui/preferences.ui:41
 msgid "Run on Startup"
 msgstr "اجرا در شروع"
 
 #: src/plugins/background/ui/preferences.ui:52
-msgid "Run To Do automatically when you log in"
-msgstr "اجرای خودکار فعالیت‌ها هنگام ورودتان"
+msgid "Run Endeavour automatically when you log in"
+msgstr "اجرای خودکار اندوور هنگام ورودتان"
 
 #: src/plugins/background/ui/preferences.ui:101
 msgid "Show Notifications"
 msgstr "نمایش آگاهی‌ها"
 
 #: src/plugins/background/ui/preferences.ui:112
-msgid "When To Do runs, show a startup notification"
-msgstr "نمایش یک آگاهی شروع هنگام اجرای فعالیت‌ها"
+msgid "When Endeavour runs, show a startup notification"
+msgstr "نمایش یک آگاهی شروع هنگام اجرای اندوور"
 
 #: src/plugins/eds/gtd-plugin-eds.c:181
 msgid "Error loading GNOME Online Accounts"
@@ -610,8 +607,8 @@ msgid "No tasks scheduled for today"
 msgstr "هیچ وظیفه‌ای برای امروز زمان‌بندی نشده"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:109
-msgid "GNOME To Do cannot connect to Todoist due to network issue"
-msgstr "فعالیت‌های گنوم به خاطر مشکل شبکه نمی‌تواند به Todoist وصل شود"
+msgid "Endeavour cannot connect to Todoist due to network issue"
+msgstr "اندوور به خاطر مشکل شبکه نمی‌تواند به Todoist وصل شود"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:110
 msgid ""
@@ -629,15 +626,14 @@ msgstr "لطفا مطمئن شوید که حساب Todoist به درستی پی�
 #: src/plugins/todoist/gtd-provider-todoist.c:555
 #, c-format
 msgid ""
-"GNOME To Do doesn’t have the necessary permissions to perform this action: %s"
-msgstr "فعالیت‌های گنوم دسترسی لازم برای این کار را ندارد: %s"
+"Endeavour doesn’t have the necessary permissions to perform this action: %s"
+msgstr "اندوور دسترسی لازم برای این کار را ندارد: %s"
 
 #: src/plugins/todoist/gtd-provider-todoist.c:563
 #, c-format
-msgid "Invalid response received from Todoist servers. Please reload GNOME To Do."
+msgid "Invalid response received from Todoist servers. Please reload Endeavour."
 msgstr ""
-"پاسخی نامعتبر از کارساز Todoist دریافت شد. لطفاً فعالیت‌های گنوم را دوباره بار "
-"کنید."
+"پاسخی نامعتبر از کارساز Todoist دریافت شد. لطفاً اندوور را دوباره بار کنید."
 
 #: src/plugins/todoist/gtd-provider-todoist.c:850
 msgid "An error occurred while updating a Todoist task"
@@ -746,6 +742,18 @@ msgstr "عصر به خیر %s"
 #: src/plugins/welcome/gtd-welcome-workspace.c:206
 msgid "Home"
 msgstr "خانه"
+
+#~ msgid "To Do"
+#~ msgstr "فعالیت‌ها"
+
+#~ msgid "Quit GNOME To Do"
+#~ msgstr "خروج از فعالیت‌های گنوم"
+
+#~ msgid "To Do Setup"
+#~ msgstr "برپاسازی فعالیت‌ها"
+
+#~ msgid "_About To Do"
+#~ msgstr "دربارهٔ فعالیت‌ها"
 
 #~ msgid "GNOME To Do with the dark theme variant"
 #~ msgstr "فعالیت‌های گنوم با زمینهٔ تاریک"
