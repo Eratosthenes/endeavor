@@ -98,11 +98,6 @@ struct _GtdTaskListView
   /* action */
   GActionGroup          *action_group;
 
-  struct {
-    GtkWidget *top;
-    GtkWidget *bottom;
-  } drag_highlight;
-
   /* Custom header function data */
   GtdTaskListViewHeaderFunc header_func;
   gpointer                  header_user_data;
@@ -554,99 +549,6 @@ internal_header_func (GtkListBoxRow   *row,
  * Drag n' Drop functions
  */
 
-static void
-clear_drag_highlights (GtdTaskListView *self)
-{
-  if (self->drag_highlight.top)
-    {
-      gtk_widget_remove_css_class (self->drag_highlight.top, "top-highlight");
-      self->drag_highlight.top = NULL;
-    }
-
-  if (self->drag_highlight.bottom)
-    {
-      gtk_widget_remove_css_class (self->drag_highlight.bottom, "bottom-highlight");
-      self->drag_highlight.bottom = NULL;
-    }
-}
-
-static void
-update_row_drag_highlight (GtdTaskListView *self,
-                           gdouble          y)
-{
-  GtkAllocation row_allocation;
-  GtkListBoxRow *hovered_row;
-  GtkListBoxRow *bottom_highlight;
-  GtkListBoxRow *top_highlight;
-
-  hovered_row = gtk_list_box_get_row_at_y (self->listbox, y);
-  bottom_highlight = NULL;
-  top_highlight = NULL;
-
-  gtk_widget_get_allocation (GTK_WIDGET (hovered_row), &row_allocation);
-
-  /*
-   * If the pointer if in the top part of the row, move the DnD row to
-   * the previous row.
-   */
-  if (y < row_allocation.y + row_allocation.height / 2)
-    {
-      GtkWidget *aux;
-
-      top_highlight = hovered_row;
-
-      /* Search for a valid task row */
-      for (aux = gtk_widget_get_prev_sibling (GTK_WIDGET (hovered_row));
-           aux;
-           aux = gtk_widget_get_prev_sibling (aux))
-        {
-          /* Skip DnD, New task and hidden rows */
-          if (!gtk_widget_get_visible (aux))
-            continue;
-
-          bottom_highlight = GTK_LIST_BOX_ROW (aux);
-          break;
-        }
-    }
-  else
-    {
-      GtkWidget *aux;
-
-      bottom_highlight = hovered_row;
-
-      /* Search for a valid task row */
-      for (aux = gtk_widget_get_next_sibling (GTK_WIDGET (hovered_row));
-           aux;
-           aux = gtk_widget_get_next_sibling (aux))
-        {
-          /* Skip DnD, New task and hidden rows */
-          if (!gtk_widget_get_visible (aux))
-            continue;
-
-          top_highlight = GTK_LIST_BOX_ROW (aux);
-          break;
-        }
-    }
-
-  /* Don't add drag highlights to the new task row */
-  if (top_highlight && !GTD_IS_TASK_ROW (top_highlight))
-    top_highlight = NULL;
-  if (bottom_highlight && !GTD_IS_TASK_ROW (bottom_highlight))
-    bottom_highlight = NULL;
-
-  /* Unhighlight previously highlighted rows */
-  clear_drag_highlights (self);
-
-  self->drag_highlight.top = GTK_WIDGET (top_highlight);
-  self->drag_highlight.bottom = GTK_WIDGET (bottom_highlight);
-
-  /* Highlight new rows */
-  if (self->drag_highlight.top)
-    gtk_widget_add_css_class (self->drag_highlight.top, "top-highlight");
-  if (self->drag_highlight.bottom)
-    gtk_widget_add_css_class (self->drag_highlight.bottom, "bottom-highlight");
-}
-
 static GtkListBoxRow*
 get_drop_row_at_y (GtdTaskListView *self,
                    gdouble          y)
@@ -766,7 +668,7 @@ on_drop_target_drag_enter_cb (GtkDropTarget   *drop_target,
 {
   GTD_ENTRY;
 
-  update_row_drag_highlight (self, y);
+  gtk_list_box_drag_highlight_row (self->listbox, gtk_list_box_get_row_at_y (self->listbox, y));
 
   GTD_RETURN (GDK_ACTION_MOVE);
 }
@@ -777,7 +679,7 @@ on_drop_target_drag_leave_cb (GtkDropTarget   *drop_target,
 {
   GTD_ENTRY;
 
-  clear_drag_highlights (self);
+  gtk_list_box_drag_unhighlight_row (self->listbox);
   check_dnd_scroll (self, TRUE, -1);
 
   GTD_EXIT;
@@ -803,7 +705,7 @@ on_drop_target_drag_motion_cb (GtkDropTarget   *drop_target,
       GTD_GOTO (fail);
     }
 
-  update_row_drag_highlight (self, y);
+  gtk_list_box_drag_highlight_row (self->listbox, gtk_list_box_get_row_at_y (self->listbox, y));
   check_dnd_scroll (self, FALSE, y);
   GTD_RETURN (GDK_ACTION_MOVE);
 
@@ -838,7 +740,7 @@ on_drop_target_drag_drop_cb (GtkDropTarget   *drop_target,
       GTD_RETURN (FALSE);
     }
 
-  clear_drag_highlights (self);
+  gtk_list_box_drag_unhighlight_row (self->listbox);
 
   source_task = g_value_get_object (value);
   g_assert (source_task != NULL);
@@ -861,7 +763,7 @@ on_drop_target_drag_drop_cb (GtkDropTarget   *drop_target,
   new_position = gtd_task_get_position (hovered_task);
   current_position = gtd_task_get_position (source_task);
 
-  GTD_TRACE_MSG ("Dropping task %p at %ld", source_task, new_position);
+      GTD_TRACE_MSG ("Dropping task %p at %ld", source_task, new_position);
 
   if (new_position != current_position)
     {
