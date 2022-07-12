@@ -531,7 +531,7 @@ gtd_task_get_complete (GtdTask *self)
 
 /**
  * gtd_task_set_complete:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  * @complete: the new value
  *
  * Updates the complete state of @task.
@@ -552,7 +552,7 @@ gtd_task_set_complete (GtdTask  *task,
 
 /**
  * gtd_task_get_creation_date:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  *
  * Returns the #GDateTime that represents the task's creation date.
  * The value is referenced for thread safety. Returns %NULL if
@@ -571,7 +571,7 @@ gtd_task_get_creation_date (GtdTask *task)
 
 /**
  * gtd_task_set_creation_date:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  *
  * Sets the creation date of @task.
  */
@@ -591,7 +591,7 @@ gtd_task_set_creation_date (GtdTask   *task,
 
 /**
  * gtd_task_get_completion_date:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  *
  * Returns the #GDateTime that represents the task's completion date.
  * Returns %NULL if no date is set.
@@ -609,7 +609,7 @@ gtd_task_get_completion_date (GtdTask *task)
 
 /**
  * gtd_task_get_description:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  *
  * Retrieves the description of the task.
  *
@@ -625,7 +625,7 @@ gtd_task_get_description (GtdTask *task)
 
 /**
  * gtd_task_set_description:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  * @description: (nullable): the new description, or %NULL
  *
  * Updates the description of @task. The string is not stripped off of
@@ -652,7 +652,7 @@ gtd_task_set_description (GtdTask     *task,
 
 /**
  * gtd_task_get_due_date:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  *
  * Returns the #GDateTime that represents the task's due date.
  * The value is referenced for thread safety. Returns %NULL if
@@ -671,7 +671,7 @@ gtd_task_get_due_date (GtdTask *task)
 
 /**
  * gtd_task_set_due_date:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  * @dt: (nullable): a #GDateTime
  *
  * Updates the internal @GtdTask::due-date property.
@@ -754,7 +754,7 @@ gtd_task_get_list (GtdTask *task)
 
 /**
  * gtd_task_set_list:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  * @list: (nullable): a #GtdTaskList
  *
  * Sets the parent #GtdTaskList of @task.
@@ -783,7 +783,7 @@ gtd_task_set_list (GtdTask     *task,
 
 /**
  * gtd_task_get_position:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  *
  * Returns the position of @task inside the parent #GtdTaskList,
  * or -1 if not set.
@@ -800,7 +800,7 @@ gtd_task_get_position (GtdTask *self)
 
 /**
  * gtd_task_set_position:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  * @position: the priority of @task, or -1
  *
  * Sets the @task position inside the parent #GtdTaskList. It
@@ -823,7 +823,7 @@ gtd_task_set_position (GtdTask *self,
 
 /**
  * gtd_task_get_title:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  *
  * Retrieves the title of the task, or %NULL.
  *
@@ -843,7 +843,7 @@ gtd_task_get_title (GtdTask *task)
 
 /**
  * gtd_task_set_title:
- * @task: a #GtdTask
+ * @self: a #GtdTask
  * @title: (nullable): the new title, or %NULL
  *
  * Updates the title of @task. The string is stripped off of

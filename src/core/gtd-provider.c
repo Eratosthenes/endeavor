@@ -315,7 +315,8 @@ gtd_provider_get_icon (GtdProvider *provider)
 /**
  * gtd_provider_create_task:
  * @provider: a #GtdProvider
- * @task: a #GtdTask
+ * @list: a #GtdTaskLast
+ * @title: The task title
  * @due_date: (nullable): a #GDateTime
  * @cancellable: (nullable): a #GCancellable
  * @callback: (scope async): a callback
@@ -348,7 +349,7 @@ gtd_provider_create_task (GtdProvider         *provider,
  * gtd_provider_create_task_finish:
  * @self: a #GtdProvider
  * @result: a #GAsyncResult
- * @error: (direction out)(nullable): return location for a #GError
+ * @error: (out)(nullable): return location for a #GError
  *
  * Finishes creating the task.
  *
@@ -397,7 +398,7 @@ gtd_provider_update_task (GtdProvider         *provider,
  * gtd_provider_update_task_finish:
  * @self: a #GtdProvider
  * @result: a #GAsyncResult
- * @error: (direction out)(nullable): return location for a #GError
+ * @error: (out)(nullable): return location for a #GError
  *
  * Finishes updating the task list.
  *
@@ -446,7 +447,7 @@ gtd_provider_remove_task (GtdProvider         *provider,
  * gtd_provider_remove_task_finish:
  * @self: a #GtdProvider
  * @result: a #GAsyncResult
- * @error: (direction out)(nullable): return location for a #GError
+ * @error: (out)(nullable): return location for a #GError
  *
  * Finishes removing the task.
  *
@@ -495,7 +496,7 @@ gtd_provider_create_task_list (GtdProvider         *provider,
  * gtd_provider_create_task_list_finish:
  * @self: a #GtdProvider
  * @result: a #GAsyncResult
- * @error: (direction out)(nullable): return location for a #GError
+ * @error: (out)(nullable): return location for a #GError
  *
  * Finishes creating the task list. The provider will emit the
  * GtdProvider:list-added signal after creating the task list.
@@ -542,15 +543,15 @@ gtd_provider_update_task_list (GtdProvider         *provider,
 }
 
 /**
- * gtd_provider_create_task_list_finish:
+ * gtd_provider_update_task_list_finish:
  * @self: a #GtdProvider
  * @result: a #GAsyncResult
- * @error: (direction out)(nullable): return location for a #GError
+ * @error: (out)(nullable): return location for a #GError
  *
  * Finishes updating the task list. The provider will emit the
  * GtdProvider:list-updated signal after updating the task list.
  *
- * Returns: %TRUE if task list was successfully created, %FALSE otherwise
+ * Returns: %TRUE if task list was successfully updated, %FALSE otherwise
  */
 gboolean
 gtd_provider_update_task_list_finish (GtdProvider   *self,
@@ -595,7 +596,7 @@ gtd_provider_remove_task_list (GtdProvider         *provider,
  * gtd_provider_remove_task_list_finish:
  * @self: a #GtdProvider
  * @result: a #GAsyncResult
- * @error: (direction out)(nullable): return location for a #GError
+ * @error: (out)(nullable): return location for a #GError
  *
  * Finishes removing the task list. The provider will emit the
  * GtdProvider:list-removed signal after removing the task list.

@@ -51,14 +51,14 @@ struct _GtdTaskClass
 
   GDateTime*    (*get_due_date)                       (GtdTask              *self);
   void          (*set_due_date)                       (GtdTask              *self,
-                                                       GDateTime            *due_date);
+                                                       GDateTime            *dt);
 
   gboolean      (*get_important)                      (GtdTask              *self);
   void          (*set_important)                      (GtdTask              *self,
                                                        gboolean              important);
 
-  gint64        (*get_position)                       (GtdTask              *task);
-  void          (*set_position)                       (GtdTask              *task,
+  gint64        (*get_position)                       (GtdTask              *self);
+  void          (*set_position)                       (GtdTask              *self,
                                                        gint64                position);
 
   const gchar*  (*get_title)                          (GtdTask              *self);
@@ -70,26 +70,26 @@ struct _GtdTaskClass
 
 GtdTask*            gtd_task_new                      (void);
 
-gboolean            gtd_task_get_complete             (GtdTask              *task);
+gboolean            gtd_task_get_complete             (GtdTask              *self);
 
-void                gtd_task_set_complete             (GtdTask              *task,
+void                gtd_task_set_complete             (GtdTask              *self,
                                                        gboolean              complete);
 
-GDateTime*          gtd_task_get_creation_date        (GtdTask              *task);
+GDateTime*          gtd_task_get_creation_date        (GtdTask              *self);
 
-void                gtd_task_set_creation_date        (GtdTask              *task,
+void                gtd_task_set_creation_date        (GtdTask              *self,
                                                        GDateTime            *dt);
 
-GDateTime*          gtd_task_get_completion_date      (GtdTask              *task);
+GDateTime*          gtd_task_get_completion_date      (GtdTask              *self);
 
-const gchar*        gtd_task_get_description          (GtdTask              *task);
+const gchar*        gtd_task_get_description          (GtdTask              *self);
 
-void                gtd_task_set_description          (GtdTask              *task,
+void                gtd_task_set_description          (GtdTask              *self,
                                                        const gchar          *description);
 
-GDateTime*          gtd_task_get_due_date             (GtdTask              *task);
+GDateTime*          gtd_task_get_due_date             (GtdTask              *self);
 
-void                gtd_task_set_due_date             (GtdTask              *task,
+void                gtd_task_set_due_date             (GtdTask              *self,
                                                        GDateTime            *dt);
 
 gboolean            gtd_task_get_important            (GtdTask              *self);
@@ -97,9 +97,9 @@ gboolean            gtd_task_get_important            (GtdTask              *sel
 void                gtd_task_set_important            (GtdTask              *self,
                                                        gboolean              important);
 
-GtdTaskList*        gtd_task_get_list                 (GtdTask              *task);
+GtdTaskList*        gtd_task_get_list                 (GtdTask              *self);
 
-void                gtd_task_set_list                 (GtdTask              *task,
+void                gtd_task_set_list                 (GtdTask              *self,
                                                        GtdTaskList          *list);
 
 gint64              gtd_task_get_position             (GtdTask              *self);
@@ -107,9 +107,9 @@ gint64              gtd_task_get_position             (GtdTask              *sel
 void                gtd_task_set_position             (GtdTask              *self,
                                                        gint64                position);
 
-const gchar*        gtd_task_get_title                (GtdTask              *task);
+const gchar*        gtd_task_get_title                (GtdTask              *self);
 
-void                gtd_task_set_title                (GtdTask              *task,
+void                gtd_task_set_title                (GtdTask              *self,
                                                        const gchar          *title);
 
 gint                gtd_task_compare                  (GtdTask              *t1,

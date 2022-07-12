@@ -34,10 +34,10 @@ struct _GtdOmniAreaAddinInterface
   GTypeInterface parent;
 
   void               (*load)                                     (GtdOmniAreaAddin   *self,
-                                                                  GtdOmniArea        *omni_area);
+                                                                  GtdOmniArea        *omni_bar);
 
   void               (*unload)                                   (GtdOmniAreaAddin   *self,
-                                                                  GtdOmniArea        *omni_area);
+                                                                  GtdOmniArea        *omni_bar);
 };
 
 void                 gtd_omni_area_addin_load                    (GtdOmniAreaAddin   *self,

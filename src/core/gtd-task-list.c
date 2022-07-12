@@ -938,7 +938,7 @@ gtd_task_list_set_is_removable (GtdTaskList *list,
 
 /**
  * gtd_task_list_get_task_by_id:
- * @list: a #GtdTaskList
+ * @self: a #GtdTaskList
  * @id: the id of the task
  *
  * Retrieves a task from @self with the given @id.
@@ -1118,6 +1118,16 @@ gtd_task_list_import_task (GtdTaskList         *self,
                             data);
 }
 
+/**
+ * gtd_task_list_import_task_finish:
+ * @self: a #GtdTaskList
+ * @result: a #GAsyncResult
+ * @error: a #GError
+ *
+ * Imports task into @self
+ * 
+ * Returns: (transfer full): a #GTask
+ */
 GTask *
 gtd_task_list_import_task_finish (GtdTaskList   *self,
                                   GAsyncResult  *result,

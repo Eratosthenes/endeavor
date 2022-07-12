@@ -62,7 +62,7 @@ gboolean             gtd_manager_get_is_first_run                (GtdManager    
 void                 gtd_manager_set_is_first_run                (GtdManager         *manager,
                                                                   gboolean            is_first_run);
 
-void                 gtd_manager_emit_error_message              (GtdManager         *manager,
+void                 gtd_manager_emit_error_message              (GtdManager         *self,
                                                                   const gchar        *title,
                                                                   const gchar        *description,
                                                                   GtdErrorActionFunc  function,

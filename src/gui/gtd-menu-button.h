@@ -34,7 +34,7 @@ struct _GtdMenuButtonClass
 
 /**
  * GtdMenuButtonCreatePopupFunc:
- * @menu_button: the #GtdMenuButton
+ * @self: the #GtdMenuButton
  *
  * User-provided callback function to create a popup for @menu_button on demand.
  * This function is called when the popoup of @menu_button is shown, but none has

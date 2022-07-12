@@ -105,7 +105,7 @@ gtd_workspace_get_priority (GtdWorkspace *self)
 }
 
 /**
- * gtd_workspace_get_priority:
+ * gtd_workspace_get_icon:
  * @self: a #GtdWorkspace
  *
  * Retrieves the icon of @self. It is mandatory to implement

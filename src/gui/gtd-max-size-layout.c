@@ -334,7 +334,7 @@ gtd_max_size_layout_get_max_height (GtdMaxSizeLayout *self)
 /**
  * gtd_max_size_layout_set_max_height:
  * @self: a #GtdMaxSizeLayout
- * @with_chars: maximum height of the widget @self is attached to
+ * @max_height: maximum height of the widget @self is attached to
  *
  * Sets the maximum height @self has.
  */
@@ -373,7 +373,7 @@ gtd_max_size_layout_get_max_width (GtdMaxSizeLayout *self)
 /**
  * gtd_max_size_layout_set_max_width:
  * @self: a #GtdMaxSizeLayout
- * @with_chars: maximum width of the widget @self is attached to
+ * @max_width: maximum width of the widget @self is attached to
  *
  * Sets the maximum width @self has.
  */
@@ -411,7 +411,7 @@ gtd_max_size_layout_get_max_width_chars (GtdMaxSizeLayout *self)
 /**
  * gtd_max_size_layout_set_max_width_chars:
  * @self: a #GtdMaxSizeLayout
- * @with_chars: maximum width of the widget @self is attached to, in character length
+ * @max_width_chars: maximum width of the widget @self is attached to, in character length
  *
  * Sets the maximum width @self has, in characters length. It is a programming
  * error to set a value smaller than #GtdMaxSizeLayout:width-layout.
@@ -451,7 +451,7 @@ gtd_max_size_layout_get_width_chars (GtdMaxSizeLayout *self)
 /**
  * gtd_max_size_layout_set_width_chars:
  * @self: a #GtdMaxSizeLayout
- * @with_chars: minimum width of the widget @self is attached to, in character length
+ * @width_chars: minimum width of the widget @self is attached to, in character length
  *
  * Sets the minimum width @self has, in characters length. It is a programming
  * error to set a value bigger than #GtdMaxSizeLayout:max-width-layout.

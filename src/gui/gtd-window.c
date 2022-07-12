@@ -541,6 +541,14 @@ gtd_window_cancel_notification (GtdWindow       *self,
   gtd_notification_widget_cancel (self->notification_widget, notification);
 }
 
+/**
+ * gtd_window_get_current_workspace:
+ * @self: a #GtdWindow
+ *
+ * Retrieves the currently active workspace
+ * 
+ * Returns: (transfer full): a #GtdWorkspace
+ */
 GtdWorkspace*
 gtd_window_get_current_workspace (GtdWindow *self)
 {

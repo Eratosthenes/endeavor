@@ -541,7 +541,7 @@ gtd_menu_button_new (void)
 
 /**
  * gtd_menu_button_set_menu_model:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @menu_model: (nullable): a #GMenuModel, or %NULL to unset and disable the
  *   button
  *
@@ -588,7 +588,7 @@ gtd_menu_button_set_menu_model (GtdMenuButton *self,
 
 /**
  * gtd_menu_button_get_menu_model:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Returns the #GMenuModel used to generate the popup.
  *
@@ -606,7 +606,7 @@ gtd_menu_button_get_menu_model (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_set_align_widget:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @align_widget: (allow-none): a #GtkWidget
  *
  * Sets the #GtkWidget to use to line the menu with when popped up.
@@ -637,7 +637,7 @@ gtd_menu_button_set_align_widget (GtdMenuButton *self,
 
 /**
  * gtd_menu_button_get_align_widget:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Returns the parent #GtkWidget to use to line up with menu.
  *
@@ -655,7 +655,7 @@ gtd_menu_button_get_align_widget (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_set_direction:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @direction: a #GtkArrowType
  *
  * Sets the direction in which the popup will be popped up, as
@@ -694,7 +694,7 @@ gtd_menu_button_set_direction (GtdMenuButton *self,
 
 /**
  * gtd_menu_button_get_direction:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Returns the direction the popup will be pointing at when popped up.
  *
@@ -712,7 +712,7 @@ gtd_menu_button_get_direction (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_set_popover:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @popover: (nullable): a #GtkPopover, or %NULL to unset and disable the button
  *
  * Sets the #GtkPopover that will be popped up when the @menu_button is clicked,
@@ -764,7 +764,7 @@ gtd_menu_button_set_popover (GtdMenuButton *self,
 
 /**
  * gtd_menu_button_get_popover:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Returns the #GtkPopover that pops out of the button.
  * If the button is not using a #GtkPopover, this function
@@ -784,7 +784,7 @@ gtd_menu_button_get_popover (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_set_icon_name:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @icon_name: the icon name
  *
  * Sets the name of an icon to show inside the menu button.
@@ -817,12 +817,12 @@ gtd_menu_button_set_gicon (GtdMenuButton *self,
 }
 
 /**
- * gtd_menu_button_get_icon_name:
- * @menu_button: a #GtdMenuButton
+ * gtd_menu_button_get_gicon:
+ * @self: a #GtdMenuButton
  *
  * Gets the name of the icon shown in the button.
  *
- * Returns: the name of the icon shown in the button
+ * Returns: (transfer full): the name of the icon shown in the button
  */
 GIcon*
 gtd_menu_button_get_gicon (GtdMenuButton *self)
@@ -836,7 +836,7 @@ gtd_menu_button_get_gicon (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_set_label:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @label: the label
  *
  * Sets the label to show inside the menu button.
@@ -872,7 +872,7 @@ gtd_menu_button_set_label (GtdMenuButton *self,
 
 /**
  * gtd_menu_button_get_label:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Gets the label shown in the button
  *
@@ -898,7 +898,7 @@ gtd_menu_button_get_label (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_set_has_frame:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @has_frame: whether the button should have a visible frame
  *
  * Sets the style of the button.
@@ -920,7 +920,7 @@ gtd_menu_button_set_has_frame (GtdMenuButton *self,
 
 /**
  * gtd_menu_button_get_has_frame:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Returns whether the button has a frame.
  *
@@ -938,7 +938,7 @@ gtd_menu_button_get_has_frame (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_popup:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Pop up the menu.
  */
@@ -954,7 +954,7 @@ gtd_menu_button_popup (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_popdown:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Dismiss the menu.
  */
@@ -970,7 +970,7 @@ gtd_menu_button_popdown (GtdMenuButton *self)
 
 /**
  * gtd_menu_button_set_create_popup_func:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @func: (nullable): function to call when a popuop is about to
  *   be shown, but none has been provided via other means, or %NULL
  *   to reset to default behavior.
@@ -1011,7 +1011,7 @@ gtd_menu_button_set_create_popup_func (GtdMenuButton                *self,
 
 /**
  * gtd_menu_button_set_use_underline:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  * @use_underline: %TRUE if underlines in the text indicate mnemonics
  *
  * If true, an underline in the text indicates the next character should be
@@ -1037,7 +1037,7 @@ gtd_menu_button_set_use_underline (GtdMenuButton *self,
 
 /**
  * gtd_menu_button_get_use_underline:
- * @menu_button: a #GtdMenuButton
+ * @self: a #GtdMenuButton
  *
  * Returns whether an embedded underline in the text indicates a
  * mnemonic. See gtd_menu_button_set_use_underline().

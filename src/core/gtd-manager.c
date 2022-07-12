@@ -760,7 +760,7 @@ gtd_manager_set_is_first_run (GtdManager *self,
  * @self: a #GtdManager
  * @title: (nullable): the title of the error
  * @description: (nullable): detailed description of the error
- * @function: (nullable): function to be called when the notification is dismissed
+ * @function: (scope call)(nullable): function to be called when the notification is dismissed
  * @user_data: user data
  *
  * Reports an error.

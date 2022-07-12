@@ -30,21 +30,19 @@ G_BEGIN_DECLS
 
 G_DECLARE_FINAL_TYPE (GtdWindow, gtd_window, GTD, WINDOW, AdwApplicationWindow)
 
-GtkWidget*                gtd_window_new                  (GtdApplication       *application);
+GtkWidget*                gtd_window_new                    (GtdApplication       *application);
 
-GtdManager*               gtd_window_get_manager          (GtdWindow            *window);
+void                      gtd_window_notify                 (GtdWindow            *window,
+                                                             GtdNotification      *notification);
 
-void                      gtd_window_notify               (GtdWindow            *window,
-                                                           GtdNotification      *notification);
-
-void                      gtd_window_cancel_notification  (GtdWindow             *window,
-                                                           GtdNotification      *notification);
+void                      gtd_window_cancel_notification    (GtdWindow             *window,
+                                                             GtdNotification      *notification);
 
 void                      gtd_window_embed_widget_in_header (GtdWindow           *self,
                                                              GtkWidget           *widget,
                                                              GtkPositionType      position);
 
-GtdWorkspace*             gtd_window_get_current_workspace (GtdWindow           *self);
+GtdWorkspace*             gtd_window_get_current_workspace  (GtdWindow           *self);
 
 G_END_DECLS
 
