@@ -763,7 +763,7 @@ on_drop_target_drag_drop_cb (GtkDropTarget   *drop_target,
   new_position = gtd_task_get_position (hovered_task);
   current_position = gtd_task_get_position (source_task);
 
-      GTD_TRACE_MSG ("Dropping task %p at %ld", source_task, new_position);
+  GTD_TRACE_MSG ("Dropping task %p at %ld", source_task, new_position);
 
   if (new_position != current_position)
     {
