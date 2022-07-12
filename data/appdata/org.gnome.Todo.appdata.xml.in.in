@@ -120,6 +120,8 @@
     <content_attribute id="money-purchasing">none</content_attribute>
     <content_attribute id="money-gambling">none</content_attribute>
   </content_rating>
-  <update_contact>georges.stavracas@gmail.com</update_contact>
+  <launchable type="desktop-id">org.gnome.Todo.desktop</launchable>
+  <developer_name>Jamie Murphy</developer_name>
+  <update_contact>hello@itsjamie.dev</update_contact>
   <translation type="gettext">gnome-todo</translation>
 </component>
