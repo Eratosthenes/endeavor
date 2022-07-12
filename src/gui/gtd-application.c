@@ -72,6 +72,7 @@ G_DEFINE_TYPE (GtdApplication, gtd_application, ADW_TYPE_APPLICATION)
 static GOptionEntry cmd_options[] = {
   { "quit", 'q', 0, G_OPTION_ARG_NONE, NULL, N_("Quit Endeavour"), NULL },
   { "debug", 'd', 0, G_OPTION_ARG_NONE, NULL, N_("Enable debug messages"), NULL },
+  { "version", 'v', 0, G_OPTION_ARG_NONE, NULL, N_("Print version information and exit"), NULL },
   { NULL }
 };
 
@@ -305,6 +306,12 @@ gtd_application_handle_local_options (GApplication *application,
 {
   if (g_variant_dict_contains (options, "debug"))
     gtd_log_init ();
+
+  if (g_variant_dict_contains (options, "version"))
+  {
+    g_print ("%s - Version %s\n", g_get_application_name (), PACKAGE_VERSION);
+    return 0;
+  }
 
   return -1;
 }
