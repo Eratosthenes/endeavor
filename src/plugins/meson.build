@@ -22,6 +22,7 @@ subdir('scheduled-panel')
 subdir('task-lists-workspace')
 subdir('today-panel')
 subdir('welcome')
+subdir('todo-txt')
 
 #if get_option('unscheduled_panel_plugin')
   #subdir('unscheduled-panel')

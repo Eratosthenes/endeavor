@@ -20,7 +20,6 @@
 
 #include "gtd-debug.h"
 #include "gtd-todo-txt-parser.h"
-#include "gtd-provider-todo-txt.h"
 
 #include <glib/gi18n.h>
 

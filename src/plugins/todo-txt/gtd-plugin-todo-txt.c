@@ -20,7 +20,6 @@
 
 #include "gtd-debug.h"
 #include "gtd-plugin-todo-txt.h"
-#include "gtd-provider-todo-txt.h"
 
 #include <glib/gi18n.h>
 #include <glib-object.h>
@@ -39,10 +38,7 @@ struct _GtdPluginTodoTxt
   GSettings          *settings;
 
   GtkWidget          *preferences_box;
-  GtkWidget          *preferences;
-
-  /* Providers */
-  GList              *providers;
+  GtkWidget          *preferences; 
 };
 
 enum
@@ -135,20 +131,12 @@ setup_source (GtdPluginTodoTxt *self)
 static void
 setup_preferences_panel (GtdPluginTodoTxt *self)
 {
-  GtdProviderTodoTxt *provider;
   g_autofree gchar *path = NULL;
   GtkWidget *label;
   GtkWidget *box;
   gboolean set;
 
   set = setup_source (self);
-  self->providers = NULL;
-
-  if (set)
-    {
-      provider = gtd_provider_todo_txt_new (self->source_file);
-      self->providers = g_list_append (self->providers, provider);
-    }
 
   /* Preferences */
   box = g_object_new (GTK_TYPE_BOX,
@@ -159,15 +147,15 @@ setup_preferences_panel (GtdPluginTodoTxt *self)
                       NULL);
 
   label = gtk_label_new (_("Select a Todo.txt-formatted file:"));
-  gtk_container_add (GTK_CONTAINER (box), label);
+  //gtk_container_add (GTK_CONTAINER (box), label);
 
   /* Filechooser */
-  self->preferences = gtk_file_chooser_button_new (_("Select a file"), GTK_FILE_CHOOSER_ACTION_OPEN);
+  //self->preferences = gtk_file_chooser_button_new (_("Select a file"), GTK_FILE_CHOOSER_ACTION_OPEN);
   gtk_widget_set_size_request (GTK_WIDGET (box), 300, 0);
   gtk_widget_set_halign (GTK_WIDGET (box), GTK_ALIGN_CENTER);
   gtk_widget_set_valign (GTK_WIDGET (box), GTK_ALIGN_CENTER);
 
-  gtk_container_add (GTK_CONTAINER (box), self->preferences);
+  //gtk_container_add (GTK_CONTAINER (box), self->preferences);
 
   /* If there's a file set, select it */
   path = g_settings_get_string (self->settings, "file");
@@ -207,7 +195,7 @@ setup_preferences_panel (GtdPluginTodoTxt *self)
   gtk_label_set_lines (GTK_LABEL (label), 3);
   gtk_widget_set_margin_top (label, 18);
 
-  gtk_container_add (GTK_CONTAINER (box), label);
+  //gtk_container_add (GTK_CONTAINER (box), label);
 
   /* Store the box, and report it as the preferences panel itself */
   self->preferences_box = box;
@@ -223,7 +211,6 @@ setup_preferences_panel (GtdPluginTodoTxt *self)
 static void
 on_source_changed_finished_cb (GtdPluginTodoTxt *self)
 {
-  GtdProviderTodoTxt *provider;
   gboolean set;
 
   GTD_ENTRY;
@@ -233,11 +220,6 @@ on_source_changed_finished_cb (GtdPluginTodoTxt *self)
   if (!set)
     GTD_RETURN ();
 
-  provider = gtd_provider_todo_txt_new (self->source_file);
-  self->providers = g_list_append (self->providers, provider);
-
-  g_signal_emit_by_name (self, "provider-added", provider);
-
   GTD_EXIT;
 }
 
@@ -246,7 +228,6 @@ on_source_changed_cb (GtkWidget        *preference_panel,
                       GtdPluginTodoTxt *self)
 {
   g_autoptr (GFile) file = NULL;
-  GtdProviderTodoTxt *provider;
 
   GTD_ENTRY;
 
@@ -254,16 +235,6 @@ on_source_changed_cb (GtkWidget        *preference_panel,
 
   file = gtk_file_chooser_get_file (GTK_FILE_CHOOSER (self->preferences));
   g_settings_set_string (self->settings, "file", g_file_peek_path (file));
-
-  if (self->providers)
-    {
-      provider = self->providers->data;
-
-      g_list_free_full (self->providers, g_object_unref);
-      self->providers = NULL;
-
-      g_signal_emit_by_name (self, "provider-removed", provider);
-    }
 
   on_source_changed_finished_cb (self);
 
@@ -306,22 +277,14 @@ gtd_plugin_todo_txt_get_panels (GtdActivatable *activatable)
   return NULL;
 }
 
-static GList*
-gtd_plugin_todo_txt_get_providers (GtdActivatable *activatable)
-{
-  GtdPluginTodoTxt *plugin = GTD_PLUGIN_TODO_TXT (activatable);
-  return plugin->providers;
-}
-
 static void
 gtd_activatable_iface_init (GtdActivatableInterface *iface)
 {
   iface->activate = gtd_plugin_todo_txt_activate;
   iface->deactivate = gtd_plugin_todo_txt_deactivate;
-  iface->get_header_widgets = gtd_plugin_todo_txt_get_header_widgets;
-  iface->get_preferences_panel = gtd_plugin_todo_txt_get_preferences_panel;
-  iface->get_panels = gtd_plugin_todo_txt_get_panels;
-  iface->get_providers = gtd_plugin_todo_txt_get_providers;
+  // iface->get_header_widgets = gtd_plugin_todo_txt_get_header_widgets;
+  // iface->get_preferences_panel = gtd_plugin_todo_txt_get_preferences_panel;
+  // iface->get_panels = gtd_plugin_todo_txt_get_panels;
 }
 
 
@@ -332,11 +295,6 @@ gtd_activatable_iface_init (GtdActivatableInterface *iface)
 static void
 gtd_plugin_todo_txt_finalize (GObject *object)
 {
-  GtdPluginTodoTxt *self = (GtdPluginTodoTxt *) object;
-
-  g_list_free_full (self->providers, g_object_unref);
-  self->providers = NULL;
-
   G_OBJECT_CLASS (gtd_plugin_todo_txt_parent_class)->finalize (object);
 }
 

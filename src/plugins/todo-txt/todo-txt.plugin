@@ -2,12 +2,11 @@
 Name = Todo.Txt
 Module = todo-txt
 Description = Todo.txt plugin for Endeavour (Experimental)
-Version = @VERSION@
-Authors = Rohit Kaushik <kaushikrohit325@gmail.com>
+Authors = Rohit Kaushik <kaushikrohit325@gmail.com>, Jamie Murphy <hello@itsjamie.dev>
 Copyright = Copyleft © The Endeavour maintainers
 Website = https://wiki.gnome.org/Apps/Todo
 Builtin = true
 License = GPL
 Loader = C
-Embedded = gtd_plugin_todo_txt_register_types
+Embedded = todo_txt_plugin_register_types
 Depends =
