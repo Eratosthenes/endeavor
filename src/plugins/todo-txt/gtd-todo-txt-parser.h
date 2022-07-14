@@ -30,40 +30,18 @@ G_BEGIN_DECLS
 
 typedef enum
 {
-  GTD_TODO_TXT_PARSER_INVALID_DUE_DATE,
-  GTD_TODO_TXT_PARSER_INVALID_COLOR_HEX,
   GTD_TODO_TXT_PARSER_INVALID_INDENT,
-  GTD_TODO_TXT_PARSER_INVALID_LINE,
   GTD_TODO_TXT_PARSER_UNSUPPORTED_TOKEN,
-  GTD_TODO_TXT_PARSER_WRONG_LINE_TYPE,
 } GtdTodoTxtParserError;
-
-typedef enum
-{
-  GTD_TODO_TXT_LINE_TYPE_TASKLIST,
-  GTD_TODO_TXT_LINE_TYPE_TASK,
-  GTD_TODO_TXT_LINE_TYPE_LIST_COLORS,
-  GTD_TODO_TXT_LINE_TYPE_UNKNOWN
-} GtdTodoTxtLineType;
 
 #define GTD_TODO_TXT_PARSER_ERROR (gtd_todo_txt_parser_error_quark ())
 
 GQuark               gtd_todo_txt_parser_error_quark             (void);
 
-GtdTodoTxtLineType   gtd_todo_txt_parser_get_line_type           (const gchar       *line,
+GtdTask*             gtd_todo_txt_parser_parse_task              (const gchar       *line,
                                                                   GError           **error);
 
-GPtrArray*           gtd_todo_txt_parser_parse_task_lists        (GtdProvider       *provider,
-                                                                  const gchar       *line,
-                                                                  GError           **error);
-
-GtdTask*             gtd_todo_txt_parser_parse_task              (GtdProvider       *provider,
-                                                                  const gchar       *line,
-                                                                  gchar            **out_list_name,
-                                                                  GError           **error);
-
-gboolean             gtd_todo_txt_parser_parse_task_list_color   (GHashTable        *name_to_tasklist,
-                                                                  const gchar       *line,
+gchar*               gtd_todo_txt_parser_format_task             (GtdTask           *task,
                                                                   GError           **error);
 
 G_END_DECLS
