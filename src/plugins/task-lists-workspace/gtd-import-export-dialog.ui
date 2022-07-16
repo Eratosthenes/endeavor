@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtdImportExportDialog" parent="AdwWindow">
+    <property name="destroy-with-parent">true</property>
+    <property name="modal">true</property>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="AdwHeaderBar">
+            <property name="valign">start</property>
+            <property name="show-start-title-buttons">True</property>
+            <property name="show-end-title-buttons">True</property>
+            <style>
+              <class name="flat" />
+            </style>
+            <property name="title-widget">
+              <object class="AdwWindowTitle">
+                <property name="visible">False</property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkCenterBox">
+            <property name="hexpand">true</property>
+            <property name="vexpand">true</property>
+            <property name="halign">center</property>
+            <property name="orientation">vertical</property>
+            <child type="start">
+              <object class="GtkLabel" id="select_service_label">
+                <property name="hexpand">true</property>
+                <property name="valign">start</property>
+                <property name="wrap">true</property>
+                <property name="justify">center</property>
+                <style>
+                  <class name="large-title" />
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

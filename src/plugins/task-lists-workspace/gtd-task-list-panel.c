@@ -30,6 +30,7 @@
 #include "gtd-task-list.h"
 #include "gtd-task-list-panel.h"
 #include "gtd-task-list-view.h"
+#include "gtd-import-export-dialog.h"
 #include "gtd-utils.h"
 
 struct _GtdTaskListPanel
@@ -235,6 +236,38 @@ on_task_list_updated_cb (GObject      *source,
                                       NULL,
                                       NULL);
     }
+}
+
+static void
+on_import_button_clicked_cb (GtkButton *button,
+                             GtdTaskListPanel *self)
+{
+  GtkWidget *dialog;
+  GtkRoot *root;
+
+  dialog = gtd_import_export_dialog_new (GTD_DIALOG_IMPORT);
+  root = gtk_widget_get_root (GTK_WIDGET (self));
+
+  gtk_widget_set_parent (dialog, GTK_WIDGET (root));
+  gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (root));
+
+  gtk_window_present (GTK_WINDOW (dialog));
+}
+
+static void
+on_export_button_clicked_cb (GtkButton *button,
+                             GtdTaskListPanel *self)
+{
+  GtkWidget *dialog;
+  GtkRoot *root;
+
+  dialog = gtd_import_export_dialog_new (GTD_DIALOG_EXPORT);
+  root = gtk_widget_get_root (GTK_WIDGET (self));
+
+  gtk_widget_set_parent (dialog, GTK_WIDGET (root));
+  gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (root));
+
+  gtk_window_present (GTK_WINDOW (dialog));
 }
 
 static void
@@ -587,6 +620,8 @@ gtd_task_list_panel_class_init (GtdTaskListPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, rename_entry);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, task_list_view);
 
+  gtk_widget_class_bind_template_callback (widget_class, on_import_button_clicked_cb);
+  gtk_widget_class_bind_template_callback (widget_class, on_export_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_archive_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_colors_flowbox_child_activated_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_delete_button_clicked_cb);

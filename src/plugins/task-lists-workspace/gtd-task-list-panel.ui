@@ -48,6 +48,18 @@
                   <object class="GtkSeparator"/>
                 </child>
                 <child>
+                  <object class="GtkModelButton" id="import_button">
+                    <property name="text" translatable="yes">Import Tasks</property>
+                    <signal name="clicked" handler="on_import_button_clicked_cb" object="GtdTaskListPanel" swapped="no"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkModelButton" id="export_button">
+                    <property name="text" translatable="yes">Export List</property>
+                    <signal name="clicked" handler="on_export_button_clicked_cb" object="GtdTaskListPanel" swapped="no"/>
+                  </object>
+                </child>
+                <child>
                   <object class="GtkModelButton" id="archive_button">
                     <property name="text" translatable="yes">Archive</property>
                     <signal name="clicked" handler="on_archive_button_clicked_cb" object="GtdTaskListPanel" swapped="no"/>
