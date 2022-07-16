@@ -261,7 +261,7 @@ on_export_button_clicked_cb (GtkButton *button,
   GtkWidget *dialog;
   GtkRoot *root;
 
-  dialog = gtd_import_export_dialog_new (GTD_DIALOG_EXPORT);
+  dialog = gtd_import_export_dialog_new ((GtdDialogType *) GTD_DIALOG_EXPORT);
   root = gtk_widget_get_root (GTK_WIDGET (self));
 
   gtk_widget_set_parent (dialog, GTK_WIDGET (root));
