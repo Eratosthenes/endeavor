@@ -1,6 +1,11 @@
 plugins_ldflags += ['-Wl,--undefined=task_lists_workspace_plugin_register_types']
 
+enum_headers = files(
+  'gtd-import-export-dialog.h'
+)
+
 task_lists_panel_sources = files(
+  'gtd-import-export-dialog.c',
   'gtd-sidebar.c',
   'gtd-sidebar-list-row.c',
   'gtd-sidebar-panel-row.c',
@@ -17,4 +22,5 @@ task_lists_panel_sources += gnome.compile_resources(
        export: true,
 )
 
+plugins_enums += enum_headers
 plugins_sources += task_lists_panel_sources

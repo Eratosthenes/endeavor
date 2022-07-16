@@ -8,6 +8,7 @@ plugins_deps = [ endeavour_deps ]
 plugins_ldflags = []
 plugins_libs = []
 plugins_confs = []
+plugins_enums = []
 
 plugins_conf = configuration_data()
 plugins_conf.set('VERSION', endeavour_version)

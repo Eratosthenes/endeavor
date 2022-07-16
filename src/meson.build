@@ -51,6 +51,8 @@ enum_headers = files(
   join_paths('animation', 'gtd-animation-enums.h'),
 )
 
+enum_headers += plugins_enums
+
 enum_types = 'gtd-enum-types'
 
 sources += gnome.mkenums(
