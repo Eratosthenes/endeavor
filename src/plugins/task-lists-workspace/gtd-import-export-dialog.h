@@ -37,6 +37,6 @@ typedef enum
 
 G_DECLARE_FINAL_TYPE (GtdImportExportDialog, gtd_import_export_dialog, GTD, IMPORT_EXPORT_DIALOG, AdwWindow)
 
-GtkWidget*           gtd_import_export_dialog_new                    (GtdDialogType *type);
+GtkWidget*           gtd_import_export_dialog_new                (GtdDialogType      *type);
 
 G_END_DECLS

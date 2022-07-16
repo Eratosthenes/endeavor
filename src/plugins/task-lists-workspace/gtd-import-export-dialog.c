@@ -25,11 +25,11 @@
 
 struct _GtdImportExportDialog
 {
-  AdwWindow      parent;
+  AdwWindow           parent;
 
-  GtkLabel      *select_service_label;
+  GtkLabel           *select_service_label;
 
-  GtdDialogType  dialog_type;
+  GtdDialogType       dialog_type;
 };
 
 G_DEFINE_TYPE (GtdImportExportDialog, gtd_import_export_dialog, ADW_TYPE_WINDOW)
