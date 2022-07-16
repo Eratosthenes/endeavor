@@ -133,27 +133,26 @@ static void
 error_message_notification_secondary_action (GtdNotification *notification,
                                              gpointer         user_data)
 {
-  GtkWidget *message_dialog;
+  GtkWidget *dialog;
   ErrorData *data;
 
   data = user_data;
-  message_dialog = gtk_message_dialog_new (GTK_WINDOW (data->window),
-                                           GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
-                                           GTK_MESSAGE_WARNING,
-                                           GTK_BUTTONS_CLOSE,
-                                           "%s",
-                                           data->primary_text);
+  dialog = adw_message_dialog_new (GTK_WINDOW (data->window),
+                                           data->primary_text,
+                                           NULL);
 
-  gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (message_dialog),
-                                            "%s",
-                                            data->secondary_text);
+  adw_message_dialog_format_body (ADW_MESSAGE_DIALOG (dialog),
+                                  data->secondary_text);
 
-  g_signal_connect (message_dialog,
+  adw_message_dialog_add_response (ADW_MESSAGE_DIALOG (dialog),
+                                   "close", _("Close"));
+
+  g_signal_connect (dialog,
                     "response",
                     G_CALLBACK (gtk_window_destroy),
                     NULL);
 
-  gtk_widget_show (message_dialog);
+  gtk_widget_show (dialog);
 
   error_data_free (data);
 }

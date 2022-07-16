@@ -110,16 +110,17 @@ gtd_application_show_about (GSimpleAction *simple,
 {
   GtdApplication *self;
 
-  static const gchar *authors[] = {
+  static const gchar *developers[] = {
     "Emmanuele Bassi <ebassi@gnome.org>",
     "Georges Basile Stavracas Neto <georges.stavracas@gmail.com>",
     "Isaque Galdino <igaldino@gmail.com>",
     "Patrick Griffis <tingping@tingping.se>",
+    "Jamie Murphy <hello@itsjamie.dev>",
     "Saiful B. Khan <saifulbkhan@gmail.com>",
     NULL
   };
 
-  static const gchar *artists[] = {
+  static const gchar *designers[] = {
     "Allan Day <allanpday@gmail.com>",
     "Jakub Steiner <jimmac@gmail.com>",
     "Tobias Bernard <tbernard@gnome.org>",
@@ -128,14 +129,16 @@ gtd_application_show_about (GSimpleAction *simple,
 
   self = GTD_APPLICATION (user_data);
 
-  gtk_show_about_dialog (GTK_WINDOW (self->window),
-                         "program-name", _("Endeavour"),
+  adw_show_about_window (GTK_WINDOW (self->window),
+                         "application-name", _("Endeavour"),
+                         "application-icon", APPLICATION_ID,
                          "version", GTD_VCS_TAG,
-                         "copyright", _("Copyright \xC2\xA9 2015–2020 The Endeavour authors"),
+                         "copyright", _("Copyright \xC2\xA9 2015–2022 The Endeavour authors"),
+                         "issue-url", "https://gitlab.gnome.org/World/Endeavour/-/issues",
+                         "website", "https://gitlab.gnome.org/World/Endeavour",
                          "license-type", GTK_LICENSE_GPL_3_0,
-                         "authors", authors,
-                         "artists", artists,
-                         "logo-icon-name", APPLICATION_ID,
+                         "developers", developers,
+                         "designers", designers,
                          "translator-credits", _("translator-credits"),
                          NULL);
 }
