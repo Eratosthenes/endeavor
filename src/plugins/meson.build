@@ -13,7 +13,6 @@ plugins_conf = configuration_data()
 plugins_conf.set('VERSION', endeavour_version)
 
 subdir('all-tasks-panel')
-subdir('background')
 subdir('eds')
 subdir('inbox-panel')
 subdir('next-week-panel')
@@ -22,6 +21,10 @@ subdir('scheduled-panel')
 subdir('task-lists-workspace')
 subdir('today-panel')
 subdir('welcome')
+
+if get_option('background_plugin')
+  subdir('background')
+endif
 
 #if get_option('unscheduled_panel_plugin')
   #subdir('unscheduled-panel')
