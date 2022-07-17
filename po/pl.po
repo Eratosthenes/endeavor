@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-07-09 10:42+0000\n"
-"PO-Revision-Date: 2022-07-10 12:12+0200\n"
+"POT-Creation-Date: 2022-07-16 04:16+0000\n"
+"PO-Revision-Date: 2022-07-17 13:52+0200\n"
 "Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <community-poland@mozilla.org>\n"
 "Language: pl\n"
@@ -20,7 +20,7 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:133
 #: src/gui/gtd-omni-area.ui:44 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
@@ -53,6 +53,10 @@ msgstr "Ekran przed dodaniem zadań"
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:33
 msgid "Task lists"
 msgstr "Listy zadań"
+
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:124
+msgid "Jamie Murphy"
+msgstr "Jamie Murphy"
 
 #: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your personal tasks"
@@ -134,11 +138,15 @@ msgstr "Kończy działanie programu"
 msgid "Enable debug messages"
 msgstr "Włącza komunikaty debugowania"
 
-#: src/gui/gtd-application.c:133
-msgid "Copyright © 2015–2020 The Endeavour authors"
-msgstr "Copyright © 2015-2020 Autorzy Endeavour"
+#: src/gui/gtd-application.c:75
+msgid "Print version information and exit"
+msgstr "Wyświetla informacje o wersji i kończy działanie"
 
-#: src/gui/gtd-application.c:138
+#: src/gui/gtd-application.c:136
+msgid "Copyright © 2015–2022 The Endeavour authors"
+msgstr "Copyright © 2015-2022 Autorzy Endeavour"
+
+#: src/gui/gtd-application.c:142
 msgid "translator-credits"
 msgstr ""
 "Piotr Drąg <piotrdrag@gmail.com>, 2015-2022\n"
@@ -311,12 +319,12 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Można też przechowywać zadania na tym komputerze"
 
-#: src/gui/gtd-task-list-view.c:443
+#: src/gui/gtd-task-list-view.c:438
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Usunięto zadanie <b>%s</b>"
 
-#: src/gui/gtd-task-list-view.c:462
+#: src/gui/gtd-task-list-view.c:457
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Cofnij"
@@ -364,7 +372,11 @@ msgstr ""
 "To rozwojowa wersja programu Endeavour. Mogą występować błędy, niewłaściwe "
 "zachowanie i utrata danych."
 
-#: src/gui/gtd-window.c:298
+#: src/gui/gtd-window.c:148
+msgid "Close"
+msgstr "Zamknij"
+
+#: src/gui/gtd-window.c:297
 msgid "Details"
 msgstr "Szczegóły"
 
