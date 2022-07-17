@@ -32,55 +32,65 @@ G_DECLARE_FINAL_TYPE (GtdManager, gtd_manager, GTD, MANAGER, GtdObject)
 /**
  * GtdErrorActionFunc:
  */
-typedef void         (*GtdErrorActionFunc)                       (GtdNotification    *notification,
-                                                                  gpointer            user_data);
+typedef void         (*GtdErrorActionFunc)                         (GtdNotification         *notification,
+                                                                    gpointer                 user_data);
 
 
-GtdManager*          gtd_manager_new                             (void);
+GtdManager*          gtd_manager_new                               (void);
 
-GtdManager*          gtd_manager_get_default                     (void);
+GtdManager*          gtd_manager_get_default                       (void);
 
-GList*               gtd_manager_get_providers                   (GtdManager         *manager);
+GList*               gtd_manager_get_providers                     (GtdManager              *manager);
 
-void                 gtd_manager_add_provider                    (GtdManager         *self,
-                                                                  GtdProvider        *provider);
+GList*               gtd_manager_get_import_export_providers       (GtdManager              *manager);
 
-void                 gtd_manager_remove_provider                 (GtdManager         *self,
-                                                                  GtdProvider        *provider);
+void                 gtd_manager_add_provider                      (GtdManager              *self,
+                                                                    GtdProvider             *provider);
 
-GtdProvider*         gtd_manager_get_default_provider            (GtdManager         *manager);
+void                 gtd_manager_add_import_export_provider        (GtdManager              *self,
+                                                                    GtdImportExportProvider *provider);
 
-void                 gtd_manager_set_default_provider            (GtdManager         *manager,
-                                                                  GtdProvider        *provider);
+void                 gtd_manager_remove_provider                   (GtdManager              *self,
+                                                                    GtdProvider             *provider);
 
-GtdTaskList*         gtd_manager_get_inbox                       (GtdManager         *self);
+void                 gtd_manager_remove_import_export_provider     (GtdManager              *self,
+                                                                    GtdImportExportProvider *provider);
 
-GSettings*           gtd_manager_get_settings                    (GtdManager         *manager);
+GtdProvider*         gtd_manager_get_default_provider              (GtdManager              *manager);
 
-gboolean             gtd_manager_get_is_first_run                (GtdManager         *manager);
+void                 gtd_manager_set_default_provider              (GtdManager              *manager,
+                                                                    GtdProvider             *provider);
 
-void                 gtd_manager_set_is_first_run                (GtdManager         *manager,
-                                                                  gboolean            is_first_run);
+GtdTaskList*         gtd_manager_get_inbox                         (GtdManager              *self);
 
-void                 gtd_manager_emit_error_message              (GtdManager         *self,
-                                                                  const gchar        *title,
-                                                                  const gchar        *description,
-                                                                  GtdErrorActionFunc  function,
-                                                                  gpointer            user_data);
+GSettings*           gtd_manager_get_settings                      (GtdManager              *manager);
 
-void                 gtd_manager_send_notification               (GtdManager         *self,
-                                                                  GtdNotification    *notification);
+gboolean             gtd_manager_get_is_first_run                  (GtdManager              *manager);
 
-GtdClock*            gtd_manager_get_clock                       (GtdManager         *self);
+void                 gtd_manager_set_is_first_run                  (GtdManager              *manager,
+                                                                    gboolean                 is_first_run);
 
-GListModel*          gtd_manager_get_task_lists_model            (GtdManager         *self);
+void                 gtd_manager_emit_error_message                (GtdManager              *self,
+                                                                    const gchar             *title,
+                                                                    const gchar             *description,
+                                                                    GtdErrorActionFunc       function,
+                                                                    gpointer                 user_data);
 
-GListModel*          gtd_manager_get_all_tasks_model             (GtdManager         *self);
+void                 gtd_manager_send_notification                 (GtdManager              *self,
+                                                                    GtdNotification         *notification);
 
-GListModel*          gtd_manager_get_tasks_model                 (GtdManager         *self);
+GtdClock*            gtd_manager_get_clock                         (GtdManager              *self);
 
-GListModel*          gtd_manager_get_inbox_model                 (GtdManager         *self);
+GListModel*          gtd_manager_get_task_lists_model              (GtdManager              *self);
 
-GListModel*          gtd_manager_get_providers_model             (GtdManager         *self);
+GListModel*          gtd_manager_get_all_tasks_model               (GtdManager              *self);
+
+GListModel*          gtd_manager_get_tasks_model                   (GtdManager              *self);
+
+GListModel*          gtd_manager_get_inbox_model                   (GtdManager              *self);
+
+GListModel*          gtd_manager_get_providers_model               (GtdManager              *self);
+
+GListModel*          gtd_manager_get_import_export_providers_model (GtdManager              *self);
 
 G_END_DECLS

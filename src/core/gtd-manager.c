@@ -27,6 +27,7 @@
 #include "gtd-notification.h"
 #include "gtd-panel.h"
 #include "gtd-plugin-manager.h"
+#include "gtd-import-export-provider.h"
 #include "gtd-provider.h"
 #include "gtd-task.h"
 #include "gtd-task-list.h"
@@ -60,10 +61,12 @@ struct _GtdManager
   GListModel         *inbox_model;
   GListModel         *lists_model;
   GListModel         *providers_model;
+  GListModel         *import_export_providers_model;
   GListModel         *tasks_model;
   GListModel         *unarchived_tasks_model;
 
   GList              *providers;
+  GList              *import_export_providers;
   GtdProvider        *default_provider;
   GtdClock           *clock;
 
@@ -83,7 +86,9 @@ enum
   SHOW_ERROR_MESSAGE,
   SHOW_NOTIFICATION,
   PROVIDER_ADDED,
+  IMPORT_EXPORT_PROVIDER_ADDED,
   PROVIDER_REMOVED,
+  IMPORT_EXPORT_PROVIDER_REMOVED,
   NUM_SIGNALS
 };
 
@@ -482,6 +487,26 @@ gtd_manager_class_init (GtdManagerClass *klass)
                                           GTD_TYPE_PROVIDER);
 
   /**
+   * GtdManager::import-export-provider-added:
+   * @manager: a #GtdManager
+   * @provider: a #GtdImportExportProvider
+   *
+   * The ::import-export-provider-added signal is
+   * emmited after a #GtdImportExportProvider is
+   * added.
+   */
+  signals[IMPORT_EXPORT_PROVIDER_ADDED] = g_signal_new ("import-export-provider-added",
+                                                        GTD_TYPE_MANAGER,
+                                                        G_SIGNAL_RUN_LAST,
+                                                        0,
+                                                        NULL,
+                                                        NULL,
+                                                        NULL,
+                                                        G_TYPE_NONE,
+                                                        1,
+                                                        GTD_TYPE_IMPORT_EXPORT_PROVIDER);
+
+  /**
    * GtdManager::provider-removed:
    * @manager: a #GtdManager
    * @provider: a #GtdProvider
@@ -499,6 +524,26 @@ gtd_manager_class_init (GtdManagerClass *klass)
                                             G_TYPE_NONE,
                                             1,
                                             GTD_TYPE_PROVIDER);
+
+  /**
+   * GtdManager::import-export-provider-removed:
+   * @manager: a #GtdManager
+   * @provider: a #GtdImportExportProvider
+   *
+   * The ::import-export-provider-removed signal is
+   * emmited after a #GtdImportExportProvider is
+   * added.
+   */
+  signals[IMPORT_EXPORT_PROVIDER_REMOVED] = g_signal_new ("import-export-provider-removed",
+                                                          GTD_TYPE_MANAGER,
+                                                          G_SIGNAL_RUN_LAST,
+                                                          0,
+                                                          NULL,
+                                                          NULL,
+                                                          NULL,
+                                                          G_TYPE_NONE,
+                                                          1,
+                                                          GTD_TYPE_IMPORT_EXPORT_PROVIDER);
 }
 
 
@@ -522,6 +567,7 @@ gtd_manager_init (GtdManager *self)
   self->unarchived_tasks_model = (GListModel*) gtk_filter_list_model_new (self->tasks_model,
                                                                           GTK_FILTER (archived_lists_filter));
   self->providers_model = (GListModel*) gtd_list_store_new (GTD_TYPE_PROVIDER);
+  self->import_export_providers_model = (GListModel*) gtd_list_store_new (GTD_TYPE_IMPORT_EXPORT_PROVIDER);
 }
 
 /**
@@ -554,7 +600,7 @@ gtd_manager_new (void)
  * Retrieves the list of available #GtdProvider.
  *
  * Returns: (transfer container) (element-type Gtd.Provider): a newly allocated #GList of
- * #GtdStorage. Free with @g_list_free after use.
+ * #GtdImportExportProvider. Free with @g_list_free after use.
  */
 GList*
 gtd_manager_get_providers (GtdManager *self)
@@ -562,6 +608,24 @@ gtd_manager_get_providers (GtdManager *self)
   g_return_val_if_fail (GTD_IS_MANAGER (self), NULL);
 
   return g_list_copy (self->providers);
+}
+
+/**
+ * gtd_manager_get_import_export_providers:
+ * @manager: a #GtdManager
+ *
+ * Retrieves the list of available #GtdImportExportProvider.
+ *
+ * Returns: (transfer container) (element-type Gtd.ImportExportProvider):
+ * a newly allocated #GList of #GtdImportExportProvider. Free with
+ * @g_list_free after use.
+ */
+GList*
+gtd_manager_get_import_export_providers (GtdManager *self)
+{
+  g_return_val_if_fail (GTD_IS_MANAGER (self), NULL);
+
+  return g_list_copy (self->import_export_providers);
 }
 
 /**
@@ -607,6 +671,34 @@ gtd_manager_add_provider (GtdManager  *self,
 }
 
 /**
+ * gtd_manager_add_import_export_provider:
+ * @self: a #GtdManager
+ * @provider: a #GtdImportExportProvider
+ *
+ * Adds @provider to the list of providers.
+ */
+void
+gtd_manager_add_import_export_provider (GtdManager              *self,
+                                        GtdImportExportProvider *provider)
+{
+  g_autoptr (GList) lists = NULL;
+
+  g_return_if_fail (GTD_IS_MANAGER (self));
+  g_return_if_fail (GTD_IS_IMPORT_EXPORT_PROVIDER (provider));
+
+  GTD_ENTRY;
+
+  self->import_export_providers = g_list_prepend (self->import_export_providers,
+                                                  provider);
+  gtd_list_store_append (GTD_LIST_STORE (self->import_export_providers_model),
+                         provider);
+
+  g_signal_emit (self, signals[IMPORT_EXPORT_PROVIDER_ADDED], 0, provider);
+
+  GTD_EXIT;
+}
+
+/**
  * gtd_manager_remove_provider:
  * @self: a #GtdManager
  * @provider: a #GtdProvider
@@ -639,6 +731,34 @@ gtd_manager_remove_provider (GtdManager  *self,
   g_signal_handlers_disconnect_by_func (provider, on_list_removed_cb, self);
 
   g_signal_emit (self, signals[PROVIDER_REMOVED], 0, provider);
+
+  GTD_EXIT;
+}
+
+/**
+ * gtd_manager_remove_import_export_provider:
+ * @self: a #GtdManager
+ * @provider: a #GtdImportExportProvider
+ *
+ * Removes @provider from the list of providers.
+ */
+void
+gtd_manager_remove_import_export_provider (GtdManager              *self,
+                                           GtdImportExportProvider *provider)
+{
+  g_autoptr (GList) lists = NULL;
+
+  g_return_if_fail (GTD_IS_MANAGER (self));
+  g_return_if_fail (GTD_IS_IMPORT_EXPORT_PROVIDER (provider));
+
+  GTD_ENTRY;
+
+  self->import_export_providers = g_list_remove (self->import_export_providers,
+                                                 provider);
+  gtd_list_store_remove (GTD_LIST_STORE (self->import_export_providers_model),
+                         provider);
+
+  g_signal_emit (self, signals[IMPORT_EXPORT_PROVIDER_REMOVED], 0, provider);
 
   GTD_EXIT;
 }
@@ -912,6 +1032,22 @@ gtd_manager_get_providers_model (GtdManager *self)
   g_return_val_if_fail (GTD_IS_MANAGER (self), NULL);
 
   return self->providers_model;
+}
+
+/**
+ * gtd_manager_get_import_export_providers_model:
+ * @self: a #GtdManager
+ *
+ * Retrieves the #GListModel containing #GtdImportExportProviders.
+ *
+ * Returns: (transfer none): a #GListModel
+ */
+GListModel*
+gtd_manager_get_import_export_providers_model (GtdManager *self)
+{
+  g_return_val_if_fail (GTD_IS_MANAGER (self), NULL);
+
+  return self->import_export_providers_model;
 }
 
 void
