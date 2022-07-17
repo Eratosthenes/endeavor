@@ -40,6 +40,7 @@ typedef struct _GtdOmniArea             GtdOmniArea;
 typedef struct _GtdPanel                GtdPanel;
 typedef struct _GtdPluginManager        GtdPluginManager;
 typedef struct _GtdProvider             GtdProvider;
+typedef struct _GtdImportExportProvider GtdImportExportProvider;
 typedef struct _GtdStorage              GtdStorage;
 typedef struct _GtdStoragePopover       GtdStoragePopover;
 typedef struct _GtdStorageRow           GtdStorageRow;

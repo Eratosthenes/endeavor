@@ -40,6 +40,7 @@
 #include "gtd-panel.h"
 #include "gtd-property-transition.h"
 #include "gtd-provider.h"
+#include "gtd-import-export-provider.h"
 #include "gtd-provider-popover.h"
 #include "gtd-star-widget.h"
 #include "gtd-task.h"
