@@ -1,4 +1,4 @@
-/* gtd-storage.h
+/* gtd-provider.h
  *
  * Copyright (C) 2015-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
