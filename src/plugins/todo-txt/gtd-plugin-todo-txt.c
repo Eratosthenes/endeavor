@@ -1,6 +1,6 @@
 /* gtd-plugin-todo-txt.c
  *
- * Copyright (C) 2016 Rohit Kaushik <kaushikrohit325@gmail.com>
+ * Copyright (C) 2022 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,22 +20,19 @@
 
 #include "gtd-debug.h"
 #include "gtd-plugin-todo-txt.h"
+#include "gtd-provider-todo-txt.h"
 
 #include <glib/gi18n.h>
 #include <glib-object.h>
 
 /**
- * The #GtdPluginTodoTxt is a class that loads Todo.txt
- * provider of Endeavour.
+ * The #GtdPluginTodoTxt is a class that loads the
+ * #GtdImportExportProvider for Todo.txt support.
  */
 
 struct _GtdPluginTodoTxt
 {
-  PeasExtensionBase   parent;
-
-  GFile              *source_file;
-
-  GSettings          *settings;
+  GObject             parent;
 
   GtkWidget          *preferences_box;
   GtkWidget          *preferences; 
@@ -48,84 +45,60 @@ enum
   LAST_PROP
 };
 
-static void          on_source_changed_cb                        (GtkWidget          *preference_panel,
-                                                                  GtdPluginTodoTxt   *self);
-
 static void          gtd_activatable_iface_init                  (GtdActivatableInterface  *iface);
 
-G_DEFINE_DYNAMIC_TYPE_EXTENDED (GtdPluginTodoTxt, gtd_plugin_todo_txt, PEAS_TYPE_EXTENSION_BASE, 0,
-                                G_IMPLEMENT_INTERFACE_DYNAMIC (GTD_TYPE_ACTIVATABLE, gtd_activatable_iface_init))
+G_DEFINE_TYPE_WITH_CODE (GtdPluginTodoTxt, gtd_plugin_todo_txt, G_TYPE_OBJECT,
+                         G_IMPLEMENT_INTERFACE (GTD_TYPE_ACTIVATABLE, gtd_activatable_iface_init))
 
+/*
+ *  GtdActivatable interface implementation
+ */
+
+static void
+gtd_plugin_todo_txt_activate (GtdActivatable *activatable)
+{
+  ;
+}
+
+static void
+gtd_plugin_todo_txt_deactivate (GtdActivatable *activatable)
+{
+  ;
+}
+
+static GtkWidget*
+gtd_plugin_todo_txt_get_preferences_panel (GtdActivatable *activatable)
+{
+  GtdPluginTodoTxt *plugin = GTD_PLUGIN_TODO_TXT (activatable);
+
+  return plugin->preferences_box;
+
+}
+
+static void
+gtd_activatable_iface_init (GtdActivatableInterface *iface)
+{
+  iface->activate = gtd_plugin_todo_txt_activate;
+  iface->deactivate = gtd_plugin_todo_txt_deactivate;
+  //iface->get_preferences_panel = gtd_plugin_todo_txt_get_preferences_panel;
+}
 
 /*
  * Auxiliary methods
  */
 
-static gboolean
-set_default_source (GtdPluginTodoTxt *self)
+static void
+gtd_plugin_todo_txt_register_provider (GtdPluginTodoTxt *self)
 {
-  g_autofree gchar *default_file = NULL;
-  g_autoptr (GError) error = NULL;
+  GtdProviderTodoTxt *provider;
+  GtdManager *manager;
 
-  GTD_ENTRY;
+  manager = gtd_manager_get_default ();
 
-  default_file = g_build_filename (g_get_user_special_dir (G_USER_DIRECTORY_DOCUMENTS), "todo.txt", NULL);
-  self->source_file = g_file_new_for_path (default_file);
+  /* Load the todo.txt provider */
+  provider = gtd_provider_todo_txt_new ();
 
-  if (g_file_query_exists (self->source_file, NULL))
-    GTD_RETURN (TRUE);
-
-  g_file_create (self->source_file, G_FILE_CREATE_NONE, NULL, &error);
-
-  if (error)
-    {
-      gtd_manager_emit_error_message (gtd_manager_get_default (),
-                                      _("Cannot create Todo.txt file"),
-                                      error->message,
-                                      NULL,
-                                      NULL);
-      GTD_RETURN (FALSE);
-    }
-
-  GTD_RETURN (TRUE);
-}
-
-static gboolean
-setup_source (GtdPluginTodoTxt *self)
-{
-  g_autoptr (GError) error = NULL;
-  g_autofree gchar *source = NULL;
-
-  GTD_ENTRY;
-
-  source = g_settings_get_string (self->settings, "file");
-
-  if (!source || source[0] == '\0')
-    {
-      if (!set_default_source (self))
-        GTD_RETURN (FALSE);
-    }
-  else
-    {
-      self->source_file = g_file_new_for_path (source);
-    }
-
-  if (!g_file_query_exists (self->source_file, NULL))
-    {
-      g_file_create (self->source_file, G_FILE_CREATE_NONE, NULL, &error);
-
-      if (error)
-        {
-          gtd_manager_emit_error_message (gtd_manager_get_default (),
-                                          _("Cannot create Todo.txt file"),
-                                          error->message,
-                                          NULL,
-                                          NULL);
-          GTD_RETURN (FALSE);
-        }
-    }
-
-  GTD_RETURN (TRUE);
+  gtd_manager_add_import_export_provider (manager, GTD_IMPORT_EXPORT_PROVIDER (provider));
 }
 
 static void
@@ -134,13 +107,9 @@ setup_preferences_panel (GtdPluginTodoTxt *self)
   g_autofree gchar *path = NULL;
   GtkWidget *label;
   GtkWidget *box;
-  gboolean set;
-
-  set = setup_source (self);
 
   /* Preferences */
   box = g_object_new (GTK_TYPE_BOX,
-                      "margin", 18,
                       "spacing", 12,
                       "expand", TRUE,
                       "orientation", GTK_ORIENTATION_VERTICAL,
@@ -158,30 +127,6 @@ setup_preferences_panel (GtdPluginTodoTxt *self)
   //gtk_container_add (GTK_CONTAINER (box), self->preferences);
 
   /* If there's a file set, select it */
-  path = g_settings_get_string (self->settings, "file");
-
-  if (path && *path)
-    {
-      g_autoptr (GError) error = NULL;
-      g_autoptr (GFile) file = NULL;
-
-      g_debug ("Selecting Todo.txt file %s", path);
-
-      file = g_file_new_for_path (path);
-
-      gtk_file_chooser_set_file (GTK_FILE_CHOOSER (self->preferences), file, &error);
-
-      if (error)
-        {
-          g_warning ("Error selecting Todo.txt file (%s): %s", path, error->message);
-
-          gtd_manager_emit_error_message (gtd_manager_get_default (),
-                                          _("Error opening Todo.txt file"),
-                                          error->message,
-                                          NULL,
-                                          NULL);
-        }
-    }
 
   /* Big warning label reminding the user that this is experimental */
   label = gtk_label_new ("");
@@ -199,94 +144,7 @@ setup_preferences_panel (GtdPluginTodoTxt *self)
 
   /* Store the box, and report it as the preferences panel itself */
   self->preferences_box = box;
-
-  g_signal_connect (self->preferences, "file-set", G_CALLBACK (on_source_changed_cb), self);
 }
-
-
-/*
- * Callbacks
- */
-
-static void
-on_source_changed_finished_cb (GtdPluginTodoTxt *self)
-{
-  gboolean set;
-
-  GTD_ENTRY;
-
-  set = setup_source (self);
-
-  if (!set)
-    GTD_RETURN ();
-
-  GTD_EXIT;
-}
-
-static void
-on_source_changed_cb (GtkWidget        *preference_panel,
-                      GtdPluginTodoTxt *self)
-{
-  g_autoptr (GFile) file = NULL;
-
-  GTD_ENTRY;
-
-  g_clear_object (&self->source_file);
-
-  file = gtk_file_chooser_get_file (GTK_FILE_CHOOSER (self->preferences));
-  g_settings_set_string (self->settings, "file", g_file_peek_path (file));
-
-  on_source_changed_finished_cb (self);
-
-  GTD_EXIT;
-}
-
-
-/*
- * GtdActivatable implementation
- */
-
-static void
-gtd_plugin_todo_txt_activate (GtdActivatable *activatable)
-{
-}
-
-static void
-gtd_plugin_todo_txt_deactivate (GtdActivatable *activatable)
-{
-}
-
-static GList*
-gtd_plugin_todo_txt_get_header_widgets (GtdActivatable *activatable)
-{
-  return NULL;
-}
-
-static GtkWidget*
-gtd_plugin_todo_txt_get_preferences_panel (GtdActivatable *activatable)
-{
-  GtdPluginTodoTxt *plugin = GTD_PLUGIN_TODO_TXT (activatable);
-
-  return plugin->preferences_box;
-
-}
-
-static GList*
-gtd_plugin_todo_txt_get_panels (GtdActivatable *activatable)
-{
-  return NULL;
-}
-
-static void
-gtd_activatable_iface_init (GtdActivatableInterface *iface)
-{
-  iface->activate = gtd_plugin_todo_txt_activate;
-  iface->deactivate = gtd_plugin_todo_txt_deactivate;
-  // iface->get_header_widgets = gtd_plugin_todo_txt_get_header_widgets;
-  // iface->get_preferences_panel = gtd_plugin_todo_txt_get_preferences_panel;
-  // iface->get_panels = gtd_plugin_todo_txt_get_panels;
-}
-
 
 /*
  * GObject overrides
@@ -324,28 +182,16 @@ gtd_plugin_todo_txt_class_init (GtdPluginTodoTxtClass *klass)
   object_class->finalize = gtd_plugin_todo_txt_finalize;
   object_class->get_property = gtd_plugin_todo_txt_get_property;
 
-  g_object_class_override_property (object_class, PROP_PREFERENCES_PANEL, "preferences-panel");
+  g_object_class_override_property (object_class,
+                                    PROP_PREFERENCES_PANEL,
+                                    "preferences-panel");
 }
 
 static void
 gtd_plugin_todo_txt_init (GtdPluginTodoTxt *self)
 {
-  self->settings = g_settings_new ("org.gnome.todo.plugins.todo-txt");
-
   setup_preferences_panel (self);
-}
 
-static void
-gtd_plugin_todo_txt_class_finalize (GtdPluginTodoTxtClass *klass)
-{
-}
-
-G_MODULE_EXPORT void
-gtd_plugin_todo_txt_register_types (PeasObjectModule *module)
-{
-  gtd_plugin_todo_txt_register_type (G_TYPE_MODULE (module));
-
-  peas_object_module_register_extension_type (module,
-                                              GTD_TYPE_ACTIVATABLE,
-                                              GTD_TYPE_PLUGIN_TODO_TXT);
+  /* load the provider */
+  gtd_plugin_todo_txt_register_provider (self);
 }

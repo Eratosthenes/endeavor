@@ -18,6 +18,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include "endeavour.h"
+
 #include "gtd-import-export-dialog.h"
 #include "gtd-enum-types.h"
 
@@ -28,6 +30,7 @@ struct _GtdImportExportDialog
   AdwWindow           parent;
 
   GtkLabel           *select_service_label;
+  GtkListBox         *service_listbox;
 
   GtdDialogType       dialog_type;
 };
@@ -54,6 +57,43 @@ gtd_import_export_dialog_set_type (GtdImportExportDialog *self,
   else if (type == GTD_DIALOG_EXPORT)
     gtk_label_set_label (self->select_service_label, _("Export List"));
 }
+
+/*
+ * Callbacks
+ */
+
+static GtkWidget*
+create_row_for_provider_cb (gpointer item,
+                            gpointer user_data)
+{
+  // GtdImportExportDialog *self;
+  GtdImportExportProvider *provider;
+  GtkWidget *row;
+
+  // self = GTD_IMPORT_EXPORT_DIALOG (user_data);
+
+  if (GTD_IS_IMPORT_EXPORT_PROVIDER (item))
+    {
+      provider = GTD_IMPORT_EXPORT_PROVIDER (item);
+      row = adw_action_row_new ();
+
+      adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row),
+                                     gtd_import_export_provider_get_name (provider));
+
+      adw_action_row_set_subtitle (ADW_ACTION_ROW (row),
+                                   gtd_import_export_provider_get_description (provider));
+
+      adw_action_row_add_prefix (ADW_ACTION_ROW (row),
+                                 gtk_image_new_from_gicon (gtd_import_export_provider_get_icon (provider)));
+    }
+  else
+    {
+      row = gtk_list_box_row_new ();
+    }
+
+  return row;
+}
+
 
 /*
  * GObject overrides
@@ -118,13 +158,23 @@ gtd_import_export_dialog_class_init (GtdImportExportDialogClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class,
                                                "/org/gnome/todo/plugins/task-lists-workspace/gtd-import-export-dialog.ui");
   
+  gtk_widget_class_bind_template_child (widget_class, GtdImportExportDialog, service_listbox);
   gtk_widget_class_bind_template_child (widget_class, GtdImportExportDialog, select_service_label);
 }
 
 static void
 gtd_import_export_dialog_init (GtdImportExportDialog *self)
 {
+  GListModel *model;
+
   gtk_widget_init_template (GTK_WIDGET (self));
+
+  model = gtd_manager_get_import_export_providers_model (gtd_manager_get_default ());
+  gtk_list_box_bind_model (self->service_listbox,
+                           model,
+                           create_row_for_provider_cb,
+                           self,
+                           NULL);
 }
 
 GtkWidget*

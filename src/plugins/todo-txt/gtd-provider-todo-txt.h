@@ -1,6 +1,6 @@
-/* gtd-task-todo-txt.h
+/* gtd-provider-todo-txt.h
  *
- * Copyright (C) 2018 Rohit Kaushik <kaushikrohit325@gmail.com>
+ * Copyright (C) 2022 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,19 +16,21 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#pragma once
+#ifndef GTD_PROVIDER_TODO_TXT_H
+#define GTD_PROVIDER_TODO_TXT_H
 
 #include "endeavour.h"
+#include "gtd-import-export-provider.h"
+
+#include <glib.h>
 
 G_BEGIN_DECLS
 
-#define GTD_TYPE_TASK_TODO_TXT (gtd_task_todo_txt_get_type())
+#define GTD_TYPE_PROVIDER_TODO_TXT (gtd_provider_todo_txt_get_type())
+G_DECLARE_FINAL_TYPE (GtdProviderTodoTxt, gtd_provider_todo_txt, GTD, PROVIDER_TODO_TXT, GtdObject)
 
-G_DECLARE_FINAL_TYPE (GtdTaskTodoTxt, gtd_task_todo_txt, GTD, TASK_TODO_TXT, GtdTask)
-
-GtdTaskTodoTxt*      gtd_task_todo_txt_new                       (void);
-
-void                 gtd_task_todo_txt_set_completion_date       (GtdTaskTodoTxt    *self,
-                                                                  GDateTime         *dt);
+GtdProviderTodoTxt* gtd_provider_todo_txt_new                    ();
 
 G_END_DECLS
+
+#endif /* GTD_PROVIDER_TODO_TXT_H */

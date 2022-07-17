@@ -1,6 +1,6 @@
 /* gtd-todo-txt-plugin.h
  *
- * Copyright (C) 2016 Rohit Kaushik <kaushikrohit325@gmail.com>
+ * Copyright (C) 2022 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,10 +26,7 @@
 G_BEGIN_DECLS
 
 #define GTD_TYPE_PLUGIN_TODO_TXT (gtd_plugin_todo_txt_get_type())
-
 G_DECLARE_FINAL_TYPE (GtdPluginTodoTxt, gtd_plugin_todo_txt, GTD, PLUGIN_TODO_TXT, PeasExtensionBase)
-
-G_MODULE_EXPORT void  gtd_plugin_todo_txt_register_types         (PeasObjectModule   *module);
 
 G_END_DECLS
 
