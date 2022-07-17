@@ -54,6 +54,7 @@ static const gchar * const default_plugins[] = {
   "inbox-panel",
   "next-week-panel",
   "peace",
+  "todo-txt"
 };
 
 static gboolean
