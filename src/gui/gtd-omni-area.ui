@@ -26,7 +26,7 @@
             <child>
               <object class="GtkBox">
                 <property name="hexpand">true</property>
-                <property name="css-name">entry</property>
+                <property name="css-name">button</property>
 
                 <child>
                   <object class="GtkStack" id="main_stack">

@@ -52,6 +52,8 @@ struct _GtdTaskListsWorkspace
 
   PeasExtensionSet   *panels_set;
   GSimpleActionGroup *action_group;
+
+  GtkCssProvider     *css_provider;
 };
 
 static void          gtd_workspace_iface_init                    (GtdWorkspaceInterface  *iface);
@@ -147,6 +149,76 @@ update_panel_menu (GtdTaskListsWorkspace *self)
     }
 }
 
+#define INTENSITY(c)  ((c.red) * 0.30 + (c.green) * 0.59 + (c.blue) * 0.11)
+
+static void
+set_color (GtdTaskListsWorkspace *self,
+           const gchar           *color)
+{
+  g_autofree gchar *formatted_css = NULL;
+
+  if (color)
+    {
+      GdkRGBA rgba;
+
+      if (gdk_rgba_parse (&rgba, color))
+        {
+          /*
+          const gchar *css =
+            "task-lists-workspace headerbar {"
+            "  color: %1$s;"
+            "  background-color: %2$s;"
+            "}"
+            "task-lists-workspace separator,"
+            "task-lists-workspace tasklistview,"
+            "task-lists-workspace taskrow,"
+            "task-lists-workspace newtaskrow,"
+            "task-lists-workspace sidebar {"
+            "  color: %1$s;"
+            "  background-color: %2$s;"
+            "}";
+           */
+          /*
+          const char *css =
+            "@define-color accent_color %2$s;"
+            "@define-color accent_bg_color %2$s;"
+            "@define-color accent_fg_color %1$s;"
+            "";
+           */
+          //const gchar *css =
+            //"task-lists-workspace headerbar.view-headerbar {"
+            //"  color: %1$s;"
+            //"  background-color: %2$s;"
+            //"}"
+            //"task-lists-workspace tasklistview,"
+            //"task-lists-workspace taskrow,"
+            //"task-lists-workspace newtaskrow * {"
+            //"  color: %1$s;"
+          const gchar *css =
+            "@define-color accent_color %2$s;"
+            "@define-color accent_bg_color %2$s;"
+            "@define-color accent_fg_color %1$s;"
+            "task-lists-workspace headerbar.view-headerbar,"
+            "task-lists-workspace tasklistview {"
+            "  background-color: alpha(%2$s, 0.185);"
+            "}";
+          const gchar *text_color;
+
+          if (INTENSITY (rgba) > 0.5)
+            text_color = "@dark_5";
+          else
+            text_color = "@light_1";
+
+          formatted_css = g_strdup_printf (css, text_color, color);
+        }
+    }
+
+  if (!formatted_css)
+    formatted_css = g_strdup ("");
+
+  gtk_css_provider_load_from_data (self->css_provider, formatted_css, -1);
+}
+
 
 /*
  * Callbacks
@@ -193,6 +265,24 @@ on_action_toggle_archive_activated_cb (GSimpleAction *simple,
 
   gtk_widget_set_visible (self->new_list_button, !archive_visible);
   gtd_sidebar_set_archive_visible (self->sidebar, archive_visible);
+}
+
+static void
+on_action_recolot_activated_cb (GSimpleAction *simple,
+                                GVariant      *parameter,
+                                gpointer       user_data)
+{
+  GtdTaskListsWorkspace *self = GTD_TASK_LISTS_WORKSPACE (user_data);
+  g_autofree gchar *color = NULL;
+
+  g_message ("%s", g_variant_print (parameter, TRUE));
+
+  if (parameter)
+    g_variant_get (parameter, "ms", &color);
+
+  g_message ("Color: %s", color);
+
+  set_color (self, color);
 }
 
 static void
@@ -442,7 +532,7 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
    * @manager: a #GtdManager
    * @panel: a #GtdPanel
    *
-   * The ::panel-added signal is emmited after a #GtdPanel
+   * The ::panel-added signal is emitted after a #GtdPanel
    * is added.
    */
   signals[PANEL_ADDED] = g_signal_new ("panel-added",
@@ -461,7 +551,7 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
    * @manager: a #GtdManager
    * @panel: a #GtdPanel
    *
-   * The ::panel-removed signal is emmited after a #GtdPanel
+   * The ::panel-removed signal is emitted after a #GtdPanel
    * is removed from the list.
    */
   signals[PANEL_REMOVED] = g_signal_new ("panel-removed",
@@ -482,6 +572,7 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
   g_type_ensure (GTD_TYPE_SIDEBAR);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/plugins/task-lists-workspace/gtd-task-lists-workspace.ui");
+  gtk_widget_class_set_css_name (widget_class, "task-lists-workspace");
 
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, back_button);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, content_box);
@@ -510,9 +601,15 @@ gtd_task_lists_workspace_init (GtdTaskListsWorkspace *self)
   static const GActionEntry entries[] = {
     { "activate-panel", on_action_activate_panel_activated_cb, "(sv)" },
     { "toggle-archive", on_action_toggle_archive_activated_cb, "b" },
+    { "recolor", on_action_recolot_activated_cb, "ms" },
   };
 
   gtk_widget_init_template (GTK_WIDGET (self));
+
+  self->css_provider = gtk_css_provider_new ();
+  gtk_style_context_add_provider_for_display (gdk_display_get_default (),
+                                              GTK_STYLE_PROVIDER (self->css_provider),
+                                              GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 
   self->action_group = g_simple_action_group_new ();
   g_action_map_add_action_entries (G_ACTION_MAP (self->action_group),

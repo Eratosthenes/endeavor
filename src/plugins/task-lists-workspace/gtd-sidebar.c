@@ -447,6 +447,11 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
                                   "(sv)",
                                   gtd_panel_get_panel_name (panel),
                                   g_variant_new_maybe (G_VARIANT_TYPE_VARIANT, NULL));
+
+      gtk_widget_activate_action (GTK_WIDGET (self),
+                                  "task-lists-workspace.recolor",
+                                  "ms",
+                                  NULL);
     }
   else if (GTD_IS_SIDEBAR_PROVIDER_ROW (row))
     {
@@ -454,6 +459,8 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
     }
   else if (GTD_IS_SIDEBAR_LIST_ROW (row))
     {
+      g_autofree gchar *color_string = NULL;
+      g_autoptr(GdkRGBA) color = NULL;
       GVariantBuilder builder;
       GtdProvider *provider;
       GtdTaskList *list;
@@ -474,6 +481,14 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
                                   "(sv)",
                                   "task-list-panel",
                                   g_variant_builder_end (&builder));
+
+      color = gtd_task_list_get_color (list);
+      if (color)
+        color_string = gdk_rgba_to_string (color);
+      gtk_widget_activate_action (GTK_WIDGET (self),
+                                  "task-lists-workspace.recolor",
+                                  "ms",
+                                  color_string);
     }
   else if (row == self->archive_row)
     {
