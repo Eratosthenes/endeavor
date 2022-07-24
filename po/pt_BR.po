@@ -12,9 +12,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: endeavour master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/issues\n"
-"POT-Creation-Date: 2022-07-04 18:57+0000\n"
-"PO-Revision-Date: 2022-07-05 10:26-0300\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
+"POT-Creation-Date: 2022-07-16 04:16+0000\n"
+"PO-Revision-Date: 2022-07-22 10:32-0300\n"
 "Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
 "Language-Team: Brazilian Portuguese <gnome-pt_br-list@gnome.org>\n"
 "Language: pt_BR\n"
@@ -31,7 +31,7 @@ msgstr ""
 "X-DL-State: None\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:133
 #: src/gui/gtd-omni-area.ui:44 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
@@ -41,11 +41,6 @@ msgid "Task manager for GNOME"
 msgstr "Gerenciador de tarefas para o GNOME"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:11
-#| msgid ""
-#| "GNOME To Do is a task management application designed to integrate with "
-#| "GNOME. Save and order your todos. Manage multiple todo lists. Keep your "
-#| "todos on your computer or sync them with cloud providers. Customize your "
-#| "experience with plugins."
 msgid ""
 "Endeavour is a task management application designed to integrate with GNOME. "
 "Save and order your todos. Manage multiple todo lists. Keep your todos on "
@@ -68,6 +63,10 @@ msgstr "Estado vazio"
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:33
 msgid "Task lists"
 msgstr "Listas de tarefas"
+
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:124
+msgid "Jamie Murphy"
+msgstr "Jamie Murphy"
 
 #: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your personal tasks"
@@ -95,14 +94,10 @@ msgid "Window size (width and height)."
 msgstr "Tamanho da janela (largura e altura)."
 
 #: data/org.gnome.todo.gschema.xml:16
-#| msgid "First run of GNOME To Do"
 msgid "First run of Endeavour"
 msgstr "Primeira execução do Endeavour"
 
 #: data/org.gnome.todo.gschema.xml:17
-#| msgid ""
-#| "Whether it’s the first run of GNOME To Do (to run the initial setup) or "
-#| "not"
 msgid ""
 "Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr ""
@@ -151,14 +146,18 @@ msgstr "Sai do Endeavour"
 
 #: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
-msgstr "Habilitar mensagens de depuração"
+msgstr "Habilita mensagens de depuração"
 
-#: src/gui/gtd-application.c:133
-#| msgid "Copyright © 2015–2020 The To Do authors"
-msgid "Copyright © 2015–2020 The Endeavour authors"
-msgstr "Copyright © 2015–2020 Os autores do Endeavour"
+#: src/gui/gtd-application.c:75
+msgid "Print version information and exit"
+msgstr "Exibe a informação da versão e sai"
 
-#: src/gui/gtd-application.c:138
+#: src/gui/gtd-application.c:136
+#| msgid "Copyright © 2015–2020 The Endeavour authors"
+msgid "Copyright © 2015–2022 The Endeavour authors"
+msgstr "Copyright © 2015–2022 Os autores do Endeavour"
+
+#: src/gui/gtd-application.c:142
 msgid "translator-credits"
 msgstr ""
 "Enrico Nicoletto <liverig@gmail.com>\n"
@@ -334,12 +333,12 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Ou você pode apenas armazenar suas tarefas neste computador"
 
-#: src/gui/gtd-task-list-view.c:443
+#: src/gui/gtd-task-list-view.c:438
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Tarefa <b>%s</b> removida"
 
-#: src/gui/gtd-task-list-view.c:462
+#: src/gui/gtd-task-list-view.c:457
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Desfazer"
@@ -380,9 +379,6 @@ msgid "Dark style"
 msgstr "Estilo escuro"
 
 #: src/gui/gtd-window.c:99
-#| msgid ""
-#| "This is a development build of To Do. You may experience errors, wrong "
-#| "behaviors, and data loss."
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -390,7 +386,11 @@ msgstr ""
 "Essa é uma compilação de desenvolvimento do Endeavour. Você pode presenciar "
 "erros, comportamentos errôneos e perda de dados."
 
-#: src/gui/gtd-window.c:298
+#: src/gui/gtd-window.c:148
+msgid "Close"
+msgstr "Fechar"
+
+#: src/gui/gtd-window.c:297
 msgid "Details"
 msgstr "Detalhes"
 
@@ -434,12 +434,10 @@ msgstr[0] "Você tem %d tarefa para hoje"
 msgstr[1] "Você tem %d tarefas para hoje"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:6
-#| msgid "Run To Do on startup"
 msgid "Run Endeavour on startup"
 msgstr "Executar Endeavour na inicialização"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:7
-#| msgid "Whether GNOME To Do should run on startup"
 msgid "Whether Endeavour should run on startup"
 msgstr "Se o Endeavour deve ser executado na inicialização"
 
@@ -448,7 +446,6 @@ msgid "Show notifications on startup"
 msgstr "Mostrar notificações na inicialização"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:12
-#| msgid "Whether GNOME To Do should show notifications or not"
 msgid "Whether Endeavour should show notifications or not"
 msgstr "Se o Endeavour deve mostrar notificações"
 
@@ -457,7 +454,6 @@ msgid "Run on Startup"
 msgstr "Executar na inicialização"
 
 #: src/plugins/background/ui/preferences.ui:52
-#| msgid "Run To Do automatically when you log in"
 msgid "Run Endeavour automatically when you log in"
 msgstr "Executa Endeavour automaticamente ao iniciar a sessão"
 
@@ -466,7 +462,6 @@ msgid "Show Notifications"
 msgstr "Mostrar notificações"
 
 #: src/plugins/background/ui/preferences.ui:112
-#| msgid "When To Do runs, show a startup notification"
 msgid "When Endeavour runs, show a startup notification"
 msgstr ""
 "Quando Endeavour for executado, mostra uma notificação de inicialização"
@@ -646,7 +641,6 @@ msgid "No tasks scheduled for today"
 msgstr "Nenhuma tarefa agendada para hoje"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:109
-#| msgid "GNOME To Do cannot connect to Todoist due to network issue"
 msgid "Endeavour cannot connect to Todoist due to network issue"
 msgstr ""
 "Endeavour não pôde se conectar a Todoist por causa de problemas de rede"
@@ -670,9 +664,6 @@ msgstr ""
 
 #: src/plugins/todoist/gtd-provider-todoist.c:555
 #, c-format
-#| msgid ""
-#| "GNOME To Do doesn’t have the necessary permissions to perform this "
-#| "action: %s"
 msgid ""
 "Endeavour doesn’t have the necessary permissions to perform this action: %s"
 msgstr ""
@@ -680,8 +671,6 @@ msgstr ""
 
 #: src/plugins/todoist/gtd-provider-todoist.c:563
 #, c-format
-#| msgid ""
-#| "Invalid response received from Todoist servers. Please reload GNOME To Do."
 msgid ""
 "Invalid response received from Todoist servers. Please reload Endeavour."
 msgstr ""
