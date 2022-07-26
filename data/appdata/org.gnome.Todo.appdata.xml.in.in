@@ -48,6 +48,15 @@
         </p>
       </description>
     </release>
+    
+    <release date="2021-09-16" version="41.0">
+      <description>
+        <p>
+          GNOME To Do 41.0 comes with a selection of fixes, help pages, and many
+          updated translations.
+        </p>
+      </description>
+    </release>
 
     <release date="2021-06-15" version="40.1">
       <description>
