@@ -40,6 +40,19 @@
   </kudos>
 
   <releases>
+    <release date="2022-07-27" version="42.0">
+      <description>
+        <p>
+          Endeavour 42.0 comes with various improvements, bug squashing, and updated
+          translations.
+        </p>
+        <p>
+          This is the first release to feature new branding under the Endeavour name,
+          along with new maintainership.
+        </p>
+      </description>
+    </release>
+    
     <release date="2021-09-16" version="41.0">
       <description>
         <p>
