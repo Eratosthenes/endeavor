@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyleft 2015 Georges Basile Stavracas Neto <georges.stavracas@gmail.com> -->
 <component type="desktop">
   <id>@appid@</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
   <name>Endeavour</name>
-  <summary>Task manager for GNOME</summary>
+  <summary>Manage your tasks</summary>
 
   <description>
     <p>
-      Endeavour is a task management application designed to integrate with GNOME. Save and order your todos.
-      Manage multiple todo lists. Keep your todos on your computer or sync them with cloud providers.
-      Customize your experience with plugins.
+      Endeavour is a task management application designed for simplicity. Save and order your todos.
+      Manage multiple todo lists. And more
     </p>
   </description>
 
@@ -20,10 +18,6 @@
   <project_group>GNOME</project_group>
 
   <screenshots>
-    <screenshot width="1920" height="1080">
-      <image>https://gitlab.gnome.org/World/Endeavour/raw/main/data/appdata/welcome-screen.png</image>
-      <caption>Welcome screen</caption>
-    </screenshot>
     <screenshot width="1920" height="1080">
       <image>https://gitlab.gnome.org/World/Endeavour/raw/main/data/appdata/no-tasks.png</image>
       <caption>Empty state</caption>
