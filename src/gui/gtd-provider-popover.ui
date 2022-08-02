@@ -54,8 +54,9 @@
                   <object class="GtkLabel" id="new_list_popover_dim_label">
                     <property name="label" translatable="yes">List Name</property>
                     <property name="xalign">0</property>
+                    <property name="halign">0</property>
                     <style>
-                      <class name="dim-label"/>
+                      <class name="heading"/>
                     </style>
                     <layout>
                       <property name="column">0</property>
@@ -124,6 +125,9 @@
                   <object class="GtkButton" id="back_button">
                     <property name="halign">start</property>
                     <signal name="clicked" handler="gtd_provider_popover__change_location_clicked" object="GtdProviderPopover" swapped="yes"/>
+                    <style>
+                      <class name="flat" />
+                    </style>
                     <child>
                       <object class="GtkImage" id="back_image">
                         <property name="icon-name">go-previous-symbolic</property>

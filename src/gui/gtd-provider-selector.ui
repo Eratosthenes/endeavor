@@ -13,6 +13,9 @@
             <property name="vexpand">1</property>
             <property name="selection_mode">none</property>
             <signal name="row-activated" handler="gtd_provider_selector__listbox_row_activated" object="GtdProviderSelector" swapped="yes"/>
+            <style>
+              <class name="boxed-list"/>
+            </style>
             <child>
               <object class="GtkListBoxRow" id="google_stub_row">
                 <property name="can_focus">1</property>
