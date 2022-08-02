@@ -102,13 +102,13 @@
             <property name="buffer">text_buffer</property>
             <child>
               <object class="GtkGestureClick">
-                <property name="propagation-phase">capture</property>
+                <property name="propagation-phase">bubble</property>
                 <signal name="pressed" handler="on_hyperlink_clicked_cb" object="GtdEditPane" swapped="no"/>
               </object>
             </child>
             <child>
               <object class="GtkEventControllerMotion">
-                <property name="propagation-phase">capture</property>
+                <property name="propagation-phase">bubble</property>
                 <signal name="motion" handler="on_hyperlink_hover_cb" object="GtdEditPane" swapped="no"/>
               </object>
             </child>
