@@ -142,6 +142,7 @@ error_message_notification_secondary_action (GtdNotification *notification,
                                            NULL);
 
   adw_message_dialog_format_body (ADW_MESSAGE_DIALOG (dialog),
+                                  "%s",
                                   data->secondary_text);
 
   adw_message_dialog_add_response (ADW_MESSAGE_DIALOG (dialog),
