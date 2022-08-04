@@ -28,7 +28,6 @@
 #include "gtd-manager-protected.h"
 #include "gtd-menu-button.h"
 #include "gtd-notification.h"
-#include "gtd-notification-widget.h"
 #include "gtd-omni-area.h"
 #include "gtd-plugin-manager.h"
 #include "gtd-provider.h"
@@ -46,12 +45,10 @@
  * @short_description:main window
  * @title:GtdWindow
  * @stability:Unstable
- * @see_also:#GtdNotification
  *
  * The #GtdWindow is the main application window of Endeavour. Objects should
- * use this class to send notifications (see gtd_window_notify()), cancel notifications
- * (see gtd_window_cancel_notification()), change between selection and normal mode
- * and fine-tune the headerbar.
+ * use this class to change between selection and normal mode and
+ * fine-tune the headerbar.
  */
 
 struct _GtdWindow
@@ -60,21 +57,12 @@ struct _GtdWindow
 
   GtkStack           *stack;
 
-  GtdNotificationWidget *notification_widget;
-
   GtdWorkspace       *current_workspace;
   GListStore         *workspaces;
   GVariant           *parameters;
 
   PeasExtensionSet   *workspaces_set;
 };
-
-typedef struct
-{
-  GtdWindow          *window;
-  gchar              *primary_text;
-  gchar              *secondary_text;
-} ErrorData;
 
 enum
 {
@@ -112,50 +100,6 @@ is_development_build (void)
 #else
   return FALSE;
 #endif
-}
-
-static void
-error_data_free (ErrorData *error_data)
-{
-  g_free (error_data->primary_text);
-  g_free (error_data->secondary_text);
-  g_free (error_data);
-}
-
-static void
-error_message_notification_primary_action (GtdNotification *notification,
-                                           gpointer         user_data)
-{
-  error_data_free (user_data);
-}
-
-static void
-error_message_notification_secondary_action (GtdNotification *notification,
-                                             gpointer         user_data)
-{
-  GtkWidget *dialog;
-  ErrorData *data;
-
-  data = user_data;
-  dialog = adw_message_dialog_new (GTK_WINDOW (data->window),
-                                           data->primary_text,
-                                           NULL);
-
-  adw_message_dialog_format_body (ADW_MESSAGE_DIALOG (dialog),
-                                  "%s",
-                                  data->secondary_text);
-
-  adw_message_dialog_add_response (ADW_MESSAGE_DIALOG (dialog),
-                                   "close", _("Close"));
-
-  g_signal_connect (dialog,
-                    "response",
-                    G_CALLBACK (gtk_window_destroy),
-                    NULL);
-
-  gtk_widget_show (dialog);
-
-  error_data_free (data);
 }
 
 static void
@@ -271,52 +215,6 @@ out:
 }
 
 static void
-on_show_error_message_cb (GtdManager                *manager,
-                          const gchar               *primary_text,
-                          const gchar               *secondary_text,
-                          GtdNotificationActionFunc  function,
-                          gpointer                   user_data,
-                          GtdWindow                 *self)
-{
-  GtdNotification *notification;
-  ErrorData *error_data;
-
-  error_data = g_new0 (ErrorData, 1);
-  notification = gtd_notification_new (primary_text, 7500);
-
-  error_data->window = self;
-  error_data->primary_text = g_strdup (primary_text);
-  error_data->secondary_text = g_strdup (secondary_text);
-
-  gtd_notification_set_primary_action (notification,
-                                       error_message_notification_primary_action,
-                                       error_data);
-
-  if (!function)
-    {
-      gtd_notification_set_secondary_action (notification,
-                                             _("Details"),
-                                             error_message_notification_secondary_action,
-                                             error_data);
-    }
-  else
-    {
-      gtd_notification_set_secondary_action (notification, secondary_text, function, user_data);
-    }
-
-
-  gtd_window_notify (self, notification);
-}
-
-static void
-on_show_notification_cb (GtdManager      *manager,
-                         GtdNotification *notification,
-                         GtdWindow       *self)
-{
-  gtd_window_notify (self, notification);
-}
-
-static void
 on_workspace_added_cb (PeasExtensionSet *extension_set,
                        PeasPluginInfo   *plugin_info,
                        GtdWorkspace     *workspace,
@@ -399,7 +297,6 @@ gtd_window_finalize (GObject *object)
 static void
 gtd_window_constructed (GObject *object)
 {
-  GtdManager *manager;
   GtdWindow *self;
 
   self = GTD_WINDOW (object);
@@ -408,10 +305,6 @@ gtd_window_constructed (GObject *object)
 
   /* Load stored size */
   load_geometry (GTD_WINDOW (object));
-
-  manager = gtd_manager_get_default ();
-  g_signal_connect (manager, "show-error-message", G_CALLBACK (on_show_error_message_cb), self);
-  g_signal_connect (manager, "show-notification", G_CALLBACK (on_show_notification_cb), self);
 
   /* Workspaces */
   self->workspaces_set = peas_extension_set_new (peas_engine_get_default (),
@@ -469,12 +362,10 @@ gtd_window_class_init (GtdWindowClass *klass)
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
   g_type_ensure (GTD_TYPE_MENU_BUTTON);
-  g_type_ensure (GTD_TYPE_NOTIFICATION_WIDGET);
   g_type_ensure (GTD_TYPE_OMNI_AREA);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-window.ui");
 
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, notification_widget);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, stack);
 
   gtk_widget_class_bind_template_callback (widget_class, on_stack_visible_child_cb);
@@ -507,38 +398,6 @@ gtd_window_new (GtdApplication *application)
   return g_object_new (GTD_TYPE_WINDOW,
                        "application", application,
                        NULL);
-}
-
-/**
- * gtd_window_notify:
- * @window: a #GtdWindow
- * @notification: a #GtdNotification
- *
- * Shows a notification on the top of the main window.
- */
-void
-gtd_window_notify (GtdWindow       *self,
-                   GtdNotification *notification)
-{
-  g_return_if_fail (GTD_IS_WINDOW (self));
-
-  gtd_notification_widget_notify (self->notification_widget, notification);
-}
-
-/**
- * gtd_window_cancel_notification:
- * @window: a #GtdManager
- * @notification: a #GtdNotification
- *
- * Cancels @notification.
- */
-void
-gtd_window_cancel_notification (GtdWindow       *self,
-                                GtdNotification *notification)
-{
-  g_return_if_fail (GTD_IS_WINDOW (self));
-
-  gtd_notification_widget_cancel (self->notification_widget, notification);
 }
 
 /**

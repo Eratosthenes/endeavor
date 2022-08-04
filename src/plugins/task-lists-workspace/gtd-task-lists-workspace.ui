@@ -51,9 +51,13 @@
             </child>
 
             <child>
-              <object class="GtdSidebar" id="sidebar">
-                <property name="can_focus">False</property>
-                <property name="vexpand">True</property>
+              <object class="AdwToastOverlay" id="sidebar_overlay">
+                <child>
+                  <object class="GtdSidebar" id="sidebar">
+                    <property name="can_focus">False</property>
+                    <property name="vexpand">True</property>
+                  </object>
+                </child>
               </object>
             </child>
 
@@ -119,19 +123,26 @@
               </object>
             </child>
 
-            <!-- Panels Stack -->
             <child>
-              <object class="GtkStack" id="stack">
-                <property name="hexpand">true</property>
-                <property name="vexpand">true</property>
-                <property name="transition_duration">250</property>
-                <property name="transition_type">crossfade</property>
-                <signal name="notify::visible-child" handler="on_stack_visible_child_cb" object="GtdTaskListsWorkspace" swapped="yes"/>
-                <style>
-                  <class name="background"/>
-                </style>
+              <object class="AdwToastOverlay" id="content_overlay">
+                <!-- Panels Stack -->
+                <child>
+                  <object class="GtkStack" id="stack">
+                    <property name="hexpand">true</property>
+                    <property name="vexpand">true</property>
+                    <property name="transition_duration">250</property>
+                    <property name="transition_type">crossfade</property>
+                    <signal name="notify::visible-child" handler="on_stack_visible_child_cb" object="GtdTaskListsWorkspace" swapped="yes"/>
+                    <style>
+                      <class name="background"/>
+                    </style>
+                  </object>
+                </child>
               </object>
             </child>
+
+
+
 
           </object>
         </child>

@@ -36,9 +36,7 @@
  *
  * Optionally, the notification may have a secondary action (see gtd_notification_set_secondary_action())
  * shown as a button.
- *
- * The notification may also have a timeout, which is how long the notification
- * is displayed. By default, the timeout is 7.5 seconds.
+
  *
  * Example:
  * |[
@@ -55,17 +53,12 @@
  *                                        show_details,
  *                                        self);
  * [...]
- *
- * gtd_window_send_notification (window, notification);
  * ]|
  */
 
 typedef struct
 {
   gchar              *text;
-
-  gdouble             timeout;
-  gint                timeout_id;
 
   GtdNotificationActionFunc primary_action;
   gboolean            has_primary_action;
@@ -94,7 +87,6 @@ enum
   PROP_HAS_SECONDARY_ACTION,
   PROP_SECONDARY_ACTION_NAME,
   PROP_TEXT,
-  PROP_TIMEOUT,
   LAST_PROP
 };
 
@@ -106,26 +98,11 @@ enum
 
 static guint signals[NUM_SIGNALS] = { 0, };
 
-static gboolean
-execute_action_cb (GtdNotification *notification)
-{
-  GtdNotificationPrivate *priv = notification->priv;
-
-  priv->timeout_id = 0;
-
-  gtd_notification_execute_primary_action (notification);
-
-  return G_SOURCE_REMOVE;
-}
-
 static void
 gtd_notification_finalize (GObject *object)
 {
   GtdNotification *self = (GtdNotification *)object;
   GtdNotificationPrivate *priv = gtd_notification_get_instance_private (self);
-
-  if (priv->timeout_id > 0)
-    g_source_remove (priv->timeout_id);
 
   g_clear_pointer (&priv->secondary_action_name, g_free);
   g_clear_pointer (&priv->text, g_free);
@@ -159,10 +136,6 @@ gtd_notification_get_property (GObject    *object,
       g_value_set_string (value, gtd_notification_get_text (self));
       break;
 
-    case PROP_TIMEOUT:
-      g_value_set_double (value, gtd_notification_get_timeout (self));
-      break;
-
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
     }
@@ -189,10 +162,6 @@ gtd_notification_set_property (GObject      *object,
       gtd_notification_set_text (self, g_value_get_string (value));
       break;
 
-    case PROP_TIMEOUT:
-      gtd_notification_set_timeout (self, g_value_get_double (value));
-      break;
-
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
     }
@@ -211,14 +180,14 @@ gtd_notification_class_init (GtdNotificationClass *klass)
    * GtdNotification::has-primary-action:
    *
    * @TRUE if the notification has a primary action or @FALSE otherwise. The
-   * primary action is triggered on notification timeout or dismiss.
+   * primary action is triggered on notification  dismiss.
    */
   g_object_class_install_property (
         object_class,
         PROP_HAS_PRIMARY_ACTION,
         g_param_spec_boolean ("has-primary-action",
                               "Whether the notification has a primary action",
-                              "Whether the notification has the primary action, activated on timeout or dismiss",
+                              "Whether the notification has the primary action, activated on dismiss",
                               FALSE,
                               G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY));
 
@@ -266,22 +235,6 @@ gtd_notification_class_init (GtdNotificationClass *klass)
                              G_PARAM_READWRITE));
 
   /**
-   * GtdNotification::timeout:
-   *
-   * The time the notification will be displayed.
-   */
-  g_object_class_install_property (
-        object_class,
-        PROP_TIMEOUT,
-        g_param_spec_double ("timeout",
-                             "Notification timeout",
-                             "The time the notification is displayed",
-                             0.0,
-                             30000.0,
-                             7500.00,
-                             G_PARAM_READWRITE));
-
-  /**
    * GtdNotification::executed:
    *
    * The ::executed signal is emmited after the primary or secondary
@@ -304,26 +257,21 @@ gtd_notification_init (GtdNotification *self)
   self->priv = gtd_notification_get_instance_private (self);
   self->priv->secondary_action_name = NULL;
   self->priv->text = NULL;
-  self->priv->timeout = 7500.0;
 }
 
 /**
  * gtd_notification_new:
  * @text: (nullable): text of the notification
- * @timeout: time for the notification to stay visible
  *
- * Creates a new notification with @text and @timeout. If @timeout is
- * 0, the notification is indefinitely displayed.
+ * Creates a new notification with @text.
  *
  * Returns: (transfer full): a new #GtdNotification
  */
 GtdNotification*
-gtd_notification_new (const gchar *text,
-                      gdouble      timeout)
+gtd_notification_new (const gchar *text)
 {
   return g_object_new (GTD_TYPE_NOTIFICATION,
                        "text", text,
-                       "timeout", timeout,
                        NULL);
 }
 
@@ -334,7 +282,7 @@ gtd_notification_new (const gchar *text,
  * @user_data: data passed to @func
  *
  * Sets the primary action of @notification, which is triggered
- * on dismiss or timeout.
+ * on dismiss.
  */
 void
 gtd_notification_set_primary_action (GtdNotification           *notification,
@@ -446,47 +394,6 @@ gtd_notification_set_text (GtdNotification *notification,
 }
 
 /**
- * gtd_notification_get_timeout:
- *
- * Retrieves the timeout of @notification.
- *
- * Returns: the timeout of @notification.
- */
-gdouble
-gtd_notification_get_timeout (GtdNotification *notification)
-{
-  g_return_val_if_fail (GTD_IS_NOTIFICATION (notification), 0.0);
-
-  return notification->priv->timeout;
-}
-
-/**
- * gtd_notification_set_timeout:
- * @notification: a #GtdNotification
- * @timeout: the time to wait before running @notification, in miliseconds
- *
- * Sets the timeout of @notification to @timeout. Set it to %0 to disable
- * the timeout.
- */
-void
-gtd_notification_set_timeout (GtdNotification *notification,
-                              gdouble          timeout)
-{
-  GtdNotificationPrivate *priv;
-
-  g_return_if_fail (GTD_IS_NOTIFICATION (notification));
-
-  priv = notification->priv;
-
-  if (priv->timeout != timeout)
-    {
-      priv->timeout = timeout;
-
-      g_object_notify (G_OBJECT (notification), "timeout");
-    }
-}
-
-/**
  * gtd_notification_execute_primary_action:
  * @notification: a #GtdNotification
  *
@@ -526,61 +433,6 @@ gtd_notification_execute_secondary_action (GtdNotification *notification)
     {
       priv->secondary_action (notification, priv->secondary_action_data);
 
-      gtd_notification_stop (notification);
-
       g_signal_emit (notification, signals[EXECUTED], 0);
-    }
-}
-
-/**
- * gtd_notification_start:
- * @notification: a #GtdNotification
- *
- * Starts the timeout of notification. Use gtd_notification_stop()
- * to stop it.
- */
-void
-gtd_notification_start (GtdNotification *notification)
-{
-  GtdNotificationPrivate *priv;
-
-  g_return_if_fail (GTD_IS_NOTIFICATION (notification));
-
-  priv = notification->priv;
-
-  if (priv->timeout != 0)
-    {
-      if (priv->timeout_id > 0)
-        {
-          g_source_remove (priv->timeout_id);
-          priv->timeout_id = 0;
-        }
-
-      priv->timeout_id = g_timeout_add (priv->timeout,
-                                        (GSourceFunc) execute_action_cb,
-                                        notification);
-    }
-}
-
-/**
- * gtd_notification_stop:
- * @notification: a #GtdNotification
- *
- * Stops the timeout of notification. Use gtd_notification_start()
- * to start it.
- */
-void
-gtd_notification_stop (GtdNotification *notification)
-{
-  GtdNotificationPrivate *priv;
-
-  g_return_if_fail (GTD_IS_NOTIFICATION (notification));
-
-  priv = notification->priv;
-
-  if (priv->timeout_id != 0)
-    {
-      g_source_remove (priv->timeout_id);
-      priv->timeout_id = 0;
     }
 }

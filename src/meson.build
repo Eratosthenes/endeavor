@@ -130,7 +130,6 @@ sources += files(
   'gui/gtd-bin-layout.c',
   'gui/gtd-panel.c',
   'gui/gtd-workspace.c',
-  'gui/gtd-notification-widget.c',
   'gui/gtd-provider-popover.c',
   'gui/gtd-provider-row.c',
   'gui/gtd-provider-selector.c',

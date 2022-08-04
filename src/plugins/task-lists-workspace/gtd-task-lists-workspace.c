@@ -46,12 +46,24 @@ struct _GtdTaskListsWorkspace
   GtdSidebar         *sidebar;
   GtkWidget          *sidebar_box;
 
+  AdwToastOverlay    *sidebar_overlay;
+  AdwToastOverlay    *content_overlay;
+
   GtdPanel           *active_panel;
   GtdPanel           *task_list_panel;
+
+  GHashTable         *notification_list;
 
   PeasExtensionSet   *panels_set;
   GSimpleActionGroup *action_group;
 };
+
+typedef struct
+{
+  GtdWindow          *window;
+  gchar              *primary_text;
+  gchar              *secondary_text;
+} ErrorData;
 
 static void          gtd_workspace_iface_init                    (GtdWorkspaceInterface  *iface);
 
@@ -79,6 +91,14 @@ static guint signals[NUM_SIGNALS] = { 0, };
 /*
  * Auxiliary methods
  */
+
+static void
+error_data_free (ErrorData *error_data)
+{
+  g_free (error_data->primary_text);
+  g_free (error_data->secondary_text);
+  g_free (error_data);
+}
 
 static void
 add_widgets (GtdTaskListsWorkspace *self,
@@ -295,6 +315,143 @@ on_stack_visible_child_cb (GtdTaskListsWorkspace *self,
   GTD_EXIT;
 }
 
+void
+on_toast_dismissed_cb (AdwToast *self,
+                       gpointer user_data)
+{
+  GtdNotification *notification = user_data;
+
+  GTD_ENTRY;
+
+  gtd_notification_execute_primary_action (notification);
+
+  GTD_EXIT;
+}
+
+void
+toast_activated_cb (GtdTaskListsWorkspace *self,
+                    const char            *action_name,
+                    GVariant              *parameter)
+{
+  AdwToast *toast;
+  GtdNotification *notification;
+
+  GTD_ENTRY;
+
+  toast = g_hash_table_lookup (self->notification_list, g_variant_get_string (parameter, NULL));
+
+  if (toast != NULL) {
+    notification = g_object_get_data (G_OBJECT (toast), "notification");
+
+    g_signal_handlers_block_by_func (toast, on_toast_dismissed_cb, notification);
+    gtd_notification_execute_secondary_action (notification);
+  }
+
+  GTD_EXIT;
+}
+
+static void
+on_show_notification_cb (GtdManager            *manager,
+                         GtdNotification       *notification,
+                         GtdTaskListsWorkspace *self)
+{
+  AdwToast *toast;
+  GValue btn_label = G_VALUE_INIT;
+
+  g_object_get_property (G_OBJECT (notification), "secondary-action-name", &btn_label);
+
+  /* Convert GtdNotification to AdwToast */
+  toast = adw_toast_new (gtd_notification_get_text (notification));
+  adw_toast_set_button_label (toast, g_value_get_string (&btn_label));
+  adw_toast_set_action_name (toast, "toast.activated");
+  adw_toast_set_action_target_value (toast, g_variant_new_string (g_value_get_string (&btn_label)));
+  g_object_set_data (G_OBJECT (toast), "notification", notification);
+
+  g_hash_table_insert (self->notification_list, (char *) g_value_get_string (&btn_label), toast);
+  g_signal_connect (toast, "dismissed", G_CALLBACK (on_toast_dismissed_cb), notification);
+
+  if (adw_leaflet_get_folded (self->leaflet)) {
+    if (adw_leaflet_get_visible_child (self->leaflet) == self->content_box)
+      adw_toast_overlay_add_toast (self->content_overlay, toast);
+    if (adw_leaflet_get_visible_child (self->leaflet) == self->sidebar_box)
+      adw_toast_overlay_add_toast (self->sidebar_overlay, toast);
+  } else {
+    adw_toast_overlay_add_toast (self->content_overlay, toast);
+  }
+}
+
+static void
+error_message_notification_primary_action (GtdNotification *notification,
+                                           gpointer         user_data)
+{
+  error_data_free (user_data);
+}
+
+static void
+error_message_notification_secondary_action (GtdNotification *notification,
+                                             gpointer         user_data)
+{
+  GtkWidget *dialog;
+  ErrorData *data;
+
+  data = user_data;
+  dialog = adw_message_dialog_new (GTK_WINDOW (data->window),
+                                   data->primary_text,
+                                   NULL);
+
+  adw_message_dialog_format_body (ADW_MESSAGE_DIALOG (dialog),
+                                  "%s",
+                                  data->secondary_text);
+
+  adw_message_dialog_add_response (ADW_MESSAGE_DIALOG (dialog),
+                                   "close", _("Close"));
+
+  g_signal_connect (dialog,
+                    "response",
+                    G_CALLBACK (gtk_window_destroy),
+                    NULL);
+
+  gtk_widget_show (dialog);
+
+  error_data_free (data);
+}
+
+static void
+on_show_error_message_cb (GtdManager                *manager,
+                          const gchar               *primary_text,
+                          const gchar               *secondary_text,
+                          GtdNotificationActionFunc  function,
+                          gpointer                   user_data,
+                          GtdTaskListsWorkspace     *self)
+{
+  GtdNotification *notification;
+  ErrorData *error_data;
+
+  error_data = g_new0 (ErrorData, 1);
+  notification = gtd_notification_new (primary_text);
+
+  error_data->window = GTD_WINDOW (gtk_widget_get_root (GTK_WIDGET (self)));
+  error_data->primary_text = g_strdup (primary_text);
+  error_data->secondary_text = g_strdup (secondary_text);
+
+  gtd_notification_set_primary_action (notification,
+                                       error_message_notification_primary_action,
+                                       error_data);
+
+  if (!function)
+    {
+      gtd_notification_set_secondary_action (notification,
+                                             _("Details"),
+                                             error_message_notification_secondary_action,
+                                             error_data);
+    }
+  else
+    {
+      gtd_notification_set_secondary_action (notification, secondary_text, function, user_data);
+    }
+
+  gtd_manager_send_notification (gtd_manager_get_default (), notification);
+}
 
 /*
  * GtdWorkspace implementation
@@ -373,6 +530,7 @@ gtd_task_lists_workspace_dispose (GObject *object)
 static void
 gtd_task_lists_workspace_constructed (GObject *object)
 {
+  GtdManager *manager = gtd_manager_get_default ();
   GtdTaskListsWorkspace *self = (GtdTaskListsWorkspace *)object;
 
   G_OBJECT_CLASS (gtd_task_lists_workspace_parent_class)->constructed (object);
@@ -388,6 +546,8 @@ gtd_task_lists_workspace_constructed (GObject *object)
 
   g_signal_connect (self->panels_set, "extension-added", G_CALLBACK (on_panel_added_cb), self);
   g_signal_connect (self->panels_set, "extension-removed", G_CALLBACK (on_panel_removed_cb), self);
+  g_signal_connect (manager, "show-notification", G_CALLBACK (on_show_notification_cb), self);
+  g_signal_connect (manager, "show-error-message", G_CALLBACK (on_show_error_message_cb), self);
 }
 
 static void
@@ -493,10 +653,14 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, sidebar);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, sidebar_box);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, stack);
+  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, sidebar_overlay);
+  gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, content_overlay);
 
   gtk_widget_class_bind_template_callback (widget_class, on_back_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_back_sidebar_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_stack_visible_child_cb);
+
+  gtk_widget_class_install_action (widget_class, "toast.activated", "s", (GtkWidgetActionActivateFunc) toast_activated_cb);
 }
 
 static void
@@ -511,6 +675,8 @@ gtd_task_lists_workspace_init (GtdTaskListsWorkspace *self)
   };
 
   gtk_widget_init_template (GTK_WIDGET (self));
+
+  self->notification_list = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 
   self->action_group = g_simple_action_group_new ();
   g_action_map_add_action_entries (G_ACTION_MAP (self->action_group),

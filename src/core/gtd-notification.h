@@ -43,16 +43,11 @@ typedef void (*GtdNotificationActionFunc) (GtdNotification *notification,
                                            gpointer         user_data);
 
 
-GtdNotification*     gtd_notification_new                        (const gchar        *text,
-                                                                  gdouble             timeout);
+GtdNotification*     gtd_notification_new                        (const gchar        *text);
 
 void                 gtd_notification_execute_primary_action     (GtdNotification    *notification);
 
 void                 gtd_notification_execute_secondary_action   (GtdNotification    *notification);
-
-void                 gtd_notification_start                      (GtdNotification    *notification);
-
-void                 gtd_notification_stop                       (GtdNotification    *notification);
 
 void                 gtd_notification_set_primary_action         (GtdNotification    *notification,
                                                                   GtdNotificationActionFunc func,
@@ -67,11 +62,6 @@ const gchar*         gtd_notification_get_text                   (GtdNotificatio
 
 void                 gtd_notification_set_text                   (GtdNotification    *notification,
                                                                   const gchar        *text);
-
-gdouble              gtd_notification_get_timeout                (GtdNotification    *notification);
-
-void                 gtd_notification_set_timeout                (GtdNotification    *notification,
-                                                                  gdouble             timeout);
 
 G_END_DECLS
 

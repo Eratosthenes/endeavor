@@ -17,29 +17,15 @@
     </style>
 
     <child>
-      <object class="GtkOverlay" id="overlay">
-        <child type="overlay">
-          <object class="GtdNotificationWidget" id="notification_widget">
-            <property name="can_focus">False</property>
-            <property name="halign">center</property>
-            <property name="valign">start</property>
-          </object>
-        </child>
-
-        <!-- Main Stack -->
-        <child>
-          <object class="GtkStack" id="stack">
-            <property name="hexpand">true</property>
-            <property name="vexpand">true</property>
-            <property name="transition_duration">250</property>
-            <property name="transition_type">crossfade</property>
-            <signal name="notify::visible-child" handler="on_stack_visible_child_cb" object="GtdWindow" swapped="no"/>
-            <style>
-              <class name="background"/>
-            </style>
-          </object>
-        </child>
-
+      <object class="GtkStack" id="stack">
+        <property name="hexpand">true</property>
+        <property name="vexpand">true</property>
+        <property name="transition_duration">250</property>
+        <property name="transition_type">crossfade</property>
+        <signal name="notify::visible-child" handler="on_stack_visible_child_cb" object="GtdWindow" swapped="no"/>
+        <style>
+          <class name="background"/>
+        </style>
       </object>
     </child>
 

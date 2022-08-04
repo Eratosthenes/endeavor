@@ -426,17 +426,16 @@ static void
 on_remove_task_row_cb (GtdTaskRow      *row,
                        GtdTaskListView *self)
 {
+  GtdManager *manager = gtd_manager_get_default ();
   g_autofree gchar *text = NULL;
   GtdNotification *notification;
   RemoveTaskData *data;
   GtdTaskList *list;
-  GtdWindow *window;
   GtdTask *task;
 
   task = gtd_task_row_get_task (row);
 
   text = g_strdup_printf (_("Task <b>%s</b> removed"), gtd_task_get_title (task));
-  window = GTD_WINDOW (gtk_widget_get_root (GTK_WIDGET (self)));
 
   data = g_new0 (RemoveTaskData, 1);
   data->view = self;
@@ -447,7 +446,7 @@ on_remove_task_row_cb (GtdTaskRow      *row,
   gtd_task_list_remove_task (list, task);
 
   /* Notify about the removal */
-  notification = gtd_notification_new (text, 5000.0);
+  notification = gtd_notification_new (text);
 
   gtd_notification_set_primary_action (notification,
                                        (GtdNotificationActionFunc) on_remove_task_action_cb,
@@ -458,8 +457,7 @@ on_remove_task_row_cb (GtdTaskRow      *row,
                                          (GtdNotificationActionFunc) on_undo_remove_task_action_cb,
                                          data);
 
-  gtd_window_notify (window, notification);
-
+  gtd_manager_send_notification (manager, notification);
 
   /* Clear the active row */
   set_active_row (self, NULL);
