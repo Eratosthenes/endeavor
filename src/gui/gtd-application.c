@@ -51,10 +51,6 @@ static void           gtd_application_activate_action             (GSimpleAction
                                                                    GVariant             *parameter,
                                                                    gpointer              user_data);
 
-static void           gtd_application_start_client                (GSimpleAction        *simple,
-                                                                   GVariant             *parameter,
-                                                                   gpointer              user_data);
-
 static void           gtd_application_show_about                  (GSimpleAction        *simple,
                                                                    GVariant             *parameter,
                                                                    gpointer              user_data);
@@ -78,7 +74,6 @@ static GOptionEntry cmd_options[] = {
 
 static const GActionEntry gtd_application_entries[] = {
   { "activate", gtd_application_activate_action },
-  { "start-client", gtd_application_start_client },
   { "about",  gtd_application_show_about },
   { "quit",   gtd_application_quit },
   { "help",   gtd_application_show_help }
@@ -92,15 +87,6 @@ gtd_application_activate_action (GSimpleAction *simple,
   GtdApplication *self = GTD_APPLICATION (user_data);
 
   gtk_window_present (GTK_WINDOW (self->window));
-}
-
-static void
-gtd_application_start_client (GSimpleAction *simple,
-                              GVariant      *parameter,
-                              gpointer       user_data)
-{
-  /* TODO */
-  g_debug ("Starting up client");
 }
 
 static void
