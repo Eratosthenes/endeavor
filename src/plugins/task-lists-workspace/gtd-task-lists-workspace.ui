@@ -19,6 +19,12 @@
                 <property name="show-start-title-buttons">True</property>
                 <property name="show-end-title-buttons" bind-source="leaflet" bind-property="folded" bind-flags="sync-create" />
 
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
+                    <property name="visible">False</property>
+                  </object>
+                </property>
+
                 <!-- New List -->
                 <child>
                   <object class="GtkMenuButton" id="new_list_button">
