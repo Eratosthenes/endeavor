@@ -2,7 +2,6 @@
 <gresources>
   <gresource prefix="/org/gnome/todo/ui">
     <file compressed="true" preprocess="xml-stripblanks">gtd-edit-pane.ui</file>
-    <file compressed="true" preprocess="xml-stripblanks">gtd-empty-list-widget.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-initial-setup-window.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-new-task-row.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-omni-area.ui</file>

@@ -20,7 +20,6 @@
 
 #include "gtd-debug.h"
 #include "gtd-edit-pane.h"
-#include "gtd-empty-list-widget.h"
 #include "gtd-task-list-view.h"
 #include "gtd-task-list-view-model.h"
 #include "gtd-manager.h"
@@ -68,7 +67,7 @@ struct _GtdTaskListView
 {
   GtkBox                  parent;
 
-  GtdEmptyListWidget    *empty_list_widget;
+  AdwStatusPage         *empty_list_widget;
   GtkListBox            *listbox;
   GtkStack              *main_stack;
   GtkWidget             *scrolled_window;
@@ -200,7 +199,6 @@ update_empty_state (GtdTaskListView *self)
     return;
 
   is_empty = g_list_model_get_n_items (self->model) == 0;
-  gtd_empty_list_widget_set_is_empty (self->empty_list_widget, is_empty);
 
   show_empty_list_widget = !GTD_IS_TASK_LIST (self->model) &&
                            (is_empty || self->n_incomplete_tasks == 0);
@@ -260,7 +258,7 @@ on_incomplete_tasks_items_changed_cb (GListModel      *model,
 }
 
 static void
-on_empty_list_widget_add_tasks_cb (GtdEmptyListWidget *empty_list_widget,
+on_empty_list_widget_add_tasks_cb (AdwStatusPage      *empty_list_widget,
                                    GtdTaskListView    *self)
 {
   gtk_stack_set_visible_child_name (self->main_stack, "task-list");
@@ -845,10 +843,13 @@ static void
 gtd_task_list_view_constructed (GObject *object)
 {
   GtdTaskListView *self = GTD_TASK_LIST_VIEW (object);
+  GdkTexture *texture = gdk_texture_new_from_resource ("/org/gnome/todo/ui/assets/all-done.svg");
   G_OBJECT_CLASS (gtd_task_list_view_parent_class)->constructed (object);
 
   /* action_group */
   self->action_group = G_ACTION_GROUP (g_simple_action_group_new ());
+
+  adw_status_page_set_paintable (self->empty_list_widget, GDK_PAINTABLE (texture));
 
   g_action_map_add_action_entries (G_ACTION_MAP (self->action_group),
                                    gtd_task_list_view_entries,
@@ -897,7 +898,6 @@ gtd_task_list_view_class_init (GtdTaskListViewClass *klass)
   g_type_ensure (GTD_TYPE_EDIT_PANE);
   g_type_ensure (GTD_TYPE_NEW_TASK_ROW);
   g_type_ensure (GTD_TYPE_TASK_ROW);
-  g_type_ensure (GTD_TYPE_EMPTY_LIST_WIDGET);
 
   /**
    * GtdTaskListView::show-list-name:

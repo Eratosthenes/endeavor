@@ -68,13 +68,24 @@
           <object class="GtkStackPage">
             <property name="name">empty-list</property>
             <property name="child">
-              <object class="GtdEmptyListWidget" id="empty_list_widget">
-                <property name="halign">center</property>
-                <property name="valign">center</property>
-                <signal name="add-tasks" handler="on_empty_list_widget_add_tasks_cb" object="GtdTaskListView" swapped="no" />
+              <object class="AdwStatusPage" id="empty_list_widget">
+                <property name="title">Tasks Will Appear Here</property>
+                <property name="icon-name">all-done</property>
                 <layout>
                   <property name="measure">true</property>
                 </layout>
+                <child>
+                  <object class="GtkButton" id="add_button">
+                    <property name="halign">center</property>
+                    <property name="margin-top">24</property>
+                    <property name="label">Add Tasks...</property>
+                    <signal name="clicked" handler="on_empty_list_widget_add_tasks_cb" object="GtdTaskListView" swapped="no" />
+                    <style>
+                      <class name="suggested-action"/>
+                      <class name="pill"/>
+                    </style>
+                  </object>
+                </child>
               </object>
             </property>
           </object>
