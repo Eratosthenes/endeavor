@@ -3,7 +3,8 @@ plugins_incs = [
   include_directories('..'),
 ]
 
-plugins_sources = []
+# Ensure enum types header is generated before building plugins
+plugins_sources = [ gtd_enum_types[1] ]
 plugins_deps = [ endeavour_deps ]
 plugins_ldflags = []
 plugins_libs = []
