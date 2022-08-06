@@ -34,7 +34,6 @@ typedef struct _GtdListView             GtdListView;
 typedef struct _GtdManager              GtdManager;
 typedef struct _GtdMarkdownRenderer     GtdMarkdownRenderer;
 typedef struct _GtdNotification         GtdNotification;
-typedef struct _GtdNotificationWidget   GtdNotificationWidget;
 typedef struct _GtdObject               GtdObject;
 typedef struct _GtdOmniArea             GtdOmniArea;
 typedef struct _GtdPanel                GtdPanel;
