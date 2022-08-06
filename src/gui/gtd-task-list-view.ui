@@ -47,9 +47,6 @@
                             <property name="hexpand">1</property>
                             <property name="selection_mode">none</property>
                             <signal name="row-activated" handler="on_listbox_row_activated_cb" object="GtdTaskListView" swapped="no"/>
-                            <style>
-                              <class name="transparent"/>
-                            </style>
                           </object>
                         </child>
                       </object>
