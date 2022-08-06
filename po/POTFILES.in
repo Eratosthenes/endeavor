@@ -5,7 +5,6 @@ data/org.gnome.todo.gschema.xml
 src/gui/gtd-application.c
 src/gui/gtd-edit-pane.c
 src/gui/gtd-edit-pane.ui
-src/gui/gtd-empty-list-widget.c
 src/gui/gtd-initial-setup-window.ui
 src/gui/gtd-new-task-row.c
 src/gui/gtd-new-task-row.ui
@@ -18,7 +17,6 @@ src/gui/gtd-task-list-view.c
 src/gui/gtd-task-list-view.ui
 src/gui/gtd-task-row.c
 src/gui/gtd-task-row.ui
-src/gui/gtd-theme-selector.ui
 src/gui/gtd-window.c
 src/gui/gtd-window.ui
 src/gui/menus.ui
