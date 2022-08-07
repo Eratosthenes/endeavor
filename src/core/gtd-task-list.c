@@ -570,7 +570,7 @@ gtd_task_list_class_init (GtdTaskListClass *klass)
    * @list: a #GtdTaskList
    * @task: a #GtdTask
    *
-   * The ::task-added signal is emmited after a #GtdTask
+   * The ::task-added signal is emitted after a #GtdTask
    * is added to the list.
    */
   signals[TASK_ADDED] = g_signal_new ("task-added",
@@ -589,7 +589,7 @@ gtd_task_list_class_init (GtdTaskListClass *klass)
    * @list: a #GtdTaskList
    * @task: a #GtdTask
    *
-   * The ::task-removed signal is emmited after a #GtdTask
+   * The ::task-removed signal is emitted after a #GtdTask
    * is removed from the list.
    */
   signals[TASK_REMOVED] = g_signal_new ("task-removed",
@@ -608,7 +608,7 @@ gtd_task_list_class_init (GtdTaskListClass *klass)
    * @list: a #GtdTaskList
    * @task: a #GtdTask
    *
-   * The ::task-updated signal is emmited after a #GtdTask
+   * The ::task-updated signal is emitted after a #GtdTask
    * in the list is updated.
    */
   signals[TASK_UPDATED] = g_signal_new ("task-updated",
@@ -972,7 +972,7 @@ gtd_task_list_get_task_by_id (GtdTaskList *self,
  * Moves @task to @new_position, and repositions the elements
  * in between as well.
  *
- * @task must belog to @self.
+ * @task must belong to @self.
  */
 void
 gtd_task_list_move_task_to_position (GtdTaskList *self,

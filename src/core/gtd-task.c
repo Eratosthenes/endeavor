@@ -965,7 +965,7 @@ gtd_task_compare (GtdTask *t1,
  * @self: a #GtdTaskList
  *
  * Utility function to retrieve the data provider that backs this
- * task. Notice that this is exactly the same as writting:
+ * task. Notice that this is exactly the same as writing:
  *
  * |[<!-- language="C" -->
  * GtdTaskList *list;

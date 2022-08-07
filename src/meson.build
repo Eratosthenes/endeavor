@@ -138,7 +138,6 @@ sources += files(
   'gui/gtd-new-task-row.c',
   'gui/gtd-task-list-popover.c',
   'gui/gtd-task-list-view.c',
-  'gui/gtd-task-list-view-model.c',
   'gui/gtd-task-row.c',
   'gui/gtd-color-button.c',
   'gui/gtd-menu-button.c',
@@ -155,6 +154,7 @@ sources += files(
   'models/gtd-list-model-filter.c',
   'models/gtd-list-model-sort.c',
   'models/gtd-list-store.c',
+  'models/gtd-task-list-view-model.c',
   'models/gtd-task-model.c',
   'gtd-utils.c',
   'main.c'

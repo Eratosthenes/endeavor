@@ -1,6 +1,6 @@
 /* gtd-notification.c
  *
- * Copyright (C) 2015 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright (C) 2022 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,29 +24,33 @@
 #include <glib/gi18n.h>
 
 /**
- * SECTION:gtd-notification
- * @short_description:a notification with actions
- * @title:GtdNotification
- * @image:notification.png
- * @stability:Stable
+ * SECTION: gtd-notification
+ * @short_description: An auxiliary class around #AdwToast
+ * @title: GtdNotification
+ * @stability: Stable
  *
  * The #GtdNotification represents a notification shown at the top of
- * the window. The action can have a primary action that is called when
- * the notification is gone.
+ * the window. It is an auxiliary class around #AdwToast, and is used only
+ * to store toast data and callbacks.
  *
- * Optionally, the notification may have a secondary action (see gtd_notification_set_secondary_action())
- * shown as a button.
-
+ * A notification may have a dismissal action that is called when the toast
+ * is dismissed, whether by user interaction or a timeout
+ *
+ * Optionally, the notification may have a secondary action
+ * (see gtd_notification_set_secondary_action()), shown as a button.
+ *
+ * A user should not create a UI for a #GtdNotification and should instead
+ * pass it to a #GtdManager, via gtd_manager_send_notification()
  *
  * Example:
  * |[
  * GtdNotification *notification;
  *
- * notification = gtd_notification_new ("Something happened!", 7500);
+ * notification = gtd_notification_new ("Something happened!");
  *
- * gtd_notification_set_primary_action (notification,
- *                                      called_when_notification_is_closed,
- *                                      self);
+ * gtd_notification_set_dismissal_action (notification,
+ *                                        called_when_notification_is_dismissed,
+ *                                        self);
  *
  * gtd_notification_set_secondary_action (notification,
  *                                        "Details",
@@ -60,9 +64,9 @@ typedef struct
 {
   gchar              *text;
 
-  GtdNotificationActionFunc primary_action;
-  gboolean            has_primary_action;
-  gpointer            primary_action_data;
+  GtdNotificationActionFunc dismissal_action;
+  gboolean            has_dismissal_action;
+  gpointer            dismissal_action_data;
 
   GtdNotificationActionFunc secondary_action;
   gboolean            has_secondary_action;
@@ -83,7 +87,7 @@ G_DEFINE_TYPE_WITH_PRIVATE (GtdNotification, gtd_notification, GTD_TYPE_OBJECT)
 enum
 {
   PROP_0,
-  PROP_HAS_PRIMARY_ACTION,
+  PROP_HAS_DISMISSAL_ACTION,
   PROP_HAS_SECONDARY_ACTION,
   PROP_SECONDARY_ACTION_NAME,
   PROP_TEXT,
@@ -120,8 +124,8 @@ gtd_notification_get_property (GObject    *object,
 
   switch (prop_id)
     {
-    case PROP_HAS_PRIMARY_ACTION:
-      g_value_set_boolean (value, self->priv->has_primary_action);
+    case PROP_HAS_DISMISSAL_ACTION:
+      g_value_set_boolean (value, self->priv->has_dismissal_action);
       break;
 
     case PROP_HAS_SECONDARY_ACTION:
@@ -177,17 +181,16 @@ gtd_notification_class_init (GtdNotificationClass *klass)
   object_class->set_property = gtd_notification_set_property;
 
   /**
-   * GtdNotification::has-primary-action:
+   * GtdNotification::has-dismissal-action:
    *
-   * @TRUE if the notification has a primary action or @FALSE otherwise. The
-   * primary action is triggered on notification  dismiss.
+   * @TRUE if the notification has a dismissal action or @FALSE otherwise.
    */
   g_object_class_install_property (
         object_class,
-        PROP_HAS_PRIMARY_ACTION,
-        g_param_spec_boolean ("has-primary-action",
-                              "Whether the notification has a primary action",
-                              "Whether the notification has the primary action, activated on dismiss",
+        PROP_HAS_DISMISSAL_ACTION,
+        g_param_spec_boolean ("has-dismissal-action",
+                              "Whether the notification has a dismissal action",
+                              "Whether the notification has the dismissal action.",
                               FALSE,
                               G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY));
 
@@ -237,7 +240,7 @@ gtd_notification_class_init (GtdNotificationClass *klass)
   /**
    * GtdNotification::executed:
    *
-   * The ::executed signal is emmited after the primary or secondary
+   * The ::executed signal is emitted after the primary or secondary
    * #GtdNotification action is executed.
    */
   signals[EXECUTED] = g_signal_new ("executed",
@@ -276,16 +279,15 @@ gtd_notification_new (const gchar *text)
 }
 
 /**
- * gtd_notification_set_primary_action:
+ * gtd_notification_set_dismissal_action:
  * @notification: a #GtdNotification
- * @func: (closure user_data) (scope call) (nullable): the primary action function
+ * @func: (closure user_data) (scope call) (nullable): the dismissal action function
  * @user_data: data passed to @func
  *
- * Sets the primary action of @notification, which is triggered
- * on dismiss.
+ * Sets the dismissal action of @notification
  */
 void
-gtd_notification_set_primary_action (GtdNotification           *notification,
+gtd_notification_set_dismissal_action (GtdNotification           *notification,
                                      GtdNotificationActionFunc  func,
                                      gpointer                   user_data)
 {
@@ -297,14 +299,14 @@ gtd_notification_set_primary_action (GtdNotification           *notification,
   priv = notification->priv;
   has_action = (func != NULL);
 
-  if (has_action != priv->has_primary_action)
+  if (has_action != priv->has_dismissal_action)
     {
-      priv->has_primary_action = has_action;
+      priv->has_dismissal_action = has_action;
 
-      priv->primary_action = has_action ? func : NULL;
-      priv->primary_action_data = has_action ? user_data : NULL;
+      priv->dismissal_action = has_action ? func : NULL;
+      priv->dismissal_action_data = has_action ? user_data : NULL;
 
-      g_object_notify (G_OBJECT (notification), "has-primary-action");
+      g_object_notify (G_OBJECT (notification), "has-dismissal-action");
     }
 }
 
@@ -394,13 +396,13 @@ gtd_notification_set_text (GtdNotification *notification,
 }
 
 /**
- * gtd_notification_execute_primary_action:
+ * gtd_notification_execute_dismissal_action:
  * @notification: a #GtdNotification
  *
- * Executes the primary action of @notification if set.
+ * Executes the dismissal action of @notification if any.
  */
 void
-gtd_notification_execute_primary_action (GtdNotification *notification)
+gtd_notification_execute_dismissal_action (GtdNotification *notification)
 {
   GtdNotificationPrivate *priv;
 
@@ -408,8 +410,8 @@ gtd_notification_execute_primary_action (GtdNotification *notification)
 
   priv = notification->priv;
 
-  if (priv->primary_action)
-    priv->primary_action (notification, priv->primary_action_data);
+  if (priv->dismissal_action)
+    priv->dismissal_action (notification, priv->dismissal_action_data);
 
   g_signal_emit (notification, signals[EXECUTED], 0);
 }

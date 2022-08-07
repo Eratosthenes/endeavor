@@ -24,8 +24,6 @@
 
 G_BEGIN_DECLS
 
-GdkContentFormats*   _gtd_get_content_formats                    (void);
-
 void                 gtd_ensure_types                            (void);
 
 G_END_DECLS

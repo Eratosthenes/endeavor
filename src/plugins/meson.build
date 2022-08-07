@@ -21,23 +21,6 @@ subdir('peace')
 subdir('scheduled-panel')
 subdir('task-lists-workspace')
 subdir('today-panel')
-subdir('welcome')
-
-if get_option('background_plugin')
-  subdir('background')
-endif
-
-#if get_option('unscheduled_panel_plugin')
-  #subdir('unscheduled-panel')
-#endif
-
-#if get_option('todo_txt_plugin')
-  #subdir('todo-txt')
-#endif
-
-#if get_option('todoist_plugin')
-  #subdir('todoist')
-#endif
 
 plugins_lib = static_library(
             'plugins',

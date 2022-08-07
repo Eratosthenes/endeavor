@@ -323,7 +323,7 @@ on_toast_dismissed_cb (AdwToast *self,
 
   GTD_ENTRY;
 
-  gtd_notification_execute_primary_action (notification);
+  gtd_notification_execute_dismissal_action (notification);
 
   GTD_EXIT;
 }
@@ -434,9 +434,9 @@ on_show_error_message_cb (GtdManager                *manager,
   error_data->primary_text = g_strdup (primary_text);
   error_data->secondary_text = g_strdup (secondary_text);
 
-  gtd_notification_set_primary_action (notification,
-                                       error_message_notification_primary_action,
-                                       error_data);
+  gtd_notification_set_dismissal_action (notification,
+                                         error_message_notification_primary_action,
+                                         error_data);
 
   if (!function)
     {

@@ -418,7 +418,7 @@ on_task_list_panel_list_deleted_cb (GtdTaskListPanel *panel,
 
   title = g_strdup_printf (_("Task list <b>%s</b> removed"), gtd_task_list_get_name (list));
   notification = gtd_notification_new (title);
-  gtd_notification_set_primary_action (notification, delete_list_cb, list);
+  gtd_notification_set_dismissal_action (notification, delete_list_cb, list);
   gtd_notification_set_secondary_action (notification, _("Undo"), undo_delete_list_cb, row);
 
   gtd_manager_send_notification (gtd_manager_get_default (), notification);

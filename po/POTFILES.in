@@ -22,9 +22,6 @@ src/gui/gtd-window.ui
 src/gui/menus.ui
 src/main.c
 src/plugins/all-tasks-panel/gtd-all-tasks-panel.c
-src/plugins/background/gtd-plugin-background.c
-src/plugins/background/org.gnome.todo.background.gschema.xml
-src/plugins/background/ui/preferences.ui
 src/plugins/eds/gtd-plugin-eds.c
 src/plugins/eds/gtd-provider-eds.c
 src/plugins/eds/gtd-provider-local.c
@@ -42,13 +39,3 @@ src/plugins/task-lists-workspace/gtd-task-lists-workspace.c
 src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui
 src/plugins/today-panel/gtd-panel-today.c
 src/plugins/today-panel/gtd-today-omni-area-addin.c
-src/plugins/todoist/gtd-plugin-todoist.c
-src/plugins/todoist/gtd-provider-todoist.c
-src/plugins/todoist/ui/preferences.ui
-src/plugins/todo-txt/gtd-plugin-todo-txt.c
-src/plugins/todo-txt/gtd-provider-todo-txt.c
-src/plugins/todo-txt/gtd-todo-txt-parser.c
-src/plugins/todo-txt/org.gnome.todo.txt.gschema.xml
-src/plugins/unscheduled-panel/unscheduled-panel/__init__.py
-src/plugins/welcome/gtd-welcome-workspace.c
-src/plugins/welcome/gtd-welcome-workspace.ui

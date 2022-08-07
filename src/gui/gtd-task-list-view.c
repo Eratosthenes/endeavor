@@ -446,9 +446,9 @@ on_remove_task_row_cb (GtdTaskRow      *row,
   /* Notify about the removal */
   notification = gtd_notification_new (text);
 
-  gtd_notification_set_primary_action (notification,
-                                       (GtdNotificationActionFunc) on_remove_task_action_cb,
-                                       data);
+  gtd_notification_set_dismissal_action (notification,
+                                         (GtdNotificationActionFunc) on_remove_task_action_cb,
+                                         data);
 
   gtd_notification_set_secondary_action (notification,
                                          _("Undo"),

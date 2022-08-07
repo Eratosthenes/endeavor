@@ -115,17 +115,6 @@ gtd_normalize_casefold_and_unaccent (const gchar *str)
   return tmp;
 }
 
-GdkContentFormats*
-_gtd_get_content_formats (void)
-{
-  static GdkContentFormats *content_formats = NULL;
-
-  if (!content_formats)
-    content_formats = gdk_content_formats_new_for_gtype (GTD_TYPE_TASK);
-
-  return content_formats;
-}
-
 GdkPaintable*
 gtd_create_circular_paintable (GdkRGBA *color,
                                gint     size)
@@ -145,79 +134,6 @@ gtd_create_circular_paintable (GdkRGBA *color,
   gtk_snapshot_pop (snapshot);
 
   return gtk_snapshot_to_paintable (snapshot, &GRAPHENE_SIZE_INIT (size, size));
-}
-
-
-gchar*
-gtd_str_replace (const gchar *source,
-                 const gchar *search,
-                 const gchar *replacement)
-{
-  gchar *new_string, *new_aux;
-  const gchar *source_aux;
-  const gchar *source_aux2;
-  gint64 n_ocurrences;
-  gint64 replacement_len;
-  gint64 search_len;
-  gint64 source_len;
-  gint64 final_size;
-  gint64 diff;
-
-  g_assert_nonnull (source);
-  g_assert_nonnull (search);
-  g_assert_nonnull (replacement);
-
-  /* Count the number of ocurrences of "search" inside "source" */
-  source_len = strlen (source);
-  search_len = strlen (search);
-  replacement_len = strlen (replacement);
-  n_ocurrences = 0;
-
-  for (source_aux = g_strstr_len (source, source_len, search);
-       source_aux != NULL;
-       source_aux = g_strstr_len (source_aux + search_len, -1, search))
-    {
-      n_ocurrences++;
-    }
-
-  /* Calculate size of the new string */
-  diff = replacement_len - search_len;
-  final_size = source_len + diff * n_ocurrences + 1;
-
-  /* Create the new string */
-  new_string = g_malloc (final_size);
-  new_string[final_size - 1] = '\0';
-
-  /*
-   * And copy the contents of the source string into the new string,
-   * substituting the search by replacement
-   */
-  source_aux2 = source;
-  new_aux = new_string;
-
-  for (source_aux = g_strstr_len (source, source_len, search);
-       source_aux != NULL;
-       source_aux = g_strstr_len (source_aux + search_len, -1, search))
-    {
-      diff = source_aux - source_aux2;
-
-      /* Copy the non-search part between the instances of "search" in "source" */
-      strncpy (new_aux, source_aux2, diff);
-
-      new_aux += diff;
-
-      /* Now copy the "replacement" where "search would be in source */
-      strncpy (new_aux, replacement, replacement_len);
-
-      source_aux2 = source_aux + search_len;
-      new_aux += replacement_len;
-    }
-
-  /* Copy the last chunk of string if any */
-  diff = source_len - (source_aux2 - source);
-  strncpy (new_aux, source_aux2, diff);
-
-  return new_string;
 }
 
 gint

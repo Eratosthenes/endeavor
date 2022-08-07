@@ -36,7 +36,7 @@ G_DECLARE_FINAL_TYPE (GtdNotification, gtd_notification, GTD, NOTIFICATION, GtdO
  * @notification: the #GtdNotification running the function
  * @user_data: (closure): user data
  *
- * Will be called when the primary or secondary action of @notification
+ * Will be called when the dismissal or secondary action of @notification
  * is executed.
  */
 typedef void (*GtdNotificationActionFunc) (GtdNotification *notification,
@@ -45,11 +45,11 @@ typedef void (*GtdNotificationActionFunc) (GtdNotification *notification,
 
 GtdNotification*     gtd_notification_new                        (const gchar        *text);
 
-void                 gtd_notification_execute_primary_action     (GtdNotification    *notification);
+void                 gtd_notification_execute_dismissal_action   (GtdNotification    *notification);
 
 void                 gtd_notification_execute_secondary_action   (GtdNotification    *notification);
 
-void                 gtd_notification_set_primary_action         (GtdNotification    *notification,
+void                 gtd_notification_set_dismissal_action       (GtdNotification    *notification,
                                                                   GtdNotificationActionFunc func,
                                                                   gpointer            user_data);
 
