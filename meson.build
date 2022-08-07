@@ -188,9 +188,3 @@ summary({
   'Debug': endeavour_debug,
   'Tracing': endeavour_tracing,
 }, section: 'Development')
-
-summary({
-  'Unscheduled panel': get_option('unscheduled_panel_plugin'),
-  'todo.txt': get_option('todo_txt_plugin'),
-  'Todoist': get_option('todoist_plugin'),
-}, section: 'Plugins')
