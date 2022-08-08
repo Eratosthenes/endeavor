@@ -295,6 +295,8 @@ on_complete_check_toggled_cb (GtkCheckButton *button,
 
   g_assert (GTD_IS_TASK (self->task));
 
+  gtd_task_row_set_active (self, FALSE);
+
   gtd_task_set_complete (self->task, gtk_check_button_get_active (button));
   gtd_provider_update_task (gtd_task_get_provider (self->task),
                             self->task,
