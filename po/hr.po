@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-08-07 22:16+0000\n"
-"PO-Revision-Date: 2022-08-13 18:41+0200\n"
+"POT-Creation-Date: 2022-08-17 04:04+0000\n"
+"PO-Revision-Date: 2022-08-20 00:25+0200\n"
 "Last-Translator: gogo <trebelnik2@gmail.com>\n"
 "Language-Team: Croatian <hr@li.org>\n"
 "Language: hr\n"
@@ -20,7 +20,7 @@ msgstr ""
 "X-Generator: Poedit 3.1.1\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:119
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:124
 #: src/gui/gtd-omni-area.ui:45 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
@@ -110,23 +110,23 @@ msgstr "Bočna traka prikazana"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Treba li bočnu traku prikazati"
 
-#: src/gui/gtd-application.c:69
+#: src/gui/gtd-application.c:73
 msgid "Quit Endeavour"
 msgstr "Zatvori Endeavour"
 
-#: src/gui/gtd-application.c:70
+#: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Omogući poruke otklanjanja grešaka"
 
-#: src/gui/gtd-application.c:71
+#: src/gui/gtd-application.c:75
 msgid "Print version information and exit"
 msgstr "Prikaži informaciju inačice i izađi"
 
-#: src/gui/gtd-application.c:122
+#: src/gui/gtd-application.c:127
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Autorsko pravo © 2015–2022 Endeavour autori"
 
-#: src/gui/gtd-application.c:128
+#: src/gui/gtd-application.c:133
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -291,6 +291,10 @@ msgid "_Help"
 msgstr "_Priručnik"
 
 #: src/gui/menus.ui:11
+msgid "Keyboard Shortcuts"
+msgstr "Prečaci tipkovnice"
+
+#: src/gui/menus.ui:15
 msgid "_About Endeavour"
 msgstr "_O Endeavouru"
 
