@@ -1,5 +1,6 @@
 /* gtd-notification.c
  *
+ * Copyright (C) 2015 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  * Copyright (C) 2022 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify

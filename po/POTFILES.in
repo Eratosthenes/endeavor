@@ -20,6 +20,7 @@ src/gui/gtd-task-row.ui
 src/gui/gtd-window.c
 src/gui/gtd-window.ui
 src/gui/menus.ui
+src/gui/shortcuts-dialog.ui
 src/main.c
 src/plugins/all-tasks-panel/gtd-all-tasks-panel.c
 src/plugins/eds/gtd-plugin-eds.c
