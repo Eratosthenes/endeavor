@@ -792,6 +792,10 @@ gtd_task_row_set_active (GtdTaskRow *self,
   /* And reveal or hide it */
   gtk_revealer_set_reveal_child (GTK_REVEALER (self->edit_panel_revealer), active);
 
+  /* Toggle title editability */
+  gtk_editable_set_editable (GTK_EDITABLE (self->title_entry), active);
+  gtk_widget_set_sensitive (GTK_WIDGET (self->title_entry), active);
+
   /* Save the task if it is not being loaded */
   if (!active && !gtd_object_get_loading (GTD_OBJECT (self->task)) && self->changed)
     {
@@ -805,10 +809,11 @@ gtd_task_row_set_active (GtdTaskRow *self,
       self->changed = FALSE;
     }
 
-  if (active)
+  if (active) {
     gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (self)), "card");
-  else
+  } else {
     gtk_style_context_remove_class (gtk_widget_get_style_context (GTK_WIDGET (self)), "card");
+  }
 
   g_signal_emit (self, active ? signals[ENTER] : signals[EXIT], 0);
 }

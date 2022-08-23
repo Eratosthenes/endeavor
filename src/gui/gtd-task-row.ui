@@ -68,6 +68,8 @@
                             <property name="width-chars">5</property>
                             <property name="max-width-chars">72</property>
                             <property name="propagate-text-width">1</property>
+                            <property name="editable">false</property>
+                            <property name="sensitive">false</property>
                             <signal name="activate" handler="on_task_changed_cb" object="GtdTaskRow" swapped="yes"/>
                             <signal name="notify::text" handler="on_task_changed_cb" object="GtdTaskRow" swapped="yes"/>
                             <style>
