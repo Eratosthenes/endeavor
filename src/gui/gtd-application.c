@@ -26,7 +26,6 @@
 #include "gtd-log.h"
 #include "gtd-manager.h"
 #include "gtd-manager-protected.h"
-#include "gtd-theme-manager.h"
 #include "gtd-vcs.h"
 #include "gtd-window.h"
 
@@ -40,8 +39,6 @@
 struct _GtdApplication
 {
   AdwApplication         application;
-
-  GtdThemeManager       *theme_manager;
 
   GtkWindow             *window;
   GtkWidget             *initial_setup;
@@ -241,8 +238,6 @@ gtd_application_finalize (GObject *object)
 {
   GtdApplication *self = (GtdApplication *)object;
 
-  g_clear_object (&self->theme_manager);
-
   G_OBJECT_CLASS (gtd_application_parent_class)->finalize (object);
 }
 
@@ -275,9 +270,6 @@ gtd_application_startup (GApplication *application)
                                    self);
 
   G_APPLICATION_CLASS (gtd_application_parent_class)->startup (application);
-
-  /* CSS provider */
-  gtd_theme_manager_add_resources (self->theme_manager, "resource:///org/gnome/todo");
 
   /* window */
   gtk_window_set_default_icon_name (APPLICATION_ID);
@@ -354,7 +346,5 @@ gtd_application_class_init (GtdApplicationClass *klass)
 static void
 gtd_application_init (GtdApplication *self)
 {
-  self->theme_manager = gtd_theme_manager_new ();
-
   g_application_add_main_option_entries (G_APPLICATION (self), cmd_options);
 }
