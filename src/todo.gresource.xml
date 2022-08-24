@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
   <gresource prefix="/org/gnome/todo">
-    <file compressed="true">themes/Adwaita.css</file>
-    <file compressed="true">themes/Adwaita-light.css</file>
-    <file compressed="true">themes/Adwaita-omniarea.css</file>
-    <file compressed="true">themes/Adwaita-taskrow.css</file>
-    <file compressed="true">themes/Adwaita-widgets.css</file>
+    <file compressed="true" alias="style.css">themes/style.css</file>
+    <file compressed="true">themes/_omniarea.css</file>
+    <file compressed="true">themes/_taskrow.css</file>
+    <file compressed="true">themes/_widgets.css</file>
   </gresource>
 </gresources>

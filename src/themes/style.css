@@ -1,6 +1,6 @@
-@import url("resource:///org/gnome/todo/themes/Adwaita-omniarea.css");
-@import url("resource:///org/gnome/todo/themes/Adwaita-taskrow.css");
-@import url("resource:///org/gnome/todo/themes/Adwaita-widgets.css");
+@import url("resource:///org/gnome/todo/themes/_omniarea.css");
+@import url("resource:///org/gnome/todo/themes/_taskrow.css");
+@import url("resource:///org/gnome/todo/themes/_widgets.css");
 
 tasklistview list:drop(active) {
     border: none;
