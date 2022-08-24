@@ -131,9 +131,6 @@ on_plugin_unloaded_cb (PeasEngine       *engine,
                        GtdPluginManager *self)
 {
   GtdActivatable *activatable;
-  const gchar *data_dir;
-
-  data_dir = peas_plugin_info_get_data_dir (info);
 
   activatable = g_hash_table_lookup (self->info_to_extension, info);
 
@@ -157,10 +154,6 @@ on_plugin_loaded_cb (PeasEngine       *engine,
                      PeasPluginInfo   *info,
                      GtdPluginManager *self)
 {
-  const gchar *data_dir;
-
-  data_dir = peas_plugin_info_get_data_dir (info);
-
   if (peas_engine_provides_extension (engine, info, GTD_TYPE_ACTIVATABLE))
     {
       GtdActivatable *activatable;
