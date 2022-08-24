@@ -27,7 +27,6 @@
               <object class="GtkBox">
                 <property name="hexpand">true</property>
                 <property name="halign">center</property>
-                <property name="css-name">entry</property>
 
                 <child>
                   <object class="GtkStack" id="main_stack">
