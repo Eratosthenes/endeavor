@@ -236,8 +236,6 @@ run_initial_setup (GtdApplication *application)
 static void
 gtd_application_finalize (GObject *object)
 {
-  GtdApplication *self = (GtdApplication *)object;
-
   G_OBJECT_CLASS (gtd_application_parent_class)->finalize (object);
 }
 
