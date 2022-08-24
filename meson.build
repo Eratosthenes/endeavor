@@ -4,7 +4,7 @@ project(
           version: '42',
           license: 'GPL3+',
   default_options: [ 'buildtype=debugoptimized', 'warning_level=1' ],
-    meson_version: '>= 0.53.0'
+    meson_version: '>= 0.57.0'
 )
 
 endeavour_version = meson.project_version()
@@ -172,12 +172,16 @@ icons_dir = join_paths(data_dir, 'icons')
 po_dir = join_paths(meson.source_root(), 'po')
 plugins_dir = join_paths(meson.source_root(), 'plugins')
 
-subdir('build-aux')
 subdir('src')
 subdir('data')
 subdir('po')
 subdir('tests')
 subdir('help')
+
+gnome.post_install(
+  glib_compile_schemas: true,
+  gtk_update_icon_cache: true,
+)
 
 summary({
   'Source': meson.source_root(),
