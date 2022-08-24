@@ -122,8 +122,6 @@ compiler_flags = []
 
 if endeavour_debug
   test_cflags = [
-    '-Wall',
-    '-Wextra',
     '-Wno-error=unused-parameter', '-Wno-unused-parameter',
     '-Wno-error=missing-field-initializers', '-Wno-missing-field-initializers',
   ]
@@ -167,10 +165,10 @@ gnome = import('gnome')
 i18n = import('i18n')
 pkg = import('pkgconfig')
 
-data_dir = join_paths(meson.source_root(), 'data')
+data_dir = join_paths(meson.project_source_root(), 'data')
 icons_dir = join_paths(data_dir, 'icons')
-po_dir = join_paths(meson.source_root(), 'po')
-plugins_dir = join_paths(meson.source_root(), 'plugins')
+po_dir = join_paths(meson.project_source_root(), 'po')
+plugins_dir = join_paths(meson.project_source_root(), 'plugins')
 
 subdir('src')
 subdir('data')
@@ -184,7 +182,7 @@ gnome.post_install(
 )
 
 summary({
-  'Source': meson.source_root(),
+  'Source': meson.project_source_root(),
   'Prefix': endeavour_prefix,
 })
 
