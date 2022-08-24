@@ -43,7 +43,6 @@ struct _GtdAllTasksPanel
   guint               number_of_tasks;
   GtdTaskListView    *view;
 
-  GtkFilterListModel *filter_model;
   GtkSortListModel   *sort_model;
 };
 
@@ -281,14 +280,6 @@ sort_func (gconstpointer a,
   return gtd_task_compare (task1, task2);
 }
 
-static gboolean
-filter_func (gpointer  item,
-             gpointer  user_data)
-{
-  GtdTask *task = (GtdTask*) item;
-  return !gtd_task_get_complete (task);
-}
-
 static void
 on_model_items_changed_cb (GListModel       *model,
                            guint             position,
@@ -310,13 +301,9 @@ on_clock_day_changed_cb (GtdClock         *clock,
                          GtdAllTasksPanel *self)
 {
   g_autoptr (GDateTime) now = NULL;
-  GtkFilter *filter;
 
   now = g_date_time_new_now_local ();
   gtd_task_list_view_set_default_date (self->view, now);
-
-  filter = gtk_filter_list_model_get_filter (self->filter_model);
-  gtk_filter_changed (filter, GTK_FILTER_CHANGE_DIFFERENT);
 }
 
 /*
@@ -390,7 +377,6 @@ gtd_all_tasks_panel_finalize (GObject *object)
   GtdAllTasksPanel *self = (GtdAllTasksPanel *)object;
 
   g_clear_object (&self->icon);
-  g_clear_object (&self->filter_model);
   g_clear_object (&self->sort_model);
 
   G_OBJECT_CLASS (gtd_all_tasks_panel_parent_class)->finalize (object);
@@ -465,17 +451,12 @@ static void
 gtd_all_tasks_panel_init (GtdAllTasksPanel *self)
 {
   GtdManager *manager = gtd_manager_get_default ();
-  GtkCustomFilter *filter;
   GtkCustomSorter *sorter;
 
   self->icon = g_themed_icon_new ("view-tasks-all-symbolic");
 
-  filter = gtk_custom_filter_new (filter_func, self, NULL);
-  self->filter_model = gtk_filter_list_model_new (gtd_manager_get_tasks_model (manager),
-                                                  GTK_FILTER (filter));
-
   sorter = gtk_custom_sorter_new (sort_func, self, NULL);
-  self->sort_model = gtk_sort_list_model_new (G_LIST_MODEL (self->filter_model),
+  self->sort_model = gtk_sort_list_model_new (gtd_manager_get_tasks_model (manager),
                                               GTK_SORTER (sorter));
 
   /* The main view */
