@@ -187,6 +187,17 @@ gtd_application_new (void)
 }
 
 static void
+set_accel_for_action (GtdApplication *self,
+                      const gchar    *detailed_action_name,
+                      const gchar    *accel)
+{
+  const char *accels[] = { accel, NULL };
+
+  gtk_application_set_accels_for_action (GTK_APPLICATION (self), detailed_action_name, accels);
+}
+
+
+static void
 run_window (GtdApplication *self)
 {
   gtk_window_present (GTK_WINDOW (self->window));
@@ -266,6 +277,9 @@ gtd_application_startup (GApplication *application)
                                    gtd_application_entries,
                                    G_N_ELEMENTS (gtd_application_entries),
                                    self);
+
+  set_accel_for_action (self, "app.quit", "<Control>q");
+  set_accel_for_action (self, "app.help", "F1");
 
   G_APPLICATION_CLASS (gtd_application_parent_class)->startup (application);
 
