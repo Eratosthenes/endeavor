@@ -41,6 +41,7 @@ struct _GtdEditPane
   GBinding          *notes_binding;
 
   GtdTask           *task;
+  GDateTime         *new_date;
 };
 
 G_DEFINE_TYPE (GtdEditPane, gtd_edit_pane, GTK_TYPE_BOX)
@@ -101,18 +102,34 @@ update_date_widgets (GtdEditPane *self)
  */
 
 static void
+on_date_popover_closed_cb (GtdEditPane *self)
+{
+  g_autofree gchar *text = NULL;
+
+  if (!self->new_date || !self->task)
+    return;
+
+  gtd_task_set_due_date (self->task, self->new_date);
+  text = g_date_time_format (self->new_date, "%x");
+
+  gtk_label_set_label (self->date_label, text);
+  g_clear_pointer (&self->new_date, g_date_time_unref);
+
+  g_signal_emit (self, signals[CHANGED], 0);
+}
+
+static void
 on_date_selected_cb (GtkCalendar *calendar,
                      GtdEditPane *self)
 {
-  g_autoptr (GDateTime) new_dt = NULL;
   g_autofree gchar *text = NULL;
 
   GTD_ENTRY;
 
-  new_dt = gtk_calendar_get_date (calendar);
-  text = g_date_time_format (new_dt, "%x");
+  g_clear_pointer (&self->new_date, g_date_time_unref);
+  self->new_date = gtk_calendar_get_date (calendar);
+  text = g_date_time_format (self->new_date, "%x");
 
-  gtd_task_set_due_date (self->task, new_dt);
   gtk_label_set_label (self->date_label, text);
 
   g_signal_emit (self, signals[CHANGED], 0);
@@ -133,6 +150,7 @@ on_no_date_button_clicked_cb (GtkButton   *button,
 {
   GTD_ENTRY;
 
+  g_clear_pointer (&self->new_date, g_date_time_unref);
   gtd_task_set_due_date (self->task, NULL);
   gtk_calendar_clear_marks (GTK_CALENDAR (self->calendar));
   update_date_widgets (self);
@@ -356,6 +374,10 @@ gtd_edit_pane_dispose (GObject *object)
 {
   GtdEditPane *self = (GtdEditPane *) object;
 
+  if (self->task && self->new_date)
+    gtd_task_set_due_date (self->task, self->new_date);
+
+  g_clear_pointer (&self->new_date, g_date_time_unref);
   g_clear_object (&self->task);
 
   G_OBJECT_CLASS (gtd_edit_pane_parent_class)->dispose (object);
@@ -462,6 +484,7 @@ gtd_edit_pane_class_init (GtdEditPaneClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdEditPane, date_label);
   gtk_widget_class_bind_template_child (widget_class, GtdEditPane, notes_textview);
 
+  gtk_widget_class_bind_template_callback (widget_class, on_date_popover_closed_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_date_selected_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_delete_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_hyperlink_clicked_cb);
@@ -517,6 +540,12 @@ gtd_edit_pane_set_task (GtdEditPane *self,
                         GtdTask     *task)
 {
   g_return_if_fail (GTD_IS_EDIT_PANE (self));
+
+  if (self->task && self->new_date)
+    {
+      gtd_task_set_due_date (self->task, self->new_date);
+      g_clear_pointer (&self->new_date, g_date_time_unref);
+    }
 
   if (!g_set_object (&self->task, task))
     return;

@@ -138,6 +138,7 @@
   </object>
   <object class="GtkPopover" id="date_popover">
     <property name="position">bottom</property>
+    <signal name="closed" handler="on_date_popover_closed_cb" swapped="yes"/>
     <child>
       <object class="GtkBox" id="date_popover_box">
         <property name="orientation">vertical</property>
