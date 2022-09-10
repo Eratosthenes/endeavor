@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-08-24 03:18+0000\n"
-"PO-Revision-Date: 2022-08-25 23:03+0300\n"
+"POT-Creation-Date: 2022-09-02 16:36+0000\n"
+"PO-Revision-Date: 2022-09-05 23:09+0300\n"
 "Last-Translator: Aleksandr Melman <Alexmelman88@gmail.com>\n"
 "Language-Team: Russian <gnome-cyr@gnome.org>\n"
 "Language: ru\n"
@@ -23,8 +23,8 @@ msgstr ""
 "X-Generator: Poedit 3.1\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:124
-#: src/gui/gtd-omni-area.ui:45 src/main.c:37
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:121
+#: src/gui/gtd-omni-area.ui:44 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
 
@@ -113,23 +113,23 @@ msgstr "Показывать боковую панель"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Определяет отображается боковая панель или нет"
 
-#: src/gui/gtd-application.c:73
+#: src/gui/gtd-application.c:70
 msgid "Quit Endeavour"
 msgstr "Закрыть Endeavour"
 
-#: src/gui/gtd-application.c:74
+#: src/gui/gtd-application.c:71
 msgid "Enable debug messages"
 msgstr "Включить отладочные сообщения"
 
-#: src/gui/gtd-application.c:75
+#: src/gui/gtd-application.c:72
 msgid "Print version information and exit"
 msgstr "Вывести информацию о версии и выйти"
 
-#: src/gui/gtd-application.c:127
+#: src/gui/gtd-application.c:124
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Авторские права © 2015–2022 Авторы приложения Endeavour"
 
-#: src/gui/gtd-application.c:133
+#: src/gui/gtd-application.c:130
 msgid "translator-credits"
 msgstr ""
 "Stas Solovey <whats_up@tut.by>, 2015\n"
@@ -139,7 +139,7 @@ msgstr ""
 "Aleksandr Melman <alexmelman88@gmail.com>, 2022"
 
 #: src/gui/gtd-edit-pane.c:93
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:112
+#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:140
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
 msgid "No date set"
@@ -263,7 +263,7 @@ msgid "Undo"
 msgstr "Отменить"
 
 #: src/gui/gtd-task-row.c:127
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:133
+#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:152
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
 #: src/plugins/today-panel/gtd-panel-today.c:177
@@ -272,14 +272,14 @@ msgid "Today"
 msgstr "Сегодня"
 
 #: src/gui/gtd-task-row.c:131
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:137
+#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:136
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:156
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
 msgid "Tomorrow"
 msgstr "Завтра"
 
 #: src/gui/gtd-task-row.c:135
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:129
+#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:128
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
 msgid "Yesterday"
 msgstr "Вчера"
@@ -311,10 +311,20 @@ msgstr "Общие"
 
 #: src/gui/shortcuts-dialog.ui:21
 msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Завершить"
+
+#: src/gui/shortcuts-dialog.ui:28
+msgctxt "shortcut window"
+msgid "Help"
+msgstr "Справка"
+
+#: src/gui/shortcuts-dialog.ui:37
+msgctxt "shortcut window"
 msgid "Move to the panel/view up"
 msgstr "Переместиться на панель/вид выше"
 
-#: src/gui/shortcuts-dialog.ui:29
+#: src/gui/shortcuts-dialog.ui:45
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Переместиться на панель/вид ниже"
@@ -324,7 +334,7 @@ msgstr "Переместиться на панель/вид ниже"
 #. * have plurals, some languages reuse the singular form for numbers
 #. * like 21, 31, 41, etc.
 #.
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:125
+#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:124
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
 #, c-format
 msgid "%d day ago"
@@ -333,7 +343,7 @@ msgstr[0] "%d день назад"
 msgstr[1] "%d дня назад"
 msgstr[2] "%d дней назад"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:335
+#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:322
 msgid "All"
 msgstr "Все"
 
