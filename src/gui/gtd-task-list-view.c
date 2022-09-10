@@ -286,6 +286,8 @@ create_row_for_task_cb (gpointer item,
 
   self = GTD_TASK_LIST_VIEW (user_data);
 
+  set_active_row (self, NULL);
+
   if (GTD_IS_TASK (item))
     {
       row = gtd_task_row_new (item, self->renderer);
