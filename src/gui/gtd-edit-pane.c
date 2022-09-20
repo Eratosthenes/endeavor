@@ -32,7 +32,7 @@ struct _GtdEditPane
   GtkBox             parent;
 
   GtkCalendar       *calendar;
-  GtkLabel          *date_label;
+  GtkMenuButton     *date_button;
   GtkTextView       *notes_textview;
 
   GCancellable      *cancellable;
@@ -91,7 +91,7 @@ update_date_widgets (GtdEditPane *self)
 
   g_signal_handlers_unblock_by_func (self->calendar, on_date_selected_cb, self);
 
-  gtk_label_set_label (self->date_label, text ? text : _("No date set"));
+  gtk_menu_button_set_label (self->date_button, text ? text : _("No date set"));
 
   g_free (text);
 }
@@ -112,7 +112,7 @@ on_date_popover_closed_cb (GtdEditPane *self)
   gtd_task_set_due_date (self->task, self->new_date);
   text = g_date_time_format (self->new_date, "%x");
 
-  gtk_label_set_label (self->date_label, text);
+  gtk_menu_button_set_label (self->date_button, text);
   g_clear_pointer (&self->new_date, g_date_time_unref);
 
   g_signal_emit (self, signals[CHANGED], 0);
@@ -130,7 +130,7 @@ on_date_selected_cb (GtkCalendar *calendar,
   self->new_date = gtk_calendar_get_date (calendar);
   text = g_date_time_format (self->new_date, "%x");
 
-  gtk_label_set_label (self->date_label, text);
+  gtk_menu_button_set_label (self->date_button, text);
 
   g_signal_emit (self, signals[CHANGED], 0);
 
@@ -481,7 +481,7 @@ gtd_edit_pane_class_init (GtdEditPaneClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-edit-pane.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdEditPane, calendar);
-  gtk_widget_class_bind_template_child (widget_class, GtdEditPane, date_label);
+  gtk_widget_class_bind_template_child (widget_class, GtdEditPane, date_button);
   gtk_widget_class_bind_template_child (widget_class, GtdEditPane, notes_textview);
 
   gtk_widget_class_bind_template_callback (widget_class, on_date_popover_closed_cb);

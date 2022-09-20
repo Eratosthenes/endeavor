@@ -26,45 +26,54 @@
     <child>
       <object class="GtkBox">
         <child>
-          <object class="GtkButton">
-            <property name="label" translatable="yes">_Today</property>
-            <property name="use_underline">1</property>
-            <property name="can_focus">1</property>
-            <property name="receives_default">1</property>
-            <signal name="clicked" handler="on_today_button_clicked_cb" object="GtdEditPane" swapped="no"/>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton">
-            <property name="label" translatable="yes">To_morrow</property>
-            <property name="use_underline">1</property>
-            <property name="can_focus">1</property>
-            <property name="receives_default">1</property>
-            <signal name="clicked" handler="on_tomorrow_button_clicked_cb" object="GtdEditPane" swapped="no"/>
-          </object>
-        </child>
-        <child>
           <object class="GtkMenuButton" id="date_button">
             <property name="can_focus">1</property>
             <property name="receives_default">1</property>
             <property name="popover">date_popover</property>
-            <child>
-              <object class="GtkBox" id="date_button_box">
-                <property name="spacing">7</property>
-                <child>
-                  <object class="GtkLabel" id="date_label">
-                    <property name="width-chars">10</property>
-                  </object>
-                </child>
-                <child>
-                  <object class="GtkImage" id="date_button_image">
-                    <property name="icon_name">pan-down-symbolic</property>
-                  </object>
-                </child>
-              </object>
-            </child>
+            <property name="icon-name">pan-down-symbolic</property>
           </object>
         </child>
+
+        <!-- <child> -->
+        <!--   <object class="GtkButton"> -->
+        <!--     <property name="label" translatable="yes">_Today</property> -->
+        <!--     <property name="use_underline">1</property> -->
+        <!--     <property name="can_focus">1</property> -->
+        <!--     <property name="receives_default">1</property> -->
+        <!--     <signal name="clicked" handler="on_today_button_clicked_cb" object="GtdEditPane" swapped="no"/> -->
+        <!--   </object> -->
+        <!-- </child> -->
+        <!-- <child> -->
+        <!--   <object class="GtkButton"> -->
+        <!--     <property name="label" translatable="yes">To_morrow</property> -->
+        <!--     <property name="use_underline">1</property> -->
+        <!--     <property name="can_focus">1</property> -->
+        <!--     <property name="receives_default">1</property> -->
+        <!--     <signal name="clicked" handler="on_tomorrow_button_clicked_cb" object="GtdEditPane" swapped="no"/> -->
+        <!--   </object> -->
+        <!-- </child> -->
+        <!-- <child> -->
+        <!--   <object class="GtkMenuButton" id="date_button"> -->
+        <!--     <property name="can_focus">1</property> -->
+        <!--     <property name="receives_default">1</property> -->
+        <!--     <property name="popover">date_popover</property> -->
+        <!--     <child> -->
+        <!--       <object class="GtkBox" id="date_button_box"> -->
+        <!--         <property name="spacing">7</property> -->
+        <!--         <child> -->
+        <!--           <object class="GtkLabel" id="date_label"> -->
+        <!--             <property name="width-chars">10</property> -->
+        <!--           </object> -->
+        <!--         </child> -->
+        <!--         <child> -->
+        <!--           <object class="GtkImage" id="date_button_image"> -->
+        <!--             <property name="icon_name">pan-down-symbolic</property> -->
+        <!--           </object> -->
+        <!--         </child> -->
+        <!--       </object> -->
+        <!--     </child> -->
+        <!--   </object> -->
+        <!-- </child> -->
         <style>
           <class name="linked"/>
         </style>
@@ -152,6 +161,31 @@
             <property name="can_focus">1</property>
             <property name="show_week_numbers">1</property>
             <signal name="day-selected" handler="on_date_selected_cb" object="GtdEditPane" swapped="no"/>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">12</property>
+            <property name="homogeneous">true</property>
+            <child>
+              <object class="GtkButton">
+                <property name="label" translatable="yes">_Today</property>
+                <property name="use_underline">1</property>
+                <property name="can_focus">1</property>
+                <property name="receives_default">1</property>
+                <signal name="clicked" handler="on_today_button_clicked_cb" object="GtdEditPane" swapped="no"/>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton">
+                <property name="label" translatable="yes">To_morrow</property>
+                <property name="use_underline">1</property>
+                <property name="can_focus">1</property>
+                <property name="receives_default">1</property>
+                <signal name="clicked" handler="on_tomorrow_button_clicked_cb" object="GtdEditPane" swapped="no"/>
+              </object>
+            </child>
           </object>
         </child>
         <child>
