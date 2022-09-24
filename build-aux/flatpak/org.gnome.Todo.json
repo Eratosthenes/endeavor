@@ -90,10 +90,14 @@
         },
         {
             "name" : "rest",
+            "config-opts": [
+            	"-Dintrospection=false",
+                "-Dgtk_doc=false"
+            ],
+            "buildsystem" : "meson",
             "sources" : [
                 {
                     "type" : "git",
-                    "branch" : "librest-0-7",
                     "url" : "https://gitlab.gnome.org/GNOME/librest.git"
                 }
             ]
@@ -110,21 +114,10 @@
             ]
         },
         {
-            "name" : "gcr",
-            "buildsystem" : "meson",
-            "config-opts" : [
-                "-Dgtk_doc=false"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/gcr.git"
-                }
-            ]
-        },
-        {
             "name" : "evolution-data-server",
-            "cleanup": [ "/share/GConf" ],
+            "cleanup" : [
+                "/share/GConf"
+            ],
             "config-opts" : [
                 "-DENABLE_CANBERRA=OFF",
                 "-DENABLE_DOT_LOCKING=OFF",
@@ -150,21 +143,6 @@
                 {
                     "type" : "git",
                     "url" : "https://gitlab.gnome.org/GNOME/evolution-data-server.git"
-                }
-            ]
-        },
-        {
-            "name" : "libportal",
-            "buildsystem" : "meson",
-            "config-opts" : [
-                "-Dbackends=gtk4",
-                "-Ddocs=false"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "branch" : "main",
-                    "url" : "https://github.com/flatpak/libportal.git"
                 }
             ]
         },
