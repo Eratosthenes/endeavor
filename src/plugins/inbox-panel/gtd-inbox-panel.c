@@ -70,13 +70,15 @@ static gboolean
 filter_func (gpointer item,
              gpointer user_data)
 {
-  GtdTaskList *task_list;
   GtdTask *task;
 
   task = (GtdTask*) item;
-  task_list = gtd_task_get_list (task);
 
-  return gtd_task_list_is_inbox (task_list) && !gtd_task_get_complete (task);
+  /*
+   * The Inbox task list is not explicitly declared here because it's included
+   * in the filter already and should be filtered out in other lists
+   */
+  return !gtd_task_get_complete (task);
 }
 
 static void
@@ -270,3 +272,4 @@ gtd_inbox_panel_new (void)
 {
   return g_object_new (GTD_TYPE_INBOX_PANEL, NULL);
 }
+
