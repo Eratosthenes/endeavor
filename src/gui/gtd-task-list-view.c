@@ -694,6 +694,9 @@ on_drop_target_drag_motion_cb (GtkDropTarget   *drop_target,
 
   GTD_ENTRY;
 
+  /* Clear the currently active row */
+  set_active_row (self, NULL);
+
   drop = gtk_drop_target_get_current_drop (drop_target);
   drag = gdk_drop_get_drag (drop);
 
