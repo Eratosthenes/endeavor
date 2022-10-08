@@ -783,6 +783,14 @@ gtd_task_row_set_active (GtdTaskRow *self,
     }
   else if (!active && self->edit_pane)
     {
+
+      /* For some reason, setting the due date before closing the Edit Row has
+       * the potential to cause the Task List to update, causing the active task row
+       * to become corrupted, and crash Endeavour. My guess is this is an upstream
+       * behaviour, so work around it by setting the task due date during close */
+      gtd_task_set_due_date (self->task,
+                             gtd_edit_pane_get_new_date_time (self->edit_pane));
+
       GTD_TRACE_MSG ("Destroying edit pane");
 
       gtk_revealer_set_child (GTK_REVEALER (self->edit_panel_revealer), NULL);

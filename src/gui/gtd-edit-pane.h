@@ -37,6 +37,8 @@ GtdTask*             gtd_edit_pane_get_task                      (GtdEditPane   
 void                 gtd_edit_pane_set_task                      (GtdEditPane        *self,
                                                                   GtdTask            *task);
 
+GDateTime*           gtd_edit_pane_get_new_date_time             (GtdEditPane        *self);
+
 void                 gtd_edit_pane_set_markdown_renderer         (GtdEditPane         *self,
                                                                   GtdMarkdownRenderer *renderer);
 
