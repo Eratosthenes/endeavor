@@ -527,7 +527,7 @@ internal_header_func (GtkListBoxRow   *row,
     row_task = gtd_task_row_get_task (GTD_TASK_ROW (row));
 
   if (before)
-      before_task = gtd_task_row_get_task (GTD_TASK_ROW (row));
+      before_task = gtd_task_row_get_task (GTD_TASK_ROW (before));
 
   header = self->header_func (row_task, before_task, self->header_user_data);
 
@@ -1217,3 +1217,4 @@ gtd_task_list_view_set_default_date   (GtdTaskListView *self,
   g_clear_pointer (&self->default_date, g_date_time_unref);
   self->default_date = default_date ? g_date_time_ref (default_date) : NULL;
 }
+
