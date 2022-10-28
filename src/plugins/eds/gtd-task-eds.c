@@ -258,7 +258,7 @@ gtd_task_eds_set_complete (GtdTask  *task,
   g_autoptr (GDateTime) now = NULL;
 
   self = GTD_TASK_EDS (task);
-  now = g_date_time_new_now_utc ();
+  now = complete ? g_date_time_new_now_local () : NULL;
 
   if (complete)
     {
