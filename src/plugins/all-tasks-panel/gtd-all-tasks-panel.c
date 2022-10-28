@@ -159,7 +159,6 @@ create_label (const gchar *text,
               gint         span,
               gboolean     first_header)
 {
-  GtkStyleContext *context;
   GtkWidget *label;
   GtkWidget *box;
 
@@ -173,8 +172,7 @@ create_label (const gchar *text,
                         "hexpand", TRUE,
                         NULL);
 
-  context = gtk_widget_get_style_context (label);
-  gtk_style_context_add_class (context, span < 0 ? "date-overdue" : "date-scheduled");
+  gtk_widget_add_css_class (label, span < 0 ? "date-overdue" : "date-scheduled");
 
   box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 
