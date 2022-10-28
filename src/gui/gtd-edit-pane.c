@@ -551,6 +551,7 @@ gtd_edit_pane_set_task (GtdEditPane *self,
       g_signal_handlers_block_by_func (buffer, on_text_buffer_changed_cb, self);
 
       /* due date */
+      self->new_date = gtd_task_get_due_date (self->task);
       update_date_widgets (self, gtd_task_get_due_date (self->task));
 
       /* description */
@@ -598,3 +599,4 @@ gtd_edit_pane_set_markdown_renderer (GtdEditPane         *self,
 
   gtd_markdown_renderer_add_buffer (renderer, buffer);
 }
+
