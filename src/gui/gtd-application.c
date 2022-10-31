@@ -60,10 +60,6 @@ static void           gtd_application_show_help                   (GSimpleAction
                                                                    GVariant             *parameter,
                                                                    gpointer              user_data);
 
-static void           gtd_application_show_shortcuts              (GSimpleAction        *simple,
-                                                                   GVariant             *parameter,
-                                                                   gpointer              user_data);
-
 G_DEFINE_TYPE (GtdApplication, gtd_application, ADW_TYPE_APPLICATION)
 
 static GOptionEntry cmd_options[] = {
@@ -77,8 +73,7 @@ static const GActionEntry gtd_application_entries[] = {
   { "activate", gtd_application_activate_action },
   { "about",  gtd_application_show_about },
   { "quit",   gtd_application_quit },
-  { "help",   gtd_application_show_help },
-  { "shortcuts", gtd_application_show_shortcuts, }
+  { "help",   gtd_application_show_help }
 };
 
 static void
@@ -148,32 +143,6 @@ gtd_application_show_help (GSimpleAction *simple,
 {
   GtdApplication *self = GTD_APPLICATION (user_data);
   gtk_show_uri (GTK_WINDOW (self->window) , "help:endeavour", GDK_CURRENT_TIME);
-}
-
-static void
-gtd_application_show_shortcuts (GSimpleAction *simple,
-                                GVariant      *parameter,
-                                gpointer       user_data)
-{
-  GtdApplication *self = GTD_APPLICATION (user_data);
-  GtkWindow *window = GTK_WINDOW (self->window);
-  GtkWidget *shortcuts_window;
-  GtkBuilder *builder;
-
-  builder = gtk_builder_new_from_resource ("/org/gnome/todo/gtk/shortcuts-dialog.ui");
-  shortcuts_window = GTK_WIDGET (gtk_builder_get_object (builder, "shortcuts-dialog"));
-
-  g_signal_connect (shortcuts_window,
-                    "destroy",
-                    G_CALLBACK (gtk_window_destroy),
-                    NULL);
-
-  g_object_unref (builder);
-
-  if (gtk_window_get_transient_for (GTK_WINDOW (shortcuts_window)) != window)
-    gtk_window_set_transient_for (GTK_WINDOW (shortcuts_window), window);
-
-  gtk_window_present (GTK_WINDOW (shortcuts_window));
 }
 
 GtdApplication *

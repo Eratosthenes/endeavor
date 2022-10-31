@@ -19,7 +19,7 @@
 
   <!-- GTK -->
   <gresource prefix="/org/gnome/todo/gtk">
-    <file compressed="true" preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks" alias="help-overlay.ui">shortcuts-dialog.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">menus.ui</file>
   </gresource>
 </gresources>
