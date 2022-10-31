@@ -630,7 +630,7 @@ on_task_list_removed_cb (GtdManager  *manager,
   if (!row)
     return;
 
-  gtk_widget_unparent (GTK_WIDGET (row));
+  gtk_list_box_remove (listbox, GTK_WIDGET (row));
   gtk_list_box_invalidate_filter (listbox);
 }
 
