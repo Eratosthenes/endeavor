@@ -172,7 +172,7 @@ create_transient_row (GtdTaskRow *self)
 
   gtk_revealer_set_reveal_child (GTK_REVEALER (new_row->edit_panel_revealer), self->active);
 
-  gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (new_row)), "background");
+  gtk_widget_add_css_class (GTK_WIDGET (new_row), "background");
   gtk_widget_set_opacity (GTK_WIDGET (new_row), 0.66);
 
   return GTK_WIDGET (new_row);
@@ -312,16 +312,14 @@ on_complete_changed_cb (GtdTaskRow *self,
                         GParamSpec *pspec,
                         GtdTask    *task)
 {
-  GtkStyleContext *context;
   gboolean complete;
 
   complete = gtd_task_get_complete (task);
-  context = gtk_widget_get_style_context (GTK_WIDGET (self));
 
   if (complete)
-    gtk_style_context_add_class (context, "complete");
+    gtk_widget_add_css_class (GTK_WIDGET (self), "complete");
   else
-    gtk_style_context_remove_class (context, "complete");
+    gtk_widget_remove_css_class (GTK_WIDGET (self), "complete");
 
   /* Update the toggle button as well */
   g_signal_handlers_block_by_func (self->done_check, on_complete_check_toggled_cb, self);
@@ -823,9 +821,9 @@ gtd_task_row_set_active (GtdTaskRow *self,
     }
 
   if (active) {
-    gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (self)), "card");
+    gtk_widget_add_css_class (GTK_WIDGET (self), "card");
   } else {
-    gtk_style_context_remove_class (gtk_widget_get_style_context (GTK_WIDGET (self)), "card");
+    gtk_widget_remove_css_class (GTK_WIDGET (self), "card");
   }
 
   g_signal_emit (self, active ? signals[ENTER] : signals[EXIT], 0);

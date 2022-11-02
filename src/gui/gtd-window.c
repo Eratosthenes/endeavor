@@ -82,14 +82,10 @@ static gint             compare_workspaced_func                  (gconstpointer 
 static void
 setup_development_build (GtdWindow *self)
 {
-  GtkStyleContext *context;
-
   g_message (_("This is a development build of Endeavour. You may experience errors, wrong behaviors, "
                "and data loss."));
 
-  context = gtk_widget_get_style_context (GTK_WIDGET (self));
-
-  gtk_style_context_add_class (context, "devel");
+  gtk_widget_add_css_class (GTK_WIDGET (self), "devel");
 }
 
 static gboolean

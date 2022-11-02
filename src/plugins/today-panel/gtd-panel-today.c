@@ -130,7 +130,6 @@ static GtkWidget*
 create_label (const gchar *text,
               gboolean     overdue)
 {
-  GtkStyleContext *context;
   GtkWidget *label;
 
   label = g_object_new (GTK_TYPE_LABEL,
@@ -144,8 +143,7 @@ create_label (const gchar *text,
                         "hexpand", TRUE,
                         NULL);
 
-  context = gtk_widget_get_style_context (label);
-  gtk_style_context_add_class (context, overdue ? "date-overdue" : "date-scheduled");
+  gtk_widget_add_css_class (label, overdue ? "date-overdue" : "date-scheduled");
 
   return label;
 }

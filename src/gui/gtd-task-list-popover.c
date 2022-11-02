@@ -143,7 +143,7 @@ create_list_row_cb (gpointer item,
                            "label", gtd_provider_get_description (gtd_task_list_get_provider (item)),
                            "xalign", 0.0,
                            NULL);
-  gtk_style_context_add_class (gtk_widget_get_style_context (provider), "dim-label");
+  gtk_widget_add_css_class (provider, "dim-label");
   gtk_size_group_add_widget (self->sizegroup, provider);
   gtk_box_append (GTK_BOX (box), provider);
 

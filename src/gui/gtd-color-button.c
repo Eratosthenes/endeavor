@@ -247,8 +247,6 @@ void
 gtd_color_button_set_color (GtdColorButton *self,
                             const GdkRGBA  *color)
 {
-  GtkStyleContext *context;
-
   g_return_if_fail (GTD_IS_COLOR_BUTTON (self));
 
   if (gdk_rgba_equal (&self->color, color))
@@ -257,18 +255,16 @@ gtd_color_button_set_color (GtdColorButton *self,
   self->color = *color;
   self->color.alpha = 1.0;
 
-  context = gtk_widget_get_style_context (GTK_WIDGET (self));
-
   /* ... and adjust the icon color */
   if (INTENSITY (self->color.red, self->color.green, self->color.blue) > 0.5)
     {
-      gtk_style_context_add_class (context, "light");
-      gtk_style_context_remove_class (context, "dark");
+      gtk_widget_add_css_class (GTK_WIDGET (self), "light");
+      gtk_widget_remove_css_class (GTK_WIDGET (self), "dark");
     }
   else
     {
-      gtk_style_context_add_class (context, "dark");
-      gtk_style_context_remove_class (context, "light");
+      gtk_widget_add_css_class (GTK_WIDGET (self), "dark");
+      gtk_widget_remove_css_class (GTK_WIDGET (self), "light");
     }
 
   gtk_widget_queue_draw (GTK_WIDGET (self));
