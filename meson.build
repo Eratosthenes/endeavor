@@ -1,7 +1,7 @@
 project(
      'endeavour',
               'c',
-          version: '42',
+          version: '43',
           license: 'GPL3+',
   default_options: [ 'buildtype=debugoptimized', 'warning_level=1' ],
     meson_version: '>= 0.57.0'

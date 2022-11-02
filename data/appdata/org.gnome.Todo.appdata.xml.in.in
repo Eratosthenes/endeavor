@@ -34,6 +34,30 @@
   </kudos>
 
   <releases>
+    <release date="2022-11-02" version="43.0">
+      <description>
+        <p>
+          Endeavour 43 brings major improvements:
+          <ul>
+            <li>
+              The Welcome screen has been removed, as its design didn't really
+              work out.
+            </li>
+            <li>
+              The notification system was switched to use AdwToast instead of the older,
+              custom notifications.
+            </li>
+            <li>
+              Styles have been updated to fit a more Adwaita-like design.
+            </li>
+            <li>
+              Lots of bugs have been squashed, leading to a more stable experience.
+            </li>
+          </ul>
+        </p>
+      </description>
+    </release>
+
     <release date="2022-07-27" version="42.0">
       <description>
         <p>
@@ -46,7 +70,7 @@
         </p>
       </description>
     </release>
-    
+
     <release date="2021-09-16" version="41.0">
       <description>
         <p>
