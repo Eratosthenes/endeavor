@@ -1,5 +1,7 @@
 # Endeavour
 
+<img src="https://gitlab.gnome.org/World/Endeavour/raw/main/data/icons/hicolor/scalable/apps/org.gnome.Todo.svg" width="128" height="128" />
+
 Endeavour is an intuitive and powerful application to manage your personal tasks. It uses GNOME
 technologies and has complete integration with the GNOME desktop environment.
 
@@ -43,3 +45,9 @@ Stop by and say hello!
 [gitlab]: https://gitlab.gnome.org/World/Endeavour
 [matrix-channel]: https://matrix.to/#/#endeavour:gnome.org
 [matrix-wiki-page]: https://wiki.gnome.org/GettingInTouch/Matrix
+
+## Download
+
+<a href="https://flathub.org/apps/details/org.gnome.Todo">
+<img src="https://flathub.org/assets/badges/flathub-badge-i-en.png" width="300px" height="100" />
+</a>
