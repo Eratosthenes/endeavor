@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-09-06 13:24+0000\n"
-"PO-Revision-Date: 2022-09-07 00:44+0200\n"
+"POT-Creation-Date: 2022-10-31 20:53+0000\n"
+"PO-Revision-Date: 2022-11-05 17:34+0100\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
 "Language: hu\n"
@@ -18,10 +18,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 19.12.3\n"
+"X-Generator: Lokalize 22.08.2\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:121
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
 #: src/gui/gtd-omni-area.ui:44 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
@@ -110,27 +110,27 @@ msgstr "Oldalsáv felfedve"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Az oldalsáv fel van-e fedve vagy sem"
 
-#: src/gui/gtd-application.c:70
+#: src/gui/gtd-application.c:66
 msgid "Quit Endeavour"
 msgstr "Kilépés az Endeavour alkalmazásból"
 
-#: src/gui/gtd-application.c:71
+#: src/gui/gtd-application.c:67
 msgid "Enable debug messages"
 msgstr "Hibakeresési üzenetek engedélyezése"
 
-#: src/gui/gtd-application.c:72
+#: src/gui/gtd-application.c:68
 msgid "Print version information and exit"
 msgstr "Verzióinformációk kiírása és kilépés"
 
-#: src/gui/gtd-application.c:124
+#: src/gui/gtd-application.c:119
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Copyright © 2015–2022 Az Endeavour szerzői"
 
-#: src/gui/gtd-application.c:130
+#: src/gui/gtd-application.c:125
 msgid "translator-credits"
 msgstr "Meskó Balázs <mesko.balazs at fsf dot hu>"
 
-#: src/gui/gtd-edit-pane.c:94
+#: src/gui/gtd-edit-pane.c:93
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:140
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
@@ -141,23 +141,23 @@ msgstr "Nincs dátum beállítva"
 msgid "D_ue Date"
 msgstr "_Esedékesség"
 
-#: src/gui/gtd-edit-pane.ui:30
-msgid "_Today"
-msgstr "_Ma"
-
-#: src/gui/gtd-edit-pane.ui:39
-msgid "To_morrow"
-msgstr "_Holnap"
-
-#: src/gui/gtd-edit-pane.ui:75
+#: src/gui/gtd-edit-pane.ui:84
 msgid "_Notes"
 msgstr "_Jegyzetek"
 
-#: src/gui/gtd-edit-pane.ui:121
+#: src/gui/gtd-edit-pane.ui:130
 msgid "_Delete"
 msgstr "_Törlés"
 
-#: src/gui/gtd-edit-pane.ui:159
+#: src/gui/gtd-edit-pane.ui:173
+msgid "_Today"
+msgstr "_Ma"
+
+#: src/gui/gtd-edit-pane.ui:182
+msgid "To_morrow"
+msgstr "_Holnap"
+
+#: src/gui/gtd-edit-pane.ui:193
 msgctxt "taskdate"
 msgid "None"
 msgstr "Nincs"
@@ -244,12 +244,12 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Vagy tárolhatja a feladatait ezen a számítógépen"
 
-#: src/gui/gtd-task-list-view.c:436
+#: src/gui/gtd-task-list-view.c:438
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "A feladat (<b>%s</b>) törölve"
 
-#: src/gui/gtd-task-list-view.c:454
+#: src/gui/gtd-task-list-view.c:456
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Visszavonás"
@@ -289,8 +289,9 @@ msgid "_Help"
 msgstr "_Súgó"
 
 #: src/gui/menus.ui:11
-msgid "Keyboard Shortcuts"
-msgstr "Gyorsbillentyűk"
+#| msgid "Keyboard Shortcuts"
+msgid "_Keyboard Shortcuts"
+msgstr "_Gyorsbillentyűk"
 
 #: src/gui/menus.ui:15
 msgid "_About Endeavour"
@@ -307,17 +308,16 @@ msgid "Quit"
 msgstr "Kilépés"
 
 #: src/gui/shortcuts-dialog.ui:28
-#| msgid "_Help"
 msgctxt "shortcut window"
 msgid "Help"
 msgstr "Súgó"
 
-#: src/gui/shortcuts-dialog.ui:37
+#: src/gui/shortcuts-dialog.ui:37 src/gui/shortcuts-dialog.ui:45
 msgctxt "shortcut window"
 msgid "Move to the panel/view up"
 msgstr "A panel vagy nézet mozgatása fel"
 
-#: src/gui/shortcuts-dialog.ui:45
+#: src/gui/shortcuts-dialog.ui:53 src/gui/shortcuts-dialog.ui:61
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "A panel vagy nézet mozgatása le"
@@ -335,7 +335,7 @@ msgid_plural "%d days ago"
 msgstr[0] "%d napja"
 msgstr[1] "%d napja"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:322
+#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
 msgid "All"
 msgstr "Összes"
 
