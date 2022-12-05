@@ -35,7 +35,6 @@ typedef struct _GtdManager              GtdManager;
 typedef struct _GtdMarkdownRenderer     GtdMarkdownRenderer;
 typedef struct _GtdNotification         GtdNotification;
 typedef struct _GtdObject               GtdObject;
-typedef struct _GtdOmniArea             GtdOmniArea;
 typedef struct _GtdPanel                GtdPanel;
 typedef struct _GtdPluginManager        GtdPluginManager;
 typedef struct _GtdProvider             GtdProvider;
@@ -55,3 +54,4 @@ typedef struct _GtdWorkspace            GtdWorkspace;
 G_END_DECLS
 
 #endif /* GTD_TYPES_H */
+

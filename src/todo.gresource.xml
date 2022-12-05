@@ -2,7 +2,6 @@
 <gresources>
   <gresource prefix="/org/gnome/todo">
     <file compressed="true" alias="style.css">themes/style.css</file>
-    <file compressed="true">themes/_omniarea.css</file>
     <file compressed="true">themes/_taskrow.css</file>
     <file compressed="true">themes/_widgets.css</file>
   </gresource>

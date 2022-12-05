@@ -107,9 +107,10 @@
                   </object>
                 </child>
 
-                <!-- Omni Area -->
+                <!-- Window Title -->
                 <child type="title">
-                  <object class="GtdOmniArea" id="omni_area">
+                  <object class="AdwWindowTitle">
+                    <property name="title" translatable="yes">Endeavour</property>
                   </object>
                 </child>
 

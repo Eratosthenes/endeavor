@@ -19,7 +19,6 @@
 #include <endeavour.h>
 
 #include "gtd-panel-today.h"
-#include "gtd-today-omni-area-addin.h"
 
 G_MODULE_EXPORT void
 today_panel_plugin_register_types (PeasObjectModule *module)
@@ -27,8 +26,4 @@ today_panel_plugin_register_types (PeasObjectModule *module)
   peas_object_module_register_extension_type (module,
                                               GTD_TYPE_PANEL,
                                               GTD_TYPE_PANEL_TODAY);
-
-  peas_object_module_register_extension_type (module,
-                                              GTD_TYPE_OMNI_AREA_ADDIN,
-                                              GTD_TYPE_TODAY_OMNI_AREA_ADDIN);
 }

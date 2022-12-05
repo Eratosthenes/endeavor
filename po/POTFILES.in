@@ -8,7 +8,6 @@ src/gui/gtd-edit-pane.ui
 src/gui/gtd-initial-setup-window.ui
 src/gui/gtd-new-task-row.c
 src/gui/gtd-new-task-row.ui
-src/gui/gtd-omni-area.ui
 src/gui/gtd-provider-popover.c
 src/gui/gtd-provider-popover.ui
 src/gui/gtd-provider-row.ui
@@ -29,7 +28,6 @@ src/plugins/eds/gtd-provider-local.c
 src/plugins/eds/gtd-task-list-eds.c
 src/plugins/inbox-panel/gtd-inbox-panel.c
 src/plugins/next-week-panel/gtd-next-week-panel.c
-src/plugins/peace/gtd-peace-omni-area-addin.c
 src/plugins/scheduled-panel/gtd-panel-scheduled.c
 src/plugins/task-lists-workspace/gtd-sidebar.c
 src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui
@@ -39,4 +37,3 @@ src/plugins/task-lists-workspace/gtd-task-list-panel.ui
 src/plugins/task-lists-workspace/gtd-task-lists-workspace.c
 src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui
 src/plugins/today-panel/gtd-panel-today.c
-src/plugins/today-panel/gtd-today-omni-area-addin.c

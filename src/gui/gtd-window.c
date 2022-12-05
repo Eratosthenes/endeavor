@@ -28,7 +28,6 @@
 #include "gtd-manager-protected.h"
 #include "gtd-menu-button.h"
 #include "gtd-notification.h"
-#include "gtd-omni-area.h"
 #include "gtd-plugin-manager.h"
 #include "gtd-provider.h"
 #include "gtd-panel.h"
@@ -358,7 +357,6 @@ gtd_window_class_init (GtdWindowClass *klass)
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
   g_type_ensure (GTD_TYPE_MENU_BUTTON);
-  g_type_ensure (GTD_TYPE_OMNI_AREA);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-window.ui");
 
