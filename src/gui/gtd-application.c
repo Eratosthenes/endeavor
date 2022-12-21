@@ -143,7 +143,9 @@ gtd_application_show_help (GSimpleAction *simple,
                            gpointer       user_data)
 {
   GtdApplication *self = GTD_APPLICATION (user_data);
-  gtk_show_uri (GTK_WINDOW (self->window) , "help:endeavour", GDK_CURRENT_TIME);
+  GtkFileLauncher *file_launcher = gtk_file_launcher_new (g_file_new_for_uri ("help:endeavour"));
+
+  gtk_file_launcher_launch (file_launcher, GTK_WINDOW (self->window), NULL, NULL, NULL);
 }
 
 GtdApplication *
