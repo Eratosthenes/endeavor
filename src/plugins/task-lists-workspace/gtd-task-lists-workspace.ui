@@ -109,8 +109,14 @@
 
                 <!-- Window Title -->
                 <child type="title">
-                  <object class="AdwWindowTitle">
-                    <property name="title" translatable="yes">Endeavour</property>
+                  <object class="GtkLabel" id="title_label">
+                    <property name="wrap">False</property>
+                    <property name="single-line-mode">True</property>
+                    <property name="width-chars">5</property>
+                    <property name="label" translatable="yes">Endeavour</property>
+                    <style>
+                      <class name="title"/>
+                    </style>
                   </object>
                 </child>
 
