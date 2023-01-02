@@ -1,28 +1,28 @@
 # Brazilian Portuguese translation for endeavour.
-# Copyright (C) 2022 endeavour's COPYRIGHT HOLDER
+# Copyright (C) 2023 endeavour's COPYRIGHT HOLDER
 # This file is distributed under the same license as the endeavour package.
 # Georges Basile Stavracas Neto <georges.stavracas@gmail.com>, 2015.
 # Artur de Aquino Morais <artur.morais93@outlook.com>, 2016.
 # Gustavo Marques <gutodisse@gmail.com>, 2016.
 # Isaac F. Ferreira Filho <isaacmob@riseup.net>, 2017.
 # Leônidas Araújo <leorusvellt@hotmail.com>, 2022.
-# Rafael Fontenelle <rafaelff@gnome.org>, 2015-2022.
 # Enrico Nicoletto <hiko@duck.com>, 2015-2016, 2021-2022.
+# Rafael Fontenelle <rafaelff@gnome.org>, 2015-2023.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-09-02 16:36+0000\n"
-"PO-Revision-Date: 2022-09-13 21:03-0300\n"
-"Last-Translator: Enrico Nicoletto <hiko@duck.com>\n"
-"Language-Team: Brazilian Portuguese <gnome-pt_br-list@gnome.org>\n"
+"POT-Creation-Date: 2022-11-06 14:36+0000\n"
+"PO-Revision-Date: 2023-01-02 14:33-0300\n"
+"Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
+"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.0.1\n"
+"Plural-Forms: nplurals=2; plural=(n > 1)\n"
+"X-Generator: Gtranslator 42.0\n"
 "X-Project-Style: gnome\n"
 "X-DL-Team: pt_BR\n"
 "X-DL-Module: gnome-todo\n"
@@ -31,7 +31,7 @@ msgstr ""
 "X-DL-State: None\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:121
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
 #: src/gui/gtd-omni-area.ui:44 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
@@ -57,7 +57,7 @@ msgstr "Estado vazio"
 msgid "Task lists"
 msgstr "Listas de tarefas"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:131
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:155
 msgid "Jamie Murphy"
 msgstr "Jamie Murphy"
 
@@ -121,23 +121,23 @@ msgstr "Barra lateral revelada"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Se a barra lateral está revelada ou não"
 
-#: src/gui/gtd-application.c:70
+#: src/gui/gtd-application.c:66
 msgid "Quit Endeavour"
 msgstr "Sai do Endeavour"
 
-#: src/gui/gtd-application.c:71
+#: src/gui/gtd-application.c:67
 msgid "Enable debug messages"
 msgstr "Habilita mensagens de depuração"
 
-#: src/gui/gtd-application.c:72
+#: src/gui/gtd-application.c:68
 msgid "Print version information and exit"
 msgstr "Exibe a informação da versão e sai"
 
-#: src/gui/gtd-application.c:124
+#: src/gui/gtd-application.c:119
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Copyright © 2015–2022 Os autores do Endeavour"
 
-#: src/gui/gtd-application.c:130
+#: src/gui/gtd-application.c:125
 msgid "translator-credits"
 msgstr ""
 "Enrico Nicoletto <hiko@duck.com>\n"
@@ -157,23 +157,23 @@ msgstr "Nenhuma data definida"
 msgid "D_ue Date"
 msgstr "_Data de conclusão"
 
-#: src/gui/gtd-edit-pane.ui:30
-msgid "_Today"
-msgstr "_Hoje"
-
-#: src/gui/gtd-edit-pane.ui:39
-msgid "To_morrow"
-msgstr "A_manhã"
-
-#: src/gui/gtd-edit-pane.ui:75
+#: src/gui/gtd-edit-pane.ui:84
 msgid "_Notes"
 msgstr "_Notas"
 
-#: src/gui/gtd-edit-pane.ui:121
+#: src/gui/gtd-edit-pane.ui:130
 msgid "_Delete"
 msgstr "_Excluir"
 
-#: src/gui/gtd-edit-pane.ui:158
+#: src/gui/gtd-edit-pane.ui:173
+msgid "_Today"
+msgstr "_Hoje"
+
+#: src/gui/gtd-edit-pane.ui:182
+msgid "To_morrow"
+msgstr "A_manhã"
+
+#: src/gui/gtd-edit-pane.ui:193
 msgctxt "taskdate"
 msgid "None"
 msgstr "Nenhuma"
@@ -260,12 +260,12 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Ou você pode apenas armazenar suas tarefas neste computador"
 
-#: src/gui/gtd-task-list-view.c:436
+#: src/gui/gtd-task-list-view.c:438
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Tarefa <b>%s</b> removida"
 
-#: src/gui/gtd-task-list-view.c:454
+#: src/gui/gtd-task-list-view.c:456
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Desfazer"
@@ -274,8 +274,8 @@ msgstr "Desfazer"
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:152
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:177
-#: src/plugins/today-panel/gtd-panel-today.c:295
+#: src/plugins/today-panel/gtd-panel-today.c:175
+#: src/plugins/today-panel/gtd-panel-today.c:293
 msgid "Today"
 msgstr "Hoje"
 
@@ -292,7 +292,7 @@ msgstr "Amanhã"
 msgid "Yesterday"
 msgstr "Ontem"
 
-#: src/gui/gtd-window.c:87
+#: src/gui/gtd-window.c:85
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -305,8 +305,8 @@ msgid "_Help"
 msgstr "A_juda"
 
 #: src/gui/menus.ui:11
-msgid "Keyboard Shortcuts"
-msgstr "Atalhos de teclado"
+msgid "_Keyboard Shortcuts"
+msgstr "Atalhos de _teclado"
 
 #: src/gui/menus.ui:15
 msgid "_About Endeavour"
@@ -327,12 +327,12 @@ msgctxt "shortcut window"
 msgid "Help"
 msgstr "Ajuda"
 
-#: src/gui/shortcuts-dialog.ui:37
+#: src/gui/shortcuts-dialog.ui:37 src/gui/shortcuts-dialog.ui:45
 msgctxt "shortcut window"
 msgid "Move to the panel/view up"
 msgstr "Mover para o painel/vista superior"
 
-#: src/gui/shortcuts-dialog.ui:45
+#: src/gui/shortcuts-dialog.ui:53 src/gui/shortcuts-dialog.ui:61
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Mover para o painel/vista inferior"
@@ -350,7 +350,7 @@ msgid_plural "%d days ago"
 msgstr[0] "%d dia atrás"
 msgstr[1] "%d dias atrás"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:322
+#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
 msgid "All"
 msgstr "Todas"
 
@@ -377,16 +377,16 @@ msgid "Error fetching tasks from list"
 msgstr "Erro ao obter tarefas da lista"
 
 #: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:111
+#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
 msgid "Inbox"
 msgstr "Caixa de entrada"
 
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:168
+#: src/plugins/today-panel/gtd-panel-today.c:166
 msgid "Overdue"
 msgstr "Atrasado"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:388
+#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
 msgid "Next 7 Days"
 msgstr "Próximos 7 dias"
 
@@ -462,7 +462,7 @@ msgstr "Você consegue"
 msgid "Meanwhile, spread the love ♥️"
 msgstr "Enquanto isto, espalhe o amor ♥️"
 
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:345
+#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
 msgid "Scheduled"
 msgstr "Agendada"
 
