@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
 "POT-Creation-Date: 2022-10-31 20:53+0000\n"
-"PO-Revision-Date: 2023-01-09 17:19+0000\n"
+"PO-Revision-Date: 2023-01-09 17:28+0000\n"
 "Last-Translator: Fabio T. <f.t.public@gmail.com>\n"
 "Language-Team: Friulian <f.t.public@gmail.com>\n"
 "Language: fur\n"
@@ -337,7 +337,7 @@ msgstr[1] "%d zornadis indaûr"
 
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
 msgid "All"
-msgstr "Ducj"
+msgstr "Dutis"
 
 #: src/plugins/eds/gtd-plugin-eds.c:181
 msgid "Error loading GNOME Online Accounts"
@@ -464,7 +464,7 @@ msgstr "Daûr a cjariâ…"
 #. Translators: 'archived' as in 'archived task lists'
 #: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
 msgid "Archived"
-msgstr "Archiviade"
+msgstr "Archiviadis"
 
 #: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
 msgid "No Archived Lists"
