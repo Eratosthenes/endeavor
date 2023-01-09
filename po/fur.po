@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
 "POT-Creation-Date: 2022-10-31 20:53+0000\n"
-"PO-Revision-Date: 2023-01-09 17:18+0000\n"
+"PO-Revision-Date: 2023-01-09 17:19+0000\n"
 "Last-Translator: Fabio T. <f.t.public@gmail.com>\n"
 "Language-Team: Friulian <f.t.public@gmail.com>\n"
 "Language: fur\n"
@@ -316,12 +316,12 @@ msgstr "Jutori"
 #: src/gui/shortcuts-dialog.ui:37 src/gui/shortcuts-dialog.ui:45
 msgctxt "shortcut window"
 msgid "Move to the panel/view up"
-msgstr ""
+msgstr "Sposte su la viodude/panel sore"
 
 #: src/gui/shortcuts-dialog.ui:53 src/gui/shortcuts-dialog.ui:61
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
-msgstr ""
+msgstr "Sposte su la viodude/panel sot"
 
 #. Translators: This message will never be used with '1 day ago'
 #. * but the singular form is required because some languages do not
