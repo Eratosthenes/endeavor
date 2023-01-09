@@ -5,26 +5,22 @@
 
     <child>
       <object class="GtkShortcutsSection">
-        <property name="visible">True</property>
         <property name="section-name">shortcuts</property>
         <property name="max-height">10</property>
 
         <!-- General shortcuts -->
         <child>
           <object class="GtkShortcutsGroup">
-            <property name="visible">True</property>
             <property name="title" translatable="yes" context="shortcut window">General</property>
 
             <child>
               <object class="GtkShortcutsShortcut">
-                <property name="visible">True</property>
                 <property name="title" translatable="yes" context="shortcut window">Quit</property>
                 <property name="accelerator">&lt;Control&gt;Q</property>
               </object>
             </child>
             <child>
               <object class="GtkShortcutsShortcut">
-                <property name="visible">True</property>
                 <property name="title" translatable="yes" context="shortcut window">Help</property>
                 <property name="accelerator">F1</property>
               </object>
@@ -33,7 +29,6 @@
 
             <child>
               <object class="GtkShortcutsShortcut">
-                <property name="visible">True</property>
                 <property name="title" translatable="yes" context="shortcut window">Move to the panel/view up</property>
                 <property name="accelerator">&lt;Control&gt;Page_Up</property>
               </object>
@@ -41,7 +36,6 @@
 
             <child>
               <object class="GtkShortcutsShortcut">
-                <property name="visible">True</property>
                 <property name="title" translatable="yes" context="shortcut window">Move to the panel/view up</property>
                 <property name="accelerator">&lt;Alt&gt;Up</property>
               </object>
@@ -49,7 +43,6 @@
 
             <child>
               <object class="GtkShortcutsShortcut">
-                <property name="visible">True</property>
                 <property name="title" translatable="yes" context="shortcut window">Move to the panel/view below</property>
                 <property name="accelerator">&lt;Control&gt;Page_Down</property>
               </object>
@@ -57,7 +50,6 @@
 
             <child>
               <object class="GtkShortcutsShortcut">
-                <property name="visible">True</property>
                 <property name="title" translatable="yes" context="shortcut window">Move to the panel/view below</property>
                 <property name="accelerator">&lt;Alt&gt;Down</property>
               </object>
