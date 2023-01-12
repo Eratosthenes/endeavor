@@ -28,7 +28,6 @@
 #include "models/gtd-task-model-private.h"
 #include "dummy-provider.h"
 #include "gtd-manager.h"
-#include "gtd-manager-protected.h"
 #include "gtd-provider.h"
 #include "gtd-task.h"
 #include "gtd-task-list.h"

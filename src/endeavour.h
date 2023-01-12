@@ -20,8 +20,6 @@
 #ifndef ENDEAVOUR_H
 #define ENDEAVOUR_H
 
-#include <libpeas/peas.h>
-
 #include "gtd-enum-types.h"
 
 /* THIS FILE MUST BE INCLUDED FIRST, OTHERWISE THE WHOLE APP BREAKS */

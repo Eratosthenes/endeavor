@@ -25,10 +25,8 @@
 #include "gtd-debug.h"
 #include "gtd-task-list-view.h"
 #include "gtd-manager.h"
-#include "gtd-manager-protected.h"
 #include "gtd-menu-button.h"
 #include "gtd-notification.h"
-#include "gtd-plugin-manager.h"
 #include "gtd-provider.h"
 #include "gtd-panel.h"
 #include "gtd-task.h"
@@ -128,18 +126,18 @@ add_workspace (GtdWindow    *self,
   g_list_store_insert_sorted (self->workspaces, workspace, compare_workspaced_func, self);
 }
 
-static void
-remove_workspace (GtdWindow    *self,
-                  GtdWorkspace *workspace)
-{
-  guint position;
+/* static void */
+/* remove_workspace (GtdWindow    *self, */
+/*                   GtdWorkspace *workspace) */
+/* { */
+/*   guint position; */
 
-  if (!g_list_store_find (self->workspaces, workspace, &position))
-    return;
+/*   if (!g_list_store_find (self->workspaces, workspace, &position)) */
+/*     return; */
 
-  gtk_stack_remove (self->stack, GTK_WIDGET (workspace));
-  g_list_store_remove (self->workspaces, position);
-}
+/*   gtk_stack_remove (self->stack, GTK_WIDGET (workspace)); */
+/*   g_list_store_remove (self->workspaces, position); */
+/* } */
 
 
 /*
@@ -240,14 +238,6 @@ gtd_window_unmap (GtkWidget *widget)
  */
 
 static void
-gtd_window_dispose (GObject *object)
-{
-  GtdWindow *self = GTD_WINDOW (object);
-
-  G_OBJECT_CLASS (gtd_window_parent_class)->dispose (object);
-}
-
-static void
 gtd_window_finalize (GObject *object)
 {
   GtdWindow *self = GTD_WINDOW (object);
@@ -298,7 +288,6 @@ gtd_window_class_init (GtdWindowClass *klass)
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = gtd_window_dispose;
   object_class->finalize = gtd_window_finalize;
   object_class->constructed = gtd_window_constructed;
   object_class->get_property = gtd_window_get_property;
