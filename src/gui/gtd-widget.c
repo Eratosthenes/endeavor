@@ -18,8 +18,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include "gtd-widget.h"
+
 #include "gtd-animatable.h"
-#include "gtd-bin-layout.h"
 #include "gtd-debug.h"
 #include "gtd-animation-enums.h"
 #include "gtd-interval.h"
@@ -972,7 +973,7 @@ gtd_widget_class_init (GtdWidgetClass *klass)
                   G_TYPE_STRING,
                   G_TYPE_BOOLEAN);
 
-  gtk_widget_class_set_layout_manager_type (widget_class, GTD_TYPE_BIN_LAYOUT);
+  gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
 }
 
 static void
