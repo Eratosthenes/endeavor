@@ -1,4 +1,4 @@
-/* gtd-task-list-panel.c
+/* gtd-panel-task-list.c
  *
  * Copyright 2018-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
@@ -18,7 +18,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#define G_LOG_DOMAIN "GtdTaskListPanel"
+#define G_LOG_DOMAIN "GtdPanelTaskList"
 
 #include <glib/gi18n.h>
 
@@ -28,11 +28,11 @@
 #include "gtd-panel.h"
 #include "gtd-provider.h"
 #include "gtd-task-list.h"
-#include "gtd-task-list-panel.h"
+#include "gtd-panel-task-list.h"
 #include "gtd-task-list-view.h"
 #include "gtd-utils.h"
 
-struct _GtdTaskListPanel
+struct _GtdPanelTaskList
 {
   GtkBox              parent;
 
@@ -50,7 +50,7 @@ struct _GtdTaskListPanel
 
 static void          on_colors_flowbox_child_activated_cb        (GtkFlowBox         *colors_flowbox,
                                                                   GtkFlowBoxChild    *child,
-                                                                  GtdTaskListPanel   *self);
+                                                                  GtdPanelTaskList   *self);
 
 static void          on_task_list_updated_cb                     (GObject           *source,
                                                                   GAsyncResult      *result,
@@ -59,7 +59,7 @@ static void          on_task_list_updated_cb                     (GObject       
 static void          gtd_panel_iface_init                        (GtdPanelInterface  *iface);
 
 
-G_DEFINE_TYPE_WITH_CODE (GtdTaskListPanel, gtd_task_list_panel, GTK_TYPE_BOX,
+G_DEFINE_TYPE_WITH_CODE (GtdPanelTaskList, gtd_panel_task_list, GTK_TYPE_BOX,
                          G_IMPLEMENT_INTERFACE (GTD_TYPE_PANEL, gtd_panel_iface_init))
 
 enum
@@ -100,7 +100,7 @@ static const gchar * const colors[] =
 };
 
 static void
-populate_color_grid (GtdTaskListPanel *self)
+populate_color_grid (GtdPanelTaskList *self)
 {
   guint i;
 
@@ -119,7 +119,7 @@ populate_color_grid (GtdTaskListPanel *self)
 }
 
 static void
-update_selected_color (GtdTaskListPanel *self)
+update_selected_color (GtdPanelTaskList *self)
 {
   g_autoptr (GdkRGBA) color = NULL;
   GtdTaskList *list;
@@ -157,7 +157,7 @@ update_selected_color (GtdTaskListPanel *self)
 }
 
 static void
-rename_list (GtdTaskListPanel *self)
+rename_list (GtdPanelTaskList *self)
 {
   g_autofree gchar *new_name = NULL;
   GtdTaskList *list;
@@ -193,7 +193,7 @@ rename_list (GtdTaskListPanel *self)
 }
 
 static void
-update_archive_button (GtdTaskListPanel *self)
+update_archive_button (GtdPanelTaskList *self)
 {
   GtdTaskList *list;
   gboolean archived;
@@ -239,7 +239,7 @@ on_task_list_updated_cb (GObject      *source,
 
 static void
 on_archive_button_clicked_cb (GtkButton        *button,
-                              GtdTaskListPanel *self)
+                              GtdPanelTaskList *self)
 {
   GtdProvider *provider;
   GtdTaskList *list;
@@ -268,7 +268,7 @@ on_archive_button_clicked_cb (GtkButton        *button,
 static void
 on_colors_flowbox_child_activated_cb (GtkFlowBox       *colors_flowbox,
                                       GtkFlowBoxChild  *child,
-                                      GtdTaskListPanel *self)
+                                      GtdPanelTaskList *self)
 {
   const GdkRGBA *color;
   GtdTaskList *list;
@@ -304,28 +304,28 @@ on_colors_flowbox_child_activated_cb (GtkFlowBox       *colors_flowbox,
 
 static void
 on_delete_button_clicked_cb (GtkButton        *button,
-                             GtdTaskListPanel *self)
+                             GtdPanelTaskList *self)
 {
   GtdTaskList *list;
 
   list = GTD_TASK_LIST (gtd_task_list_view_get_model (self->task_list_view));
   g_assert (list != NULL);
 
-  GTD_TRACE_MSG ("Emitting GtdTaskListPanel:list-deleted");
+  GTD_TRACE_MSG ("Emitting GtdPanelTaskList:list-deleted");
 
   g_signal_emit (self, signals[LIST_DELETED], 0, list);
 }
 
 static void
 on_go_to_rename_page_button_clicked_cb (GtkButton        *button,
-                                        GtdTaskListPanel *self)
+                                        GtdPanelTaskList *self)
 {
   gtk_stack_set_visible_child_name (self->popover_stack, "rename");
 }
 
 static void
 on_popover_hidden_cb (GtkPopover       *popover,
-                      GtdTaskListPanel *self)
+                      GtdPanelTaskList *self)
 {
   gtk_editable_set_text (self->rename_entry, "");
   gtk_stack_set_visible_child_name (self->popover_stack, "main");
@@ -333,14 +333,14 @@ on_popover_hidden_cb (GtkPopover       *popover,
 
 static void
 on_rename_button_clicked_cb (GtkButton        *button,
-                             GtdTaskListPanel *self)
+                             GtdPanelTaskList *self)
 {
   rename_list (self);
 }
 
 static void
 on_rename_entry_activated_cb (GtkEntry         *entry,
-                              GtdTaskListPanel *self)
+                              GtdPanelTaskList *self)
 {
   rename_list (self);
 }
@@ -348,7 +348,7 @@ on_rename_entry_activated_cb (GtkEntry         *entry,
 static void
 on_rename_entry_text_changed_cb (GtkEditable      *entry,
                                  GParamSpec       *pspec,
-                                 GtdTaskListPanel *self)
+                                 GtdPanelTaskList *self)
 {
   g_autofree gchar *new_name = NULL;
   gboolean valid;
@@ -367,66 +367,66 @@ on_rename_entry_text_changed_cb (GtkEditable      *entry,
  */
 
 static const gchar*
-gtd_task_list_panel_get_panel_name (GtdPanel *panel)
+gtd_panel_task_list_get_panel_name (GtdPanel *panel)
 {
-  return "task-list-panel";
+  return "panel-task-list";
 }
 
 static const gchar*
-gtd_task_list_panel_get_panel_title (GtdPanel *panel)
+gtd_panel_task_list_get_panel_title (GtdPanel *panel)
 {
-  GtdTaskListPanel *self;
+  GtdPanelTaskList *self;
   GtdTaskList *list;
 
-  self = GTD_TASK_LIST_PANEL (panel);
+  self = GTD_PANEL_TASK_LIST (panel);
   list = (GtdTaskList *) gtd_task_list_view_get_model (self->task_list_view);
 
   return list ? gtd_task_list_get_name (list) : "";
 }
 
 static GList*
-gtd_task_list_panel_get_header_widgets (GtdPanel *panel)
+gtd_panel_task_list_get_header_widgets (GtdPanel *panel)
 {
   return NULL;
 }
 
 static const GMenu*
-gtd_task_list_panel_get_menu (GtdPanel *panel)
+gtd_panel_task_list_get_menu (GtdPanel *panel)
 {
   return NULL;
 }
 
 static GIcon*
-gtd_task_list_panel_get_icon (GtdPanel *panel)
+gtd_panel_task_list_get_icon (GtdPanel *panel)
 {
   return NULL;
 }
 
 static GtkPopover*
-gtd_task_list_panel_get_popover (GtdPanel *panel)
+gtd_panel_task_list_get_popover (GtdPanel *panel)
 {
-  GtdTaskListPanel *self = GTD_TASK_LIST_PANEL (panel);
+  GtdPanelTaskList *self = GTD_PANEL_TASK_LIST (panel);
   return self->popover;
 }
 
 
 static guint32
-gtd_task_list_panel_get_priority (GtdPanel *panel)
+gtd_panel_task_list_get_priority (GtdPanel *panel)
 {
   return 0;
 }
 
 static gchar*
-gtd_task_list_panel_get_subtitle (GtdPanel *panel)
+gtd_panel_task_list_get_subtitle (GtdPanel *panel)
 {
   return NULL;
 }
 
 static void
-gtd_task_list_panel_activate (GtdPanel *panel,
+gtd_panel_task_list_activate (GtdPanel *panel,
                               GVariant *parameters)
 {
-  GtdTaskListPanel *self;
+  GtdPanelTaskList *self;
   GVariantDict dict;
   GtdTaskList *list;
   GListModel *model;
@@ -436,7 +436,7 @@ gtd_task_list_panel_activate (GtdPanel *panel,
 
   GTD_ENTRY;
 
-  self = GTD_TASK_LIST_PANEL (panel);
+  self = GTD_PANEL_TASK_LIST (panel);
 
   /*
    * The task list panel must receive an a{sv} and looks for:
@@ -478,7 +478,7 @@ gtd_task_list_panel_activate (GtdPanel *panel,
 
   g_assert (list != NULL);
 
-  gtd_task_list_panel_set_task_list (self, list);
+  gtd_panel_task_list_set_task_list (self, list);
 
   GTD_EXIT;
 }
@@ -486,15 +486,15 @@ gtd_task_list_panel_activate (GtdPanel *panel,
 static void
 gtd_panel_iface_init (GtdPanelInterface *iface)
 {
-  iface->get_panel_name = gtd_task_list_panel_get_panel_name;
-  iface->get_panel_title = gtd_task_list_panel_get_panel_title;
-  iface->get_header_widgets = gtd_task_list_panel_get_header_widgets;
-  iface->get_menu = gtd_task_list_panel_get_menu;
-  iface->get_icon = gtd_task_list_panel_get_icon;
-  iface->get_popover = gtd_task_list_panel_get_popover;
-  iface->get_priority = gtd_task_list_panel_get_priority;
-  iface->get_subtitle = gtd_task_list_panel_get_subtitle;
-  iface->activate = gtd_task_list_panel_activate;
+  iface->get_panel_name = gtd_panel_task_list_get_panel_name;
+  iface->get_panel_title = gtd_panel_task_list_get_panel_title;
+  iface->get_header_widgets = gtd_panel_task_list_get_header_widgets;
+  iface->get_menu = gtd_panel_task_list_get_menu;
+  iface->get_icon = gtd_panel_task_list_get_icon;
+  iface->get_popover = gtd_panel_task_list_get_popover;
+  iface->get_priority = gtd_panel_task_list_get_priority;
+  iface->get_subtitle = gtd_panel_task_list_get_subtitle;
+  iface->activate = gtd_panel_task_list_activate;
 }
 
 
@@ -503,7 +503,7 @@ gtd_panel_iface_init (GtdPanelInterface *iface)
  */
 
 static void
-gtd_task_list_panel_get_property (GObject    *object,
+gtd_panel_task_list_get_property (GObject    *object,
                                   guint       prop_id,
                                   GValue     *value,
                                   GParamSpec *pspec)
@@ -519,7 +519,7 @@ gtd_task_list_panel_get_property (GObject    *object,
       break;
 
     case PROP_NAME:
-      g_value_set_string (value, "task-list-panel");
+      g_value_set_string (value, "panel-task-list");
       break;
 
     case PROP_PRIORITY:
@@ -540,7 +540,7 @@ gtd_task_list_panel_get_property (GObject    *object,
 }
 
 static void
-gtd_task_list_panel_set_property (GObject      *object,
+gtd_panel_task_list_set_property (GObject      *object,
                                   guint         prop_id,
                                   const GValue *value,
                                   GParamSpec   *pspec)
@@ -550,13 +550,13 @@ gtd_task_list_panel_set_property (GObject      *object,
 
 
 static void
-gtd_task_list_panel_class_init (GtdTaskListPanelClass *klass)
+gtd_panel_task_list_class_init (GtdPanelTaskListClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->get_property = gtd_task_list_panel_get_property;
-  object_class->set_property = gtd_task_list_panel_set_property;
+  object_class->get_property = gtd_panel_task_list_get_property;
+  object_class->set_property = gtd_panel_task_list_set_property;
 
   g_object_class_override_property (object_class, PROP_ICON, "icon");
   g_object_class_override_property (object_class, PROP_MENU, "menu");
@@ -566,7 +566,7 @@ gtd_task_list_panel_class_init (GtdTaskListPanelClass *klass)
   g_object_class_override_property (object_class, PROP_TITLE, "title");
 
   signals[LIST_DELETED] = g_signal_new ("list-deleted",
-                                        GTD_TYPE_TASK_LIST_PANEL,
+                                        GTD_TYPE_PANEL_TASK_LIST,
                                         G_SIGNAL_RUN_LAST,
                                         0,
                                         NULL,
@@ -576,16 +576,16 @@ gtd_task_list_panel_class_init (GtdTaskListPanelClass *klass)
                                         1,
                                         GTD_TYPE_TASK_LIST);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/plugins/task-lists-workspace/gtd-task-list-panel.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-panel-task-list.ui");
 
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, archive_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, colors_flowbox);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, popover);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, popover_stack);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, rename_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, rename_entry);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, rename_entry);
-  gtk_widget_class_bind_template_child (widget_class, GtdTaskListPanel, task_list_view);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, archive_button);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, colors_flowbox);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, popover);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, popover_stack);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, rename_button);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, rename_entry);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, rename_entry);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, task_list_view);
 
   gtk_widget_class_bind_template_callback (widget_class, on_archive_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_colors_flowbox_child_activated_cb);
@@ -598,7 +598,7 @@ gtd_task_list_panel_class_init (GtdTaskListPanelClass *klass)
 }
 
 static void
-gtd_task_list_panel_init (GtdTaskListPanel *self)
+gtd_panel_task_list_init (GtdPanelTaskList *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
 
@@ -606,24 +606,24 @@ gtd_task_list_panel_init (GtdTaskListPanel *self)
 }
 
 GtkWidget*
-gtd_task_list_panel_new (void)
+gtd_panel_task_list_new (void)
 {
-  return g_object_new (GTD_TYPE_TASK_LIST_PANEL, NULL);
+  return g_object_new (GTD_TYPE_PANEL_TASK_LIST, NULL);
 }
 
 GtdTaskList*
-gtd_task_list_panel_get_task_list (GtdTaskListPanel *self)
+gtd_panel_task_list_get_task_list (GtdPanelTaskList *self)
 {
-  g_return_val_if_fail (GTD_IS_TASK_LIST_PANEL (self), NULL);
+  g_return_val_if_fail (GTD_IS_PANEL_TASK_LIST (self), NULL);
 
   return GTD_TASK_LIST (gtd_task_list_view_get_model (self->task_list_view));
 }
 
 void
-gtd_task_list_panel_set_task_list (GtdTaskListPanel *self,
+gtd_panel_task_list_set_task_list (GtdPanelTaskList *self,
                                    GtdTaskList      *list)
 {
-  g_return_if_fail (GTD_IS_TASK_LIST_PANEL (self));
+  g_return_if_fail (GTD_IS_PANEL_TASK_LIST (self));
   g_return_if_fail (GTD_IS_TASK_LIST (list));
 
   gtd_task_list_view_set_model (self->task_list_view, G_LIST_MODEL (list));

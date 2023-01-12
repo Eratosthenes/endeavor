@@ -1,6 +1,6 @@
-/* gtd-plugin-next-week-panel.c
+/* gtd-panel-inbox.h
  *
- * Copyright 2018-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright 2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,16 +18,15 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#define G_LOG_DOMAIN "GtdPluginNextWeekPanel"
+#pragma once
 
-#include "gtd-next-week-panel.h"
+#include <gtk/gtk.h>
 
-#include "endeavour.h"
+G_BEGIN_DECLS
 
-G_MODULE_EXPORT void
-next_week_panel_plugin_register_types (PeasObjectModule *module)
-{
-  peas_object_module_register_extension_type (module,
-                                              GTD_TYPE_PANEL,
-                                              GTD_TYPE_NEXT_WEEK_PANEL);
-}
+#define GTD_TYPE_PANEL_INBOX (gtd_panel_inbox_get_type())
+G_DECLARE_FINAL_TYPE (GtdPanelInbox, gtd_panel_inbox, GTD, PANEL_INBOX, GtkBox)
+
+GtkWidget*           gtd_panel_inbox_new                         (void);
+
+G_END_DECLS

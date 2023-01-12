@@ -31,7 +31,7 @@
 #include "gtd-sidebar-panel-row.h"
 #include "gtd-sidebar-provider-row.h"
 #include "gtd-task-list.h"
-#include "gtd-task-list-panel.h"
+#include "gtd-panel-task-list.h"
 #include "gtd-utils.h"
 
 #include <glib/gi18n.h>
@@ -399,7 +399,7 @@ undo_delete_list_cb (GtdNotification *notification,
 }
 
 static void
-on_task_list_panel_list_deleted_cb (GtdTaskListPanel *panel,
+on_task_list_panel_list_deleted_cb (GtdPanelTaskList *panel,
                                     GtdTaskList      *list,
                                     GtdSidebar       *self)
 {
@@ -472,7 +472,7 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
       gtk_widget_activate_action (GTK_WIDGET (self),
                                   "task-lists-workspace.activate-panel",
                                   "(sv)",
-                                  "task-list-panel",
+                                  "panel-task-list",
                                   g_variant_builder_end (&builder));
     }
   else if (row == self->archive_row)
@@ -513,7 +513,7 @@ on_panel_stack_visible_child_changed_cb (GtkStack   *panel_stack,
     {
       GtdTaskList *task_list;
 
-      task_list = gtd_task_list_panel_get_task_list (GTD_TASK_LIST_PANEL (self->task_list_panel));
+      task_list = gtd_panel_task_list_get_task_list (GTD_PANEL_TASK_LIST (self->task_list_panel));
       g_assert (task_list != NULL);
 
       panel_row = get_row_for_task_list (self, self->listbox, task_list);

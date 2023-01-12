@@ -1,6 +1,6 @@
-/* gtd-inbox-panel.h
+/* gtd-panel-task-list.h
  *
- * Copyright 2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright 2018 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,13 +20,21 @@
 
 #pragma once
 
+#include "gtd-types.h"
+
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-#define GTD_TYPE_INBOX_PANEL (gtd_inbox_panel_get_type())
-G_DECLARE_FINAL_TYPE (GtdInboxPanel, gtd_inbox_panel, GTD, INBOX_PANEL, GtkBox)
+#define GTD_TYPE_PANEL_TASK_LIST (gtd_panel_task_list_get_type())
 
-GtkWidget*           gtd_inbox_panel_new                         (void);
+G_DECLARE_FINAL_TYPE (GtdPanelTaskList, gtd_panel_task_list, GTD, PANEL_TASK_LIST, GtkBox)
+
+GtkWidget*           gtd_panel_task_list_new                     (void);
+
+GtdTaskList*         gtd_panel_task_list_get_task_list           (GtdPanelTaskList   *self);
+
+void                 gtd_panel_task_list_set_task_list           (GtdPanelTaskList   *self,
+                                                                  GtdTaskList        *list);
 
 G_END_DECLS

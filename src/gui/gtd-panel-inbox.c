@@ -1,4 +1,4 @@
-/* gtd-inbox-panel.c
+/* gtd-panel-inbox.c
  *
  * Copyright 2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
@@ -19,9 +19,9 @@
  */
 
 
-#define G_LOG_DOMAIN "GtdInboxPanel"
+#define G_LOG_DOMAIN "GtdPanelInbox"
 
-#include "gtd-inbox-panel.h"
+#include "gtd-panel-inbox.h"
 
 #include "endeavour.h"
 
@@ -29,10 +29,10 @@
 #include <math.h>
 
 
-#define GTD_INBOX_PANEL_NAME     "inbox-panel"
-#define GTD_INBOX_PANEL_PRIORITY 2000
+#define GTD_PANEL_INBOX_NAME     "panel-inbox"
+#define GTD_PANEL_INBOX_PRIORITY 2000
 
-struct _GtdInboxPanel
+struct _GtdPanelInbox
 {
   GtkBox              parent;
 
@@ -46,7 +46,7 @@ struct _GtdInboxPanel
 
 static void          gtd_panel_iface_init                        (GtdPanelInterface  *iface);
 
-G_DEFINE_TYPE_WITH_CODE (GtdInboxPanel, gtd_inbox_panel, GTK_TYPE_BOX,
+G_DEFINE_TYPE_WITH_CODE (GtdPanelInbox, gtd_panel_inbox, GTK_TYPE_BOX,
                          G_IMPLEMENT_INTERFACE (GTD_TYPE_PANEL, gtd_panel_iface_init))
 
 enum
@@ -86,7 +86,7 @@ on_model_items_changed_cb (GListModel       *model,
                            guint             position,
                            guint             n_removed,
                            guint             n_added,
-                           GtdInboxPanel *self)
+                           GtdPanelInbox *self)
 {
   guint n_items = g_list_model_get_n_items (model);
 
@@ -104,7 +104,7 @@ on_model_items_changed_cb (GListModel       *model,
 static const gchar*
 gtd_panel_inbox_get_panel_name (GtdPanel *panel)
 {
-  return GTD_INBOX_PANEL_NAME;
+  return GTD_PANEL_INBOX_NAME;
 }
 
 static const gchar*
@@ -128,19 +128,19 @@ gtd_panel_inbox_get_menu (GtdPanel *panel)
 static GIcon*
 gtd_panel_inbox_get_icon (GtdPanel *panel)
 {
-  return g_object_ref (GTD_INBOX_PANEL (panel)->icon);
+  return g_object_ref (GTD_PANEL_INBOX (panel)->icon);
 }
 
 static guint32
 gtd_panel_inbox_get_priority (GtdPanel *panel)
 {
-  return GTD_INBOX_PANEL_PRIORITY;
+  return GTD_PANEL_INBOX_PRIORITY;
 }
 
 static gchar*
 gtd_panel_inbox_get_subtitle (GtdPanel *panel)
 {
-  GtdInboxPanel *self = GTD_INBOX_PANEL (panel);
+  GtdPanelInbox *self = GTD_PANEL_INBOX (panel);
 
   return g_strdup_printf ("%d", self->number_of_tasks);
 }
@@ -163,23 +163,23 @@ gtd_panel_iface_init (GtdPanelInterface *iface)
  */
 
 static void
-gtd_inbox_panel_finalize (GObject *object)
+gtd_panel_inbox_finalize (GObject *object)
 {
-  GtdInboxPanel *self = (GtdInboxPanel *)object;
+  GtdPanelInbox *self = (GtdPanelInbox *)object;
 
   g_clear_object (&self->icon);
   g_clear_object (&self->filter_model);
 
-  G_OBJECT_CLASS (gtd_inbox_panel_parent_class)->finalize (object);
+  G_OBJECT_CLASS (gtd_panel_inbox_parent_class)->finalize (object);
 }
 
 static void
-gtd_inbox_panel_get_property (GObject    *object,
+gtd_panel_inbox_get_property (GObject    *object,
                                   guint       prop_id,
                                   GValue     *value,
                                   GParamSpec *pspec)
 {
-  GtdInboxPanel *self = GTD_INBOX_PANEL (object);
+  GtdPanelInbox *self = GTD_PANEL_INBOX (object);
 
   switch (prop_id)
     {
@@ -192,11 +192,11 @@ gtd_inbox_panel_get_property (GObject    *object,
       break;
 
     case PROP_NAME:
-      g_value_set_string (value, GTD_INBOX_PANEL_NAME);
+      g_value_set_string (value, GTD_PANEL_INBOX_NAME);
       break;
 
     case PROP_PRIORITY:
-      g_value_set_uint (value, GTD_INBOX_PANEL_PRIORITY);
+      g_value_set_uint (value, GTD_PANEL_INBOX_PRIORITY);
       break;
 
     case PROP_SUBTITLE:
@@ -213,7 +213,7 @@ gtd_inbox_panel_get_property (GObject    *object,
 }
 
 static void
-gtd_inbox_panel_set_property (GObject      *object,
+gtd_panel_inbox_set_property (GObject      *object,
                                   guint         prop_id,
                                   const GValue *value,
                                   GParamSpec   *pspec)
@@ -222,13 +222,13 @@ gtd_inbox_panel_set_property (GObject      *object,
 }
 
 static void
-gtd_inbox_panel_class_init (GtdInboxPanelClass *klass)
+gtd_panel_inbox_class_init (GtdPanelInboxClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->finalize = gtd_inbox_panel_finalize;
-  object_class->get_property = gtd_inbox_panel_get_property;
-  object_class->set_property = gtd_inbox_panel_set_property;
+  object_class->finalize = gtd_panel_inbox_finalize;
+  object_class->get_property = gtd_panel_inbox_get_property;
+  object_class->set_property = gtd_panel_inbox_set_property;
 
   g_object_class_override_property (object_class, PROP_ICON, "icon");
   g_object_class_override_property (object_class, PROP_MENU, "menu");
@@ -239,7 +239,7 @@ gtd_inbox_panel_class_init (GtdInboxPanelClass *klass)
 }
 
 static void
-gtd_inbox_panel_init (GtdInboxPanel *self)
+gtd_panel_inbox_init (GtdPanelInbox *self)
 {
   GtdManager *manager = gtd_manager_get_default ();
   GtkCustomFilter *filter;
@@ -268,8 +268,8 @@ gtd_inbox_panel_init (GtdInboxPanel *self)
 }
 
 GtkWidget*
-gtd_inbox_panel_new (void)
+gtd_panel_inbox_new (void)
 {
-  return g_object_new (GTD_TYPE_INBOX_PANEL, NULL);
+  return g_object_new (GTD_TYPE_PANEL_INBOX, NULL);
 }
 
