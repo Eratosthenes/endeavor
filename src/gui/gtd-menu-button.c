@@ -185,7 +185,7 @@ gtd_menu_button_state_flags_changed (GtkWidget    *widget,
   if (!gtk_widget_is_sensitive (widget))
     {
       if (priv->popover)
-        gtk_widget_hide (priv->popover);
+        gtk_widget_set_visible (priv->popover, FALSE);
     }
 }
 
@@ -737,7 +737,7 @@ gtd_menu_button_set_popover (GtdMenuButton *self,
   if (priv->popover)
     {
       if (gtk_widget_get_visible (priv->popover))
-        gtk_widget_hide (priv->popover);
+        gtk_widget_set_visible (priv->popover, FALSE);
 
       g_signal_handlers_disconnect_by_func (priv->popover, menu_deactivate_cb, self);
       g_signal_handlers_disconnect_by_func (priv->popover, popover_destroy_cb, self);

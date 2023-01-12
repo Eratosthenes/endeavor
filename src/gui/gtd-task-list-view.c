@@ -751,7 +751,7 @@ on_drop_target_drag_drop_cb (GtkDropTarget   *drop_target,
    * to show it again.
    */
   row = g_hash_table_lookup (self->task_to_row, source_task);
-  gtk_widget_show (row);
+  gtk_widget_set_visible (row, TRUE);
 
   drop_row = get_drop_row_at_y (self, y);
   if (!drop_row)

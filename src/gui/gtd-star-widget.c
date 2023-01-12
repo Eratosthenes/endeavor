@@ -147,7 +147,7 @@ gtd_star_widget_init (GtdStarWidget *self)
 
   self->filled_star = gtk_image_new_from_icon_name ("starred-symbolic");
   gtk_widget_set_parent (self->filled_star, GTK_WIDGET (self));
-  gtk_widget_hide (self->filled_star);
+  gtk_widget_set_visible (self->filled_star, FALSE);
 
   g_object_bind_property (self->filled_star,
                           "visible",
