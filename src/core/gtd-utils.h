@@ -29,7 +29,9 @@ gchar*               gtd_normalize_casefold_and_unaccent         (const gchar   
 gint                 gtd_collate_compare_strings                 (const gchar        *string_a,
                                                                   const gchar        *string_b);
 
-GdkPaintable*        gtd_create_circular_paintable              (GdkRGBA             *color,
-                                                                 gint                 size);
+GdkPaintable*        gtd_create_circular_paintable               (GdkRGBA             *color,
+                                                                  gint                 size);
+
+void                 gtd_ensure_types                            (void);
 
 G_END_DECLS
