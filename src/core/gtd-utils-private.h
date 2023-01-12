@@ -24,6 +24,6 @@
 
 G_BEGIN_DECLS
 
-void                 gtd_ensure_types                            (void);
+
 
 G_END_DECLS

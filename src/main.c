@@ -19,7 +19,7 @@
  */
 
 #include "gtd-application.h"
-#include "gtd-utils-private.h"
+#include "gtd-utils.h"
 
 #include <config.h>
 #include <glib/gi18n.h>
