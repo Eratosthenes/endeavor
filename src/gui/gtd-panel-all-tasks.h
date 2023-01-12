@@ -1,4 +1,4 @@
-/* gtd-task-list-panel.h
+/* gtd-panel-all-tasks.h
  *
  * Copyright 2018 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
@@ -20,21 +20,15 @@
 
 #pragma once
 
-#include "gtd-types.h"
-
+#include <glib.h>
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-#define GTD_TYPE_TASK_LIST_PANEL (gtd_task_list_panel_get_type())
+#define GTD_TYPE_PANEL_ALL_TASKS (gtd_panel_all_tasks_get_type())
 
-G_DECLARE_FINAL_TYPE (GtdTaskListPanel, gtd_task_list_panel, GTD, TASK_LIST_PANEL, GtkBox)
+G_DECLARE_FINAL_TYPE (GtdPanelAllTasks, gtd_panel_all_tasks, GTD, PANEL_ALL_TASKS, GtkBox)
 
-GtkWidget*           gtd_task_list_panel_new                     (void);
-
-GtdTaskList*         gtd_task_list_panel_get_task_list           (GtdTaskListPanel   *self);
-
-void                 gtd_task_list_panel_set_task_list           (GtdTaskListPanel   *self,
-                                                                  GtdTaskList        *list);
+GtkWidget*           gtd_panel_all_tasks_new                     (void);
 
 G_END_DECLS

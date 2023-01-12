@@ -25,7 +25,11 @@
 #include "gtd-debug.h"
 #include "task-lists-workspace.h"
 #include "gtd-sidebar.h"
-#include "gtd-task-list-panel.h"
+#include "gtd-panel-all-tasks.h"
+#include "gtd-panel-inbox.h"
+#include "gtd-panel-next-week.h"
+#include "gtd-panel-task-list.h"
+#include "gtd-panel-today.h"
 
 #include <libpeas/peas.h>
 #include <glib/gi18n.h>
@@ -54,7 +58,7 @@ struct _GtdTaskListsWorkspace
 
   GHashTable         *notification_list;
 
-  PeasExtensionSet   *panels_set;
+  GList              *panels_set;
   GSimpleActionGroup *action_group;
 };
 
@@ -145,6 +149,35 @@ remove_widgets (GtdTaskListsWorkspace *self,
 }
 
 static void
+add_panel (gpointer               data,
+           gpointer               user_data)
+{
+  GtdPanel *panel = GTD_PANEL (data);
+  GtdTaskListsWorkspace *self = GTD_TASK_LISTS_WORKSPACE (user_data);
+
+  gtk_stack_add_titled (self->stack,
+                        GTK_WIDGET (g_object_ref_sink (panel)),
+                        gtd_panel_get_panel_name (panel),
+                        gtd_panel_get_panel_title (panel));
+
+  g_signal_emit (self, signals[PANEL_ADDED], 0, panel);
+}
+
+static void
+remove_panel (gpointer               data,
+              gpointer               user_data)
+{
+  GtdPanel *panel = GTD_PANEL (data);
+  GtdTaskListsWorkspace *self = GTD_TASK_LISTS_WORKSPACE (user_data);
+  g_object_ref (panel);
+
+  gtk_stack_remove (self->stack, GTK_WIDGET (panel));
+  g_signal_emit (self, signals[PANEL_REMOVED], 0, panel);
+
+  g_object_unref (panel);
+}
+
+static void
 update_panel_menu (GtdTaskListsWorkspace *self)
 {
   GtkPopover *popover;
@@ -229,34 +262,6 @@ on_back_button_clicked_cb (GtkButton             *button,
                               "task-lists-workspace.toggle-archive",
                               "b",
                               FALSE);
-}
-
-static void
-on_panel_added_cb (PeasExtensionSet      *extension_set,
-                   PeasPluginInfo        *plugin_info,
-                   GtdPanel              *panel,
-                   GtdTaskListsWorkspace *self)
-{
-  gtk_stack_add_titled (self->stack,
-                        GTK_WIDGET (g_object_ref_sink (panel)),
-                        gtd_panel_get_panel_name (panel),
-                        gtd_panel_get_panel_title (panel));
-
-  g_signal_emit (self, signals[PANEL_ADDED], 0, panel);
-}
-
-static void
-on_panel_removed_cb (PeasExtensionSet      *extension_set,
-                     PeasPluginInfo        *plugin_info,
-                     GtdPanel              *panel,
-                     GtdTaskListsWorkspace *self)
-{
-  g_object_ref (panel);
-
-  gtk_stack_remove (self->stack, GTK_WIDGET (panel));
-  g_signal_emit (self, signals[PANEL_REMOVED], 0, panel);
-
-  g_object_unref (panel);
 }
 
 static void
@@ -520,11 +525,10 @@ gtd_task_lists_workspace_dispose (GObject *object)
 {
   GtdTaskListsWorkspace *self = (GtdTaskListsWorkspace *)object;
 
-  G_OBJECT_CLASS (gtd_task_lists_workspace_parent_class)->dispose (object);
+  g_list_foreach (self->panels_set, remove_panel, self);
+  g_list_free (g_steal_pointer (&self->panels_set));
 
-  g_signal_handlers_disconnect_by_func (self->panels_set, on_panel_added_cb, self);
-  g_signal_handlers_disconnect_by_func (self->panels_set, on_panel_removed_cb, self);
-  g_clear_object (&self->panels_set);
+  G_OBJECT_CLASS (gtd_task_lists_workspace_parent_class)->dispose (object);
 }
 
 static void
@@ -535,17 +539,14 @@ gtd_task_lists_workspace_constructed (GObject *object)
 
   G_OBJECT_CLASS (gtd_task_lists_workspace_parent_class)->constructed (object);
 
-  /* Add loaded panels */
-  self->panels_set = peas_extension_set_new (peas_engine_get_default (),
-                                             GTD_TYPE_PANEL,
-                                             NULL);
+  /* Create default panels */
+  self->panels_set = g_list_append (self->panels_set, GTD_PANEL (gtd_panel_all_tasks_new ()));
+  self->panels_set = g_list_append (self->panels_set, GTD_PANEL (gtd_panel_inbox_new ()));
+  self->panels_set = g_list_append (self->panels_set, GTD_PANEL (gtd_panel_next_week_new ()));
+  self->panels_set = g_list_append (self->panels_set, GTD_PANEL (gtd_panel_today_new ()));
 
-  peas_extension_set_foreach (self->panels_set,
-                              (PeasExtensionSetForeachFunc) on_panel_added_cb,
-                              self);
+  g_list_foreach (self->panels_set, add_panel, self);
 
-  g_signal_connect (self->panels_set, "extension-added", G_CALLBACK (on_panel_added_cb), self);
-  g_signal_connect (self->panels_set, "extension-removed", G_CALLBACK (on_panel_removed_cb), self);
   g_signal_connect (manager, "show-notification", G_CALLBACK (on_show_notification_cb), self);
   g_signal_connect (manager, "show-error-message", G_CALLBACK (on_show_error_message_cb), self);
 }
@@ -601,7 +602,7 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
    * @manager: a #GtdManager
    * @panel: a #GtdPanel
    *
-   * The ::panel-added signal is emmited after a #GtdPanel
+   * The ::panel-added signal is emitted after a #GtdPanel
    * is added.
    */
   signals[PANEL_ADDED] = g_signal_new ("panel-added",
@@ -620,7 +621,7 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
    * @manager: a #GtdManager
    * @panel: a #GtdPanel
    *
-   * The ::panel-removed signal is emmited after a #GtdPanel
+   * The ::panel-removed signal is emitted after a #GtdPanel
    * is removed from the list.
    */
   signals[PANEL_REMOVED] = g_signal_new ("panel-removed",
@@ -691,8 +692,8 @@ gtd_task_lists_workspace_init (GtdTaskListsWorkspace *self)
                                           g_variant_new_boolean (FALSE));
 
   /* Task list panel */
-  self->task_list_panel = GTD_PANEL (gtd_task_list_panel_new ());
-  on_panel_added_cb (NULL, NULL, self->task_list_panel, self);
+  self->task_list_panel = GTD_PANEL (gtd_panel_task_list_new ());
+  add_panel (self->task_list_panel, self);
 
   gtd_sidebar_connect (self->sidebar, GTK_WIDGET (self));
   gtd_sidebar_set_panel_stack (self->sidebar, self->stack);

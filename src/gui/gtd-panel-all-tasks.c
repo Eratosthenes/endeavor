@@ -1,4 +1,4 @@
-/* gtd-next-week-panel.c
+/* gtd-panel-all-tasks.c
  *
  * Copyright 2018-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
@@ -19,20 +19,22 @@
  */
 
 
-#define G_LOG_DOMAIN "GtdNextWeekPanel"
+#define G_LOG_DOMAIN "GtdPanelAllTasks"
 
-#include "gtd-next-week-panel.h"
+#include "gtd-panel-all-tasks.h"
 
 #include "endeavour.h"
+
+#include "gtd-debug.h"
 
 #include <glib/gi18n.h>
 #include <math.h>
 
 
-#define GTD_NEXT_WEEK_PANEL_NAME     "next-week-panel"
-#define GTD_NEXT_WEEK_PANEL_PRIORITY 700
+#define GTD_PANEL_ALL_TASKS_NAME     "panel-all-tasks"
+#define GTD_PANEL_ALL_TASKS_PRIORITY 000
 
-struct _GtdNextWeekPanel
+struct _GtdPanelAllTasks
 {
   GtkBox              parent;
 
@@ -41,16 +43,12 @@ struct _GtdNextWeekPanel
   guint               number_of_tasks;
   GtdTaskListView    *view;
 
-  GtkFilterListModel *filter_model;
-  GtkFilterListModel *incomplete_model;
   GtkSortListModel   *sort_model;
-
-  GtkCssProvider     *css_provider;
 };
 
 static void          gtd_panel_iface_init                        (GtdPanelInterface  *iface);
 
-G_DEFINE_TYPE_WITH_CODE (GtdNextWeekPanel, gtd_next_week_panel, GTK_TYPE_BOX,
+G_DEFINE_TYPE_WITH_CODE (GtdPanelAllTasks, gtd_panel_all_tasks, GTK_TYPE_BOX,
                          G_IMPLEMENT_INTERFACE (GTD_TYPE_PANEL, gtd_panel_iface_init))
 
 enum
@@ -70,32 +68,8 @@ enum
  * Auxiliary methods
  */
 
+
 static void
-load_css_provider (GtdNextWeekPanel *self)
-{
-  g_autoptr (GSettings) settings = NULL;
-  g_autoptr (GFile) css_file = NULL;
-  g_autofree gchar *theme_name = NULL;
-  g_autofree gchar *theme_uri = NULL;
-
-  /* Load CSS provider */
-  settings = g_settings_new ("org.gnome.desktop.interface");
-  theme_name = g_settings_get_string (settings, "gtk-theme");
-  theme_uri = g_build_filename ("resource:///org/gnome/todo/plugins/next-week-panel/theme", theme_name, ".css", NULL);
-  css_file = g_file_new_for_uri (theme_uri);
-
-  self->css_provider = gtk_css_provider_new ();
-  gtk_style_context_add_provider_for_display (gdk_display_get_default (),
-                                              GTK_STYLE_PROVIDER (self->css_provider),
-                                              GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-
-  if (g_file_query_exists (css_file, NULL))
-    gtk_css_provider_load_from_file (self->css_provider, css_file);
-  else
-    gtk_css_provider_load_from_resource (self->css_provider, "/org/gnome/todo/plugins/next-week-panel/theme/Adwaita.css");
-}
-
-static gboolean
 get_date_offset (GDateTime *dt,
                  gint      *days_diff,
                  gint      *years_diff)
@@ -123,8 +97,6 @@ get_date_offset (GDateTime *dt,
 
   if (years_diff)
     *years_diff = g_date_time_get_year (dt) - g_date_time_get_year (now);
-
-  return TRUE;
 }
 
 static gchar*
@@ -135,7 +107,6 @@ get_string_for_date (GDateTime *dt,
   gint days_diff;
   gint years_diff;
 
-  /* This case should never happen */
   if (!dt)
     return g_strdup (_("No date set"));
 
@@ -143,9 +114,18 @@ get_string_for_date (GDateTime *dt,
 
   get_date_offset (dt, &days_diff, &years_diff);
 
-  if (days_diff < 0)
+  if (days_diff < -1)
     {
-      str = g_strdup (_("Overdue"));
+      /* Translators: This message will never be used with '1 day ago'
+       * but the singular form is required because some languages do not
+       * have plurals, some languages reuse the singular form for numbers
+       * like 21, 31, 41, etc.
+       */
+      str = g_strdup_printf (g_dngettext (NULL, "%d day ago", "%d days ago", -days_diff), -days_diff);
+    }
+  else if (days_diff == -1)
+    {
+      str = g_strdup (_("Yesterday"));
     }
   else if (days_diff == 0)
     {
@@ -205,16 +185,28 @@ static gint
 compare_by_date (GDateTime *d1,
                  GDateTime *d2)
 {
+  if (!d1 && !d2)
+    return 0;
+  else if (!d1)
+    return 1;
+  else if (!d2)
+    return -1;
+
   if (g_date_time_get_year (d1) != g_date_time_get_year (d2))
     return g_date_time_get_year (d1) - g_date_time_get_year (d2);
 
   return g_date_time_get_day_of_year (d1) - g_date_time_get_day_of_year (d2);
 }
 
+
+/*
+ * Callbacks
+ */
+
 static GtkWidget*
 header_func (GtdTask          *task,
              GtdTask          *previous_task,
-             GtdNextWeekPanel *self)
+             GtdPanelAllTasks *self)
 {
   g_autoptr (GDateTime) dt = NULL;
   g_autofree gchar *text = NULL;
@@ -225,18 +217,13 @@ header_func (GtdTask          *task,
   if (previous_task)
     {
       g_autoptr (GDateTime) before_dt = NULL;
-      gint before_diff, current_diff;
+      gint diff;
 
       before_dt = gtd_task_get_due_date (previous_task);
+      diff = compare_by_date (before_dt, dt);
 
-      get_date_offset (before_dt, &before_diff, NULL);
-      get_date_offset (dt, &current_diff, NULL);
-
-      if ((before_diff < 0 && current_diff >= 0) ||
-          (before_diff >= 0 && current_diff >= 0 && before_diff != current_diff))
-        {
-          text = get_string_for_date (dt, &span);
-        }
+      if (diff != 0)
+        text = get_string_for_date (dt, &span);
     }
   else
     {
@@ -251,95 +238,44 @@ sort_func (gconstpointer a,
            gconstpointer b,
            gpointer      user_data)
 {
-  GDateTime *dt1;
-  GDateTime *dt2;
+  g_autoptr (GDateTime) dt1 = NULL;
+  g_autoptr (GDateTime) dt2 = NULL;
   GtdTask *task1;
   GtdTask *task2;
-  gint retval;
-  gchar *t1;
-  gchar *t2;
+  GDate dates[2];
+  gint result;
 
   task1 = (GtdTask*) a;
   task2 = (GtdTask*) b;
 
-  /* First, compare by ::due-date. */
   dt1 = gtd_task_get_due_date (task1);
   dt2 = gtd_task_get_due_date (task2);
 
   if (!dt1 && !dt2)
-    retval = 0;
+    return gtd_task_compare (task1, task2);
   else if (!dt1)
-    retval = 1;
+    return 1;
   else if (!dt2)
-    retval = -1;
-  else
-    retval = compare_by_date (dt1, dt2);
+    return -1;
 
-  g_clear_pointer (&dt1, g_date_time_unref);
-  g_clear_pointer (&dt2, g_date_time_unref);
+  g_date_clear (dates, 2);
 
-  if (retval != 0)
-    return retval;
+  g_date_set_dmy (&dates[0],
+                  g_date_time_get_day_of_month (dt1),
+                  g_date_time_get_month (dt1),
+                  g_date_time_get_year (dt1));
 
-  /* Third, compare by ::creation-date. */
-  dt1 = gtd_task_get_creation_date (task1);
-  dt2 = gtd_task_get_creation_date (task2);
+  g_date_set_dmy (&dates[1],
+                  g_date_time_get_day_of_month (dt2),
+                  g_date_time_get_month (dt2),
+                  g_date_time_get_year (dt2));
 
-  if (!dt1 && !dt2)
-    retval =  0;
-  else if (!dt1)
-    retval =  1;
-  else if (!dt2)
-    retval = -1;
-  else
-    retval = g_date_time_compare (dt1, dt2);
+  result = g_date_days_between (&dates[1], &dates[0]);
 
-  g_clear_pointer (&dt1, g_date_time_unref);
-  g_clear_pointer (&dt2, g_date_time_unref);
+  if (result != 0)
+    return result;
 
-  if (retval != 0)
-    return retval;
-
-  /* Finally, compare by ::title. */
-  t1 = t2 = NULL;
-
-  t1 = g_utf8_casefold (gtd_task_get_title (task1), -1);
-  t2 = g_utf8_casefold (gtd_task_get_title (task2), -1);
-
-  retval = g_strcmp0 (t1, t2);
-
-  g_free (t1);
-  g_free (t2);
-
-  return retval;
-}
-
-static gboolean
-filter_func (gpointer item,
-             gpointer user_data)
-{
-  g_autoptr (GDateTime) task_dt = NULL;
-  GtdTask *task;
-  gboolean complete;
-  gint days_offset;
-
-  task = (GtdTask*) item;
-  complete = gtd_task_get_complete (task);
-  task_dt = gtd_task_get_due_date (task);
-
-  return task_dt != NULL &&
-         get_date_offset (task_dt, &days_offset, NULL) &&
-         days_offset < 7 &&
-         ((days_offset < 0 && !complete) || days_offset >= 0);
-}
-
-static gboolean
-filter_complete_func (gpointer item,
-                      gpointer user_data)
-{
-  GtdTask *task = (GtdTask*) item;
-
-  return !gtd_task_get_complete (task);
+  return gtd_task_compare (task1, task2);
 }
 
 static void
@@ -347,10 +283,12 @@ on_model_items_changed_cb (GListModel       *model,
                            guint             position,
                            guint             n_removed,
                            guint             n_added,
-                           GtdNextWeekPanel *self)
+                           GtdPanelAllTasks *self)
 {
   if (self->number_of_tasks == g_list_model_get_n_items (model))
     return;
+
+  GTD_TRACE_MSG ("Received items-changed(%u, %u, %u)", position, n_removed, n_added);
 
   self->number_of_tasks = g_list_model_get_n_items (model);
   g_object_notify (G_OBJECT (self), "subtitle");
@@ -358,16 +296,12 @@ on_model_items_changed_cb (GListModel       *model,
 
 static void
 on_clock_day_changed_cb (GtdClock         *clock,
-                         GtdNextWeekPanel *self)
+                         GtdPanelAllTasks *self)
 {
   g_autoptr (GDateTime) now = NULL;
-  GtkFilter *filter;
 
   now = g_date_time_new_now_local ();
   gtd_task_list_view_set_default_date (self->view, now);
-
-  filter = gtk_filter_list_model_get_filter (self->filter_model);
-  gtk_filter_changed (filter, GTK_FILTER_CHANGE_DIFFERENT);
 }
 
 /*
@@ -375,45 +309,45 @@ on_clock_day_changed_cb (GtdClock         *clock,
  */
 
 static const gchar*
-gtd_panel_next_week_get_panel_name (GtdPanel *panel)
+gtd_panel_all_tasks_get_panel_name (GtdPanel *panel)
 {
-  return GTD_NEXT_WEEK_PANEL_NAME;
+  return GTD_PANEL_ALL_TASKS_NAME;
 }
 
 static const gchar*
-gtd_panel_next_week_get_panel_title (GtdPanel *panel)
+gtd_panel_all_tasks_get_panel_title (GtdPanel *panel)
 {
-  return _("Next 7 Days");
+  return _("All");
 }
 
 static GList*
-gtd_panel_next_week_get_header_widgets (GtdPanel *panel)
+gtd_panel_all_tasks_get_header_widgets (GtdPanel *panel)
 {
   return NULL;
 }
 
 static const GMenu*
-gtd_panel_next_week_get_menu (GtdPanel *panel)
+gtd_panel_all_tasks_get_menu (GtdPanel *panel)
 {
   return NULL;
 }
 
 static GIcon*
-gtd_panel_next_week_get_icon (GtdPanel *panel)
+gtd_panel_all_tasks_get_icon (GtdPanel *panel)
 {
-  return g_object_ref (GTD_NEXT_WEEK_PANEL (panel)->icon);
+  return g_object_ref (GTD_PANEL_ALL_TASKS (panel)->icon);
 }
 
 static guint32
-gtd_panel_next_week_get_priority (GtdPanel *panel)
+gtd_panel_all_tasks_get_priority (GtdPanel *panel)
 {
-  return GTD_NEXT_WEEK_PANEL_PRIORITY;
+  return GTD_PANEL_ALL_TASKS_PRIORITY;
 }
 
 static gchar*
-gtd_panel_next_week_get_subtitle (GtdPanel *panel)
+gtd_panel_all_tasks_get_subtitle (GtdPanel *panel)
 {
-  GtdNextWeekPanel *self = GTD_NEXT_WEEK_PANEL (panel);
+  GtdPanelAllTasks *self = GTD_PANEL_ALL_TASKS (panel);
 
   return g_strdup_printf ("%d", self->number_of_tasks);
 }
@@ -421,13 +355,13 @@ gtd_panel_next_week_get_subtitle (GtdPanel *panel)
 static void
 gtd_panel_iface_init (GtdPanelInterface *iface)
 {
-  iface->get_panel_name = gtd_panel_next_week_get_panel_name;
-  iface->get_panel_title = gtd_panel_next_week_get_panel_title;
-  iface->get_header_widgets = gtd_panel_next_week_get_header_widgets;
-  iface->get_menu = gtd_panel_next_week_get_menu;
-  iface->get_icon = gtd_panel_next_week_get_icon;
-  iface->get_priority = gtd_panel_next_week_get_priority;
-  iface->get_subtitle = gtd_panel_next_week_get_subtitle;
+  iface->get_panel_name = gtd_panel_all_tasks_get_panel_name;
+  iface->get_panel_title = gtd_panel_all_tasks_get_panel_title;
+  iface->get_header_widgets = gtd_panel_all_tasks_get_header_widgets;
+  iface->get_menu = gtd_panel_all_tasks_get_menu;
+  iface->get_icon = gtd_panel_all_tasks_get_icon;
+  iface->get_priority = gtd_panel_all_tasks_get_priority;
+  iface->get_subtitle = gtd_panel_all_tasks_get_subtitle;
 }
 
 
@@ -436,26 +370,23 @@ gtd_panel_iface_init (GtdPanelInterface *iface)
  */
 
 static void
-gtd_next_week_panel_finalize (GObject *object)
+gtd_panel_all_tasks_finalize (GObject *object)
 {
-  GtdNextWeekPanel *self = (GtdNextWeekPanel *)object;
+  GtdPanelAllTasks *self = (GtdPanelAllTasks *)object;
 
-  g_clear_object (&self->css_provider);
   g_clear_object (&self->icon);
-  g_clear_object (&self->filter_model);
-  g_clear_object (&self->incomplete_model);
   g_clear_object (&self->sort_model);
 
-  G_OBJECT_CLASS (gtd_next_week_panel_parent_class)->finalize (object);
+  G_OBJECT_CLASS (gtd_panel_all_tasks_parent_class)->finalize (object);
 }
 
 static void
-gtd_next_week_panel_get_property (GObject    *object,
+gtd_panel_all_tasks_get_property (GObject    *object,
                                   guint       prop_id,
                                   GValue     *value,
                                   GParamSpec *pspec)
 {
-  GtdNextWeekPanel *self = GTD_NEXT_WEEK_PANEL (object);
+  GtdPanelAllTasks *self = GTD_PANEL_ALL_TASKS (object);
 
   switch (prop_id)
     {
@@ -468,11 +399,11 @@ gtd_next_week_panel_get_property (GObject    *object,
       break;
 
     case PROP_NAME:
-      g_value_set_string (value, GTD_NEXT_WEEK_PANEL_NAME);
+      g_value_set_string (value, GTD_PANEL_ALL_TASKS_NAME);
       break;
 
     case PROP_PRIORITY:
-      g_value_set_uint (value, GTD_NEXT_WEEK_PANEL_PRIORITY);
+      g_value_set_uint (value, GTD_PANEL_ALL_TASKS_PRIORITY);
       break;
 
     case PROP_SUBTITLE:
@@ -489,7 +420,7 @@ gtd_next_week_panel_get_property (GObject    *object,
 }
 
 static void
-gtd_next_week_panel_set_property (GObject      *object,
+gtd_panel_all_tasks_set_property (GObject      *object,
                                   guint         prop_id,
                                   const GValue *value,
                                   GParamSpec   *pspec)
@@ -498,13 +429,13 @@ gtd_next_week_panel_set_property (GObject      *object,
 }
 
 static void
-gtd_next_week_panel_class_init (GtdNextWeekPanelClass *klass)
+gtd_panel_all_tasks_class_init (GtdPanelAllTasksClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->finalize = gtd_next_week_panel_finalize;
-  object_class->get_property = gtd_next_week_panel_get_property;
-  object_class->set_property = gtd_next_week_panel_set_property;
+  object_class->finalize = gtd_panel_all_tasks_finalize;
+  object_class->get_property = gtd_panel_all_tasks_get_property;
+  object_class->set_property = gtd_panel_all_tasks_set_property;
 
   g_object_class_override_property (object_class, PROP_ICON, "icon");
   g_object_class_override_property (object_class, PROP_MENU, "menu");
@@ -515,34 +446,22 @@ gtd_next_week_panel_class_init (GtdNextWeekPanelClass *klass)
 }
 
 static void
-gtd_next_week_panel_init (GtdNextWeekPanel *self)
+gtd_panel_all_tasks_init (GtdPanelAllTasks *self)
 {
-  g_autoptr (GDateTime) now = g_date_time_new_now_local ();
   GtdManager *manager = gtd_manager_get_default ();
-  GtkCustomFilter *incomplete_filter;
-  GtkCustomFilter *filter;
   GtkCustomSorter *sorter;
 
-  self->icon = g_themed_icon_new ("view-tasks-week-symbolic");
-
-  filter = gtk_custom_filter_new (filter_func, self, NULL);
-  self->filter_model = gtk_filter_list_model_new (gtd_manager_get_tasks_model (manager),
-                                                  GTK_FILTER (filter));
+  self->icon = g_themed_icon_new ("view-tasks-all-symbolic");
 
   sorter = gtk_custom_sorter_new (sort_func, self, NULL);
-  self->sort_model = gtk_sort_list_model_new (G_LIST_MODEL (self->filter_model),
+  self->sort_model = gtk_sort_list_model_new (gtd_manager_get_tasks_model (manager),
                                               GTK_SORTER (sorter));
-
-  incomplete_filter = gtk_custom_filter_new (filter_complete_func, self, NULL);
-  self->incomplete_model = gtk_filter_list_model_new (G_LIST_MODEL (self->sort_model),
-                                                      GTK_FILTER (incomplete_filter));
 
   /* The main view */
   self->view = GTD_TASK_LIST_VIEW (gtd_task_list_view_new ());
   gtd_task_list_view_set_model (GTD_TASK_LIST_VIEW (self->view), G_LIST_MODEL (self->sort_model));
   gtd_task_list_view_set_show_list_name (GTD_TASK_LIST_VIEW (self->view), TRUE);
   gtd_task_list_view_set_show_due_date (GTD_TASK_LIST_VIEW (self->view), FALSE);
-  gtd_task_list_view_set_default_date (self->view, now);
 
   gtk_widget_set_hexpand (GTK_WIDGET (self->view), TRUE);
   gtk_widget_set_vexpand (GTK_WIDGET (self->view), TRUE);
@@ -552,7 +471,7 @@ gtd_next_week_panel_init (GtdNextWeekPanel *self)
                                       (GtdTaskListViewHeaderFunc) header_func,
                                       self);
 
-  g_signal_connect_object (self->incomplete_model,
+  g_signal_connect_object (self->sort_model,
                            "items-changed",
                            G_CALLBACK (on_model_items_changed_cb),
                            self,
@@ -563,11 +482,10 @@ gtd_next_week_panel_init (GtdNextWeekPanel *self)
                            G_CALLBACK (on_clock_day_changed_cb),
                            self,
                            0);
-  load_css_provider (self);
 }
 
 GtkWidget*
-gtd_next_week_panel_new (void)
+gtd_panel_all_tasks_new (void)
 {
-  return g_object_new (GTD_TYPE_NEXT_WEEK_PANEL, NULL);
+  return g_object_new (GTD_TYPE_PANEL_ALL_TASKS, NULL);
 }

@@ -5,7 +5,6 @@
     <file>gtd-sidebar-list-row.ui</file>
     <file>gtd-sidebar-panel-row.ui</file>
     <file>gtd-sidebar-provider-row.ui</file>
-    <file>gtd-task-list-panel.ui</file>
     <file>gtd-task-lists-workspace.ui</file>
     <file>task-lists-workspace.plugin</file>
   </gresource>

@@ -1,6 +1,6 @@
-/* gtd-panel-scheduled.h
+/* gtd-panel-next-week.h
  *
- * Copyright (C) 2015 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright 2018 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,22 +14,21 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#ifndef GTD_PANEL_SCHEDULED_H
-#define GTD_PANEL_SCHEDULED_H
+#pragma once
 
 #include <glib.h>
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-#define GTD_TYPE_PANEL_SCHEDULED (gtd_panel_scheduled_get_type())
+#define GTD_TYPE_PANEL_NEXT_WEEK (gtd_panel_next_week_get_type())
 
-G_DECLARE_FINAL_TYPE (GtdPanelScheduled, gtd_panel_scheduled, GTD, PANEL_SCHEDULED, GtkBox)
+G_DECLARE_FINAL_TYPE (GtdPanelNextWeek, gtd_panel_next_week, GTD, PANEL_NEXT_WEEK, GtkBox)
 
-GtkWidget*           gtd_panel_scheduled_new                     (void);
+GtkWidget*           gtd_panel_next_week_new                     (void);
 
 G_END_DECLS
-
-#endif /* GTD_PANEL_SCHEDULED_H */

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<gresources>
-  <gresource prefix="/org/gnome/todo/plugins/next-week-panel">
-    <file>next-week-panel.plugin</file>
-    <file>theme/Adwaita.css</file>
-  </gresource>
-</gresources>

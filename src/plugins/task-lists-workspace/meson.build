@@ -5,7 +5,6 @@ task_lists_panel_sources = files(
   'gtd-sidebar-list-row.c',
   'gtd-sidebar-panel-row.c',
   'gtd-sidebar-provider-row.c',
-  'gtd-task-list-panel.c',
   'gtd-task-lists-workspace.c',
   'task-lists-workspace-plugin.c',
 )

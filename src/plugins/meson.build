@@ -13,13 +13,8 @@ plugins_confs = []
 plugins_conf = configuration_data()
 plugins_conf.set('VERSION', endeavour_version)
 
-subdir('all-tasks-panel')
 subdir('eds')
-subdir('inbox-panel')
-subdir('next-week-panel')
-subdir('scheduled-panel')
 subdir('task-lists-workspace')
-subdir('today-panel')
 
 plugins_lib = static_library(
             'plugins',
