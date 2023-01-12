@@ -69,7 +69,7 @@ clear_and_hide (GtdProviderPopover *popover)
   gtk_editable_set_text (popover->new_list_name_entry, "");
 
   /* Hide the popover at last */
-  gtk_widget_hide (GTK_WIDGET (popover));
+  gtk_widget_set_visible (GTK_WIDGET (popover), FALSE);
 }
 
 static void

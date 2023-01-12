@@ -84,7 +84,7 @@ display_header_func (GtkListBoxRow *row,
       header = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
 
       gtk_list_box_row_set_header (row, header);
-      gtk_widget_show (header);
+      gtk_widget_set_visible (header, TRUE);
     }
 }
 
@@ -287,11 +287,11 @@ add_provider (GtdProviderSelector *selector,
 
   /* hide the related stub row */
   if (g_str_has_prefix (provider_id, "exchange") == 0)
-    gtk_widget_hide (selector->exchange_stub_row);
+    gtk_widget_set_visible (selector->exchange_stub_row, FALSE);
   else if (g_str_has_prefix (provider_id, "google") == 0)
-    gtk_widget_hide (selector->google_stub_row);
+    gtk_widget_set_visible (selector->google_stub_row, FALSE);
   else if (g_str_has_prefix (provider_id, "owncloud") == 0)
-    gtk_widget_hide (selector->owncloud_stub_row);
+    gtk_widget_set_visible (selector->owncloud_stub_row, FALSE);
 }
 
 static void
@@ -685,9 +685,9 @@ gtd_provider_selector_set_show_stub_rows (GtdProviderSelector *selector,
         }
       else
         {
-          gtk_widget_hide (selector->exchange_stub_row);
-          gtk_widget_hide (selector->google_stub_row);
-          gtk_widget_hide (selector->owncloud_stub_row);
+          gtk_widget_set_visible (selector->exchange_stub_row, FALSE);
+          gtk_widget_set_visible (selector->google_stub_row, FALSE);
+          gtk_widget_set_visible (selector->owncloud_stub_row, FALSE);
         }
 
       g_object_notify (G_OBJECT (selector), "show-stub-rows");

@@ -268,7 +268,7 @@ on_drag_begin_cb (GtkDragSource *source,
   gtk_drag_icon_set_child (GTK_DRAG_ICON (drag_icon), new_row);
   gdk_drag_set_hotspot (drag, self->clicked_x, self->clicked_y);
 
-  gtk_widget_hide (widget);
+  gtk_widget_set_visible (widget, FALSE);
 
   GTD_EXIT;
 }
@@ -282,7 +282,7 @@ on_drag_cancelled_cb (GtkDragSource       *source,
   GTD_ENTRY;
 
   gtk_widget_set_cursor_from_name (GTK_WIDGET (self), NULL);
-  gtk_widget_show (GTK_WIDGET (self));
+  gtk_widget_set_visible (GTK_WIDGET (self), TRUE);
 
   GTD_RETURN (FALSE);
 }
@@ -776,7 +776,7 @@ gtd_task_row_set_active (GtdTaskRow *self,
       gtd_edit_pane_set_task (self->edit_pane, self->task);
 
       gtk_revealer_set_child (GTK_REVEALER (self->edit_panel_revealer), GTK_WIDGET (self->edit_pane));
-      gtk_widget_show (GTK_WIDGET (self->edit_pane));
+      gtk_widget_set_visible (GTK_WIDGET (self->edit_pane), TRUE);
 
       g_signal_connect_swapped (self->edit_pane, "changed", G_CALLBACK (on_task_changed_cb), self);
       g_signal_connect (self->edit_pane, "remove-task", G_CALLBACK (on_remove_task_cb), self);

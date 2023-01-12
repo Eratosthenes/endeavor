@@ -395,7 +395,7 @@ undo_delete_list_cb (GtdNotification *notification,
 {
   g_assert (GTD_IS_SIDEBAR_LIST_ROW (user_data));
 
-  gtk_widget_show (GTK_WIDGET (user_data));
+  gtk_widget_set_visible (GTK_WIDGET (user_data), TRUE);
 }
 
 static void
@@ -430,7 +430,7 @@ on_task_list_panel_list_deleted_cb (GtdTaskListPanel *panel,
   if (gtk_list_box_row_is_selected (GTK_LIST_BOX_ROW (row)))
     activate_appropriate_row (self, GTK_LIST_BOX_ROW (row));
 
-  gtk_widget_hide (GTK_WIDGET (row));
+  gtk_widget_set_visible (GTK_WIDGET (row), FALSE);
 }
 
 static void

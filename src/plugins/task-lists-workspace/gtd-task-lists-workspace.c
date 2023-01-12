@@ -411,7 +411,7 @@ error_message_notification_secondary_action (GtdNotification *notification,
                     G_CALLBACK (gtk_window_destroy),
                     NULL);
 
-  gtk_widget_show (dialog);
+  gtk_widget_set_visible (dialog, TRUE);
 
   error_data_free (data);
 }
