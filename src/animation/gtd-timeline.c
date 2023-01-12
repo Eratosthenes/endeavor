@@ -75,10 +75,10 @@
 
 #define G_LOG_DOMAIN "GtdTimeline"
 
-#include "gtd-timeline.h"
-
 #include "gtd-debug.h"
-#include "endeavour.h"
+#include "gtd-enum-types.h"
+#include "gtd-timeline.h"
+#include "gtd-widget.h"
 
 typedef struct
 {

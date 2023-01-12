@@ -19,9 +19,10 @@
 #ifndef GTD_TASK_LIST_EDS_H
 #define GTD_TASK_LIST_EDS_H
 
-#include "endeavour.h"
-
 #include "gtd-eds.h"
+#include "gtd-provider.h"
+#include "gtd-manager.h"
+#include "gtd-task-list.h"
 
 #include <glib-object.h>
 

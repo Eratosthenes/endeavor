@@ -18,8 +18,12 @@
 
 #define G_LOG_DOMAIN "GtdPanelToday"
 
-#include <endeavour.h>
 #include "gtd-panel-today.h"
+
+#include "gtd-manager.h"
+#include "gtd-panel.h"
+#include "gtd-task.h"
+#include "gtd-task-list-view.h"
 
 #include <glib/gi18n.h>
 

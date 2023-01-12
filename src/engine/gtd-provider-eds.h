@@ -18,9 +18,8 @@
 
 #pragma once
 
-#include "endeavour.h"
-
 #include "gtd-eds.h"
+#include "gtd-object.h"
 
 #include <glib.h>
 

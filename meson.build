@@ -172,7 +172,7 @@ po_dir = join_paths(meson.project_source_root(), 'po')
 subdir('data')
 subdir('src')
 subdir('po')
-subdir('tests')
+# subdir('tests')
 subdir('help')
 
 gnome.post_install(

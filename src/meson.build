@@ -103,8 +103,7 @@ headers = files(
   'gui/gtd-workspace.h',
   'models/gtd-list-model-filter.h',
   'models/gtd-list-store.h',
-  'gtd-types.h',
-  'endeavour.h'
+  'gtd-types.h'
 )
 
 install_headers(headers, subdir: meson.project_name())
@@ -166,7 +165,6 @@ sources += files(
   'gui/gtd-menu-button.c',
   'gui/gtd-star-widget.c',
   'gui/gtd-application.c',
-  'gui/gtd-initial-setup-window.c',
   'gui/gtd-max-size-layout.c',
   'gui/gtd-widget.c',
   'gui/gtd-window.c',
