@@ -48,13 +48,6 @@ struct _GtdEngine
   GList                  *providers;
 };
 
-enum
-{
-  PROP_0,
-  PROP_PREFERENCES_PANEL,
-  LAST_PROP
-};
-
 const gchar *supported_accounts[] = {
   "exchange",
   "google",
@@ -62,40 +55,7 @@ const gchar *supported_accounts[] = {
   NULL
 };
 
-static void          gtd_activatable_iface_init                  (GtdActivatableInterface  *iface);
-
-G_DEFINE_TYPE_WITH_CODE (GtdEngine, gtd_engine, G_TYPE_OBJECT,
-                         G_IMPLEMENT_INTERFACE (GTD_TYPE_ACTIVATABLE, gtd_activatable_iface_init))
-
-/*
- * GtdActivatable interface implementation
- */
-static void
-gtd_engine_activate (GtdActivatable *activatable)
-{
-
-}
-
-static void
-gtd_engine_deactivate (GtdActivatable *activatable)
-{
-
-}
-
-static GtkWidget*
-gtd_engine_get_preferences_panel (GtdActivatable *activatable)
-{
-  return NULL;
-}
-
-static void
-gtd_activatable_iface_init (GtdActivatableInterface *iface)
-{
-  iface->activate = gtd_engine_activate;
-  iface->deactivate = gtd_engine_deactivate;
-  iface->get_preferences_panel = gtd_engine_get_preferences_panel;
-}
-
+G_DEFINE_FINAL_TYPE (GtdEngine, gtd_engine, G_TYPE_OBJECT)
 
 /*
  * Init
@@ -284,33 +244,11 @@ gtd_engine_finalize (GObject *object)
 }
 
 static void
-gtd_engine_get_property (GObject    *object,
-                             guint       prop_id,
-                             GValue     *value,
-                             GParamSpec *pspec)
-{
-  switch (prop_id)
-    {
-    case PROP_PREFERENCES_PANEL:
-      g_value_set_object (value, NULL);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
-}
-
-static void
 gtd_engine_class_init (GtdEngineClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   object_class->finalize = gtd_engine_finalize;
-  object_class->get_property = gtd_engine_get_property;
-
-  g_object_class_override_property (object_class,
-                                    PROP_PREFERENCES_PANEL,
-                                    "preferences-panel");
 }
 
 static void
