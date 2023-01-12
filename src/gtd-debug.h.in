@@ -14,6 +14,8 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 #pragma once
@@ -21,7 +23,7 @@
 #include <glib.h>
 
 /**
- * SECTION:gtd-debug
+ * SECTION: gtd-debug
  * @short_description: Debugging macros
  * @title:Debugging
  * @stability:stable
@@ -73,20 +75,10 @@ G_BEGIN_DECLS
          G_STRFUNC, __LINE__)
 
 /**
- * GTD_TODO:
- * @_msg: the message to print
- *
- * Prints a TODO message.
- */
-# define GTD_TODO(_msg)                                                 \
-   g_log(G_LOG_DOMAIN, GTD_LOG_LEVEL_TRACE, " TODO: %s():%d: %s",       \
-         G_STRFUNC, __LINE__, _msg)
-
-/**
  * GTD_ENTRY:
  *
  * Prints an entry message. This shouldn't be used in
- * critical functions. Place this at the beggining of
+ * critical functions. Place this at the beginning of
  * the function, before any assertion.
  */
 # define GTD_ENTRY                                                      \
@@ -138,14 +130,6 @@ G_BEGIN_DECLS
 #else
 
 /**
- * GTD_TODO:
- * @_msg: the message to print
- *
- * Prints a TODO message.
- */
-# define GTD_TODO(_msg)
-
-/**
  * GTD_PROBE:
  *
  * Prints a probing message.
@@ -165,7 +149,7 @@ G_BEGIN_DECLS
  * GTD_ENTRY:
  *
  * Prints a probing message. This shouldn't be used in
- * critical functions. Place this at the beggining of
+ * critical functions. Place this at the beginning of
  * the function, before any assertion.
  */
 # define GTD_ENTRY
@@ -184,7 +168,7 @@ G_BEGIN_DECLS
  * Prints an exit message. This shouldn't be used in
  * critical functions. Place this at the end of
  * the function, after any relevant code. If the
- * function returns somethin, use GTD_RETURN()
+ * function returns something, use GTD_RETURN()
  * instead.
  */
 # define GTD_EXIT       return
@@ -197,33 +181,5 @@ G_BEGIN_DECLS
  */
 # define GTD_RETURN(_r) return _r
 #endif
-
-/**
- * _GTD_BUG: (skip)
- */
-#define _GTD_BUG(Component, Description, File, Line, Func, ...)                        \
-  G_STMT_START {                                                                        \
-    g_printerr ("-----------------------------------------------------------------\n"); \
-    g_printerr ("You've found a bug in Endeavour or one of its dependent libraries.\n");    \
-    g_printerr ("Please help us help you by filing a bug report at:\n");                \
-    g_printerr ("\n");                                                                  \
-    g_printerr ("@BUGREPORT_URL@&component=%s\n", Component);                           \
-    g_printerr ("\n");                                                                  \
-    g_printerr ("%s:%d in function %s()\n", File, Line, Func);                          \
-    g_printerr ("\n");                                                                  \
-    g_printerr (Description"\n", ##__VA_ARGS__);                                        \
-    g_printerr ("-----------------------------------------------------------------\n"); \
-  } G_STMT_END
-
-/**
- * GTD_BUG:
- * @Component: the component
- * @Description: the description
- * @...: extra arguments
- *
- * Logs a bug-friendly message.
- */
-#define GTD_BUG(Component, Description, ...) \
-  _GTD_BUG(Component, Description, __FILE__, __LINE__, G_STRFUNC, ##__VA_ARGS__)
 
 G_END_DECLS

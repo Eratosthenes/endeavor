@@ -81,6 +81,7 @@ headers = files(
   'core/gtd-provider.h',
   'core/gtd-task.h',
   'core/gtd-task-list.h',
+  'core/gtd-utils.h',
   'gui/gtd-bin-layout.h',
   'gui/gtd-max-size-layout.h',
   'gui/gtd-menu-button.h',
@@ -94,7 +95,6 @@ headers = files(
   'models/gtd-list-model-filter.h',
   'models/gtd-list-store.h',
   'gtd-types.h',
-  'gtd-utils.h',
   'endeavour.h'
 )
 
@@ -124,6 +124,7 @@ sources += files(
   'core/gtd-provider.c',
   'core/gtd-task.c',
   'core/gtd-task-list.c',
+  'core/gtd-utils.c',
   'gui/gtd-bin-layout.c',
   'gui/gtd-panel.c',
   'gui/gtd-workspace.c',
@@ -149,7 +150,6 @@ sources += files(
   'models/gtd-list-store.c',
   'models/gtd-task-list-view-model.c',
   'models/gtd-task-model.c',
-  'gtd-utils.c',
   'main.c'
 )
 
@@ -191,7 +191,6 @@ ldflags = [ '-Wl,--export-dynamic' ]
 #########
 
 debug_conf = configuration_data()
-debug_conf.set('BUGREPORT_URL', 'https://gitlab.gnome.org/World/Endeavour/issues/new')
 debug_conf.set10('ENABLE_TRACING', endeavour_tracing)
 
 
