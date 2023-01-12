@@ -22,7 +22,6 @@
 #include "gtd-task.h"
 #include "gtd-utils.h"
 #include "gtd-utils-private.h"
-#include "gtd-widget.h"
 
 #include <gtk/gtk.h>
 
@@ -152,5 +151,4 @@ void
 gtd_ensure_types (void)
 {
   g_type_ensure (GTD_TYPE_MAX_SIZE_LAYOUT);
-  g_type_ensure (GTD_TYPE_WIDGET);
 }

@@ -1,8 +1,8 @@
 sources = []
 
-#######
-# VCS #
-#######
+##########
+# Config #
+##########
 
 configure_file(output: 'config.h', configuration: config_h)
 
@@ -15,31 +15,11 @@ vcs_identifier_h = declare_dependency(sources: vcs_tag)
 
 endeavour_deps += vcs_identifier_h
 
-#########
-# Enums #
-#########
-
-enum_headers = files(
-  join_paths('animation', 'gtd-animation-enums.h'),
-)
-
-enum_types = 'gtd-enum-types'
-
-gtd_enum_types = gnome.mkenums(
-  enum_types,
-     sources: enum_headers,
-  c_template: enum_types + '.c.template',
-  h_template: enum_types + '.h.template'
-)
-
-sources += gtd_enum_types
-
-###########
-# Plugins #
-###########
+################
+# Header files #
+################
 
 incs = include_directories(
-  'animation',
   'core',
   'engine',
   'gui',
@@ -53,73 +33,10 @@ incs = include_directories(
 subdir('gui')
 
 ################
-# Header files #
-################
-
-headers = files(
-  'animation/gtd-animatable.h',
-  'animation/gtd-animation-utils.h',
-  'animation/gtd-easing.h',
-  'animation/gtd-interval.h',
-  'animation/gtd-keyframe-transition.h',
-  'animation/gtd-property-transition.h',
-  'animation/gtd-timeline.h',
-  'animation/gtd-transition.h',
-  'core/gtd-clock.h',
-  'core/gtd-manager.h',
-  'core/gtd-notification.h',
-  'core/gtd-object.h',
-  'core/gtd-provider.h',
-  'core/gtd-task.h',
-  'core/gtd-task-list.h',
-  'core/gtd-utils.h',
-  'engine/e-source-endeavour.h',
-  'engine/gtd-engine.h',
-  'engine/gtd-provider-eds.h',
-  'engine/gtd-provider-goa.h',
-  'engine/gtd-provider-local.h',
-  'engine/gtd-task-eds.h',
-  'engine/gtd-task-list-eds.h',
-  'gui/gtd-max-size-layout.h',
-  'gui/gtd-menu-button.h',
-  'gui/gtd-panel.h',
-  'gui/gtd-panel-all-tasks.h',
-  'gui/gtd-panel-inbox.h',
-  'gui/gtd-panel-next-week.h',
-  'gui/gtd-panel-task-list.h',
-  'gui/gtd-panel-today.h',
-  'gui/gtd-provider-popover.h',
-  'gui/gtd-sidebar.h',
-  'gui/gtd-sidebar-list-row.h',
-  'gui/gtd-sidebar-panel-row.h',
-  'gui/gtd-sidebar-provider-row.h',
-  'gui/gtd-star-widget.h',
-  'gui/gtd-task-lists-workspace.h',
-  'gui/gtd-task-list-view.h',
-  'gui/gtd-widget.h',
-  'gui/gtd-window.h',
-  'gui/gtd-workspace.h',
-  'models/gtd-list-model-filter.h',
-  'models/gtd-list-store.h',
-  'gtd-types.h'
-)
-
-install_headers(headers, subdir: meson.project_name())
-
-
-################
 # Source files #
 ################
 
 sources += files(
-  'animation/gtd-animatable.c',
-  'animation/gtd-animation-utils.c',
-  'animation/gtd-easing.c',
-  'animation/gtd-interval.c',
-  'animation/gtd-keyframe-transition.c',
-  'animation/gtd-property-transition.c',
-  'animation/gtd-timeline.c',
-  'animation/gtd-transition.c',
   'core/gtd-clock.c',
   'core/gtd-log.c',
   'core/gtd-manager.c',
@@ -136,13 +53,19 @@ sources += files(
   'engine/gtd-provider-local.c',
   'engine/gtd-task-eds.c',
   'engine/gtd-task-list-eds.c',
+  'gui/gtd-application.c',
+  'gui/gtd-color-button.c',
+  'gui/gtd-edit-pane.c',
+  'gui/gtd-markdown-renderer.c',
+  'gui/gtd-max-size-layout.c',
+  'gui/gtd-menu-button.c',
+  'gui/gtd-new-task-row.c',
   'gui/gtd-panel.c',
   'gui/gtd-panel-all-tasks.c',
   'gui/gtd-panel-inbox.c',
   'gui/gtd-panel-next-week.c',
   'gui/gtd-panel-task-list.c',
   'gui/gtd-panel-today.c',
-  'gui/gtd-workspace.c',
   'gui/gtd-provider-popover.c',
   'gui/gtd-provider-row.c',
   'gui/gtd-provider-selector.c',
@@ -150,28 +73,18 @@ sources += files(
   'gui/gtd-sidebar-list-row.c',
   'gui/gtd-sidebar-panel-row.c',
   'gui/gtd-sidebar-provider-row.c',
-  'gui/gtd-edit-pane.c',
-  'gui/gtd-markdown-renderer.c',
-  'gui/gtd-new-task-row.c',
+  'gui/gtd-star-widget.c',
   'gui/gtd-task-list-popover.c',
   'gui/gtd-task-lists-workspace.c',
   'gui/gtd-task-list-view.c',
   'gui/gtd-task-row.c',
-  'gui/gtd-color-button.c',
-  'gui/gtd-menu-button.c',
-  'gui/gtd-star-widget.c',
-  'gui/gtd-application.c',
-  'gui/gtd-max-size-layout.c',
-  'gui/gtd-widget.c',
   'gui/gtd-window.c',
-  'models/gtd-list-model-filter.c',
-  'models/gtd-list-model-sort.c',
+  'gui/gtd-workspace.c',
   'models/gtd-list-store.c',
   'models/gtd-task-list-view-model.c',
   'models/gtd-task-model.c',
   'main.c'
 )
-
 
 #############
 # Resources #
@@ -204,27 +117,11 @@ cflags = [
 
 ldflags = [ '-Wl,--export-dynamic' ]
 
-
-#########
-# Debug #
-#########
-
-debug_conf = configuration_data()
-debug_conf.set10('ENABLE_TRACING', endeavour_tracing)
-
-
-sources += configure_file(
-          input: 'gtd-debug.h.in',
-         output: 'gtd-debug.h',
-  configuration: debug_conf,
-)
-
-
 ##############
-# endeavour #
+# Endeavour #
 ##############
 
-endeavour = executable(
+executable(
   meson.project_name(),
                sources,
   include_directories: incs,
@@ -233,14 +130,4 @@ endeavour = executable(
             link_args: ldflags,
               install: true,
           install_dir: endeavour_bindir
-)
-
-libgtd = shared_library(
-                'gtd',
-              sources: sources,
-              version: libversion,
-            soversion: soversion,
-  include_directories: incs,
-         dependencies: endeavour_deps,
-               c_args: cflags
 )

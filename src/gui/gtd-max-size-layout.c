@@ -19,7 +19,6 @@
  */
 
 #include "gtd-max-size-layout.h"
-#include "gtd-widget.h"
 
 struct _GtdMaxSizeLayout
 {
@@ -44,7 +43,6 @@ enum
 };
 
 static GParamSpec *properties [N_PROPS];
-
 
 /*
  * GtkLayoutManager overrides
@@ -151,9 +149,6 @@ gtd_max_size_layout_allocate (GtkLayoutManager *layout_manager,
       if (child && gtk_widget_should_layout (child))
         {
           GskTransform *transform = NULL;
-
-          if (GTD_IS_WIDGET (child))
-            transform = gtd_widget_apply_transform (GTD_WIDGET (child), NULL);
 
           gtk_widget_allocate (child, width, height, baseline, transform);
         }
