@@ -260,19 +260,6 @@ on_hyperlink_hover_cb (GtkEventControllerMotion *controller,
 }
 
 static void
-on_uri_shown_cb (GObject      *source,
-                 GAsyncResult *result,
-                 gpointer      user_data)
-{
-  g_autoptr (GError) error = NULL;
-
-  gtk_show_uri_full_finish (GTK_WINDOW (source), result, &error);
-
-  if (error)
-    g_warning ("%s", error->message);
-}
-
-static void
 on_hyperlink_clicked_cb (GtkGestureClick *gesture,
                          gint             n_press,
                          gdouble          x,
@@ -343,8 +330,11 @@ on_hyperlink_clicked_cb (GtkGestureClick *gesture,
       url = gtk_text_iter_get_text (&url_start, &url_end);
       root = gtk_widget_get_root (GTK_WIDGET (text_view));
 
-      if (root && GTK_IS_WINDOW (root))
-        gtk_show_uri_full (GTK_WINDOW (root), url, GDK_CURRENT_TIME, self->cancellable, on_uri_shown_cb, self);
+      if (root && GTK_IS_WINDOW (root)) {
+        GtkFileLauncher *file_launcher = gtk_file_launcher_new (g_file_new_for_uri (url));
+
+        gtk_file_launcher_launch (file_launcher, GTK_WINDOW (root), self->cancellable, NULL, NULL);
+      }
     }
 }
 
