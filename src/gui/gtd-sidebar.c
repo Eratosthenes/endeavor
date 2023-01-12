@@ -38,7 +38,7 @@
 
 struct _GtdSidebar
 {
-  GtdWidget           parent;
+  GtkWidget           parent;
 
   GtkListBox         *archive_listbox;
   GtkListBoxRow      *archive_row;
@@ -51,7 +51,7 @@ struct _GtdSidebar
   GSimpleActionGroup *action_group;
 };
 
-G_DEFINE_TYPE (GtdSidebar, gtd_sidebar, GTD_TYPE_WIDGET)
+G_DEFINE_TYPE (GtdSidebar, gtd_sidebar, GTK_TYPE_WIDGET)
 
 
 /*
@@ -813,12 +813,29 @@ gtd_sidebar_constructed (GObject *object)
 }
 
 static void
+gtd_sidebar_dispose (GObject *object)
+{
+  GtkWidget *child = gtk_widget_get_first_child (GTK_WIDGET (object));
+
+  while (child)
+    {
+      GtkWidget *next = gtk_widget_get_next_sibling (child);
+
+      gtk_widget_unparent (child);
+      child = next;
+    }
+
+  G_OBJECT_CLASS (gtd_sidebar_parent_class)->dispose (object);
+}
+
+static void
 gtd_sidebar_class_init (GtdSidebarClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
   object_class->constructed = gtd_sidebar_constructed;
+  object_class->dispose = gtd_sidebar_dispose;
 
   g_type_ensure (GTD_TYPE_MAX_SIZE_LAYOUT);
 

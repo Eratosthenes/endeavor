@@ -20,6 +20,8 @@
 
 #pragma once
 
+#include "config.h"
+
 #include <glib.h>
 
 /**
@@ -37,7 +39,7 @@
 G_BEGIN_DECLS
 
 #ifndef GTD_ENABLE_TRACE
-# define GTD_ENABLE_TRACE @ENABLE_TRACING@
+# define GTD_ENABLE_TRACE ENABLE_TRACING
 #endif
 #if GTD_ENABLE_TRACE != 1
 # undef GTD_ENABLE_TRACE

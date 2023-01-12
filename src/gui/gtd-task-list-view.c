@@ -31,7 +31,6 @@
 #include "gtd-task-list.h"
 #include "gtd-task-row.h"
 #include "gtd-utils-private.h"
-#include "gtd-widget.h"
 #include "gtd-window.h"
 
 #include <glib.h>
@@ -533,7 +532,7 @@ internal_header_func (GtkListBoxRow   *row,
 
   if (header)
     {
-      GtkWidget *real_header = gtd_widget_new ();
+      GtkWidget *real_header = adw_bin_new ();
       gtk_widget_insert_before (header, real_header, NULL);
 
       header = real_header;

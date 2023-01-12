@@ -29,7 +29,6 @@
 #include "gtd-task-list.h"
 #include "gtd-task-list-view.h"
 #include "gtd-utils-private.h"
-#include "gtd-widget.h"
 
 #include <glib/gi18n.h>
 #include <gdk/gdk.h>

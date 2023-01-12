@@ -22,7 +22,7 @@
 
 struct _GtdStarWidget
 {
-  GtdWidget           parent;
+  GtkWidget           parent;
 
   GtkWidget          *filled_star;
   GtkWidget          *empty_star;
@@ -30,7 +30,7 @@ struct _GtdStarWidget
   gboolean            active;
 };
 
-G_DEFINE_TYPE (GtdStarWidget, gtd_star_widget, GTD_TYPE_WIDGET)
+G_DEFINE_TYPE (GtdStarWidget, gtd_star_widget, GTK_TYPE_WIDGET)
 
 enum
 {
