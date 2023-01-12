@@ -20,7 +20,6 @@
 
 #include "config.h"
 
-#include "gtd-activatable.h"
 #include "gtd-application.h"
 #include "gtd-debug.h"
 #include "gtd-task-list-view.h"
