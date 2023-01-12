@@ -17,6 +17,12 @@ src/gui/gtd-provider-popover.c
 src/gui/gtd-provider-popover.ui
 src/gui/gtd-provider-row.ui
 src/gui/gtd-provider-selector.ui
+src/gui/gtd-sidebar.c
+src/gui/gtd-sidebar.ui
+src/gui/gtd-sidebar-provider-row.ui
+src/gui/gtd-sidebar.ui
+src/gui/gtd-task-lists-workspace.c
+src/gui/gtd-task-lists-workspace.ui
 src/gui/gtd-task-list-view.c
 src/gui/gtd-task-list-view.ui
 src/gui/gtd-task-row.c
@@ -30,9 +36,4 @@ src/plugins/eds/gtd-plugin-eds.c
 src/plugins/eds/gtd-provider-eds.c
 src/plugins/eds/gtd-provider-local.c
 src/plugins/eds/gtd-task-list-eds.c
-src/plugins/task-lists-workspace/gtd-sidebar.c
-src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui
-src/plugins/task-lists-workspace/gtd-sidebar.ui
-src/plugins/task-lists-workspace/gtd-task-lists-workspace.c
-src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui
 src/plugins/today-panel/gtd-panel-today.c
