@@ -145,8 +145,8 @@ gtk_dep = dependency('gtk4', version: '>= 3.92.0')
 
 libadwaita_dep = dependency(
   'libadwaita-1',
-  version: '>= 1.2.alpha',
-  fallback: ['libadwaita', 'libadwaita_dep'],
+  version: '>= 1.3.beta',
+  fallback: ['libadwaita'],
   default_options: ['examples=false', 'introspection=disabled', 'tests=false', 'vapi=false'],
 )
 
