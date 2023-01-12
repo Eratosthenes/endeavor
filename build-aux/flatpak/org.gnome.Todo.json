@@ -71,24 +71,6 @@
             ]
         },
         {
-            "name" : "libpeas",
-            "buildsystem" : "meson",
-            "cleanup" : [
-                "/bin/*",
-                "/lib/peas-demo"
-            ],
-            "config-opts" : [
-                "-Dwidgetry=false",
-                "-Ddemos=false"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/libpeas.git"
-                }
-            ]
-        },
-        {
             "name" : "rest",
             "config-opts": [
             	"-Dintrospection=false",

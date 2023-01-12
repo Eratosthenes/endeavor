@@ -41,6 +41,7 @@ sources += gtd_enum_types
 incs = include_directories(
   'animation',
   'core',
+  'engine',
   'gui',
   'models',
 )
@@ -50,15 +51,6 @@ incs = include_directories(
 ###########
 
 subdir('gui')
-subdir('plugins')
-
-################
-# Dependencies #
-################
-
-gtd_deps = endeavour_deps + [
-  plugins_dep,
-]
 
 ################
 # Header files #
@@ -82,6 +74,13 @@ headers = files(
   'core/gtd-task.h',
   'core/gtd-task-list.h',
   'core/gtd-utils.h',
+  'engine/e-source-endeavour.h',
+  'engine/gtd-engine.h',
+  'engine/gtd-provider-eds.h',
+  'engine/gtd-provider-goa.h',
+  'engine/gtd-provider-local.h',
+  'engine/gtd-task-eds.h',
+  'engine/gtd-task-list-eds.h',
   'gui/gtd-bin-layout.h',
   'gui/gtd-max-size-layout.h',
   'gui/gtd-menu-button.h',
@@ -130,11 +129,17 @@ sources += files(
   'core/gtd-manager.c',
   'core/gtd-notification.c',
   'core/gtd-object.c',
-  'core/gtd-plugin-manager.c',
   'core/gtd-provider.c',
   'core/gtd-task.c',
   'core/gtd-task-list.c',
   'core/gtd-utils.c',
+  'engine/e-source-endeavour.c',
+  'engine/gtd-engine.c',
+  'engine/gtd-provider-eds.c',
+  'engine/gtd-provider-goa.c',
+  'engine/gtd-provider-local.c',
+  'engine/gtd-task-eds.c',
+  'engine/gtd-task-list-eds.c',
   'gui/gtd-bin-layout.c',
   'gui/gtd-panel.c',
   'gui/gtd-panel-all-tasks.c',
@@ -229,17 +234,12 @@ endeavour = executable(
   meson.project_name(),
                sources,
   include_directories: incs,
-         dependencies: [ vcs_identifier_h, gtd_deps ],
+         dependencies: [ vcs_identifier_h, endeavour_deps ],
                c_args: cflags,
             link_args: ldflags,
               install: true,
           install_dir: endeavour_bindir
 )
-
-
-###################
-# Private library #
-###################
 
 libgtd = shared_library(
                 'gtd',
@@ -247,104 +247,6 @@ libgtd = shared_library(
               version: libversion,
             soversion: soversion,
   include_directories: incs,
-         dependencies: gtd_deps,
+         dependencies: endeavour_deps,
                c_args: cflags
 )
-
-libgtd_dep = declare_dependency(
-            link_with: libgtd,
-         dependencies: gtd_deps
-)
-
-
-##############
-# pkg-config #
-##############
-
-pkg.generate(
-    libraries: libgtd,
-      version: endeavour_version,
-         name: 'Endeavour',
-  description: 'Header and path for Endeavour Plugins',
-     filebase: meson.project_name(),
-      subdirs: meson.project_name(),
-    variables: 'exec_prefix=' + endeavour_libexecdir,
-  install_dir: join_paths(endeavour_libdir, 'pkgconfig')
-)
-
-
-#########################
-# GObject-Introspection #
-#########################
-
-if get_option('introspection')
-  gir_sources = files(
-    'core/gtd-activatable.c',
-    'core/gtd-activatable.h',
-    'core/gtd-clock.c',
-    'core/gtd-clock.h',
-    'core/gtd-manager.c',
-    'core/gtd-manager.h',
-    'core/gtd-notification.c',
-    'core/gtd-notification.h',
-    'core/gtd-object.c',
-    'core/gtd-object.h',
-    'core/gtd-provider.c',
-    'core/gtd-provider.h',
-    'core/gtd-task.c',
-    'core/gtd-task.h',
-    'core/gtd-task-list.c',
-    'core/gtd-task-list.h',
-    'gui/gtd-bin-layout.c',
-    'gui/gtd-bin-layout.h',
-    'gui/gtd-max-size-layout.c',
-    'gui/gtd-max-size-layout.h',
-    'gui/gtd-menu-button.c',
-    'gui/gtd-menu-button.h',
-    'gui/gtd-panel.c',
-    'gui/gtd-panel.h',
-    'gui/gtd-provider-popover.c',
-    'gui/gtd-provider-popover.h',
-    'gui/gtd-star-widget.c',
-    'gui/gtd-star-widget.h',
-    'gui/gtd-task-list-view.c',
-    'gui/gtd-task-list-view.h',
-    'gui/gtd-widget.c',
-    'gui/gtd-widget.h',
-    'gui/gtd-window.c',
-    'gui/gtd-window.h',
-    'gui/gtd-workspace.c',
-    'gui/gtd-workspace.h',
-    'models/gtd-list-model-filter.c',
-    'models/gtd-list-model-filter.h',
-    'models/gtd-list-store.c',
-    'models/gtd-list-store.h',
-    'gtd-types.h',
-  )
-
-  gir_incs = [
-    'Gio-2.0',
-    'GObject-2.0',
-    'Gtk-4.0'
-  ]
-
-  gir_extra_args = '--warn-all'
-
-  gir_dir = join_paths(endeavour_datadir, '@0@-@1@'.format('gir', endeavour_gir_version))
-  typelib_dir = join_paths(endeavour_libdir, '@0@-@1@'.format('girepository', endeavour_gir_version))
-
-  gnome.generate_gir(
-                 libgtd,
-                sources: gir_sources,
-              namespace: endeavour_gir_namespace,
-              nsversion: endeavour_gir_version,
-      identifier_prefix: endeavour_gir_namespace,
-          symbol_prefix: endeavour_gir_namespace.to_lower(),
-               includes: gir_incs,
-    include_directories: incs,
-             extra_args: gir_extra_args,
-                install: true,
-        install_dir_gir: gir_dir,
-    install_dir_typelib: typelib_dir,
-  )
-endif

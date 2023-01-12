@@ -25,14 +25,13 @@
 #include "gtd-initial-setup-window.h"
 #include "gtd-log.h"
 #include "gtd-manager.h"
-#include "gtd-manager-protected.h"
 #include "gtd-vcs.h"
 #include "gtd-window.h"
 
 #include <glib.h>
 #include <glib-object.h>
 #include <gio/gio.h>
-#include <girepository.h>
+/* #include <girepository.h> */
 #include <glib/gi18n.h>
 
 
@@ -259,9 +258,6 @@ gtd_application_startup (GApplication *application)
   gtk_window_set_default_icon_name (APPLICATION_ID);
   self->window = GTK_WINDOW (gtd_window_new (self));
 
-  /* Load the plugins */
-  gtd_manager_load_plugins (gtd_manager_get_default ());
-
   GTD_EXIT;
 }
 
@@ -289,8 +285,6 @@ gtd_application_local_command_line (GApplication   *application,
                                     gchar        ***arguments,
                                     gint           *exit_status)
 {
-  g_application_add_option_group (application, g_irepository_get_option_group());
-
   return G_APPLICATION_CLASS (gtd_application_parent_class)->local_command_line (application,
                                                                                  arguments,
                                                                                  exit_status);

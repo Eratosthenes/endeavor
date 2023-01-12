@@ -22,7 +22,6 @@
 
 #include "core/gtd-log.h"
 #include "gtd-task-list.h"
-#include "gtd-manager-protected.h"
 #include "dummy-provider.h"
 
 static void

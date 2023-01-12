@@ -1,4 +1,4 @@
-/* gtd-manager-protected.h
+/* gtd-engine.h
  *
  * Copyright (C) 2015-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
@@ -18,12 +18,13 @@
 
 #pragma once
 
-#include "gtd-types.h"
+#include "endeavour.h"
 
 G_BEGIN_DECLS
 
-void                 gtd_manager_load_plugins                    (GtdManager         *manager);
+#define GTD_TYPE_ENGINE (gtd_engine_get_type())
+G_DECLARE_FINAL_TYPE (GtdEngine, gtd_engine, GTD, ENGINE, GObject)
 
-GtdPluginManager*    gtd_manager_get_plugin_manager              (GtdManager         *manager);
+GtdEngine *          gtd_engine_new                              (void);
 
 G_END_DECLS

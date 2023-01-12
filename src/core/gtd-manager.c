@@ -22,11 +22,10 @@
 #include "models/gtd-task-model-private.h"
 #include "gtd-clock.h"
 #include "gtd-debug.h"
+#include "gtd-engine.h"
 #include "gtd-manager.h"
-#include "gtd-manager-protected.h"
 #include "gtd-notification.h"
 #include "gtd-panel.h"
-#include "gtd-plugin-manager.h"
 #include "gtd-provider.h"
 #include "gtd-task.h"
 #include "gtd-task-list.h"
@@ -55,7 +54,6 @@ struct _GtdManager
   GtdObject           parent;
 
   GSettings          *settings;
-  GtdPluginManager   *plugin_manager;
 
   GListModel         *inbox_model;
   GListModel         *lists_model;
@@ -63,6 +61,7 @@ struct _GtdManager
   GListModel         *tasks_model;
   GListModel         *unarchived_tasks_model;
 
+  GtdEngine          *engine;
   GList              *providers;
   GtdProvider        *default_provider;
   GtdClock           *clock;
@@ -92,7 +91,6 @@ enum
   PROP_0,
   PROP_DEFAULT_PROVIDER,
   PROP_CLOCK,
-  PROP_PLUGIN_MANAGER,
   LAST_PROP
 };
 
@@ -254,7 +252,6 @@ gtd_manager_finalize (GObject *object)
 
   g_cancellable_cancel (self->cancellable);
   g_clear_object (&self->cancellable);
-  g_clear_object (&self->plugin_manager);
   g_clear_object (&self->settings);
   g_clear_object (&self->clock);
   g_clear_object (&self->unarchived_tasks_model);
@@ -280,10 +277,6 @@ gtd_manager_get_property (GObject    *object,
 
     case PROP_CLOCK:
       g_value_set_object (value, self->clock);
-      break;
-
-    case PROP_PLUGIN_MANAGER:
-      g_value_set_object (value, self->plugin_manager);
       break;
 
     default:
@@ -346,20 +339,6 @@ gtd_manager_class_init (GtdManagerClass *klass)
                              "The clock",
                              "The clock of the application",
                              GTD_TYPE_CLOCK,
-                             G_PARAM_READABLE));
-
-  /**
-   * GtdManager::plugin-manager:
-   *
-   * The plugin manager.
-   */
-  g_object_class_install_property (
-        object_class,
-        PROP_PLUGIN_MANAGER,
-        g_param_spec_object ("plugin-manager",
-                             "The plugin manager",
-                             "The plugin manager of the application",
-                             GTD_TYPE_PLUGIN_MANAGER,
                              G_PARAM_READABLE));
 
   /**
@@ -512,7 +491,7 @@ gtd_manager_init (GtdManager *self)
   archived_lists_filter = gtk_custom_filter_new (filter_archived_lists_func, self, NULL);
 
   self->settings = g_settings_new ("org.gnome.todo");
-  self->plugin_manager = gtd_plugin_manager_new ();
+  self->engine = gtd_engine_new ();
   self->clock = gtd_clock_new ();
   self->cancellable = g_cancellable_new ();
   self->lists_model = (GListModel*) gtd_list_store_new (GTD_TYPE_TASK_LIST);
@@ -912,22 +891,4 @@ gtd_manager_get_providers_model (GtdManager *self)
   g_return_val_if_fail (GTD_IS_MANAGER (self), NULL);
 
   return self->providers_model;
-}
-
-void
-gtd_manager_load_plugins (GtdManager *self)
-{
-  GTD_ENTRY;
-
-  gtd_plugin_manager_load_plugins (self->plugin_manager);
-
-  GTD_EXIT;
-}
-
-GtdPluginManager*
-gtd_manager_get_plugin_manager (GtdManager *self)
-{
-  g_return_val_if_fail (GTD_IS_MANAGER (self), NULL);
-
-  return self->plugin_manager;
 }

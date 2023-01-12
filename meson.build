@@ -24,7 +24,6 @@ endeavour_pkgdatadir = join_paths(endeavour_datadir, meson.project_name())
 endeavour_pkgincludedir = join_paths(endeavour_includedir, meson.project_name())
 endeavour_pkglibdir = join_paths(endeavour_libdir, meson.project_name())
 
-endeavour_pluginsdir = join_paths(endeavour_pkglibdir, 'plugins')
 endeavour_schemadir = join_paths(endeavour_datadir, 'glib-2.0', 'schemas')
 
 soversion = 0
@@ -157,7 +156,8 @@ endeavour_deps = [
   dependency('gio-2.0', version: '>= 2.43.4'),
   dependency('gmodule-export-2.0'),
   dependency('goa-1.0', version: '>= 3.2.0'),
-  dependency('libpeas-1.0', version: '>= 1.17'),
+  dependency('libecal-2.0', version: '>= 3.33.2'),
+  dependency('libedataserver-1.2', version: '>= 3.32.0'),
   cc.find_library('m', required: true)
 ]
 
@@ -168,7 +168,6 @@ pkg = import('pkgconfig')
 data_dir = join_paths(meson.project_source_root(), 'data')
 icons_dir = join_paths(data_dir, 'icons')
 po_dir = join_paths(meson.project_source_root(), 'po')
-plugins_dir = join_paths(meson.project_source_root(), 'plugins')
 
 subdir('data')
 subdir('src')
