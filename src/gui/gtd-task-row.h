@@ -19,7 +19,10 @@
 #ifndef GTD_TASK_ROW_H
 #define GTD_TASK_ROW_H
 
-#include "endeavour.h"
+#include <gtk/gtk.h>
+
+#include "gtd-task.h"
+#include "gtd-task-row.h"
 
 G_BEGIN_DECLS
 

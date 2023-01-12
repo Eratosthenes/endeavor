@@ -19,8 +19,11 @@
 #ifndef GTD_PROVIDER_LOCAL_H
 #define GTD_PROVIDER_LOCAL_H
 
-#include "endeavour.h"
+#include "gtd-activatable.h"
+#include "gtd-engine.h"
+#include "gtd-provider.h"
 #include "gtd-provider-eds.h"
+#include "gtd-manager.h"
 
 #include <glib.h>
 

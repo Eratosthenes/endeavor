@@ -20,7 +20,7 @@
 
 #pragma once
 
-#include "endeavour.h"
+#include "gtd-widget.h"
 
 G_BEGIN_DECLS
 

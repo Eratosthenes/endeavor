@@ -19,9 +19,8 @@
 #ifndef GTD_TASK_EDS_H
 #define GTD_TASK_EDS_H
 
-#include "endeavour.h"
-
 #include "gtd-eds.h"
+#include "gtd-task.h"
 
 G_BEGIN_DECLS
 

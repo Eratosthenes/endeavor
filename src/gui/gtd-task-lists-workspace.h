@@ -21,8 +21,13 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include <adwaita.h>
 
-#include "endeavour.h"
+#include "gtd-provider-popover.h"
+#include "gtd-manager.h"
+#include "gtd-notification.h"
+#include "gtd-window.h"
+#include "gtd-workspace.h"
 
 G_BEGIN_DECLS
 

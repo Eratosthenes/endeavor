@@ -23,7 +23,10 @@
 
 #include "gtd-panel-next-week.h"
 
-#include "endeavour.h"
+#include "gtd-manager.h"
+#include "gtd-panel.h"
+#include "gtd-task.h"
+#include "gtd-task-list-view.h"
 
 #include <glib/gi18n.h>
 #include <math.h>
