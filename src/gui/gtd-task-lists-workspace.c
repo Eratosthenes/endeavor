@@ -23,7 +23,7 @@
 #include "gtd-task-lists-workspace.h"
 
 #include "gtd-debug.h"
-#include "task-lists-workspace.h"
+#include "gtd-task-lists-workspace.h"
 #include "gtd-sidebar.h"
 #include "gtd-panel-all-tasks.h"
 #include "gtd-panel-inbox.h"
@@ -31,7 +31,6 @@
 #include "gtd-panel-task-list.h"
 #include "gtd-panel-today.h"
 
-#include <libpeas/peas.h>
 #include <glib/gi18n.h>
 
 struct _GtdTaskListsWorkspace
@@ -589,8 +588,6 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  g_resources_register (task_lists_workspace_get_resource ());
-
   object_class->dispose = gtd_task_lists_workspace_dispose;
   object_class->constructed = gtd_task_lists_workspace_constructed;
   object_class->get_property = gtd_task_lists_workspace_get_property;
@@ -641,7 +638,7 @@ gtd_task_lists_workspace_class_init (GtdTaskListsWorkspaceClass *klass)
   g_type_ensure (GTD_TYPE_PROVIDER_POPOVER);
   g_type_ensure (GTD_TYPE_SIDEBAR);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/plugins/task-lists-workspace/gtd-task-lists-workspace.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-task-lists-workspace.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, back_button);
   gtk_widget_class_bind_template_child (widget_class, GtdTaskListsWorkspace, content_box);

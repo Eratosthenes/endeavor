@@ -33,11 +33,11 @@
 #include "gtd-panel.h"
 #include "gtd-task.h"
 #include "gtd-task-list.h"
+#include "gtd-task-lists-workspace.h"
 #include "gtd-window.h"
 #include "gtd-workspace.h"
 
 #include <glib/gi18n.h>
-#include <libpeas/peas.h>
 
 /**
  * SECTION:gtd-window
@@ -59,8 +59,6 @@ struct _GtdWindow
   GtdWorkspace       *current_workspace;
   GListStore         *workspaces;
   GVariant           *parameters;
-
-  PeasExtensionSet   *workspaces_set;
 };
 
 enum
@@ -187,7 +185,6 @@ on_stack_visible_child_cb (GtkStack   *stack,
                            GtdWindow  *self)
 {
   g_autoptr (GVariant) parameters = NULL;
-  g_autoptr (GIcon) workspace_icon = NULL;
   GtdWorkspace *new_workspace;
 
   GTD_ENTRY;
@@ -208,33 +205,6 @@ out:
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_CURRENT_WORKSPACE]);
   GTD_EXIT;
 }
-
-static void
-on_workspace_added_cb (PeasExtensionSet *extension_set,
-                       PeasPluginInfo   *plugin_info,
-                       GtdWorkspace     *workspace,
-                       GtdWindow        *self)
-{
-  GTD_ENTRY;
-
-  add_workspace (self, g_object_ref_sink (workspace));
-
-  GTD_EXIT;
-}
-
-static void
-on_workspace_removed_cb (PeasExtensionSet *extension_set,
-                         PeasPluginInfo   *plugin_info,
-                         GtdWorkspace     *workspace,
-                         GtdWindow        *self)
-{
-  GTD_ENTRY;
-
-  remove_workspace (self, workspace);
-
-  GTD_EXIT;
-}
-
 
 /*
  * GtkWindow overrides
@@ -274,8 +244,6 @@ gtd_window_dispose (GObject *object)
 {
   GtdWindow *self = GTD_WINDOW (object);
 
-  g_clear_object (&self->workspaces_set);
-
   G_OBJECT_CLASS (gtd_window_parent_class)->dispose (object);
 }
 
@@ -302,18 +270,7 @@ gtd_window_constructed (GObject *object)
   load_geometry (GTD_WINDOW (object));
 
   /* Workspaces */
-  self->workspaces_set = peas_extension_set_new (peas_engine_get_default (),
-                                                 GTD_TYPE_WORKSPACE,
-                                                 NULL);
-
-  peas_extension_set_foreach (self->workspaces_set,
-                              (PeasExtensionSetForeachFunc) on_workspace_added_cb,
-                              self);
-
-  g_object_connect (self->workspaces_set,
-                    "signal::extension-added", G_CALLBACK (on_workspace_added_cb), self,
-                    "signal::extension-removed", G_CALLBACK (on_workspace_removed_cb), self,
-                    NULL);
+  add_workspace (self, gtd_task_lists_workspace_new ());
 }
 
 static void

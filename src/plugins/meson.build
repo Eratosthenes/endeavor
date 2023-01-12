@@ -14,7 +14,6 @@ plugins_conf = configuration_data()
 plugins_conf.set('VERSION', endeavour_version)
 
 subdir('eds')
-subdir('task-lists-workspace')
 
 plugins_lib = static_library(
             'plugins',
