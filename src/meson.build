@@ -58,7 +58,6 @@ sources += files(
   'gui/gtd-edit-pane.c',
   'gui/gtd-markdown-renderer.c',
   'gui/gtd-max-size-layout.c',
-  'gui/gtd-menu-button.c',
   'gui/gtd-new-task-row.c',
   'gui/gtd-panel.c',
   'gui/gtd-panel-all-tasks.c',

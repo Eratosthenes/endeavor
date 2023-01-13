@@ -27,7 +27,6 @@
 #include "gtd-debug.h"
 #include "gtd-task-list-view.h"
 #include "gtd-manager.h"
-#include "gtd-menu-button.h"
 #include "gtd-notification.h"
 #include "gtd-provider.h"
 #include "gtd-provider-popover.h"
@@ -605,7 +604,6 @@ gtd_window_class_init (GtdWindowClass *klass)
                                          1,
                                          GTD_TYPE_PANEL);
 
-  g_type_ensure (GTD_TYPE_MENU_BUTTON);
   g_type_ensure (GTD_TYPE_PROVIDER_POPOVER);
   g_type_ensure (GTD_TYPE_SIDEBAR);
 
