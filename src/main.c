@@ -30,8 +30,6 @@ main (gint    argc,
 {
   g_autoptr (GtdApplication) app = NULL;
 
-  gtd_ensure_types ();
-
   bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);

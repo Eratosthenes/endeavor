@@ -21,7 +21,6 @@
 #include "gtd-max-size-layout.h"
 #include "gtd-task.h"
 #include "gtd-utils.h"
-#include "gtd-utils-private.h"
 
 #include <gtk/gtk.h>
 
@@ -145,10 +144,4 @@ gtd_collate_compare_strings (const gchar *string_a,
   collated_b = g_utf8_collate_key (string_b, -1);
 
   return g_strcmp0 (collated_a, collated_b);
-}
-
-void
-gtd_ensure_types (void)
-{
-  g_type_ensure (GTD_TYPE_MAX_SIZE_LAYOUT);
 }
