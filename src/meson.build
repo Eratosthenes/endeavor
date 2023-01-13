@@ -30,6 +30,7 @@ incs = include_directories(
 # Subdirs #
 ###########
 
+subdir('engine')
 subdir('gui')
 
 ################
@@ -126,5 +127,6 @@ executable(
                c_args: cflags,
             link_args: ldflags,
               install: true,
-          install_dir: endeavour_bindir
+          install_dir: endeavour_bindir,
+            link_with: cargo_build
 )

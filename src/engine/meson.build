@@ -1,0 +1,21 @@
+rust_target = 'debug'
+rust_library = 'libendeavour.a'
+
+cargo_options = [ '--manifest-path', meson.project_source_root() / 'Cargo.toml' ]
+cargo_options += [ '--target-dir', meson.project_build_root() ]
+cargo_env = [ 'CARGO_HOME=' + meson.project_build_root() / 'cargo-home' ]
+cargo_env += [ 'BINDINGS_DIR=' + meson.current_build_dir() ]
+
+cargo_build = custom_target(
+  'cargo-build',
+  build_by_default: true,
+  build_always_stale: true,
+  output: rust_library,
+  console: true,
+  command: [
+    'env',
+    cargo_env,
+    cargo, 'build',
+    cargo_options,
+  ]
+)

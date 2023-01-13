@@ -1,7 +1,7 @@
 project(
      'endeavour',
               'c',
-          version: '43',
+          version: '44.alpha',
           license: 'GPL3+',
   default_options: [ 'buildtype=debugoptimized', 'warning_level=1' ],
     meson_version: '>= 0.57.0'
@@ -139,6 +139,7 @@ endeavour_deps = [
 gnome = import('gnome')
 i18n = import('i18n')
 pkg = import('pkgconfig')
+cargo = find_program('cargo', required: true)
 
 data_dir = join_paths(meson.project_source_root(), 'data')
 icons_dir = join_paths(data_dir, 'icons')

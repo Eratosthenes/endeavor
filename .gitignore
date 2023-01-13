@@ -7,3 +7,10 @@ _build
 .editorconfig
 .buildconfig
 **/*~
+./subprojects/blueprint-compiler
+target/
+build/
+builddir/
+build-aux/app
+src/config.rs
+.flatpak/
