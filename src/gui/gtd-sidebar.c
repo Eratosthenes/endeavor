@@ -256,7 +256,7 @@ activate_appropriate_row (GtdSidebar    *self,
     return;
 
   gtk_widget_activate_action (GTK_WIDGET (self),
-                              "task-lists-workspace.toggle-archive",
+                              "win.toggle-archive",
                               "b",
                               FALSE);
 
@@ -443,7 +443,7 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
       GtdPanel *panel = gtd_sidebar_panel_row_get_panel (GTD_SIDEBAR_PANEL_ROW (row));
 
       gtk_widget_activate_action (GTK_WIDGET (self),
-                                  "task-lists-workspace.activate-panel",
+                                  "win.activate-panel",
                                   "(sv)",
                                   gtd_panel_get_panel_name (panel),
                                   g_variant_new_maybe (G_VARIANT_TYPE_VARIANT, NULL));
@@ -470,7 +470,7 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
                              g_variant_new_string (gtd_object_get_uid (GTD_OBJECT (list))));
 
       gtk_widget_activate_action (GTK_WIDGET (self),
-                                  "task-lists-workspace.activate-panel",
+                                  "win.activate-panel",
                                   "(sv)",
                                   "panel-task-list",
                                   g_variant_builder_end (&builder));
@@ -478,7 +478,7 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
   else if (row == self->archive_row)
     {
       gtk_widget_activate_action (GTK_WIDGET (self),
-                                  "task-lists-workspace.toggle-archive",
+                                  "win.toggle-archive",
                                   "b",
                                   TRUE);
     }

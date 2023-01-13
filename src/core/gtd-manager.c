@@ -30,7 +30,6 @@
 #include "gtd-task.h"
 #include "gtd-task-list.h"
 #include "gtd-utils.h"
-#include "gtd-workspace.h"
 
 #include <glib/gi18n.h>
 

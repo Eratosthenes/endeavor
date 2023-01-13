@@ -12,7 +12,6 @@
     <file compressed="true" preprocess="xml-stripblanks">gtd-sidebar-panel-row.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-sidebar-provider-row.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-task-list-popover.ui</file>
-    <file compressed="true" preprocess="xml-stripblanks">gtd-task-lists-workspace.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-task-list-view.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-task-row.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-window.ui</file>
