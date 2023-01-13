@@ -1,6 +1,7 @@
-/* gtd-debug.h.in
+/* gtd-debug.h
  *
  * Copyright (C) 2018 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright (C) 2023 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
