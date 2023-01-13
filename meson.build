@@ -7,17 +7,11 @@ project(
     meson_version: '>= 0.57.0'
 )
 
-endeavour_version = meson.project_version()
-
-endeavour_gir_namespace = 'Gtd'
-endeavour_gir_version = '1.0'
-
 endeavour_prefix = get_option('prefix')
 endeavour_bindir = join_paths(endeavour_prefix, get_option('bindir'))
 endeavour_datadir = join_paths(endeavour_prefix, get_option('datadir'))
 endeavour_includedir = join_paths(endeavour_prefix, get_option('includedir'))
 endeavour_libdir = join_paths(endeavour_prefix, get_option('libdir'))
-endeavour_libexecdir = join_paths(endeavour_prefix, get_option('libexecdir'))
 endeavour_localedir = join_paths(endeavour_prefix, get_option('localedir'))
 
 endeavour_pkgdatadir = join_paths(endeavour_datadir, meson.project_name())
@@ -26,11 +20,6 @@ endeavour_pkglibdir = join_paths(endeavour_libdir, meson.project_name())
 
 endeavour_schemadir = join_paths(endeavour_datadir, 'glib-2.0', 'schemas')
 
-soversion = 0
-current = 0
-revision = 0
-libversion = '@0@.@1@.@2@'.format(soversion, current, revision)
-
 endeavour_debug = get_option('buildtype').contains('debug')
 endeavour_tracing = get_option('tracing')
 
@@ -38,6 +27,7 @@ cc = meson.get_compiler('c')
 
 if get_option('profile') == 'development'
   profile = 'Devel'
+  name_suffix = ' (Devel)'
   application_id = 'org.gnome.Todo.Devel'
 else
   profile = ''
@@ -47,28 +37,20 @@ endif
 
 config_h = configuration_data()
 
-config_h.set_quoted('GETTEXT_PACKAGE', meson.project_name())
-
 # development build
 config_h.set('DEVELOPMENT_BUILD', profile == 'Devel')
 
 # debug options
 config_h.set('ENDEAVOUR_ENABLE_DEBUG', endeavour_debug)
-config_h.set('ENABLE_TRACING', endeavour_tracing)
-config_h.set('NDEBUG', not endeavour_debug)
+config_h.set10('ENABLE_TRACING', endeavour_tracing)
 
 # package
 set_defines = [
   ['APPLICATION_ID', application_id],
   ['AUTOSTART_FILE', application_id + '.Autostart.desktop'],
   ['PACKAGE', meson.project_name()],
-  ['PACKAGE_BUGREPORT', 'https://gitlab.gnome.org/GNOME/' + meson.project_name() + '/issues/new'],
-  ['PACKAGE_NAME', meson.project_name()],
-  ['PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), endeavour_version)],
-  ['PACKAGE_TARNAME', meson.project_name()],
-  ['PACKAGE_URL', 'https://wiki.gnome.org/Apps/Todo'],
+  ['PACKAGE_NAME_SUFFIX', name_suffix],
   ['PACKAGE_VERSION', meson.project_version()],
-  ['VERSION', meson.project_version()],
   # i18n
   ['GETTEXT_PACKAGE', meson.project_name()]
 ]
@@ -77,7 +59,11 @@ foreach define: set_defines
   config_h.set_quoted(define[0], define[1])
 endforeach
 
-# headers
+##########
+# Checks #
+##########
+
+# Headers
 check_headers = [
   ['HAVE_DLFCN_H', 'dlfcn.h'],
   ['HAVE_INTTYPES_H', 'inttypes.h'],
@@ -96,7 +82,7 @@ foreach header: check_headers
   config_h.set(header[0], cc.has_header(header[1]))
 endforeach
 
-# functions
+# Functions
 check_functions = [
   # i18n
   ['HAVE_DCGETTEXT', 'dcgettext'],
@@ -115,7 +101,7 @@ foreach func: check_functions
   config_h.set(func[0], cc.has_function(func[1]))
 endforeach
 
-# compiler flags
+# Compiler flags
 common_flags = ['-DHAVE_CONFIG_H']
 compiler_flags = []
 
@@ -134,25 +120,14 @@ endif
 
 add_project_arguments(common_flags + compiler_flags, language: 'c')
 
-
-#######################
-# Shared dependencies #
-#######################
-
-glib_dep = dependency('glib-2.0', version: '>= 2.58.0')
-gtk_dep = dependency('gtk4', version: '>= 3.92.0')
-
-libadwaita_dep = dependency(
-  'libadwaita-1',
-  version: '>= 1.3.beta',
-  fallback: ['libadwaita'],
-  default_options: ['examples=false', 'introspection=disabled', 'tests=false', 'vapi=false'],
-)
+#################
+# Dependencies #
+################
 
 endeavour_deps = [
-  glib_dep,
-  gtk_dep,
-  libadwaita_dep,
+  dependency('glib-2.0', version: '>= 2.58.0'),
+  dependency('gtk4', version: '>= 3.92.0'),
+  dependency('libadwaita-1', version: '>= 1.3.beta'),
   dependency('gio-2.0', version: '>= 2.43.4'),
   dependency('gmodule-export-2.0'),
   dependency('goa-1.0', version: '>= 3.2.0'),
@@ -172,7 +147,6 @@ po_dir = join_paths(meson.project_source_root(), 'po')
 subdir('data')
 subdir('src')
 subdir('po')
-# subdir('tests')
 subdir('help')
 
 gnome.post_install(
@@ -188,4 +162,6 @@ summary({
 summary({
   'Debug': endeavour_debug,
   'Tracing': endeavour_tracing,
+  'App ID': application_id,
 }, section: 'Development')
+

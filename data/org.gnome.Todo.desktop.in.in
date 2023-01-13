@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Endeavour
-Comment=Manage your personal tasks
+Comment=Manage your tasks
 Exec=endeavour
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=@icon@

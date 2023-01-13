@@ -21,10 +21,5 @@
             <summary>Default provider to add new lists to</summary>
             <description>The identifier of the default provider to add new lists to</description>
         </key>
-        <key name="sidebar-revealed" type="b">
-            <default>true</default>
-            <summary>Sidebar revealed</summary>
-            <description>Whether the sidebar is revealed or not</description>
-        </key>
     </schema>
 </schemalist>
