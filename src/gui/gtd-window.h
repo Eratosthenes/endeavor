@@ -1,6 +1,7 @@
 /* gtd-window.h
  *
  * Copyright (C) 2015-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright (C) 2022-2023 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,6 +15,8 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 
@@ -31,12 +34,6 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (GtdWindow, gtd_window, GTD, WINDOW, AdwApplicationWindow)
 
 GtkWidget*                gtd_window_new                    (GtdApplication       *application);
-
-void                      gtd_window_embed_widget_in_header (GtdWindow            *self,
-                                                             GtkWidget            *widget,
-                                                             GtkPositionType       position);
-
-GtdWorkspace*             gtd_window_get_current_workspace  (GtdWindow            *self);
 
 G_END_DECLS
 
