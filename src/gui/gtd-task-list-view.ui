@@ -66,7 +66,7 @@
             <property name="name">empty-list</property>
             <property name="child">
               <object class="AdwStatusPage" id="empty_list_widget">
-                <property name="title">Tasks Will Appear Here</property>
+                <property name="title" translatable="yes">Tasks Will Appear Here</property>
                 <property name="icon-name">all-done</property>
                 <layout>
                   <property name="measure">true</property>
@@ -75,7 +75,7 @@
                   <object class="GtkButton" id="add_button">
                     <property name="halign">center</property>
                     <property name="margin-top">24</property>
-                    <property name="label">Add Tasks...</property>
+                    <property name="label" translatable="yes">Add Tasks...</property>
                     <signal name="clicked" handler="on_empty_list_widget_add_tasks_cb" object="GtdTaskListView" swapped="no" />
                     <style>
                       <class name="suggested-action"/>
