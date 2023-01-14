@@ -127,7 +127,7 @@ add_project_arguments(common_flags + compiler_flags, language: 'c')
 endeavour_deps = [
   dependency('glib-2.0', version: '>= 2.58.0'),
   dependency('gtk4', version: '>= 3.92.0'),
-  dependency('libadwaita-1', version: '>= 1.3.beta'),
+  dependency('libadwaita-1', version: '>= 1.2'),
   dependency('gio-2.0', version: '>= 2.43.4'),
   dependency('gmodule-export-2.0'),
   dependency('goa-1.0', version: '>= 3.2.0'),
@@ -154,6 +154,13 @@ gnome.post_install(
   glib_compile_schemas: true,
   gtk_update_icon_cache: true,
 )
+
+if profile == 'Devel'
+  # Setup pre-commit hook for ensuring coding style is always consistent
+  message('Setting up git pre-commit hook..')
+  run_command('cp', '-f', 'hooks/pre-commit.hook', '.git/hooks/pre-commit')
+endif
+
 
 summary({
   'Source': meson.project_source_root(),

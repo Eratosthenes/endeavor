@@ -17,5 +17,7 @@ cargo_build = custom_target(
     cargo_env,
     cargo, 'build',
     cargo_options,
+    '&&',
+    'cp', rust_target / rust_library, '@OUTDIR@'
   ]
 )
