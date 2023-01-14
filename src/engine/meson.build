@@ -10,7 +10,7 @@ cargo_build = custom_target(
   'cargo-build',
   build_by_default: true,
   build_always_stale: true,
-  output: rust_library,
+  output: [rust_library, 'bindings.h'],
   console: true,
   command: [
     'env',
@@ -21,3 +21,6 @@ cargo_build = custom_target(
     'cp', rust_target / rust_library, '@OUTDIR@'
   ]
 )
+
+bindings_h = declare_dependency(sources: cargo_build[1])
+endeavour_deps += bindings_h

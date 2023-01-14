@@ -123,10 +123,10 @@ executable(
   meson.project_name(),
                sources,
   include_directories: incs,
-         dependencies: [ vcs_identifier_h, endeavour_deps ],
+         dependencies: endeavour_deps,
                c_args: cflags,
             link_args: ldflags,
               install: true,
           install_dir: endeavour_bindir,
-            link_with: cargo_build
+            link_with: cargo_build[0]
 )
