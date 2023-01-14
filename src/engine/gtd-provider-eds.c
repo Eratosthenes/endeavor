@@ -221,7 +221,7 @@ on_source_added_cb (GtdProviderEds *provider,
     }
 
   /*
-   * The pop_loading() is actually emited by GtdTaskListEds, after the
+   * The pop_loading() is actually emitted by GtdTaskListEds, after the
    * ECalClientView sends the :complete signal.
    */
   gtd_object_push_loading (GTD_OBJECT (provider));
@@ -355,7 +355,7 @@ create_task_in_thread_cb (GTask        *task,
   gtd_task_set_position (new_task, g_list_model_get_n_items (G_LIST_MODEL (tasklist)));
 
   /*
-   * In the case the task UID changes because of creation proccess,
+   * In the case the task UID changes because of creation process,
    * reapply it to the task.
    */
   if (new_uid)

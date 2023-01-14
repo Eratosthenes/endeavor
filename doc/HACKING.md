@@ -103,10 +103,10 @@ Line splitting works following the GTK code style, but legibility comes over abo
 all. If a function call looks unbalanced following the GTK style, it is fine to
 slightly escape the rules.
 
-For example, this feels extremelly unbalanced:
+For example, this feels extremely unbalanced:
 
 ```c
-foo_bar_do_somthing_sync (a,
+foo_bar_do_something_sync (a,
                           1,
                           object,
                           data,
@@ -119,7 +119,7 @@ Notice the empty space before the arguments, and how empty and odd it looks. In
 comparison, it will look better if written like this:
 
 ```c
-foo_bar_do_somthing_sync (a, 1, object, data,
+foo_bar_do_something_sync (a, 1, object, data,
                           something,
                           cancellable,
                           &error);

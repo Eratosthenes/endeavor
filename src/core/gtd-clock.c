@@ -232,7 +232,7 @@ gtd_clock_class_init (GtdClockClass *klass)
   /**
    * GtdClock:day-changed:
    *
-   * Emited when the day changes.
+   * Emitted when the day changes.
    */
   signals[DAY_CHANGED] = g_signal_new ("day-changed",
                                        GTD_TYPE_CLOCK,
@@ -243,7 +243,7 @@ gtd_clock_class_init (GtdClockClass *klass)
   /**
    * GtdClock:hour-changed:
    *
-   * Emited when the current hour changes.
+   * Emitted when the current hour changes.
    */
   signals[HOUR_CHANGED] = g_signal_new ("hour-changed",
                                         GTD_TYPE_CLOCK,
@@ -254,7 +254,7 @@ gtd_clock_class_init (GtdClockClass *klass)
   /**
    * GtdClock:minute-changed:
    *
-   * Emited when the current minute changes.
+   * Emitted when the current minute changes.
    */
   signals[MINUTE_CHANGED] = g_signal_new ("minute-changed",
                                           GTD_TYPE_CLOCK,

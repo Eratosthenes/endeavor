@@ -345,7 +345,7 @@ gtd_manager_class_init (GtdManagerClass *klass)
    * @manager: a #GtdManager
    * @list: a #GtdTaskList
    *
-   * The ::list-added signal is emmited after a #GtdTaskList
+   * The ::list-added signal is emitted after a #GtdTaskList
    * is connected.
    */
   signals[LIST_ADDED] = g_signal_new ("list-added",
@@ -364,7 +364,7 @@ gtd_manager_class_init (GtdManagerClass *klass)
    * @manager: a #GtdManager
    * @list: a #GtdTaskList
    *
-   * The ::list-changed signal is emmited after a #GtdTaskList
+   * The ::list-changed signal is emitted after a #GtdTaskList
    * has any of it's properties changed.
    */
   signals[LIST_CHANGED] = g_signal_new ("list-changed",
@@ -383,7 +383,7 @@ gtd_manager_class_init (GtdManagerClass *klass)
    * @manager: a #GtdManager
    * @list: a #GtdTaskList
    *
-   * The ::list-removed signal is emmited after a #GtdTaskList
+   * The ::list-removed signal is emitted after a #GtdTaskList
    * is disconnected.
    */
   signals[LIST_REMOVED] = g_signal_new ("list-removed",
@@ -445,7 +445,7 @@ gtd_manager_class_init (GtdManagerClass *klass)
    * @manager: a #GtdManager
    * @provider: a #GtdProvider
    *
-   * The ::provider-added signal is emmited after a #GtdProvider
+   * The ::provider-added signal is emitted after a #GtdProvider
    * is added.
    */
   signals[PROVIDER_ADDED] = g_signal_new ("provider-added",
@@ -464,7 +464,7 @@ gtd_manager_class_init (GtdManagerClass *klass)
    * @manager: a #GtdManager
    * @provider: a #GtdProvider
    *
-   * The ::provider-removed signal is emmited after a #GtdProvider
+   * The ::provider-removed signal is emitted after a #GtdProvider
    * is removed from the list.
    */
   signals[PROVIDER_REMOVED] = g_signal_new ("provider-removed",

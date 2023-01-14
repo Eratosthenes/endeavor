@@ -132,7 +132,7 @@ gtd_provider_default_init (GtdProviderInterface *iface)
    * @provider: a #GtdProvider
    * @list: a #GtdTaskList
    *
-   * The ::list-added signal is emmited after a #GtdTaskList
+   * The ::list-added signal is emitted after a #GtdTaskList
    * is connected.
    */
   signals[LIST_ADDED] = g_signal_new ("list-added",
@@ -151,7 +151,7 @@ gtd_provider_default_init (GtdProviderInterface *iface)
    * @provider: a #GtdProvider
    * @list: a #GtdTaskList
    *
-   * The ::list-changed signal is emmited after a #GtdTaskList
+   * The ::list-changed signal is emitted after a #GtdTaskList
    * has any of it's properties changed.
    */
   signals[LIST_CHANGED] = g_signal_new ("list-changed",
@@ -170,7 +170,7 @@ gtd_provider_default_init (GtdProviderInterface *iface)
    * @provider: a #GtdProvider
    * @list: a #GtdTaskList
    *
-   * The ::list-removed signal is emmited after a #GtdTaskList
+   * The ::list-removed signal is emitted after a #GtdTaskList
    * is disconnected.
    */
   signals[LIST_REMOVED] = g_signal_new ("list-removed",
@@ -657,7 +657,7 @@ gtd_provider_get_inbox (GtdProvider *provider)
  * Compares @a and @b. The sorting criteria is internal and
  * may change.
  *
- * Returns: -1 if @a comes before @b, 1 for the oposite, and
+ * Returns: -1 if @a comes before @b, 1 for the opposite, and
  * 0 if they're equal
  */
 gint

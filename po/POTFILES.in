@@ -27,6 +27,7 @@ src/gui/gtd-sidebar-provider-row.ui
 src/gui/gtd-sidebar.c
 src/gui/gtd-sidebar.ui
 src/gui/gtd-task-list-view.c
+src/gui/gtd-task-list-view.ui
 src/gui/gtd-task-row.c
 src/gui/gtd-window.c
 src/gui/gtd-window.ui
