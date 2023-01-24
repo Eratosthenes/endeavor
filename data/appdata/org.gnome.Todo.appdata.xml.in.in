@@ -33,6 +33,10 @@
     <kudo>ModernToolkit</kudo>
   </kudos>
 
+    <keywords>
+      <keyword translate="no">Endeavor</keyword>
+    </keywords>
+
   <releases>
     <release date="2022-11-02" version="43.0">
       <description>
