@@ -3,13 +3,23 @@ use gtk::{
     subclass::prelude::*,
 };
 
+use crate::provider::prelude::*;
+
 mod imp {
     use super::*;
+    use crate::providers::providers;
 
-    #[derive(Default)]
     pub struct Engine {
-        // TODO: Add list of Providers
+        _providers: Vec<Provider>,
         // TODO: Add SQLite and CalDAV
+    }
+
+    impl Default for Engine {
+        fn default() -> Self {
+            Self {
+                _providers: providers(),
+            }
+        }
     }
 
     #[glib::object_subclass]
@@ -28,6 +38,6 @@ glib::wrapper! {
 
 impl Default for Engine {
     fn default() -> Self {
-        Object::new::<Self>(&[])
+        Object::new::<Self>()
     }
 }
