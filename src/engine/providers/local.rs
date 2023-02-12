@@ -9,6 +9,7 @@ use diesel::{
     r2d2::{self, ConnectionManager},
     SqliteConnection,
 };
+use diesel_migrations::{embed_migrations, EmbeddedMigrations, MigrationHarness};
 use gtk::{
     glib::{self, Object},
     prelude::*,
@@ -18,9 +19,11 @@ use once_cell::sync::Lazy;
 
 pub use crate::{config, provider::prelude::*};
 
+type Pool = r2d2::Pool<ConnectionManager<SqliteConnection>>;
+
 static DB_PATH: Lazy<PathBuf> =
     Lazy::new(|| PathBuf::new().join(config::DATADIR).join("endeavour"));
-type Pool = r2d2::Pool<ConnectionManager<SqliteConnection>>;
+const MIGRATIONS: EmbeddedMigrations = embed_migrations!("migrations/");
 
 fn create_pool<P: AsRef<Path>>(path: P) -> anyhow::Result<Pool>
 where
@@ -35,6 +38,11 @@ where
 
     let manager = ConnectionManager::<SqliteConnection>::new(db_path.to_str().unwrap_or_default());
     let pool = r2d2::Pool::builder().build(manager)?;
+
+    let mut db = pool.get()?;
+    db.run_pending_migrations(MIGRATIONS)
+        .expect("Failed to setup database");
+
     Ok(pool)
 }
 
@@ -128,9 +136,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn save_task() {
+    fn test_save_task() {
         let provider = LocalProvider::default();
-        let task = block_on(provider.imp().create_task("Test Task"));
-        println!("{}", task.priority());
+        block_on(provider.imp().create_task("Test Task"));
     }
 }
