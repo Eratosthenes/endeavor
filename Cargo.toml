@@ -10,6 +10,7 @@ anyhow = "1.0.69"
 async-trait = "0.1.64"
 chrono = "0.4.23"
 diesel = { version = "2.0.3", features = ["sqlite", "r2d2"] }
+diesel_migrations = { version = "2.0.0", features = ["sqlite"] }
 futures = "0.3.26"
 gtk = { version = "0.6", package = "gtk4", features = ["v4_8"] }
 once_cell = "1.17.0"
