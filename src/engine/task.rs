@@ -226,6 +226,9 @@ impl Queryable<schema::tasks::SqlType, Sqlite> for Task {
     }
 }
 
+unsafe impl Sync for Task {}
+unsafe impl Send for Task {}
+
 #[cfg(test)]
 mod tests {
     use super::Task;
