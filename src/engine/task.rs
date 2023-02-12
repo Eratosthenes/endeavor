@@ -53,8 +53,8 @@ mod imp {
         #[property(get = Self::due_date, set = Self::set_due_date, type = String)]
         pub due_date: Cell<NaiveDateTime>,
         // completed, RFC 5545, 3.8.2.1
-        #[property(get, set)]
-        pub completed: Cell<bool>,
+        #[property(get = Self::completed, set = Self::set_completed, type = String)]
+        pub completed: Cell<NaiveDateTime>,
         // priority, RFC 5545, 3.8.1.9
         #[property(get, set)]
         pub priority: Cell<i32>,
@@ -62,7 +62,7 @@ mod imp {
         #[property(get = Self::created, set = Self::set_created, type = String)]
         pub created: Cell<NaiveDateTime>,
         // last-modified, RFC 5545, 3.8.7.3
-        // dtstamp, RFC 5545, 3.8.7.3 (No METHOD Property)
+        // dtstamp, RFC 5545, 3.8.7.2 (No METHOD Property)
         #[property(get = Self::last_modified, set = Self::set_last_modified, type = String)]
         pub last_modified: Cell<NaiveDateTime>,
         // sequence, RFC 5545, 3.8.7.4
@@ -98,6 +98,17 @@ mod imp {
 
         fn set_due_date(&self, value: String) {
             self.due_date.replace(
+                NaiveDateTime::parse_from_iso8601(&value)
+                    .expect("The value needs to be in a format recognizable by ISO8601"),
+            );
+        }
+
+        fn completed(&self) -> String {
+            self.completed.get().to_iso8601()
+        }
+
+        fn set_completed(&self, value: String) {
+            self.completed.replace(
                 NaiveDateTime::parse_from_iso8601(&value)
                     .expect("The value needs to be in a format recognizable by ISO8601"),
             );
