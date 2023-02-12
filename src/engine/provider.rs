@@ -10,7 +10,15 @@ pub mod prelude {
 /// Provider-specific functions
 #[async_trait]
 pub trait ProviderImpl: ObjectImpl {
-    async fn create_task(&self, title: &str) -> Task;
+    /// Create a new task and save it to the provider's task storage.
+    /// Returns a new GtdTask.
+    async fn create_task(&self, title: &str) -> anyhow::Result<Task>;
+
+    /// Updates an existing GtdTask
+    /// This function handles updating the `last_modified` and
+    /// `modification_count` properties, those properties should never be
+    /// modified outside of this function.
+    async fn update_task(&self, task: &Task) -> anyhow::Result<bool>;
 }
 
 mod imp {
