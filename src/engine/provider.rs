@@ -1,12 +1,16 @@
+use async_trait::async_trait;
 use gtk::{gio::Icon, glib, prelude::*, subclass::prelude::*};
+
+use crate::task::Task;
 
 pub mod prelude {
     pub use super::{Provider, ProviderImpl};
 }
 
 /// Provider-specific functions
+#[async_trait]
 pub trait ProviderImpl: ObjectImpl {
-    // TODO: Add actual functions here (stuff like modifying tasks and related)
+    async fn create_task(&self, title: &str) -> Task;
 }
 
 mod imp {
