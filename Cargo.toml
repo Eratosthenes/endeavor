@@ -8,6 +8,7 @@ build = "build-aux/build.rs"
 [dependencies]
 anyhow = "1.0.69"
 chrono = "0.4.23"
+diesel = { version = "2.0.3", features = ["sqlite", "r2d2"] }
 gtk = { version = "0.6", package = "gtk4", features = ["v4_8"] }
 once_cell = "1.17.0"
 
