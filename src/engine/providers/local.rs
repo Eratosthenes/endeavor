@@ -4,6 +4,8 @@ use std::{
 };
 
 use diesel::{
+    self,
+    prelude::*,
     r2d2::{self, ConnectionManager},
     SqliteConnection,
 };
@@ -14,7 +16,7 @@ use gtk::{
 };
 use once_cell::sync::Lazy;
 
-use crate::{config, provider::prelude::*};
+pub use crate::{config, provider::prelude::*};
 
 static DB_PATH: Lazy<PathBuf> =
     Lazy::new(|| PathBuf::new().join(config::DATADIR).join("endeavour"));
@@ -37,12 +39,14 @@ where
 }
 
 mod imp {
+    use async_trait::async_trait;
     use gtk::gio::ThemedIcon;
 
     use super::*;
+    use crate::{schema, task::Task};
 
     pub struct LocalProvider {
-        _pool: Lazy<Pool>,
+        pool: Lazy<Pool>,
     }
 
     #[glib::object_subclass]
@@ -53,7 +57,7 @@ mod imp {
 
         fn new() -> Self {
             Self {
-                _pool: Lazy::new(|| {
+                pool: Lazy::new(|| {
                     create_pool(&*DB_PATH).expect("Failed to create connection pool")
                 }),
             }
@@ -70,7 +74,40 @@ mod imp {
             _self.set_icon(ThemedIcon::new("computer-symbolic"));
         }
     }
-    impl ProviderImpl for LocalProvider {}
+
+    #[async_trait]
+    impl ProviderImpl for LocalProvider {
+        async fn create_task(&self, title: &str) -> Task {
+            let task = Task::default();
+            task.set_title(title);
+
+            let mut connection = self.pool().get().expect("Could not access database");
+            let fields = vec![(
+                schema::tasks::dsl::id.eq(task.id()),
+                schema::tasks::dsl::title.eq(task.title()),
+                schema::tasks::dsl::description.eq(task.description()),
+                schema::tasks::dsl::due_date.eq(task.due_date()),
+                schema::tasks::dsl::completed.eq(task.completed()),
+                schema::tasks::dsl::priority.eq(task.priority()),
+                schema::tasks::dsl::created.eq(task.created()),
+                schema::tasks::dsl::last_modified.eq(task.last_modified()),
+                schema::tasks::dsl::modification_count.eq(task.modification_count()),
+            )];
+
+            diesel::insert_into(schema::tasks::dsl::tasks)
+                .values(fields)
+                .execute(&mut connection)
+                .unwrap();
+
+            task
+        }
+    }
+
+    impl LocalProvider {
+        fn pool(&self) -> Pool {
+            self.pool.clone()
+        }
+    }
 }
 
 glib::wrapper! {
@@ -86,23 +123,14 @@ impl Default for LocalProvider {
 
 #[cfg(test)]
 mod tests {
+    use futures::executor::block_on;
+
     use super::*;
 
-    fn create_pool() -> Lazy<Pool> {
-        Lazy::new(|| {
-            let database = std::env::current_dir().unwrap();
-
-            let pool = super::create_pool(database);
-
-            assert!(pool.is_ok());
-
-            pool.unwrap()
-        })
-    }
-
-    // This has to be a separate function because #[test] has some bad bounds
     #[test]
-    fn test_create_pool() {
-        create_pool();
+    fn save_task() {
+        let provider = LocalProvider::default();
+        let task = block_on(provider.imp().create_task("Test Task"));
+        println!("{}", task.priority());
     }
 }
