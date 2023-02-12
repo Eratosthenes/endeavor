@@ -8,9 +8,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-01-25 16:09+0000\n"
-"PO-Revision-Date: 2023-01-27 18:47+0200\n"
-"Last-Translator: Fracture dept <yurchor@ukr.net>\n"
+"POT-Creation-Date: 2023-02-12 07:12+0000\n"
+"PO-Revision-Date: 2023-02-12 20:41+0200\n"
+"Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
@@ -60,9 +60,9 @@ msgstr "Керувати особистими завданнями"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-#| msgid "Task;Productivity;Todo;"
-msgid "Task;Productivity;Todo;Endeavor"
-msgstr "Задача;Продуктивність;Зробити;;Endeavor;Індевор"
+#| msgid "Task;Productivity;Todo;Endeavor"
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "Задача;Продуктивність;Зробити;;Endeavor;Індевор;"
 
 #: data/org.gnome.todo.gschema.xml:6
 msgid "Window maximized"
@@ -263,7 +263,6 @@ msgid "Tasks Will Appear Here"
 msgstr "Тут буде показано завдання"
 
 #: src/gui/gtd-task-list-view.ui:78
-#| msgid "Add Tasks…"
 msgid "Add Tasks..."
 msgstr "Додати завдання…"
 
