@@ -58,10 +58,10 @@ mod imp {
         #[property(get = Self::completed, set = Self::set_completed, type = Option<String>)]
         pub completed: Cell<Option<NaiveDateTime>>,
         // priority, RFC 5545, 3.8.1.9
-        #[property(get, set, default = 9)] // so apparently this macro doesn't like default = 9
+        #[property(get, set, default = 9, minimum = 1, maximum = 9, construct)]
         pub priority: Cell<i32>,
         // created, RFC 5545, 3.8.7.1
-        #[property(get = Self::created, set = Self::set_created, type = String)]
+        #[property(get = Self::created, set = Self::set_created, type = String, construct_only)]
         pub created: Cell<NaiveDateTime>,
         // last-modified, RFC 5545, 3.8.7.3
         // dtstamp, RFC 5545, 3.8.7.2 (No METHOD Property)
@@ -152,7 +152,6 @@ impl Default for Task {
     fn default() -> Self {
         let current_time = chrono::Utc::now().naive_utc().to_iso8601();
         Object::builder()
-            .property("priority", 9) // so we'll add the priority here
             .property("created", current_time.clone())
             .property("last-modified", current_time)
             .property("modification-count", 0)
@@ -224,5 +223,32 @@ impl Queryable<schema::tasks::SqlType, Sqlite> for Task {
             NaiveDateTime::parse_from_iso8601(&row.7).expect("Expected NaiveDateTime"),
             row.8,
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Task;
+
+    #[test]
+    fn test_priority_setting() {
+        let task = Task::default();
+        assert_eq!(task.priority(), 9);
+        task.set_priority(5);
+        assert_eq!(task.priority(), 5);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_priority_setting_low() {
+        let task = Task::default();
+        task.set_priority(0);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_priority_setting_high() {
+        let task = Task::default();
+        task.set_priority(10);
     }
 }
