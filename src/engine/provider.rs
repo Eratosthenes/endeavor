@@ -1,12 +1,11 @@
-use gtk::{
-    gio::Icon,
-    glib::{self, Object},
-    prelude::*,
-    subclass::prelude::*,
-};
+use gtk::{gio::Icon, glib, prelude::*, subclass::prelude::*};
+
+pub mod prelude {
+    pub use super::{Provider, ProviderImpl};
+}
 
 /// Provider-specific functions
-pub trait ProviderImpl {
+pub trait ProviderImpl: ObjectImpl {
     // TODO: Add actual functions here (stuff like modifying tasks and related)
 }
 
@@ -31,8 +30,6 @@ mod imp {
         pub description: RefCell<String>,
         #[property(get, set)]
         pub icon: RefCell<Icon>,
-        // Private handler for a Provider
-        pub handler: Option<Box<dyn ProviderImpl>>,
     }
 
     impl Default for Provider {
@@ -43,7 +40,6 @@ mod imp {
                 description: RefCell::new(String::new()),
                 // TODO check this is appropriate
                 icon: RefCell::new(ThemedIcon::new("applications-internet").upcast::<Icon>()),
-                handler: None,
             }
         }
     }
@@ -74,11 +70,6 @@ glib::wrapper! {
     pub struct Provider(ObjectSubclass<imp::Provider>);
 }
 
-impl Provider {
-    #![allow(clippy::new_without_default)]
+impl Provider {}
 
-    /// Create a new Provider
-    pub fn new() -> Self {
-        Object::new::<Self>()
-    }
-}
+unsafe impl<T: ProviderImpl> IsSubclassable<T> for Provider {}
