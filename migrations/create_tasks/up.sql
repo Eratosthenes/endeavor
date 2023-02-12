@@ -5,8 +5,8 @@ CREATE TABLE "tasks" (
     "due_date" VARCHAR,
     "completed" VARCHAR,
     "priority" INTEGER DEFAULT 9,
-    "created" VARCHAR,
+    "created" VARCHAR NOT NULL,
     "last_modified" VARCHAR NOT NULL,
-    "modification_count" INTEGER DEFAULT 0,
-    "list" INTEGER NOT NULL
+    "modification_count" INTEGER NOT NULL DEFAULT 0,
+    "list" INTEGER
 )

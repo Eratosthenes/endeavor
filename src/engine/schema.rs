@@ -8,9 +8,9 @@ diesel::table! {
         due_date -> Nullable<Text>,
         completed -> Nullable<Text>,
         priority -> Nullable<Integer>,
-        created -> Nullable<Text>,
+        created -> Text,
         last_modified -> Text,
-        modification_count -> Nullable<Integer>,
-        list -> Integer,
+        modification_count -> Integer,
+        list -> Nullable<Integer>,
     }
 }
