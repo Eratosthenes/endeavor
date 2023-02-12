@@ -33,32 +33,40 @@ mod imp {
     use std::cell::{Cell, RefCell};
 
     use chrono::NaiveDateTime;
-    use gtk::glib::{ParamSpec, ParamSpecBoolean, ParamSpecInt, ParamSpecString, Value};
-    use once_cell::sync::Lazy;
+    use gtk::glib::{ParamSpec, Properties, Value};
 
     use super::*;
 
     /// A representation of a Task.
     /// Tasks are based off the iCal VTODO component,
     /// defined in RFC 5545, section 3.6.2
-    #[derive(Default)]
+    #[derive(Properties, Default)]
+    #[properties(wrapper_type = super::Task)]
     pub struct Task {
         // summary, RFC 5545, 3.8.1.12
+        #[property(get, set)]
         pub title: RefCell<String>,
         // description, RFC 5545, 3.8.1.5
+        #[property(get, set)]
         pub description: RefCell<String>,
         // due, RFC 5545, 3.8.2.3
+        #[property(get = Self::due_date, set = Self::set_due_date, type = String)]
         pub due_date: Cell<NaiveDateTime>,
         // completed, RFC 5545, 3.8.2.1
+        #[property(get, set)]
         pub completed: Cell<bool>,
         // priority, RFC 5545, 3.8.1.9
+        #[property(get, set)]
         pub priority: Cell<i32>,
         // created, RFC 5545, 3.8.7.1
+        #[property(get = Self::created, set = Self::set_created, type = String)]
         pub created: Cell<NaiveDateTime>,
         // last-modified, RFC 5545, 3.8.7.3
         // dtstamp, RFC 5545, 3.8.7.3 (No METHOD Property)
+        #[property(get = Self::last_modified, set = Self::set_last_modified, type = String)]
         pub last_modified: Cell<NaiveDateTime>,
         // sequence, RFC 5545, 3.8.7.4
+        #[property(get, set)]
         pub modification_count: Cell<i32>,
     }
 
@@ -71,102 +79,50 @@ mod imp {
 
     impl ObjectImpl for Task {
         fn properties() -> &'static [ParamSpec] {
-            static PROPS: Lazy<Vec<ParamSpec>> = Lazy::new(|| {
-                vec![
-                    ParamSpecString::builder("title").build(),
-                    ParamSpecString::builder("description").build(),
-                    // We're going to pass the ISO 8601 string around instead
-                    ParamSpecString::builder("due-date").build(),
-                    ParamSpecBoolean::builder("completed").build(),
-                    ParamSpecInt::builder("priority").build(),
-                    ParamSpecString::builder("created").build(),
-                    ParamSpecString::builder("last-modified").build(),
-                    ParamSpecInt::builder("modification-count").build(),
-                ]
-            });
-            PROPS.as_ref()
+            Self::derived_properties()
         }
 
-        fn set_property(&self, _id: usize, value: &Value, pspec: &ParamSpec) {
-            match pspec.name() {
-                "title" => {
-                    self.title.replace(
-                        value
-                            .get::<String>()
-                            .expect("The value needs to be of type `String`"),
-                    );
-                }
-                "description" => {
-                    self.description.replace(
-                        value
-                            .get::<String>()
-                            .expect("The value needs to be of type `String`"),
-                    );
-                }
-                "due-date" => {
-                    let dt = value
-                        .get::<String>()
-                        .expect("The value needs to be of type `String`");
-                    self.due_date.replace(
-                        NaiveDateTime::parse_from_iso8601(&dt)
-                            .expect("The value needs to be in a format recognizable by ISO8601"),
-                    );
-                }
-                "completed" => {
-                    self.completed.replace(
-                        value
-                            .get::<bool>()
-                            .expect("The value needs to be of type `bool`"),
-                    );
-                }
-                "priority" => {
-                    self.priority.replace(
-                        value
-                            .get::<i32>()
-                            .expect("The value needs to be of type `i32`"),
-                    );
-                }
-                "created" => {
-                    let dt = value
-                        .get::<String>()
-                        .expect("The value needs to be of type `String`");
-                    self.created.replace(
-                        NaiveDateTime::parse_from_iso8601(&dt)
-                            .expect("The value needs to be in a format recognizable by ISO8601"),
-                    );
-                }
-                "last-modified" => {
-                    let dt = value
-                        .get::<String>()
-                        .expect("The value needs to be of type `String`");
-                    self.last_modified.replace(
-                        NaiveDateTime::parse_from_iso8601(&dt)
-                            .expect("The value needs to be in a format recognizable by ISO8601"),
-                    );
-                }
-                "modification-count" => {
-                    self.modification_count.replace(
-                        value
-                            .get::<i32>()
-                            .expect("The value needs to be of type `i32`"),
-                    );
-                }
-                _ => unimplemented!(),
-            }
+        fn set_property(&self, id: usize, value: &Value, pspec: &ParamSpec) {
+            Self::derived_set_property(self, id, value, pspec)
         }
 
-        fn property(&self, _id: usize, pspec: &ParamSpec) -> Value {
-            match pspec.name() {
-                "title" => self.title.borrow().to_value(),
-                "description" => self.description.borrow().to_value(),
-                "due-date" => self.due_date.get().to_iso8601().to_value(),
-                "completed" => self.completed.get().to_value(),
-                "priority" => self.priority.get().to_value(),
-                "created" => self.created.get().to_iso8601().to_value(),
-                "last-modified" => self.last_modified.get().to_iso8601().to_value(),
-                "modification-count" => self.modification_count.get().to_value(),
-                _ => unimplemented!(),
-            }
+        fn property(&self, id: usize, pspec: &ParamSpec) -> Value {
+            Self::derived_property(self, id, pspec)
+        }
+    }
+
+    impl Task {
+        fn due_date(&self) -> String {
+            self.due_date.get().to_iso8601()
+        }
+
+        fn set_due_date(&self, value: String) {
+            self.due_date.replace(
+                NaiveDateTime::parse_from_iso8601(&value)
+                    .expect("The value needs to be in a format recognizable by ISO8601"),
+            );
+        }
+
+        fn created(&self) -> String {
+            self.created.get().to_iso8601()
+        }
+
+        fn set_created(&self, value: String) {
+            self.created.replace(
+                NaiveDateTime::parse_from_iso8601(&value)
+                    .expect("The value needs to be in a format recognizable by ISO8601"),
+            );
+        }
+
+        fn last_modified(&self) -> String {
+            self.last_modified.get().to_iso8601()
+        }
+
+        fn set_last_modified(&self, value: String) {
+            self.last_modified.replace(
+                NaiveDateTime::parse_from_iso8601(&value)
+                    .expect("The value needs to be in a format recognizable by ISO8601"),
+            );
         }
     }
 }
@@ -180,7 +136,7 @@ impl Task {
 
     /// Create a new Task
     pub fn new() -> Self {
-        Object::new::<Self>(&[])
+        Object::new::<Self>()
     }
 
     /// Create a UID for the Task.
@@ -188,7 +144,7 @@ impl Task {
     /// and is generated based off the Creation Date
     /// as well as the App Name
     pub fn id(&self) -> String {
-        let date = self.imp().created.get().to_iso8601();
+        let date = self.created();
 
         format!("{date}@ENDEAVOUR")
     }

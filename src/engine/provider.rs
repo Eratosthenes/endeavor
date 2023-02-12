@@ -15,17 +15,23 @@ mod imp {
 
     use gtk::{
         gio::ThemedIcon,
-        glib::{ParamSpec, ParamSpecObject, ParamSpecString, Value},
+        glib::{ParamSpec, Properties, Value},
     };
-    use once_cell::sync::Lazy;
 
     use super::*;
 
+    #[derive(Properties)]
+    #[properties(wrapper_type = super::Provider)]
     pub struct Provider {
+        #[property(get, set)]
         pub id: RefCell<String>,
+        #[property(get, set)]
         pub name: RefCell<String>,
+        #[property(get, set)]
         pub description: RefCell<String>,
+        #[property(get, set)]
         pub icon: RefCell<Icon>,
+        // Private handler for a Provider
         pub handler: Option<Box<dyn ProviderImpl>>,
     }
 
@@ -51,53 +57,15 @@ mod imp {
 
     impl ObjectImpl for Provider {
         fn properties() -> &'static [ParamSpec] {
-            static PROPS: Lazy<Vec<ParamSpec>> = Lazy::new(|| {
-                vec![
-                    ParamSpecString::builder("id").build(),
-                    ParamSpecString::builder("name").build(),
-                    ParamSpecString::builder("description").build(),
-                    ParamSpecObject::builder::<Icon>("icon").build(),
-                ]
-            });
-            PROPS.as_ref()
+            Self::derived_properties()
         }
 
-        fn set_property(&self, _id: usize, value: &Value, pspec: &ParamSpec) {
-            match pspec.name() {
-                "id" => {
-                    let id = value
-                        .get()
-                        .expect("The value needs to be of type `String`.");
-                    self.id.replace(id);
-                }
-                "name" => {
-                    let name = value
-                        .get()
-                        .expect("The value needs to be of type `String`.");
-                    self.name.replace(name);
-                }
-                "description" => {
-                    let desc = value
-                        .get()
-                        .expect("The value needs to be of type `String`.");
-                    self.description.replace(desc);
-                }
-                "icon" => {
-                    let icon = value.get().expect("The value needs to be of type `GIcon`.");
-                    self.icon.replace(icon);
-                }
-                _ => unimplemented!(),
-            }
+        fn set_property(&self, id: usize, value: &Value, pspec: &ParamSpec) {
+            Self::derived_set_property(self, id, value, pspec)
         }
 
-        fn property(&self, _id: usize, pspec: &ParamSpec) -> Value {
-            match pspec.name() {
-                "id" => self.id.borrow().to_value(),
-                "name" => self.name.borrow().to_value(),
-                "description" => self.description.borrow().to_value(),
-                "icon" => self.icon.borrow().to_value(),
-                _ => unimplemented!(),
-            }
+        fn property(&self, id: usize, pspec: &ParamSpec) -> Value {
+            Self::derived_property(self, id, pspec)
         }
     }
 }
@@ -111,6 +79,6 @@ impl Provider {
 
     /// Create a new Provider
     pub fn new() -> Self {
-        Object::new::<Self>(&[])
+        Object::new::<Self>()
     }
 }
