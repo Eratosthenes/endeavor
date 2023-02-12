@@ -1,3 +1,28 @@
+##########
+# Config #
+##########
+
+config_rs = configuration_data()
+config_rs.set('DATADIR', endeavour_datadir)
+
+configure_file(
+  input: 'config.rs.in',
+  output: 'config.rs',
+  configuration: config_rs
+)
+
+# Copy the config.rs output to the source directory.
+run_command(
+  'cp',
+  meson.current_build_dir() / 'config.rs',
+  meson.current_source_dir() / 'config.rs',
+  check: true
+)
+
+##############
+# Endeavour  #
+##############
+
 rust_target = 'debug'
 rust_library = 'libendeavour.a'
 

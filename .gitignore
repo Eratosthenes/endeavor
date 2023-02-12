@@ -12,5 +12,5 @@ target/
 build/
 builddir/
 build-aux/app
-src/config.rs
+config.rs
 .flatpak/
