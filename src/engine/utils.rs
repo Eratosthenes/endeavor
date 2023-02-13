@@ -56,3 +56,24 @@ impl Iso8601 for DateTime<Local> {
         }
     }
 }
+
+pub mod tests {
+    use gtk::glib::{MainContext, MainLoop};
+    use once_cell::sync::Lazy;
+
+    static MAINLOOP: Lazy<MainLoop> =
+        Lazy::new(|| MainLoop::new(Some(&MainContext::default()), false));
+
+    /// Runs a function inside the MainLoop.
+    /// Use `main_loop.quit()` to exit the MainLoop
+    pub fn run_in_main_loop<F>(func: F) -> MainLoop
+    where
+        F: FnOnce(MainLoop) + 'static,
+    {
+        let ctx = MainContext::default();
+        let cloned_loop = MAINLOOP.clone();
+        ctx.invoke_local(move || func(cloned_loop));
+        MAINLOOP.run();
+        MAINLOOP.clone()
+    }
+}
