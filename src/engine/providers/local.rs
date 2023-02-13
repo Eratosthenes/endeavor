@@ -168,7 +168,7 @@ mod tests {
     use super::*;
     use crate::utils::tests::run_in_main_loop;
 
-    #[test]
+    #[gtk::test]
     fn test_save_task() {
         let provider = LocalProvider::default();
         run_in_main_loop(move |main_loop| {
@@ -178,7 +178,7 @@ mod tests {
         });
     }
 
-    #[test]
+    #[gtk::test]
     fn test_update_task() {
         let provider = LocalProvider::default();
         run_in_main_loop(move |main_loop| {
