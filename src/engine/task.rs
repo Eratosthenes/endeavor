@@ -5,6 +5,10 @@ use gtk::{
     prelude::*,
     subclass::prelude::*,
 };
+use rand::{
+    distributions::{Alphanumeric, DistString},
+    prelude::*,
+};
 
 use crate::{schema, utils::Iso8601};
 
@@ -45,6 +49,9 @@ mod imp {
     #[derive(Properties, Default)]
     #[properties(wrapper_type = super::Task)]
     pub struct Task {
+        // uid, RFC 5545, 3.8.4.7
+        #[property(get, set, construct_only)]
+        pub id: RefCell<String>,
         // summary, RFC 5545, 3.8.1.12
         #[property(get, set)]
         pub title: RefCell<Option<String>>,
@@ -152,6 +159,7 @@ impl Default for Task {
     fn default() -> Self {
         let current_time = chrono::Utc::now().naive_utc().to_iso8601();
         Object::builder()
+            .property("id", Task::generate_id(current_time.clone()))
             .property("created", current_time.clone())
             .property("last-modified", current_time)
             .property("modification-count", 0)
@@ -164,6 +172,7 @@ impl Task {
 
     /// Create a new Task with values from a database
     pub fn new(
+        id: String,
         title: Option<String>,
         description: Option<String>,
         due_date: Option<NaiveDateTime>,
@@ -174,6 +183,7 @@ impl Task {
         modification_count: i32,
     ) -> Self {
         Object::builder()
+            .property("id", id)
             .property("title", title)
             .property("description", description)
             .property("due_date", due_date.map(|s| s.to_iso8601()))
@@ -189,10 +199,9 @@ impl Task {
     /// The UID is based off RFC 5545, 3.8.4.7,
     /// and is generated based off the Creation Date
     /// as well as the App Name
-    pub fn id(&self) -> String {
-        let date = self.created();
-
-        format!("{date}@ENDEAVOUR")
+    pub fn generate_id(created: String) -> String {
+        let unique_id: String = Alphanumeric.sample_string(&mut thread_rng(), 12);
+        format!("{created}-{unique_id}@ENDEAVOUR")
     }
 }
 
@@ -212,6 +221,7 @@ impl Queryable<schema::tasks::SqlType, Sqlite> for Task {
 
     fn build(row: Self::Row) -> diesel::deserialize::Result<Self> {
         Ok(Self::new(
+            row.0,
             row.1,
             row.2,
             row.3
