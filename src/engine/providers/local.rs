@@ -141,10 +141,26 @@ mod imp {
                 send.resolve(Ok(()))
             }))
         }
+
+        fn remove_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()> {
+            let _self = self.obj().clone();
+            let _task = task.clone();
+            Box::pin(GioFuture::new(obj, move |_, _, send| {
+                let mut connection = _self.imp().pool().get().expect("Expected a Connection");
+
+                diesel::delete(
+                    schema::tasks::dsl::tasks.filter(schema::tasks::dsl::id.eq(_task.id())),
+                )
+                .execute(&mut connection)
+                .unwrap();
+
+                send.resolve(Ok(()))
+            }))
+        }
     }
 
     impl LocalProvider {
-        fn pool(&self) -> Pool {
+        pub fn pool(&self) -> Pool {
             self.pool.clone()
         }
     }
@@ -165,16 +181,42 @@ impl Default for LocalProvider {
 mod tests {
     use std::{thread, time};
 
+    use gtk::glib::MainLoop;
+
     use super::*;
-    use crate::utils::tests::run_in_main_loop;
+    use crate::{schema, task::Task, utils::tests::run_in_main_loop};
 
     #[gtk::test]
     fn test_save_task() {
         let provider = LocalProvider::default();
         run_in_main_loop(move |main_loop| {
-            provider
-                .upcast::<Provider>()
-                .create_task_async("Test Task", None, move |_, _| main_loop.quit());
+            provider.upcast::<Provider>().create_task_async(
+                "Test Task",
+                None,
+                move |task, provider| {
+                    let mut connection = provider
+                        .clone()
+                        .downcast::<LocalProvider>()
+                        .unwrap()
+                        .imp()
+                        .pool()
+                        .get()
+                        .expect("Expected a Connection");
+
+                    // Test that exactly 1 task with this data exists
+                    let results = schema::tasks::dsl::tasks
+                        .filter(schema::tasks::dsl::title.eq(task.title()))
+                        .filter(schema::tasks::dsl::created.eq(task.created()))
+                        .filter(schema::tasks::dsl::id.eq(task.id()))
+                        .limit(1)
+                        .load::<Task>(&mut connection)
+                        .expect("Error loading Tasks");
+
+                    test_remove_task(main_loop, provider, &task);
+
+                    assert_eq!(results.len(), 1);
+                },
+            );
         });
     }
 
@@ -191,12 +233,57 @@ mod tests {
                     thread::sleep(time::Duration::from_secs(5));
 
                     let _task = task.clone();
-                    provider.update_task_async(&task, None, move |_, _| {
-                        main_loop.quit();
+                    provider.update_task_async(&task, None, move |_, provider| {
+                        let mut connection = provider
+                            .clone()
+                            .downcast::<LocalProvider>()
+                            .unwrap()
+                            .imp()
+                            .pool()
+                            .get()
+                            .expect("Expected a Connection");
+
+                        // Test that exactly 1 task with this data exists
+                        let results = schema::tasks::dsl::tasks
+                            .filter(schema::tasks::dsl::description.eq(_task.description()))
+                            .filter(schema::tasks::dsl::modification_count.eq(1))
+                            .filter(schema::tasks::dsl::id.eq(_task.id()))
+                            .limit(1)
+                            .load::<Task>(&mut connection)
+                            .expect("Error loading Tasks");
+
+                        test_remove_task(main_loop, provider, &_task);
+
+                        assert_eq!(results.len(), 1);
                         assert_eq!(_task.modification_count(), 1);
                     });
                 },
             );
+        });
+    }
+
+    fn test_remove_task(main_loop: MainLoop, provider: &Provider, task: &Task) {
+        let _task = task.clone();
+        let _loop = main_loop.clone();
+        provider.remove_task_async(task, None, move |_, provider| {
+            let mut connection = provider
+                .clone()
+                .downcast::<LocalProvider>()
+                .unwrap()
+                .imp()
+                .pool()
+                .get()
+                .expect("Expected a Connection");
+
+            let results = schema::tasks::dsl::tasks
+                .filter(schema::tasks::dsl::id.eq(_task.id()))
+                .limit(1)
+                .load::<Task>(&mut connection)
+                .expect("Error loading Tasks");
+
+            _loop.quit();
+
+            assert_eq!(results.len(), 0);
         });
     }
 }
