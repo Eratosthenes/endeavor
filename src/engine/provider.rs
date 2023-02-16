@@ -30,16 +30,25 @@ pub trait ProviderImpl: ObjectImpl + 'static {
     fn update_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()> {
         self.parent_update_task(obj, task)
     }
+
+    /// Delete an existing GtdTask
+    /// This only deletes the task from the backends, the UI
+    /// should remove references to the task itself
+    fn remove_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()> {
+        self.parent_remove_task(obj, task)
+    }
 }
 
 pub trait ProviderExt {
     fn create_task(&self, title: &str) -> PinnedFuture<Task>;
     fn update_task(&self, task: &Task) -> PinnedFuture<()>;
+    fn remove_task(&self, task: &Task) -> PinnedFuture<()>;
 }
 
 pub trait ProviderImplExt: ObjectSubclass {
     fn parent_create_task(&self, obj: &Provider, title: &str) -> PinnedFuture<Task>;
     fn parent_update_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()>;
+    fn parent_remove_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()>;
 }
 
 mod imp {
@@ -60,6 +69,7 @@ mod imp {
 
         pub create_task: fn(&ProviderInstance, title: &str) -> PinnedFuture<Task>,
         pub update_task: fn(&ProviderInstance, task: &Task) -> PinnedFuture<()>,
+        pub remove_task: fn(&ProviderInstance, task: &Task) -> PinnedFuture<()>,
     }
 
     unsafe impl ClassStruct for ProviderClass {
@@ -99,6 +109,10 @@ mod imp {
         this.imp().update_task(this, task)
     }
 
+    fn remove_task_default_trampoline(this: &ProviderInstance, task: &Task) -> PinnedFuture<()> {
+        this.imp().remove_task(this, task)
+    }
+
     pub(super) fn provider_create_task(this: &ProviderInstance, title: &str) -> PinnedFuture<Task> {
         let klass = this.class();
         (klass.as_ref().create_task)(this, title)
@@ -107,6 +121,11 @@ mod imp {
     pub(super) fn provider_update_task(this: &ProviderInstance, task: &Task) -> PinnedFuture<()> {
         let klass = this.class();
         (klass.as_ref().update_task)(this, task)
+    }
+
+    pub(super) fn provider_remove_task(this: &ProviderInstance, task: &Task) -> PinnedFuture<()> {
+        let klass = this.class();
+        (klass.as_ref().remove_task)(this, task)
     }
 
     #[glib::object_subclass]
@@ -119,6 +138,7 @@ mod imp {
         fn class_init(klass: &mut Self::Class) {
             klass.create_task = create_task_default_trampoline;
             klass.update_task = update_task_default_trampoline;
+            klass.remove_task = remove_task_default_trampoline;
         }
     }
 
@@ -148,6 +168,15 @@ mod imp {
         }
 
         fn update_task(&self, obj: &super::Provider, _task: &Task) -> PinnedFuture<()> {
+            Box::pin(GioFuture::new(
+                obj,
+                glib::clone!(@weak obj => move |_, _, send| {
+                    send.resolve(Ok(()))
+                }),
+            ))
+        }
+
+        fn remove_task(&self, obj: &super::Provider, _task: &Task) -> PinnedFuture<()> {
             Box::pin(GioFuture::new(
                 obj,
                 glib::clone!(@weak obj => move |_, _, send| {
@@ -192,16 +221,16 @@ impl Provider {
         });
     }
 
-    pub fn update_task_async<Q: FnOnce(&Task, &Provider) + 'static>(
+    pub fn update_task_async<Q: FnOnce(bool, &Provider) + 'static>(
         &self,
         task: &Task,
         cancellable: Option<&Cancellable>,
         callback: Q,
     ) {
-        let closure = move |task: gio::LocalTask<Task>, source_object: Option<&glib::Object>| {
+        let closure = move |task: gio::LocalTask<bool>, source_object: Option<&glib::Object>| {
             let value = task.propagate().unwrap();
             let source_object = source_object.unwrap().downcast_ref::<Provider>().unwrap();
-            callback(&value, source_object);
+            callback(value, source_object);
         };
 
         let gtask = unsafe {
@@ -217,7 +246,36 @@ impl Provider {
         MainContext::ref_thread_default().spawn_local(async move {
             _self.update_task(&_task).await.unwrap();
 
-            gtask.return_result(Ok(_task));
+            gtask.return_result(Ok(true));
+        });
+    }
+
+    pub fn remove_task_async<Q: FnOnce(bool, &Provider) + 'static>(
+        &self,
+        task: &Task,
+        cancellable: Option<&Cancellable>,
+        callback: Q,
+    ) {
+        let closure = move |task: gio::LocalTask<bool>, source_object: Option<&glib::Object>| {
+            let value = task.propagate().unwrap();
+            let source_object = source_object.unwrap().downcast_ref::<Provider>().unwrap();
+            callback(value, source_object);
+        };
+
+        let gtask = unsafe {
+            gio::LocalTask::new(
+                Some(self.upcast_ref::<glib::Object>()),
+                cancellable,
+                closure,
+            )
+        };
+
+        let _self = self.clone();
+        let _task = task.clone();
+        MainContext::ref_thread_default().spawn_local(async move {
+            _self.remove_task(&_task).await.unwrap();
+
+            gtask.return_result(Ok(true));
         });
     }
 }
@@ -228,6 +286,9 @@ impl<O: IsA<Provider>> ProviderExt for O {
     }
     fn update_task(&self, task: &Task) -> PinnedFuture<()> {
         imp::provider_update_task(self.upcast_ref::<Provider>(), task)
+    }
+    fn remove_task(&self, task: &Task) -> PinnedFuture<()> {
+        imp::provider_remove_task(self.upcast_ref::<Provider>(), task)
     }
 }
 
@@ -246,6 +307,13 @@ impl<T: ProviderImpl> ProviderImplExt for T {
             (parent_class.update_task)(obj, task)
         }
     }
+    fn parent_remove_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()> {
+        unsafe {
+            let data = Self::type_data();
+            let parent_class = &*(data.as_ref().parent_class() as *mut imp::ProviderClass);
+            (parent_class.remove_task)(obj, task)
+        }
+    }
 }
 
 unsafe impl<T: ProviderImpl> IsSubclassable<T> for Provider {
@@ -255,6 +323,7 @@ unsafe impl<T: ProviderImpl> IsSubclassable<T> for Provider {
         let klass = class.as_mut();
         klass.create_task = create_task_trampoline::<T>;
         klass.update_task = update_task_trampoline::<T>;
+        klass.remove_task = remove_task_trampoline::<T>;
     }
 }
 
@@ -272,4 +341,12 @@ where
 {
     let imp = this.dynamic_cast_ref::<T::Type>().unwrap().imp();
     imp.update_task(this, task)
+}
+
+fn remove_task_trampoline<T>(this: &Provider, task: &Task) -> PinnedFuture<()>
+where
+    T: ObjectSubclass + ProviderImpl,
+{
+    let imp = this.dynamic_cast_ref::<T::Type>().unwrap().imp();
+    imp.remove_task(this, task)
 }
