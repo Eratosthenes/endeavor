@@ -19,36 +19,24 @@ pub type PinnedFuture<T> = Pin<Box<dyn Future<Output = Result<T, anyhow::Error>>
 pub trait ProviderImpl: ObjectImpl + 'static {
     /// Create a new task and save it to the provider's task storage.
     /// Returns a new GtdTask.
-    fn create_task(&self, obj: &Provider, title: &str) -> PinnedFuture<Task> {
-        self.parent_create_task(obj, title)
-    }
+    fn create_task(&self, obj: &Provider, title: &str) -> PinnedFuture<Task>;
 
     /// Updates an existing GtdTask
     /// This function handles updating the `last_modified` and
     /// `modification_count` properties, those properties should never be
     /// modified outside of this function.
-    fn update_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()> {
-        self.parent_update_task(obj, task)
-    }
+    fn update_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()>;
 
     /// Delete an existing GtdTask
     /// This only deletes the task from the backends, the UI
     /// should remove references to the task itself
-    fn remove_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()> {
-        self.parent_remove_task(obj, task)
-    }
+    fn remove_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()>;
 }
 
 pub trait ProviderExt {
     fn create_task(&self, title: &str) -> PinnedFuture<Task>;
     fn update_task(&self, task: &Task) -> PinnedFuture<()>;
     fn remove_task(&self, task: &Task) -> PinnedFuture<()>;
-}
-
-pub trait ProviderImplExt: ObjectSubclass {
-    fn parent_create_task(&self, obj: &Provider, title: &str) -> PinnedFuture<Task>;
-    fn parent_update_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()>;
-    fn parent_remove_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()>;
 }
 
 mod imp {
@@ -289,30 +277,6 @@ impl<O: IsA<Provider>> ProviderExt for O {
     }
     fn remove_task(&self, task: &Task) -> PinnedFuture<()> {
         imp::provider_remove_task(self.upcast_ref::<Provider>(), task)
-    }
-}
-
-impl<T: ProviderImpl> ProviderImplExt for T {
-    fn parent_create_task(&self, obj: &Provider, title: &str) -> PinnedFuture<Task> {
-        unsafe {
-            let data = Self::type_data();
-            let parent_class = &*(data.as_ref().parent_class() as *mut imp::ProviderClass);
-            (parent_class.create_task)(obj, title)
-        }
-    }
-    fn parent_update_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()> {
-        unsafe {
-            let data = Self::type_data();
-            let parent_class = &*(data.as_ref().parent_class() as *mut imp::ProviderClass);
-            (parent_class.update_task)(obj, task)
-        }
-    }
-    fn parent_remove_task(&self, obj: &Provider, task: &Task) -> PinnedFuture<()> {
-        unsafe {
-            let data = Self::type_data();
-            let parent_class = &*(data.as_ref().parent_class() as *mut imp::ProviderClass);
-            (parent_class.remove_task)(obj, task)
-        }
     }
 }
 
