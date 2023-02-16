@@ -255,6 +255,7 @@ dependencies = [
  "diesel_migrations",
  "futures",
  "gtk4",
+ "indexmap",
  "once_cell",
  "rand",
 ]
