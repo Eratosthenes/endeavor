@@ -105,22 +105,22 @@ mod imp {
             self.due_date.get().map(|s| s.to_iso8601())
         }
 
-        fn set_due_date(&self, value: String) {
-            self.due_date
-                .replace(Some(NaiveDateTime::parse_from_iso8601(&value).expect(
-                    "The value needs to be in a format recognizable by ISO8601",
-                )));
+        fn set_due_date(&self, value: Option<String>) {
+            self.due_date.replace(value.map(|v| {
+                NaiveDateTime::parse_from_iso8601(&v)
+                    .expect("The value needs to be in a format recognizable by ISO8601")
+            }));
         }
 
         fn completed(&self) -> Option<String> {
             self.completed.get().map(|s| s.to_iso8601())
         }
 
-        fn set_completed(&self, value: String) {
-            self.completed
-                .replace(Some(NaiveDateTime::parse_from_iso8601(&value).expect(
-                    "The value needs to be in a format recognizable by ISO8601",
-                )));
+        fn set_completed(&self, value: Option<String>) {
+            self.completed.replace(value.map(|v| {
+                NaiveDateTime::parse_from_iso8601(&v)
+                    .expect("The value needs to be in a format recognizable by ISO8601")
+            }));
         }
 
         fn created(&self) -> String {
@@ -186,12 +186,12 @@ impl Task {
             .property("id", id)
             .property("title", title)
             .property("description", description)
-            .property("due_date", due_date.map(|s| s.to_iso8601()))
+            .property("due-date", due_date.map(|s| s.to_iso8601()))
             .property("completed", completed.map(|s| s.to_iso8601()))
             .property("priority", priority.unwrap_or(9))
             .property("created", created.to_iso8601())
-            .property("last_modified", last_modified.to_iso8601())
-            .property("modification_count", modification_count)
+            .property("last-modified", last_modified.to_iso8601())
+            .property("modification-count", modification_count)
             .build()
     }
 
