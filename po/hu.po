@@ -1,16 +1,16 @@
 # Hungarian translation for Endeavour.
-# Copyright (C) 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022 Free Software Foundation, Inc.
+# Copyright (C) 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 Free Software Foundation, Inc.
 # This file is distributed under the same license as the endeavour package.
 #
 # Balázs Meskó <mesko.balazs at fsf dot hu>, 2015, 2020, 2021.
 # Gabor Kelemen <kelemeng at ubuntu dot com>, 2015, 2016, 2017.
-# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2018, 2019, 2020, 2021, 2022.
+# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2018, 2019, 2020, 2021, 2022, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-10-31 20:53+0000\n"
-"PO-Revision-Date: 2022-11-05 17:34+0100\n"
+"POT-Creation-Date: 2023-02-12 07:12+0000\n"
+"PO-Revision-Date: 2023-02-21 00:21+0100\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
 "Language: hu\n"
@@ -22,7 +22,8 @@ msgstr ""
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
 #: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
-#: src/gui/gtd-omni-area.ui:44 src/main.c:37
+#: src/main.c:37
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:116
 msgid "Endeavour"
 msgstr "Endeavour"
 
@@ -47,7 +48,7 @@ msgstr "Üres állapot"
 msgid "Task lists"
 msgstr "Feladatlisták"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:131
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
 msgid "Jamie Murphy"
 msgstr "Jamie Murphy"
 
@@ -57,8 +58,9 @@ msgstr "Személyes feladatok kezelése"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;"
-msgstr "Feladat;Teendő;Tennivaló;"
+#| msgid "Task;Productivity;Todo;"
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "Feladat;Produktivitás;Teendő;Tennivaló;Endeavor;"
 
 #: data/org.gnome.todo.gschema.xml:6
 msgid "Window maximized"
@@ -126,7 +128,7 @@ msgstr "Verzióinformációk kiírása és kilépés"
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Copyright © 2015–2022 Az Endeavour szerzői"
 
-#: src/gui/gtd-application.c:125
+#: src/gui/gtd-application.c:126
 msgid "translator-credits"
 msgstr "Meskó Balázs <mesko.balazs at fsf dot hu>"
 
@@ -254,12 +256,20 @@ msgstr "A feladat (<b>%s</b>) törölve"
 msgid "Undo"
 msgstr "Visszavonás"
 
+#: src/gui/gtd-task-list-view.ui:69
+msgid "Tasks Will Appear Here"
+msgstr "A feladatok itt jelennek meg"
+
+#: src/gui/gtd-task-list-view.ui:78
+msgid "Add Tasks..."
+msgstr "Feladatok hozzáadása…"
+
 #: src/gui/gtd-task-row.c:127
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:152
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:177
-#: src/plugins/today-panel/gtd-panel-today.c:295
+#: src/plugins/today-panel/gtd-panel-today.c:175
+#: src/plugins/today-panel/gtd-panel-today.c:293
 msgid "Today"
 msgstr "Ma"
 
@@ -276,7 +286,7 @@ msgstr "Holnap"
 msgid "Yesterday"
 msgstr "Tegnap"
 
-#: src/gui/gtd-window.c:87
+#: src/gui/gtd-window.c:84
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -289,7 +299,6 @@ msgid "_Help"
 msgstr "_Súgó"
 
 #: src/gui/menus.ui:11
-#| msgid "Keyboard Shortcuts"
 msgid "_Keyboard Shortcuts"
 msgstr "_Gyorsbillentyűk"
 
@@ -297,27 +306,27 @@ msgstr "_Gyorsbillentyűk"
 msgid "_About Endeavour"
 msgstr "Az Endeavour _névjegye"
 
-#: src/gui/shortcuts-dialog.ui:16
+#: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Általános"
 
-#: src/gui/shortcuts-dialog.ui:21
+#: src/gui/shortcuts-dialog.ui:18
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Kilépés"
 
-#: src/gui/shortcuts-dialog.ui:28
+#: src/gui/shortcuts-dialog.ui:24
 msgctxt "shortcut window"
 msgid "Help"
 msgstr "Súgó"
 
-#: src/gui/shortcuts-dialog.ui:37 src/gui/shortcuts-dialog.ui:45
+#: src/gui/shortcuts-dialog.ui:32 src/gui/shortcuts-dialog.ui:39
 msgctxt "shortcut window"
 msgid "Move to the panel/view up"
 msgstr "A panel vagy nézet mozgatása fel"
 
-#: src/gui/shortcuts-dialog.ui:53 src/gui/shortcuts-dialog.ui:61
+#: src/gui/shortcuts-dialog.ui:46 src/gui/shortcuts-dialog.ui:53
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "A panel vagy nézet mozgatása le"
@@ -362,92 +371,20 @@ msgid "Error fetching tasks from list"
 msgstr "Nem sikerült a feladatok lekérése a listából"
 
 #: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:111
+#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
 msgid "Inbox"
 msgstr "Beérkezett üzenetek"
 
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:168
+#: src/plugins/today-panel/gtd-panel-today.c:166
 msgid "Overdue"
 msgstr "Megkésett"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:388
+#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
 msgid "Next 7 Days"
 msgstr "Következő 7 nap"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:56
-msgid "Did you drink some water today?"
-msgstr "Ivott-e ma vizet?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:57
-msgid "What are your goals for today?"
-msgstr "Mik a mai céljai?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:58
-msgid "Can you let your creativity flow?"
-msgstr "Szabadjára tudja engedni a kreativitását?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:59
-msgid "How are you feeling right now?"
-msgstr "Hogyan érzi most magát?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:60
-msgid "At what point is it good enough?"
-msgstr "Mikor lesz elég jó?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:65
-msgid "Remember to breathe. Good. Don't stop."
-msgstr "Ne felejtsen el lélegezni. Jó. Ne hagyja abba."
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:66
-msgid "Don't forget to drink some water"
-msgstr "Ne felejtsen el vizet inni"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:67
-msgid "Remember to take some time off"
-msgstr "Pihenjen egy kicsit"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:68
-msgid "Eat fruits if you can 🍐️"
-msgstr "Egyen gyümölcsöt, ha tud 🍐️"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:69
-msgid "Take care of yourself"
-msgstr "Vigyázzon magára"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:70
-msgid "Remember to have some fun"
-msgstr "Szórakozzon egy kicsit"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:71
-msgid "You're doing great"
-msgstr "Nagyszerűen csinálja"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:76
-msgid "Smile, breathe and go slowly"
-msgstr "Mosolyogjon, lélegezzen és lassítson"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:77
-msgid "Wherever you go, there you are"
-msgstr "Ahová megy, pont ott van"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:78
-msgid "Working hard is always rewarded"
-msgstr "A nehéz munka mindig megtérül"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:79
-msgid "Keep calm"
-msgstr "Maradjon nyugodt"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:80
-msgid "You can do it"
-msgstr "Meg tudja csinálni"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:81
-msgid "Meanwhile, spread the love ♥️"
-msgstr "Addig is, hirdesse az igét ♥️"
-
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:345
+#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
 msgid "Scheduled"
 msgstr "Ütemezett"
 
@@ -511,30 +448,3 @@ msgstr "Feladatlisták"
 #: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:32
 msgid "New List"
 msgstr "Új lista"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:53
-msgid "No more tasks left"
-msgstr "Nincs több feladat"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:54
-msgid "Nothing else to do here"
-msgstr "Nincs semmi teendő"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:55
-msgid "You made it!"
-msgstr "Megcsinálta!"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:56
-msgid "Looks like there’s nothing else left here"
-msgstr "Úgy néz ki, nem maradt hátra semmi sem"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:94
-#, c-format
-msgid "%d task for today"
-msgid_plural "%d tasks for today"
-msgstr[0] "%d feladat van mára"
-msgstr[1] "%d feladat van mára"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:109
-msgid "No tasks scheduled for today"
-msgstr "Nincsenek mára ütemezett feladatok"
