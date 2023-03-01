@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-01-25 16:09+0000\n"
-"PO-Revision-Date: 2023-01-27 23:49+0300\n"
+"POT-Creation-Date: 2023-02-12 07:12+0000\n"
+"PO-Revision-Date: 2023-02-20 23:19+0300\n"
 "Last-Translator: Sabri Ünal <libreajans@gmail.com>\n"
 "Language-Team: Türkçe <gnome-turk@gnome.org>\n"
 "Language: tr\n"
@@ -65,7 +65,7 @@ msgstr "Kişisel görevlerinizi yönetin"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor"
+msgid "Task;Productivity;Todo;Endeavor;"
 msgstr "Görev;Verimlilik;Üretkenlik;Yapılacaklar;Endeavor;"
 
 #: data/org.gnome.todo.gschema.xml:6
@@ -365,7 +365,7 @@ msgstr "GNOME Çevrim İçi Hesaplarʼı yüklerken hata"
 
 #: src/plugins/eds/gtd-provider-eds.c:190
 msgid "Failed to connect to task list"
-msgstr "Görev listesine bağlanma başarısız oldu"
+msgstr "Görev listesine bağlanamadı"
 
 #: src/plugins/eds/gtd-provider-local.c:50
 msgid "On This Computer"
