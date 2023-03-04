@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-01-24 18:30+0000\n"
-"PO-Revision-Date: 2023-01-25 00:40+0300\n"
+"POT-Creation-Date: 2023-02-12 07:12+0000\n"
+"PO-Revision-Date: 2023-02-12 18:59+0300\n"
 "Last-Translator: Aleksandr Melman <Alexmelman88@gmail.com>\n"
 "Language-Team: Russian <gnome-cyr@gnome.org>\n"
 "Language: ru\n"
@@ -60,7 +60,7 @@ msgstr "Управляйте своими персональными задач�
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor"
+msgid "Task;Productivity;Todo;Endeavor;"
 msgstr "Задачи;Продуктивность;Todo;Endeavor;"
 
 #: data/org.gnome.todo.gschema.xml:6
@@ -311,7 +311,7 @@ msgstr "_Комбинации клавиш"
 
 #: src/gui/menus.ui:15
 msgid "_About Endeavour"
-msgstr "_О Endeavour"
+msgstr "_О приложении"
 
 #: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
@@ -321,7 +321,7 @@ msgstr "Общие"
 #: src/gui/shortcuts-dialog.ui:18
 msgctxt "shortcut window"
 msgid "Quit"
-msgstr "Завершить"
+msgstr "Закрыть"
 
 #: src/gui/shortcuts-dialog.ui:24
 msgctxt "shortcut window"
