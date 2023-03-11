@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-01-24 18:30+0000\n"
-"PO-Revision-Date: 2023-01-24 23:25+0100\n"
+"POT-Creation-Date: 2023-02-12 07:12+0000\n"
+"PO-Revision-Date: 2023-03-11 09:03+0100\n"
 "Last-Translator: Jürgen Benvenuti <gastornis@posteo.org>\n"
 "Language-Team: German <gnome-de@gnome.org>\n"
 "Language: de\n"
@@ -66,7 +66,7 @@ msgstr "Verwalten von persönlichen Aufgaben"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor"
+msgid "Task;Productivity;Todo;Endeavor;"
 msgstr "Aufgaben;Produktivität;Todo;Endeavour;"
 
 #: data/org.gnome.todo.gschema.xml:6
