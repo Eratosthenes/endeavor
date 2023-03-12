@@ -1,17 +1,17 @@
 # Swedish translation for Endeavour.
-# Copyright © 2015-2022 Endeavour's COPYRIGHT HOLDER
+# Copyright © 2015-2023 Endeavour's COPYRIGHT HOLDER
 # This file is distributed under the same license as the Endeavour package.
 # Marcus Gisslen <marcus.gisslen@gmail.com>, 2015.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2015, 2016, 2017, 2018, 2019, 2021, 2022.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023.
 # Sebastian Rasmussen <sebras@gmail.com>, 2015.
-# Luna Jernberg <droidbittin@gmail.com>, 2020, 2021.
+# Luna Jernberg <droidbittin@gmail.com>, 2020, 2021, 2023.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-10-31 20:53+0000\n"
-"PO-Revision-Date: 2022-10-31 22:51+0100\n"
+"POT-Creation-Date: 2023-02-12 07:12+0000\n"
+"PO-Revision-Date: 2023-03-12 16:07+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -19,11 +19,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.2.2\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
 #: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
-#: src/gui/gtd-omni-area.ui:44 src/main.c:37
+#: src/main.c:37
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:116
 msgid "Endeavour"
 msgstr "Endeavour"
 
@@ -48,7 +49,7 @@ msgstr "Tomt tillstånd"
 msgid "Task lists"
 msgstr "Uppgiftslistor"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:131
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
 msgid "Jamie Murphy"
 msgstr "Jamie Murphy"
 
@@ -59,8 +60,8 @@ msgstr "Hantera dina uppgifter som ska göras"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;"
-msgstr "Uppgift;Produktivitet;Effektivitet;"
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "Uppgift;Produktivitet;Effektivitet;Todo;Endeavor;"
 
 #: data/org.gnome.todo.gschema.xml:6
 msgid "Window maximized"
@@ -129,7 +130,7 @@ msgstr "Skriv ut versionsinformation och avsluta"
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Copyright © 2015–2022 Endeavour-upphovsmännen"
 
-#: src/gui/gtd-application.c:125
+#: src/gui/gtd-application.c:126
 msgid "translator-credits"
 msgstr ""
 "Marcus Gisslén <marcus.gisslen@gmail.com>\n"
@@ -264,12 +265,20 @@ msgstr "Uppgiften <b>%s</b> togs bort"
 msgid "Undo"
 msgstr "Ångra"
 
+#: src/gui/gtd-task-list-view.ui:69
+msgid "Tasks Will Appear Here"
+msgstr "Uppgifter kommer att visas här"
+
+#: src/gui/gtd-task-list-view.ui:78
+msgid "Add Tasks..."
+msgstr "Lägg till uppgifter…"
+
 #: src/gui/gtd-task-row.c:127
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:152
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:177
-#: src/plugins/today-panel/gtd-panel-today.c:295
+#: src/plugins/today-panel/gtd-panel-today.c:175
+#: src/plugins/today-panel/gtd-panel-today.c:293
 msgid "Today"
 msgstr "I dag"
 
@@ -286,7 +295,7 @@ msgstr "I morgon"
 msgid "Yesterday"
 msgstr "I går"
 
-#: src/gui/gtd-window.c:87
+#: src/gui/gtd-window.c:84
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -306,27 +315,27 @@ msgstr "_Tangentbordsgenvägar"
 msgid "_About Endeavour"
 msgstr "_Om Endeavour"
 
-#: src/gui/shortcuts-dialog.ui:16
+#: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Allmänt"
 
-#: src/gui/shortcuts-dialog.ui:21
+#: src/gui/shortcuts-dialog.ui:18
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Avsluta"
 
-#: src/gui/shortcuts-dialog.ui:28
+#: src/gui/shortcuts-dialog.ui:24
 msgctxt "shortcut window"
 msgid "Help"
 msgstr "Hjälp"
 
-#: src/gui/shortcuts-dialog.ui:37 src/gui/shortcuts-dialog.ui:45
+#: src/gui/shortcuts-dialog.ui:32 src/gui/shortcuts-dialog.ui:39
 msgctxt "shortcut window"
 msgid "Move to the panel/view up"
 msgstr "Gå till panelen/vyn ovan"
 
-#: src/gui/shortcuts-dialog.ui:53 src/gui/shortcuts-dialog.ui:61
+#: src/gui/shortcuts-dialog.ui:46 src/gui/shortcuts-dialog.ui:53
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Gå till panelen/vyn nedan"
@@ -371,92 +380,20 @@ msgid "Error fetching tasks from list"
 msgstr "Fel vid hämtning av uppgifter från lista"
 
 #: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:111
+#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
 msgid "Inbox"
 msgstr "Inkorg"
 
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:168
+#: src/plugins/today-panel/gtd-panel-today.c:166
 msgid "Overdue"
 msgstr "Försenade"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:388
+#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
 msgid "Next 7 Days"
 msgstr "De närmaste 7 dagarna"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:56
-msgid "Did you drink some water today?"
-msgstr "Har du druckit lite vatten i dag?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:57
-msgid "What are your goals for today?"
-msgstr "Vad är dina mål för i dag?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:58
-msgid "Can you let your creativity flow?"
-msgstr "Kan du låta din kreativitet flöda?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:59
-msgid "How are you feeling right now?"
-msgstr "Hur mår du just nu?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:60
-msgid "At what point is it good enough?"
-msgstr "Vid vilken punkt är det tillräckligt bra?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:65
-msgid "Remember to breathe. Good. Don't stop."
-msgstr "Kom ihåg att andas. Bra. Sluta inte."
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:66
-msgid "Don't forget to drink some water"
-msgstr "Glöm inte att dricka lite vatten"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:67
-msgid "Remember to take some time off"
-msgstr "Kom ihåg att ta lite ledig tid"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:68
-msgid "Eat fruits if you can 🍐️"
-msgstr "Ät frukt om du kan 🍐️"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:69
-msgid "Take care of yourself"
-msgstr "Ta hand om dig själv"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:70
-msgid "Remember to have some fun"
-msgstr "Kom ihåg att ha roligt"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:71
-msgid "You're doing great"
-msgstr "Du gör det bra"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:76
-msgid "Smile, breathe and go slowly"
-msgstr "Le, andas och gå långsamt"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:77
-msgid "Wherever you go, there you are"
-msgstr "Här har man alltid med sig"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:78
-msgid "Working hard is always rewarded"
-msgstr "Hårt arbete belönas alltid"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:79
-msgid "Keep calm"
-msgstr "Behåll lugnet"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:80
-msgid "You can do it"
-msgstr "Du klarar av det"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:81
-msgid "Meanwhile, spread the love ♥️"
-msgstr "Under tiden, sprid kärleken ♥️"
-
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:345
+#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
 msgid "Scheduled"
 msgstr "Schemalagd"
 
@@ -521,32 +458,80 @@ msgstr "Uppgiftslistor"
 msgid "New List"
 msgstr "Ny lista"
 
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:53
-msgid "No more tasks left"
-msgstr "Inga fler uppgifter kvar"
+#~ msgid "Did you drink some water today?"
+#~ msgstr "Har du druckit lite vatten i dag?"
 
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:54
-msgid "Nothing else to do here"
-msgstr "Ingenting mer att göra här"
+#~ msgid "What are your goals for today?"
+#~ msgstr "Vad är dina mål för i dag?"
 
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:55
-msgid "You made it!"
-msgstr "Du klarade det!"
+#~ msgid "Can you let your creativity flow?"
+#~ msgstr "Kan du låta din kreativitet flöda?"
 
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:56
-msgid "Looks like there’s nothing else left here"
-msgstr "Ser ut som att det inte finns något mer här"
+#~ msgid "How are you feeling right now?"
+#~ msgstr "Hur mår du just nu?"
 
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:94
+#~ msgid "At what point is it good enough?"
+#~ msgstr "Vid vilken punkt är det tillräckligt bra?"
+
+#~ msgid "Remember to breathe. Good. Don't stop."
+#~ msgstr "Kom ihåg att andas. Bra. Sluta inte."
+
+#~ msgid "Don't forget to drink some water"
+#~ msgstr "Glöm inte att dricka lite vatten"
+
+#~ msgid "Remember to take some time off"
+#~ msgstr "Kom ihåg att ta lite ledig tid"
+
+#~ msgid "Eat fruits if you can 🍐️"
+#~ msgstr "Ät frukt om du kan 🍐️"
+
+#~ msgid "Take care of yourself"
+#~ msgstr "Ta hand om dig själv"
+
+#~ msgid "Remember to have some fun"
+#~ msgstr "Kom ihåg att ha roligt"
+
+#~ msgid "You're doing great"
+#~ msgstr "Du gör det bra"
+
+#~ msgid "Smile, breathe and go slowly"
+#~ msgstr "Le, andas och gå långsamt"
+
+#~ msgid "Wherever you go, there you are"
+#~ msgstr "Här har man alltid med sig"
+
+#~ msgid "Working hard is always rewarded"
+#~ msgstr "Hårt arbete belönas alltid"
+
+#~ msgid "Keep calm"
+#~ msgstr "Behåll lugnet"
+
+#~ msgid "You can do it"
+#~ msgstr "Du klarar av det"
+
+#~ msgid "Meanwhile, spread the love ♥️"
+#~ msgstr "Under tiden, sprid kärleken ♥️"
+
+#~ msgid "No more tasks left"
+#~ msgstr "Inga fler uppgifter kvar"
+
+#~ msgid "Nothing else to do here"
+#~ msgstr "Ingenting mer att göra här"
+
+#~ msgid "You made it!"
+#~ msgstr "Du klarade det!"
+
+#~ msgid "Looks like there’s nothing else left here"
+#~ msgstr "Ser ut som att det inte finns något mer här"
+
 #, c-format
-msgid "%d task for today"
-msgid_plural "%d tasks for today"
-msgstr[0] "%d uppgift i dag"
-msgstr[1] "%d uppgifter i dag"
+#~ msgid "%d task for today"
+#~ msgid_plural "%d tasks for today"
+#~ msgstr[0] "%d uppgift i dag"
+#~ msgstr[1] "%d uppgifter i dag"
 
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:109
-msgid "No tasks scheduled for today"
-msgstr "Inga uppgifter schemalagda för i dag"
+#~ msgid "No tasks scheduled for today"
+#~ msgstr "Inga uppgifter schemalagda för i dag"
 
 #~ msgid "Style Variant"
 #~ msgstr "Stilvariant"
@@ -569,12 +554,6 @@ msgstr "Inga uppgifter schemalagda för i dag"
 
 #~ msgid "Meanwhile, spread the love"
 #~ msgstr "Under tiden, sprid kärleken"
-
-#~ msgid "Tasks Will Appear Here"
-#~ msgstr "Uppgifter kommer att visas här"
-
-#~ msgid "Add Tasks…"
-#~ msgstr "Lägg till uppgifter…"
 
 #~ msgid "Add More Tasks…"
 #~ msgstr "Lägg till mer uppgifter…"
