@@ -165,7 +165,7 @@ create_transient_row (GtdTaskRow *self)
   new_row = GTD_TASK_ROW (gtd_task_row_new (self->task, self->renderer));
 
   gtk_widget_set_size_request (GTK_WIDGET (new_row),
-                               gtk_widget_get_allocated_width (GTK_WIDGET (self)),
+                               gtk_widget_get_width (GTK_WIDGET (self)),
                                -1);
 
   gtk_revealer_set_reveal_child (GTK_REVEALER (new_row->edit_panel_revealer), self->active);
@@ -213,27 +213,26 @@ on_button_press_event_cb (GtkGestureClick *gesture,
                           GtdTaskRow      *self)
 {
   GtkWidget *widget;
-  gdouble real_x;
-  gdouble real_y;
+  graphene_point_t point, out_point;
 
   widget = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture));
+  point = GRAPHENE_POINT_INIT (x, y);
 
-  gtk_widget_translate_coordinates (widget,
-                                    GTK_WIDGET (self),
-                                    x,
-                                    y,
-                                    &real_x,
-                                    &real_y);
+  if (gtk_widget_compute_point (widget,
+                                GTK_WIDGET (self),
+                                &point,
+                                &out_point))
+    {
+      self->clicked_x = out_point.x;
+      self->clicked_y = out_point.y;
 
-  self->clicked_x = real_x;
-  self->clicked_y = real_y;
-
-  GTD_TRACE_MSG ("GtkGestureClick:pressed received from a %s at %.1lf,%.1lf (%.1lf,%.1lf)",
-                 G_OBJECT_TYPE_NAME (widget),
-                 x,
-                 y,
-                 real_x,
-                 real_y);
+      GTD_TRACE_MSG ("GtkGestureClick:pressed received from a %s at %.1lf,%.1lf (%.1lf,%.1lf)",
+                     G_OBJECT_TYPE_NAME (widget),
+                     x,
+                     y,
+                     out_point.x,
+                     out_point.y);
+    }
 }
 
 static GdkContentProvider*

@@ -266,7 +266,6 @@ on_hyperlink_clicked_cb (GtkGestureClick *gesture,
                          gdouble          y,
                          GtdEditPane     *self)
 {
-  GdkEventSequence *sequence;
   GtkTextBuffer *buffer;
   GtkTextView *text_view;
   GtkTextIter end_iter;
@@ -279,8 +278,7 @@ on_hyperlink_clicked_cb (GtkGestureClick *gesture,
   GTD_ENTRY;
 
   /* Claim the sequence to prevent propagating to GtkListBox and closing the row */
-  sequence = gtk_gesture_single_get_current_sequence (GTK_GESTURE_SINGLE (gesture));
-  gtk_gesture_set_sequence_state (GTK_GESTURE (gesture), sequence, GTK_EVENT_SEQUENCE_CLAIMED);
+  gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
 
   text_view = GTK_TEXT_VIEW (gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture)));
   buffer = gtk_text_view_get_buffer (text_view);

@@ -549,7 +549,7 @@ static GtkListBoxRow*
 get_drop_row_at_y (GtdTaskListView *self,
                    gdouble          y)
 {
-  GtkAllocation row_allocation;
+  graphene_rect_t out_bounds;
   GtkListBoxRow *hovered_row;
   GtkListBoxRow *task_row;
   GtkListBoxRow *drop_row;
@@ -563,32 +563,35 @@ get_drop_row_at_y (GtdTaskListView *self,
   drop_row = NULL;
   task_row = hovered_row;
 
-  gtk_widget_get_allocation (GTK_WIDGET (hovered_row), &row_allocation);
-
-  /*
-   * If the pointer if in the top part of the row, move the DnD row to
-   * the previous row.
-   */
-  if (y < row_allocation.y + row_allocation.height / 2)
+  if (gtk_widget_compute_bounds (GTK_WIDGET (hovered_row),
+                                 gtk_widget_get_parent (GTK_WIDGET (hovered_row)),
+                                 &out_bounds))
     {
-      GtkWidget *aux;
-
-      /* Search for a valid task row */
-      for (aux = gtk_widget_get_prev_sibling (GTK_WIDGET (hovered_row));
-           aux;
-           aux = gtk_widget_get_prev_sibling (aux))
+      /*
+       * If the pointer if in the top part of the row, move the DnD row to
+       * the previous row.
+       */
+      if (y < out_bounds.origin.y + out_bounds.size.height / 2)
         {
-          /* Skip DnD, New task and hidden rows */
-          if (!gtk_widget_get_visible (aux))
-            continue;
+          GtkWidget *aux;
 
-          drop_row = GTK_LIST_BOX_ROW (aux);
-          break;
+          /* Search for a valid task row */
+          for (aux = gtk_widget_get_prev_sibling (GTK_WIDGET (hovered_row));
+               aux;
+               aux = gtk_widget_get_prev_sibling (aux))
+            {
+              /* Skip DnD, New task and hidden rows */
+              if (!gtk_widget_get_visible (aux))
+                continue;
+
+              drop_row = GTK_LIST_BOX_ROW (aux);
+              break;
+            }
         }
-    }
-  else
-    {
-      drop_row = task_row;
+      else
+        {
+          drop_row = task_row;
+        }
     }
 
   return GTD_IS_TASK_ROW (drop_row) ? drop_row : NULL;
@@ -615,7 +618,8 @@ check_dnd_scroll (GtdTaskListView *self,
                   gboolean         should_cancel,
                   gdouble          y)
 {
-  gdouble current_y, height;
+  gdouble height;
+  graphene_point_t point, out_point;
 
   if (should_cancel)
     {
@@ -628,31 +632,33 @@ check_dnd_scroll (GtdTaskListView *self,
       return;
     }
 
-  height = gtk_widget_get_allocated_height (self->scrolled_window);
-  gtk_widget_translate_coordinates (GTK_WIDGET (self->listbox),
-                                    self->scrolled_window,
-                                    0, y,
-                                    NULL, &current_y);
-
-  if (current_y < DND_SCROLL_OFFSET || current_y > height - DND_SCROLL_OFFSET)
+  height = gtk_widget_get_height (self->scrolled_window);
+  point = GRAPHENE_POINT_INIT (0, y);
+  if (gtk_widget_compute_point (GTK_WIDGET (self->listbox),
+                                self->scrolled_window,
+                                &point,
+                                &out_point))
     {
-      if (self->scroll_timeout_id > 0)
-        return;
+      if (out_point.y < DND_SCROLL_OFFSET || out_point.y > height - DND_SCROLL_OFFSET)
+        {
+          if (self->scroll_timeout_id > 0)
+            return;
 
-      /* Start the autoscroll */
-      self->scroll_up = current_y < DND_SCROLL_OFFSET;
-      self->scroll_timeout_id = g_timeout_add (25,
-                                               scroll_to_dnd,
-                                               self);
-    }
-  else
-    {
-      if (self->scroll_timeout_id == 0)
-        return;
+          /* Start the autoscroll */
+          self->scroll_up = out_point.y < DND_SCROLL_OFFSET;
+          self->scroll_timeout_id = g_timeout_add (25,
+                                                   scroll_to_dnd,
+                                                   self);
+        }
+      else
+        {
+          if (self->scroll_timeout_id == 0)
+            return;
 
-      /* Cancel the autoscroll */
-      g_source_remove (self->scroll_timeout_id);
-      self->scroll_timeout_id = 0;
+          /* Cancel the autoscroll */
+          g_source_remove (self->scroll_timeout_id);
+          self->scroll_timeout_id = 0;
+        }
     }
 }
 

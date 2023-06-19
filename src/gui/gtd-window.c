@@ -156,7 +156,7 @@ add_widgets (GtdWindow *self,
           break;
 
         case GTK_ALIGN_START:
-        case GTK_ALIGN_BASELINE:
+        case GTK_ALIGN_BASELINE_FILL:
         case GTK_ALIGN_FILL:
         default:
           gtk_box_append (self->panel_box_start, l->data);
