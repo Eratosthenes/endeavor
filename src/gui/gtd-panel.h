@@ -37,8 +37,6 @@ struct _GtdPanelInterface
 
   const gchar*       (*get_panel_title)                    (GtdPanel        *panel);
 
-  GList*             (*get_header_widgets)                 (GtdPanel        *panel);
-
   const GMenu*       (*get_menu)                           (GtdPanel        *panel);
 
   GIcon*             (*get_icon)                           (GtdPanel        *self);
@@ -56,8 +54,6 @@ struct _GtdPanelInterface
 const gchar*         gtd_panel_get_panel_name                    (GtdPanel           *panel);
 
 const gchar*         gtd_panel_get_panel_title                   (GtdPanel           *panel);
-
-GList*               gtd_panel_get_header_widgets                (GtdPanel           *panel);
 
 const GMenu*         gtd_panel_get_menu                          (GtdPanel           *panel);
 

@@ -116,12 +116,6 @@ gtd_panel_inbox_get_panel_title (GtdPanel *panel)
   return _("Inbox");
 }
 
-static GList*
-gtd_panel_inbox_get_header_widgets (GtdPanel *panel)
-{
-  return NULL;
-}
-
 static const GMenu*
 gtd_panel_inbox_get_menu (GtdPanel *panel)
 {
@@ -153,7 +147,6 @@ gtd_panel_iface_init (GtdPanelInterface *iface)
 {
   iface->get_panel_name = gtd_panel_inbox_get_panel_name;
   iface->get_panel_title = gtd_panel_inbox_get_panel_title;
-  iface->get_header_widgets = gtd_panel_inbox_get_header_widgets;
   iface->get_menu = gtd_panel_inbox_get_menu;
   iface->get_icon = gtd_panel_inbox_get_icon;
   iface->get_priority = gtd_panel_inbox_get_priority;

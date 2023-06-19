@@ -33,10 +33,6 @@
  * A panel must have a unique name (see #GtdPanel:name) and a title.
  * The title can change dynamically. Avoid long titles.
  *
- * The panel may also provide header widgets, which will be placed
- * in the headerbar according to the #GtkWidget:halign property. See
- * gtd_panel_get_header_widgets() for a detailed explanation.
- *
  * The #GtdPanel:icon and #GtdPanel:priority properties are used by
  * the sidebar. The former is used to display the icon, and the latter
  * is used to determine the position of the panel relative to the
@@ -166,29 +162,6 @@ gtd_panel_get_panel_title (GtdPanel *panel)
   g_return_val_if_fail (GTD_PANEL_GET_IFACE (panel)->get_panel_title, NULL);
 
   return GTD_PANEL_GET_IFACE (panel)->get_panel_title (panel);
-}
-
-/**
- * gtd_panel_get_header_widgets:
- * @panel: a #GtdPanel
- *
- * Retrieves the list of widgets to be placed at headerbar. The
- * position of the widget is determined by the #GtkWidget::halign
- * property.
- *
- * Widgets with @GTK_ALIGN_START halign will be packed into the
- * start of the headerbar, and @GTK_ALIGN_END at the end. Other
- * values are silently ignored.
- *
- * Returns: (transfer container) (element-type Gtk.Widget): the list of #GtkWidget
- */
-GList*
-gtd_panel_get_header_widgets (GtdPanel *panel)
-{
-  g_return_val_if_fail (GTD_IS_PANEL (panel), NULL);
-  g_return_val_if_fail (GTD_PANEL_GET_IFACE (panel)->get_header_widgets, NULL);
-
-  return GTD_PANEL_GET_IFACE (panel)->get_header_widgets (panel);
 }
 
 /**

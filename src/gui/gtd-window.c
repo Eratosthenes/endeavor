@@ -52,8 +52,6 @@ struct _GtdWindow
   GtkMenuButton      *gear_menu_button;
   AdwLeaflet         *leaflet;
   GtkWidget          *new_list_button;
-  GtkBox             *panel_box_end;
-  GtkBox             *panel_box_start;
   GtkMenuButton      *primary_menu_button;
   GtkStack           *stack;
   GtdSidebar         *sidebar;
@@ -139,50 +137,6 @@ load_geometry (GtdWindow *self)
 
   if (maximized)
     gtk_window_maximize (window);
-}
-
-static void
-add_widgets (GtdWindow *self,
-             GList     *widgets)
-{
-  GList *l;
-
-  for (l = widgets; l; l = l->next)
-    {
-      switch (gtk_widget_get_halign (l->data))
-        {
-        case GTK_ALIGN_END:
-          gtk_box_append (self->panel_box_end, l->data);
-          break;
-
-        case GTK_ALIGN_START:
-        case GTK_ALIGN_BASELINE_FILL:
-        case GTK_ALIGN_FILL:
-        default:
-          gtk_box_append (self->panel_box_start, l->data);
-          break;
-        }
-    }
-}
-
-static void
-remove_widgets (GtdWindow *self,
-                GList     *widgets)
-{
-  GList *l;
-
-  for (l = widgets; l; l = l->next)
-    {
-      GtkBox *box;
-
-      if (gtk_widget_get_halign (l->data) == GTK_ALIGN_END)
-        box = self->panel_box_end;
-      else
-        box = self->panel_box_start;
-
-      g_object_ref (l->data);
-      gtk_box_remove (box, l->data);
-    }
 }
 
 static void
@@ -312,33 +266,11 @@ on_stack_visible_child_cb (GtdWindow  *self,
 {
   GtkWidget *visible_child;
   GtdPanel *panel;
-  GList *header_widgets;
 
   GTD_ENTRY;
 
   visible_child = gtk_stack_get_visible_child (stack);
   panel = GTD_PANEL (visible_child);
-
-  /* Remove previous panel's widgets */
-  if (self->active_panel)
-    {
-      header_widgets = gtd_panel_get_header_widgets (self->active_panel);
-
-      /* Disconnect signals */
-      g_signal_handlers_disconnect_by_func (self->active_panel,
-                                            on_panel_menu_changed_cb,
-                                            self);
-
-      remove_widgets (self, header_widgets);
-
-      g_list_free (header_widgets);
-    }
-
-  /* Add current panel's header widgets */
-  header_widgets = gtd_panel_get_header_widgets (panel);
-  add_widgets (self, header_widgets);
-
-  g_list_free (header_widgets);
 
   g_signal_connect (panel, "notify::menu", G_CALLBACK (on_panel_menu_changed_cb), self);
 
@@ -614,8 +546,6 @@ gtd_window_class_init (GtdWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, gear_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, leaflet);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, new_list_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, panel_box_end);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, panel_box_start);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, primary_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar_box);
