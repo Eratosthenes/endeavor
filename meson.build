@@ -1,7 +1,7 @@
 project(
      'endeavour',
               'c',
-          version: '43',
+          version: '45.alpha',
           license: 'GPL3+',
   default_options: [ 'buildtype=debugoptimized', 'warning_level=1' ],
     meson_version: '>= 0.57.0'
@@ -127,7 +127,7 @@ add_project_arguments(common_flags + compiler_flags, language: 'c')
 endeavour_deps = [
   dependency('glib-2.0', version: '>= 2.58.0'),
   dependency('gtk4', version: '>= 3.92.0'),
-  dependency('libadwaita-1', version: '>= 1.3.beta'),
+  dependency('libadwaita-1', version: '>= 1.4.alpha'),
   dependency('gio-2.0', version: '>= 2.43.4'),
   dependency('gmodule-export-2.0'),
   dependency('goa-1.0', version: '>= 3.2.0'),
