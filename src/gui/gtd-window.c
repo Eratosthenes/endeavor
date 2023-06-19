@@ -57,8 +57,7 @@ struct _GtdWindow
   GtdSidebar         *sidebar;
   GtkWidget          *sidebar_box;
 
-  AdwToastOverlay    *sidebar_overlay;
-  AdwToastOverlay    *content_overlay;
+  AdwToastOverlay    *notification_overlay;
 
   GtdPanel           *active_panel;
   GtdPanel           *task_list_panel;
@@ -334,14 +333,7 @@ on_show_notification_cb (GtdManager      *manager,
   g_hash_table_insert (self->notification_list, (char *) g_value_get_string (&btn_label), toast);
   g_signal_connect (toast, "dismissed", G_CALLBACK (on_toast_dismissed_cb), notification);
 
-  if (adw_leaflet_get_folded (self->leaflet)) {
-    if (adw_leaflet_get_visible_child (self->leaflet) == self->content_box)
-      adw_toast_overlay_add_toast (self->content_overlay, toast);
-    if (adw_leaflet_get_visible_child (self->leaflet) == self->sidebar_box)
-      adw_toast_overlay_add_toast (self->sidebar_overlay, toast);
-  } else {
-    adw_toast_overlay_add_toast (self->content_overlay, toast);
-  }
+  adw_toast_overlay_add_toast (self->notification_overlay, toast);
 }
 
 static void
@@ -550,8 +542,7 @@ gtd_window_class_init (GtdWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar_box);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, stack);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar_overlay);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, content_overlay);
+  gtk_widget_class_bind_template_child (widget_class, GtdWindow, notification_overlay);
 
   gtk_widget_class_bind_template_callback (widget_class, on_back_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_back_sidebar_button_clicked_cb);
