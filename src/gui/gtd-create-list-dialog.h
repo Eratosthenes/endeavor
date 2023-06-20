@@ -1,6 +1,6 @@
-/* gtd-provider-popover.h
+/* gtd-create-list-dialog.h
  *
- * Copyright (C) 2015 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright (C) 2023 Jamie Murphy <jmurphy@gnome.org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,19 +16,19 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef GTD_PROVIDER_POPOVER_H
-#define GTD_PROVIDER_POPOVER_H
+#ifndef GTD_CREATE_LIST_DIALOG_H
+#define GTD_CREATE_LIST_DIALOG_H
 
-#include <gtk/gtk.h>
+#include <adwaita.h>
 
 G_BEGIN_DECLS
 
-#define GTD_TYPE_PROVIDER_POPOVER (gtd_provider_popover_get_type())
+#define GTD_TYPE_CREATE_LIST_DIALOG (gtd_create_list_dialog_get_type ())
 
-G_DECLARE_FINAL_TYPE (GtdProviderPopover, gtd_provider_popover, GTD, PROVIDER_POPOVER, GtkPopover)
+G_DECLARE_FINAL_TYPE (GtdCreateListDialog, gtd_create_list_dialog, GTD, CREATE_LIST_DIALOG, AdwWindow)
 
-GtkWidget*         gtd_provider_popover_new                       (void);
+GtkWidget *        gtd_create_list_dialog_new                     (GtkWindow *parent);
 
 G_END_DECLS
 
-#endif /* GTD_PROVIDER_POPOVER_H */
+#endif /* GTD_CREATE_LIST_DIALOG_H */

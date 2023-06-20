@@ -24,12 +24,12 @@
 #include "config.h"
 
 #include "gtd-application.h"
+#include "gtd-create-list-dialog.h"
 #include "gtd-debug.h"
 #include "gtd-task-list-view.h"
 #include "gtd-manager.h"
 #include "gtd-notification.h"
 #include "gtd-provider.h"
-#include "gtd-provider-popover.h"
 #include "gtd-panel.h"
 #include "gtd-panel-all-tasks.h"
 #include "gtd-panel-inbox.h"
@@ -236,6 +236,17 @@ on_back_button_clicked_cb (GtkButton *button,
                               "win.toggle-archive",
                               "b",
                               FALSE);
+}
+
+static void
+on_new_list_clicked_cb (GtdWindow *self,
+                        GtkButton *button)
+{
+  g_return_if_fail (GTD_IS_WINDOW (self));
+
+  GtkWidget *dialog = gtd_create_list_dialog_new (GTK_WINDOW (self));
+
+  gtk_window_present (GTK_WINDOW (dialog));
 }
 
 static void
@@ -519,7 +530,6 @@ gtd_window_class_init (GtdWindowClass *klass)
                                          1,
                                          GTD_TYPE_PANEL);
 
-  g_type_ensure (GTD_TYPE_PROVIDER_POPOVER);
   g_type_ensure (GTD_TYPE_SIDEBAR);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-window.ui");
@@ -535,6 +545,7 @@ gtd_window_class_init (GtdWindowClass *klass)
 
   gtk_widget_class_bind_template_callback (widget_class, on_back_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_stack_visible_child_cb);
+  gtk_widget_class_bind_template_callback (widget_class, on_new_list_clicked_cb);
 
   gtk_widget_class_install_action (widget_class, "toast.activated", "s", (GtkWidgetActionActivateFunc) toast_activated_cb);
 }

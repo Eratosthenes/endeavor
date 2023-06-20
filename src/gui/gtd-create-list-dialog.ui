@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtdCreateListDialog" parent="AdwWindow">
+    <property name="modal">True</property>
+    <property name="resizable">False</property>
+    <property name="width-request">400</property>
+    <property name="focus-widget">list_name_entry</property>
+    <property name="content">
+      <object class="AdwNavigationView" id="nav_view">
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="title" translatable="yes">New List</property>
+            <property name="tag">new-list</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwClamp">
+                    <property name="maximum-size">380</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                        <child>
+                          <object class="AdwEntryRow" id="list_name_entry">
+                            <property name="title" translatable="yes">List Name</property>
+                            <signal name="changed" handler="text_changed_cb" object="GtdCreateListDialog" swapped="yes"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="provider">
+                            <property name="title">Provider</property>
+                            <property name="subtitle">Local</property>
+                            <property name="activatable">True</property>
+                            <signal name="activated" handler="switch_provider_clicked_cb" object="GtdCreateListDialog" swapped="yes"/>"
+                            <child type="prefix">
+                              <object class="GtkImage" id="provider_image">
+                                <property name="icon-name">goa-account</property>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <child type="bottom">
+                  <object class="GtkActionBar">
+                    <child type="end">
+                      <object class="GtkButton" id="create_button">
+                        <property name="label" translatable="yes">Create _List</property>
+                        <property name="receives-default">True</property>
+                        <property name="use-underline">True</property>
+                        <property name="sensitive">False</property>
+                        <signal name="clicked" handler="create_clicked_cb" object="GtdCreateListDialog" swapped="yes"/>
+                        <style>
+                          <class name="suggested-action"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="title" translatable="yes">Select Storage Location</property>
+            <property name="tag">select-provider</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwClamp">
+                    <property name="maximum-size">380</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
+                    <child>
+                      <object class="GtkListBox" id="provider_listbox">
+                        <property name="hexpand">True</property>
+                        <property name="vexpand">True</property>
+                        <property name="selection_mode">browse</property>
+                        <style>
+                          <class name="boxed-list"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

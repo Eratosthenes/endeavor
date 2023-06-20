@@ -39,12 +39,12 @@
                       <object class="AdwHeaderBar">
                         <property name="show-back-button">False</property>
                         <child>
-                          <object class="GtkMenuButton" id="new_list_button">
+                          <object class="GtkButton" id="new_list_button">
                             <property name="can_focus">True</property>
                             <property name="icon-name">list-add-symbolic</property>
                             <property name="receives_default">True</property>
-                            <property name="popover">new_list_popover</property>
                             <property name="halign">start</property>
+                            <signal name="clicked" handler="on_new_list_clicked_cb" object="GtdWindow" swapped="yes"/>
                           </object>
                         </child>
                         <child>
@@ -115,8 +115,4 @@
       </object>
     </child>
   </template>
-
-  <object class="GtdProviderPopover" id="new_list_popover">
-    <property name="position">bottom</property>
-  </object>
 </interface>

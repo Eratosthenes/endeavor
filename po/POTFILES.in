@@ -19,8 +19,8 @@ src/gui/gtd-panel-next-week.c
 src/gui/gtd-panel-task-list.c
 src/gui/gtd-panel-task-list.ui
 src/gui/gtd-panel-today.c
-src/gui/gtd-provider-popover.c
-src/gui/gtd-provider-popover.ui
+src/gui/gtd-create-list-dialog.c
+src/gui/gtd-create-list-dialog.ui
 src/gui/gtd-provider-row.ui
 src/gui/gtd-provider-selector.ui
 src/gui/gtd-sidebar-provider-row.ui
