@@ -17,7 +17,7 @@ flatpak:master:
     extends: .flatpak
     stage: flatpak
     variables:
-        MANIFEST_PATH: "build-aux/flatpak/org.gnome.Todo.json"
+        MANIFEST_PATH: "build-aux/org.gnome.Todo.Devel.json"
         RUNTIME_REPO: "https://nightly.gnome.org/gnome-nightly.flatpakrepo"
         # Replace with your application name, as written in the manifest
         FLATPAK_MODULE: "endeavour"
