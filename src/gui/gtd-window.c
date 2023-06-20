@@ -45,27 +45,25 @@
 
 struct _GtdWindow
 {
-  AdwApplicationWindow application;
+  AdwApplicationWindow    application;
 
-  GtkWidget          *back_button;
-  GtkWidget          *content_box;
-  GtkMenuButton      *gear_menu_button;
-  AdwLeaflet         *leaflet;
-  GtkWidget          *new_list_button;
-  GtkMenuButton      *primary_menu_button;
-  GtkStack           *stack;
-  GtdSidebar         *sidebar;
-  GtkWidget          *sidebar_box;
+  GtkWidget              *back_button;
+  GtkMenuButton          *gear_menu_button;
+  AdwNavigationSplitView *split_view;
+  GtkWidget              *new_list_button;
+  GtkMenuButton          *primary_menu_button;
+  GtkStack               *stack;
+  GtdSidebar             *sidebar;
 
-  AdwToastOverlay    *notification_overlay;
+  AdwToastOverlay        *notification_overlay;
 
-  GtdPanel           *active_panel;
-  GtdPanel           *task_list_panel;
+  GtdPanel               *active_panel;
+  GtdPanel               *task_list_panel;
 
-  GHashTable         *notification_list;
+  GHashTable             *notification_list;
 
-  GList              *panels_set;
-  GSimpleActionGroup *action_group;
+  GList                  *panels_set;
+  GSimpleActionGroup     *action_group;
 };
 
 typedef struct
@@ -215,7 +213,7 @@ on_action_activate_panel_activated_cb (GSimpleAction *simple,
   gtd_panel_activate (panel, panel_parameters);
 
   gtk_stack_set_visible_child (self->stack, GTK_WIDGET (panel));
-  adw_leaflet_navigate (self->leaflet, ADW_NAVIGATION_DIRECTION_FORWARD);
+  gtk_widget_activate_action (GTK_WIDGET (self->split_view), "navigation.push", "s", "content");
 }
 
 static void
@@ -228,13 +226,6 @@ on_action_toggle_archive_activated_cb (GSimpleAction *simple,
 
   gtk_widget_set_visible (self->new_list_button, !archive_visible);
   gtd_sidebar_set_archive_visible (self->sidebar, archive_visible);
-}
-
-static void
-on_back_sidebar_button_clicked_cb (GtkButton *button,
-                                   GtdWindow *self)
-{
-  adw_leaflet_navigate (self->leaflet, ADW_NAVIGATION_DIRECTION_BACK);
 }
 
 static void
@@ -534,18 +525,15 @@ gtd_window_class_init (GtdWindowClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-window.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, back_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, content_box);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, gear_menu_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, leaflet);
+  gtk_widget_class_bind_template_child (widget_class, GtdWindow, split_view);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, new_list_button);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, primary_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar_box);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, stack);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, notification_overlay);
 
   gtk_widget_class_bind_template_callback (widget_class, on_back_button_clicked_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_back_sidebar_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_stack_visible_child_cb);
 
   gtk_widget_class_install_action (widget_class, "toast.activated", "s", (GtkWidgetActionActivateFunc) toast_activated_cb);
