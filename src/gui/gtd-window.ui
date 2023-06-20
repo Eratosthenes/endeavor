@@ -39,9 +39,9 @@
                         <property name="show-back-button">False</property>
                         <child>
                           <object class="GtkMenuButton" id="new_list_button">
-                            <property name="can_focus">1</property>
-                            <property name="label" translatable="yes">New List</property>
-                            <property name="receives_default">1</property>
+                            <property name="can_focus">True</property>
+                            <property name="icon-name">list-add-symbolic</property>
+                            <property name="receives_default">True</property>
                             <property name="popover">new_list_popover</property>
                             <property name="halign">start</property>
                           </object>
@@ -49,8 +49,8 @@
                         <child>
                           <object class="GtkButton" id="back_button">
                             <property name="visible" bind-source="new_list_button" bind-property="visible" bind-flags="sync-create|invert-boolean" />
-                            <property name="can_focus">1</property>
-                            <property name="receives_default">1</property>
+                            <property name="can_focus">True</property>
+                            <property name="receives_default">True</property>
                             <property name="halign">start</property>
                             <property name="icon-name">go-previous-symbolic</property>
                             <signal name="clicked" handler="on_back_button_clicked_cb" object="GtdWindow" swapped="no" />
@@ -87,7 +87,7 @@
                         <property name="show-title">False</property>
                         <child type="end">
                           <object class="GtkMenuButton" id="gear_menu_button">
-                            <property name="can_focus">1</property>
+                            <property name="can_focus">True</property>
                             <property name="icon-name">view-more-symbolic</property>
                           </object>
                         </child>
@@ -96,8 +96,8 @@
 
                     <property name="content">
                       <object class="GtkStack" id="stack">
-                        <property name="hexpand">true</property>
-                        <property name="vexpand">true</property>
+                        <property name="hexpand">True</property>
+                        <property name="vexpand">True</property>
                         <property name="transition_duration">250</property>
                         <property name="transition_type">crossfade</property>
                         <signal name="notify::visible-child" handler="on_stack_visible_child_cb" object="GtdWindow" swapped="yes"/>
