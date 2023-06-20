@@ -26,6 +26,7 @@
       <object class="AdwToastOverlay" id="notification_overlay">
         <child>
           <object class="AdwNavigationSplitView" id="split_view">
+            <property name="min-sidebar-width">200</property>
 
             <property name="sidebar">
               <object class="AdwNavigationPage">
