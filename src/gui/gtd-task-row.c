@@ -750,6 +750,13 @@ gtd_task_row_get_active (GtdTaskRow *self)
   return self->active;
 }
 
+static void
+destroy_edit_pane (GtdTaskRow *self)
+{
+  gtk_revealer_set_child (GTK_REVEALER (self->edit_panel_revealer), NULL);
+  self->edit_pane = NULL;
+}
+
 void
 gtd_task_row_set_active (GtdTaskRow *self,
                          gboolean    active)
@@ -793,8 +800,9 @@ gtd_task_row_set_active (GtdTaskRow *self,
 
       GTD_TRACE_MSG ("Destroying edit pane");
 
-      gtk_revealer_set_child (GTK_REVEALER (self->edit_panel_revealer), NULL);
-      self->edit_pane = NULL;
+      g_timeout_add_once (gtk_revealer_get_transition_duration (GTK_REVEALER (self->edit_panel_revealer)),
+                          (GSourceOnceFunc) destroy_edit_pane,
+                          self);
     }
 
   /* And reveal or hide it */
@@ -834,3 +842,4 @@ gtd_task_row_set_sizegroups (GtdTaskRow   *self,
   gtk_size_group_add_widget (name_group, GTK_WIDGET (self->task_list_label));
   gtk_size_group_add_widget (name_group, GTK_WIDGET (self->task_date_label));
 }
+
