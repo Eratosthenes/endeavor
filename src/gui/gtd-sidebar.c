@@ -38,7 +38,7 @@
 
 struct _GtdSidebar
 {
-  GtkWidget           parent;
+  AdwBin              parent;
 
   GtkListBox         *archive_listbox;
   GtkListBoxRow      *archive_row;
@@ -51,7 +51,7 @@ struct _GtdSidebar
   GSimpleActionGroup *action_group;
 };
 
-G_DEFINE_TYPE (GtdSidebar, gtd_sidebar, GTK_TYPE_WIDGET)
+G_DEFINE_TYPE (GtdSidebar, gtd_sidebar, ADW_TYPE_BIN)
 
 
 /*
@@ -837,7 +837,7 @@ gtd_sidebar_class_init (GtdSidebarClass *klass)
   object_class->constructed = gtd_sidebar_constructed;
   object_class->dispose = gtd_sidebar_dispose;
 
-  g_type_ensure (GTD_TYPE_MAX_SIZE_LAYOUT);
+  /* g_type_ensure (GTD_TYPE_MAX_SIZE_LAYOUT); */
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-sidebar.ui");
 
