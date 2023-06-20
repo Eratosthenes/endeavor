@@ -25,3 +25,20 @@ star:checked {
   animation-duration: 400ms;
   animation-timing-function: linear;
 }
+
+.colour-button {
+  border-radius: 9999px;
+  padding: 0;
+  background: transparent;
+  min-width: 30px;
+  min-height: 30px;
+}
+
+.colour-button:checked {
+  box-shadow: 0 0 0 3px @accent_bg_color;
+}
+
+.colour-button > widget {
+  border-radius: 9999px;
+}
+

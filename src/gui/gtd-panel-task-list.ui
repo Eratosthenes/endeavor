@@ -23,15 +23,15 @@
               <object class="GtkBox">
                 <property name="orientation">vertical</property>
                 <child>
-                  <object class="GtkFlowBox" id="colors_flowbox">
-                    <property name="hexpand">true</property>
-                    <property name="vexpand">true</property>
+                  <object class="GtkFlowBox" id="colours_box">
+                    <property name="homogeneous">True</property>
+                    <property name="halign">center</property>
                     <property name="selection-mode">none</property>
-                    <property name="min-children-per-line">3</property>
-                    <property name="max-children-per-line">3</property>
-                    <signal name="child-activated" handler="on_colors_flowbox_child_activated_cb" object="GtdPanelTaskList" swapped="no"/>
+                    <property name="min-children-per-line">4</property>
+                    <property name="max-children-per-line">4</property>
                   </object>
                 </child>
+
                 <child>
                   <object class="GtkModelButton">
                     <property name="text" translatable="yes">Rename</property>
@@ -111,3 +111,4 @@
     </child>
   </object>
 </interface>
+

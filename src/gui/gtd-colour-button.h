@@ -1,4 +1,4 @@
-/* gtd-color-button.h
+/* gtd-colour-button.h
  *
  * Copyright 2018 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
  *
@@ -24,15 +24,15 @@
 
 G_BEGIN_DECLS
 
-#define GTD_TYPE_COLOR_BUTTON (gtd_color_button_get_type())
+#define GTD_TYPE_colour_BUTTON (gtd_colour_button_get_type())
 
-G_DECLARE_FINAL_TYPE (GtdColorButton, gtd_color_button, GTD, COLOR_BUTTON, GtkWidget)
+G_DECLARE_FINAL_TYPE (GtdcolourButton, gtd_colour_button, GTD, colour_BUTTON, GtkWidget)
 
-GtkWidget*           gtd_color_button_new                        (const GdkRGBA      *color);
+GtkWidget*           gtd_colour_button_new                        (const GdkRGBA      *colour);
 
-const GdkRGBA*       gtd_color_button_get_color                  (GtdColorButton     *self);
+const GdkRGBA*       gtd_colour_button_get_colour                  (GtdcolourButton     *self);
 
-void                 gtd_color_button_set_color                  (GtdColorButton     *self,
-                                                                  const GdkRGBA      *color);
+void                 gtd_colour_button_set_colour                  (GtdcolourButton     *self,
+                                                                  const GdkRGBA      *colour);
 
 G_END_DECLS

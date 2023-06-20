@@ -54,7 +54,7 @@ sources += files(
   'engine/gtd-task-eds.c',
   'engine/gtd-task-list-eds.c',
   'gui/gtd-application.c',
-  'gui/gtd-color-button.c',
+  'gui/gtd-colour-button.c',
   'gui/gtd-edit-pane.c',
   'gui/gtd-markdown-renderer.c',
   'gui/gtd-max-size-layout.c',

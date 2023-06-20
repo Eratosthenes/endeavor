@@ -22,7 +22,7 @@
 
 #include <glib/gi18n.h>
 
-#include "gtd-color-button.h"
+#include "gtd-colour-button.h"
 #include "gtd-debug.h"
 #include "gtd-manager.h"
 #include "gtd-panel.h"
@@ -37,20 +37,17 @@ struct _GtdPanelTaskList
   GtkBox              parent;
 
   GtkButton          *archive_button;
-  GtkFlowBox         *colors_flowbox;
+  GtkFlowBox         *colours_box;
   GtkPopover         *popover;
   GtkStack           *popover_stack;
   GtkWidget          *rename_button;
   GtkEditable        *rename_entry;
   GtdTaskListView    *task_list_view;
-
-  GtkWidget          *previous_color_button;
 };
 
 
-static void          on_colors_flowbox_child_activated_cb        (GtkFlowBox         *colors_flowbox,
-                                                                  GtkFlowBoxChild    *child,
-                                                                  GtdPanelTaskList   *self);
+static void          on_colour_button_toggled_cb                 (GtdPanelTaskList *self,
+                                                                  GtkToggleButton  *toggle);
 
 static void          on_task_list_updated_cb                     (GObject           *source,
                                                                   GAsyncResult      *result,
@@ -86,7 +83,7 @@ static guint signals[N_SIGNALS] = { 0, };
  * Auxiliary methods
  */
 
-static const gchar * const colors[] =
+static const gchar * const colours[] =
 {
   "#3584e4",
   "#33d17a",
@@ -96,64 +93,80 @@ static const gchar * const colors[] =
   "#9141ac",
   "#986a44",
   "#3d3846",
-  "#ffffff",
 };
 
+static GtkWidget *
+get_flow_box_child (GtdPanelTaskList *self,
+                    uint              index)
+{
+  GtkFlowBoxChild *fb_child = gtk_flow_box_get_child_at_index (self->colours_box,
+                                                              index);
+  GtkWidget *child = NULL;
+
+  if (fb_child)
+    child = gtk_flow_box_child_get_child (fb_child);
+
+  return child;
+}
+
 static void
-populate_color_grid (GtdPanelTaskList *self)
+populate_colour_grid (GtdPanelTaskList *self)
 {
   guint i;
 
-  for (i = 0; i < G_N_ELEMENTS (colors); i++)
+  for (i = 0; i < G_N_ELEMENTS (colours); i++)
     {
-      GtkWidget *button;
-      GdkRGBA color;
+      GtkWidget *button = GTK_WIDGET (gtk_toggle_button_new ());
+      GtkWidget *colour_widget;
+      GtkToggleButton *grouping_button = GTK_TOGGLE_BUTTON (get_flow_box_child (self, 0));
+      GdkRGBA colour;
 
-      gdk_rgba_parse (&color, colors[i]);
+      gdk_rgba_parse (&colour, colours[i]);
 
-      button = gtd_color_button_new (&color);
-      gtk_widget_set_size_request (button, -1, 24);
+      colour_widget = gtd_colour_button_new (&colour);
 
-      gtk_flow_box_insert (self->colors_flowbox, button, -1);
+      gtk_widget_add_css_class (button, "colour-button");
+      gtk_widget_set_overflow (button, GTK_OVERFLOW_HIDDEN);
+      gtk_button_set_child (GTK_BUTTON (button), colour_widget);
+      g_signal_connect_object (button, "toggled",
+                               G_CALLBACK (on_colour_button_toggled_cb),
+                               self,
+                               G_CONNECT_SWAPPED);
+
+      if (grouping_button != NULL)
+        gtk_toggle_button_set_group (GTK_TOGGLE_BUTTON (button), grouping_button);
+
+      gtk_flow_box_insert (self->colours_box, button, -1);
     }
 }
 
 static void
-update_selected_color (GtdPanelTaskList *self)
+update_selected_colour (GtdPanelTaskList *self)
 {
-  g_autoptr (GdkRGBA) color = NULL;
+  g_autoptr (GdkRGBA) colour = NULL;
   GtdTaskList *list;
   GtkWidget *button;
   guint i;
 
   list = GTD_TASK_LIST (gtd_task_list_view_get_model (self->task_list_view));
-  color = gtd_task_list_get_color (list);
+  colour = gtd_task_list_get_color (list);
   button = NULL;
 
-  for (i = 0; i < G_N_ELEMENTS (colors); i++)
+  for (i = 0; i < G_N_ELEMENTS (colours); i++)
     {
       GdkRGBA c;
 
-      gdk_rgba_parse (&c, colors[i]);
+      gdk_rgba_parse (&c, colours[i]);
 
-      if (gdk_rgba_equal (&c, color))
+      if (gdk_rgba_equal (&c, colour))
         {
-          button = GTK_WIDGET (gtk_flow_box_get_child_at_index (self->colors_flowbox, i));
+          button = get_flow_box_child (self, i);
           break;
         }
     }
 
   if (button)
-    {
-      g_signal_handlers_block_by_func (button, on_colors_flowbox_child_activated_cb, self);
-      g_signal_emit_by_name (button, "activate");
-      g_signal_handlers_unblock_by_func (button, on_colors_flowbox_child_activated_cb, self);
-    }
-  else if (self->previous_color_button)
-    {
-      gtk_widget_unset_state_flags (self->previous_color_button, GTK_STATE_FLAG_SELECTED);
-      self->previous_color_button = NULL;
-    }
+    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (button), true);
 }
 
 static void
@@ -266,40 +279,26 @@ on_archive_button_clicked_cb (GtkButton        *button,
 }
 
 static void
-on_colors_flowbox_child_activated_cb (GtkFlowBox       *colors_flowbox,
-                                      GtkFlowBoxChild  *child,
-                                      GtdPanelTaskList *self)
+on_colour_button_toggled_cb (GtdPanelTaskList *self,
+                             GtkToggleButton  *toggle)
 {
-  const GdkRGBA *color;
+  GtdcolourButton *colour_button = GTD_colour_BUTTON (gtk_widget_get_first_child (GTK_WIDGET (toggle)));
+  const GdkRGBA *colour = gtd_colour_button_get_colour (colour_button);
   GtdTaskList *list;
-  GtkWidget *color_button;
 
   list = GTD_TASK_LIST (gtd_task_list_view_get_model (self->task_list_view));
 
   g_assert (list != NULL);
 
-  color_button = gtk_flow_box_child_get_child (child);
+  g_debug ("Setting new colour for task list '%s'", gtd_task_list_get_name (list));
 
-  if (self->previous_color_button == color_button)
-    return;
-
-  gtk_widget_set_state_flags (color_button, GTK_STATE_FLAG_SELECTED, FALSE);
-
-  if (self->previous_color_button)
-    gtk_widget_unset_state_flags (self->previous_color_button, GTK_STATE_FLAG_SELECTED);
-
-  g_debug ("Setting new color for task list '%s'", gtd_task_list_get_name (list));
-
-  color = gtd_color_button_get_color (GTD_COLOR_BUTTON (color_button));
-  gtd_task_list_set_color (list, color);
+  gtd_task_list_set_color (list, colour);
 
   gtd_provider_update_task_list (gtd_task_list_get_provider (list),
                                  list,
                                  NULL,
                                  on_task_list_updated_cb,
                                  self);
-
-  self->previous_color_button = color_button;
 }
 
 static void
@@ -572,7 +571,7 @@ gtd_panel_task_list_class_init (GtdPanelTaskListClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-panel-task-list.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, archive_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, colors_flowbox);
+  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, colours_box);
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, popover);
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, popover_stack);
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, rename_button);
@@ -581,7 +580,6 @@ gtd_panel_task_list_class_init (GtdPanelTaskListClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, task_list_view);
 
   gtk_widget_class_bind_template_callback (widget_class, on_archive_button_clicked_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_colors_flowbox_child_activated_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_delete_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_go_to_rename_page_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_popover_hidden_cb);
@@ -595,7 +593,7 @@ gtd_panel_task_list_init (GtdPanelTaskList *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  populate_color_grid (self);
+  populate_colour_grid (self);
 }
 
 GtkWidget*
@@ -621,7 +619,7 @@ gtd_panel_task_list_set_task_list (GtdPanelTaskList *self,
 
   gtd_task_list_view_set_model (self->task_list_view, G_LIST_MODEL (list));
 
-  update_selected_color (self);
+  update_selected_colour (self);
   update_archive_button (self);
 
   g_object_notify (G_OBJECT (self), "title");
