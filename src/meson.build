@@ -7,8 +7,14 @@ sources = []
 configure_file(output: 'config.h', configuration: config_h)
 
 vcs_tag = vcs_tag(
-     input: 'gtd-vcs.h.in',
-    output: 'gtd-vcs.h'
+       command: ['git', 'rev-parse', '--short', 'HEAD'],
+	 input: configure_file(
+	   input: 'gtd-vcs.h.in',
+  	   output: 'gtd-vcs.h.in',
+	   configuration: {'VERSION': meson.project_version()}
+    	 ),
+         output: 'gtd-vcs.h',
+ replace_string: '%VCS_TAG%'
 )
 
 vcs_identifier_h = declare_dependency(sources: vcs_tag)

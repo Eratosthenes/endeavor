@@ -24,6 +24,6 @@
 
 G_BEGIN_DECLS
 
-#define GTD_VCS_TAG "@VCS_TAG@"
+#define GTD_VCS_TAG "@VERSION@-%VCS_TAG%"
 
 G_END_DECLS
