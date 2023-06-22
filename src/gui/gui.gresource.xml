@@ -5,6 +5,7 @@
     <file compressed="true" preprocess="xml-stripblanks">gtd-edit-pane.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-new-task-row.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-panel-task-list.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">gtd-rename-list-dialog.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-sidebar.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-sidebar-list-row.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">gtd-sidebar-panel-row.ui</file>

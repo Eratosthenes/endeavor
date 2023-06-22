@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtdRenameListDialog" parent="AdwMessageDialog">
+    <property name="modal">True</property>
+    <property name="heading" translatable="yes">Rename List</property>
+    <child>
+      <object class="GtkEntry" id="entry">
+        <signal name="activate" handler="activated_cb" object="GtdRenameListDialog" swapped="yes"/>
+        <signal name="changed" handler="text_changed_cb" object="GtdRenameListDialog" swapped="yes"/>
+      </object>
+    </child>
+    <property name="default-response">rename</property>
+    <property name="close-response">cancel</property>
+    <signal name="response" handler="response_cb" object="GtdRenameListDialog" swapped="yes"/>
+    <responses>
+      <response id="cancel" translatable="yes">_Cancel</response>
+      <response id="rename" translatable="yes" appearance="destructive" enabled="false">_Rename</response>
+    </responses>
+  </template>
+</interface>

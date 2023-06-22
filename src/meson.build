@@ -66,6 +66,7 @@ sources += files(
   'gui/gtd-panel-next-week.c',
   'gui/gtd-panel-task-list.c',
   'gui/gtd-panel-today.c',
+  'gui/gtd-rename-list-dialog.c',
   'gui/gtd-sidebar.c',
   'gui/gtd-sidebar-list-row.c',
   'gui/gtd-sidebar-panel-row.c',

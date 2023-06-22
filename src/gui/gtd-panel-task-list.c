@@ -29,6 +29,7 @@
 #include "gtd-provider.h"
 #include "gtd-task-list.h"
 #include "gtd-panel-task-list.h"
+#include "gtd-rename-list-dialog.h"
 #include "gtd-task-list-view.h"
 #include "gtd-utils.h"
 
@@ -39,9 +40,6 @@ struct _GtdPanelTaskList
   GtkButton          *archive_button;
   GtkFlowBox         *colours_box;
   GtkPopover         *popover;
-  GtkStack           *popover_stack;
-  GtkWidget          *rename_button;
-  GtkEditable        *rename_entry;
   GtdTaskListView    *task_list_view;
 };
 
@@ -170,42 +168,6 @@ update_selected_colour (GtdPanelTaskList *self)
 }
 
 static void
-rename_list (GtdPanelTaskList *self)
-{
-  g_autofree gchar *new_name = NULL;
-  GtdTaskList *list;
-
-  g_assert (gtk_widget_get_visible (GTK_WIDGET (self->popover)));
-  g_assert (g_utf8_validate (gtk_editable_get_text (self->rename_entry), -1, NULL));
-
-  list = GTD_TASK_LIST (gtd_task_list_view_get_model (self->task_list_view));
-  g_assert (list != NULL);
-
-  new_name = g_strdup (gtk_editable_get_text (self->rename_entry));
-  new_name = g_strstrip (new_name);
-
-  /*
-   * Even though the Rename button is insensitive, we may still reach here
-   * by activating the entry.
-   */
-  if (!new_name || new_name[0] == '\0')
-    return;
-
-  if (g_strcmp0 (new_name, gtd_task_list_get_name (list)) != 0)
-    {
-      gtd_task_list_set_name (list, new_name);
-      gtd_provider_update_task_list (gtd_task_list_get_provider (list),
-                                     list,
-                                     NULL,
-                                     on_task_list_updated_cb,
-                                     self);
-    }
-
-  gtk_popover_popdown (self->popover);
-  gtk_editable_set_text (self->rename_entry, "");
-}
-
-static void
 update_archive_button (GtdPanelTaskList *self)
 {
   GtdTaskList *list;
@@ -319,45 +281,12 @@ static void
 on_go_to_rename_page_button_clicked_cb (GtkButton        *button,
                                         GtdPanelTaskList *self)
 {
-  gtk_stack_set_visible_child_name (self->popover_stack, "rename");
-}
+  GtkWindow *window = GTK_WINDOW (gtk_widget_get_root (GTK_WIDGET (self)));
 
-static void
-on_popover_hidden_cb (GtkPopover       *popover,
-                      GtdPanelTaskList *self)
-{
-  gtk_editable_set_text (self->rename_entry, "");
-  gtk_stack_set_visible_child_name (self->popover_stack, "main");
-}
+  GtkWidget *dialog = gtd_rename_list_dialog_new (window,
+                                                  gtd_panel_task_list_get_task_list (self));
 
-static void
-on_rename_button_clicked_cb (GtkButton        *button,
-                             GtdPanelTaskList *self)
-{
-  rename_list (self);
-}
-
-static void
-on_rename_entry_activated_cb (GtkEntry         *entry,
-                              GtdPanelTaskList *self)
-{
-  rename_list (self);
-}
-
-static void
-on_rename_entry_text_changed_cb (GtkEditable      *entry,
-                                 GParamSpec       *pspec,
-                                 GtdPanelTaskList *self)
-{
-  g_autofree gchar *new_name = NULL;
-  gboolean valid;
-
-  new_name = g_strdup (gtk_editable_get_text (entry));
-  new_name = g_strstrip (new_name);
-
-  valid = new_name && new_name[0] != '\0';
-
-  gtk_widget_set_sensitive (self->rename_button, valid);
+  gtk_window_present (GTK_WINDOW (dialog));
 }
 
 
@@ -573,19 +502,11 @@ gtd_panel_task_list_class_init (GtdPanelTaskListClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, archive_button);
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, colours_box);
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, popover);
-  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, popover_stack);
-  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, rename_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, rename_entry);
-  gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, rename_entry);
   gtk_widget_class_bind_template_child (widget_class, GtdPanelTaskList, task_list_view);
 
   gtk_widget_class_bind_template_callback (widget_class, on_archive_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_delete_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_go_to_rename_page_button_clicked_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_popover_hidden_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_rename_button_clicked_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_rename_entry_activated_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_rename_entry_text_changed_cb);
 }
 
 static void
