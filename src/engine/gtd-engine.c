@@ -52,6 +52,7 @@ const gchar *supported_accounts[] = {
   "exchange",
   "google",
   "owncloud",
+  "webdav",
   NULL
 };
 
