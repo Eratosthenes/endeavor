@@ -161,7 +161,6 @@ on_task_list_eds_loaded_cb (GObject      *source_object,
   source = gtd_task_list_eds_get_source (list);
 
   g_hash_table_insert (priv->task_lists, e_source_dup_uid (source), g_object_ref (list));
-  g_object_set_data (G_OBJECT (source), "task-list", list);
 
   g_debug ("Task list '%s' successfully connected", e_source_get_display_name (source));
 }
@@ -240,22 +239,25 @@ on_source_removed_cb (GtdProviderEds *provider,
                       ESource        *source)
 {
   GtdProviderEdsPrivate *priv;
-  GtdTaskList *list;
+  g_autoptr (GtdTaskList) list = NULL;
+  g_autofree char *uid = NULL;
 
   GTD_ENTRY;
 
   priv = gtd_provider_eds_get_instance_private (provider);
-  list = g_object_get_data (G_OBJECT (source), "task-list");
 
-  if (!g_hash_table_remove (priv->task_lists, gtd_object_get_uid (GTD_OBJECT (list))))
-    GTD_RETURN ();
-
-  /*
-   * Since all subclasses will have this signal given that they
-   * are all GtdProvider implementations, it's not that bad
-   * to let it stay here.
-   */
-  g_signal_emit_by_name (provider, "list-removed", list);
+  if (g_hash_table_steal_extended (priv->task_lists,
+                                   e_source_get_uid (source),
+                                   (gpointer *)&uid,
+                                   (gpointer *)&list))
+    {
+      /*
+       * Since all subclasses will have this signal given that they
+       * are all GtdProvider implementations, it's not that bad
+       * to let it stay here.
+       */
+      g_signal_emit_by_name (provider, "list-removed", list);
+    }
 
   GTD_EXIT;
 }
