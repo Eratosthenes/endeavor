@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-03-01 22:07+0000\n"
-"PO-Revision-Date: 2023-02-20 23:19+0300\n"
+"POT-Creation-Date: 2023-07-24 23:48+0000\n"
+"PO-Revision-Date: 2023-10-17 01:19+0300\n"
 "Last-Translator: Sabri Ünal <libreajans@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -25,16 +25,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.4\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
-#: src/main.c:37
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:116
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:115
+#: src/gui/gtd-window.ui:119 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
+#: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your tasks"
 msgstr "Görevlerinizi yönetin"
 
@@ -58,10 +58,6 @@ msgstr "Görev listeleri"
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
 msgid "Jamie Murphy"
 msgstr "Jamie Murphy"
-
-#: data/org.gnome.Todo.desktop.in.in:4
-msgid "Manage your personal tasks"
-msgstr "Kişisel görevlerinizi yönetin"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
@@ -103,39 +99,48 @@ msgstr "Yeni listelerin ekleneceği öntanımlı sağlayıcı"
 msgid "The identifier of the default provider to add new lists to"
 msgstr "Yeni listelerin ekleneceği öntanımlı sağlayıcının tanımlayıcısı"
 
-#: data/org.gnome.todo.gschema.xml:26
-msgid "List of active extensions"
-msgstr "Aktif uzantılar listesi"
+#: src/engine/gtd-engine.c:141
+msgid "Error loading GNOME Online Accounts"
+msgstr "GNOME Çevrim İçi Hesaplarʼı yüklerken hata"
 
-#: data/org.gnome.todo.gschema.xml:27
-msgid "The list of active extensions"
-msgstr "Aktif uzantılar listesi"
+#: src/engine/gtd-provider-eds.c:190
+msgid "Failed to connect to task list"
+msgstr "Görev listesine bağlanamadı"
 
-#: data/org.gnome.todo.gschema.xml:31
-msgid "Sidebar revealed"
-msgstr "Kenar çubuğu belirgin"
+#: src/engine/gtd-provider-local.c:50
+msgid "On This Computer"
+msgstr "Bu Bilgisayarda"
 
-#: data/org.gnome.todo.gschema.xml:32
-msgid "Whether the sidebar is revealed or not"
-msgstr "Kenar çubuğunun belirgin olup olmaması"
+#: src/engine/gtd-provider-local.c:62
+msgid "Local"
+msgstr "Yerel"
 
-#: src/gui/gtd-application.c:66
+#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434
+#: src/engine/gtd-task-list-eds.c:458
+msgid "Error fetching tasks from list"
+msgstr "Listeden görevleri getirirken hata"
+
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:116
+msgid "Inbox"
+msgstr "Gelen Kutusu"
+
+#: src/gui/gtd-application.c:65
 msgid "Quit Endeavour"
 msgstr "Endeavourʼdan Çık"
 
-#: src/gui/gtd-application.c:67
+#: src/gui/gtd-application.c:66
 msgid "Enable debug messages"
 msgstr "Hata ayıklama iletilerini etkinleştir"
 
-#: src/gui/gtd-application.c:68
+#: src/gui/gtd-application.c:67
 msgid "Print version information and exit"
 msgstr "Sürüm bilgisini yazdır ve çık"
 
-#: src/gui/gtd-application.c:119
+#: src/gui/gtd-application.c:118
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Telif Hakları © 2015–2023 Endeavour yazarları"
 
-#: src/gui/gtd-application.c:126
+#: src/gui/gtd-application.c:125
 msgid "translator-credits"
 msgstr ""
 "Emin Tufan Çetin <etcetin@gmail.com>\n"
@@ -144,10 +149,8 @@ msgstr ""
 "Çağatay Yiğit Şahin <cyigitsahin@outlook.com>\n"
 "Sabri Ünal <libreajans@gmail.com>"
 
-#: src/gui/gtd-edit-pane.c:93
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:140
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:113
+#: src/gui/gtd-panel-next-week.c:116
 msgid "No date set"
 msgstr "Tarih ayarlanmadı"
 
@@ -176,26 +179,6 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Yok"
 
-#: src/gui/gtd-initial-setup-window.ui:20
-msgid "Welcome"
-msgstr "Hoş Geldiniz"
-
-#: src/gui/gtd-initial-setup-window.ui:31
-msgid "Log in to online accounts to access your tasks"
-msgstr "Görevlerinize erişmek için çevrim içi hesaplarda oturum açın"
-
-#: src/gui/gtd-initial-setup-window.ui:53
-msgid "Endeavour Setup"
-msgstr "Endeavour Kurulumu"
-
-#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "_İptal"
-
-#: src/gui/gtd-initial-setup-window.ui:65
-msgid "_Done"
-msgstr "_Bitti"
-
 #. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
 #, c-format
@@ -210,6 +193,69 @@ msgstr "Görev oluşturulurken hata oluştu"
 msgid "New task…"
 msgstr "Yeni görev…"
 
+#. Translators: This message will never be used with '1 day ago'
+#. * but the singular form is required because some languages do not
+#. * have plurals, some languages reuse the singular form for numbers
+#. * like 21, 31, 41, etc.
+#.
+#: src/gui/gtd-panel-all-tasks.c:126
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d gün önce"
+
+#: src/gui/gtd-panel-all-tasks.c:130 src/gui/gtd-task-row.c:133
+msgid "Yesterday"
+msgstr "Dün"
+
+#: src/gui/gtd-panel-all-tasks.c:134 src/gui/gtd-panel-next-week.c:128
+#: src/gui/gtd-panel-today.c:152 src/gui/gtd-panel-today.c:270
+#: src/gui/gtd-task-row.c:125
+msgid "Today"
+msgstr "Bugün"
+
+#: src/gui/gtd-panel-all-tasks.c:138 src/gui/gtd-panel-next-week.c:132
+#: src/gui/gtd-task-row.c:129
+msgid "Tomorrow"
+msgstr "Yarın"
+
+#: src/gui/gtd-panel-all-tasks.c:322
+msgid "All"
+msgstr "Tümü"
+
+#: src/gui/gtd-panel-next-week.c:124 src/gui/gtd-panel-today.c:143
+msgid "Overdue"
+msgstr "Gecikmiş"
+
+#: src/gui/gtd-panel-next-week.c:362
+msgid "Next 7 Days"
+msgstr "Sonraki 7 Gün"
+
+#: src/gui/gtd-panel-task-list.c:208
+msgid "Unarchive"
+msgstr "Arşivden Çıkar"
+
+#: src/gui/gtd-panel-task-list.c:208 src/gui/gtd-panel-task-list.ui:52
+msgid "Archive"
+msgstr "Arşivle"
+
+#: src/gui/gtd-panel-task-list.c:233
+msgid "An error occurred while updating a task"
+msgstr "Görev güncellenirken hata oluştu"
+
+#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81
+#: src/gui/gtd-panel-task-list.ui:96
+msgid "Rename"
+msgstr "Yeniden Adlandır"
+
+#: src/gui/gtd-panel-task-list.ui:43
+msgid "Clear completed tasks…"
+msgstr "Tamamlanan görevleri temizle…"
+
+#: src/gui/gtd-panel-task-list.ui:58
+msgid "Delete"
+msgstr "Sil"
+
 #: src/gui/gtd-provider-popover.c:97
 msgid "An error occurred while creating a task list"
 msgstr "Görev listesi oluşturulurken hata oluştu"
@@ -217,6 +263,10 @@ msgstr "Görev listesi oluşturulurken hata oluştu"
 #: src/gui/gtd-provider-popover.ui:25
 msgid "Create _List"
 msgstr "Liste _Oluştur"
+
+#: src/gui/gtd-provider-popover.ui:42
+msgid "_Cancel"
+msgstr "İ_ptal"
 
 #: src/gui/gtd-provider-popover.ui:55
 msgid "List Name"
@@ -258,15 +308,32 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Ya da görevlerinizi yalnızca bu bilgisayarda depolayabilirsiniz"
 
-#: src/gui/gtd-task-list-view.c:438
+#: src/gui/gtd-sidebar-provider-row.ui:64
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#: src/gui/gtd-sidebar.c:419
+#, c-format
+msgid "Task list <b>%s</b> removed"
+msgstr "<b>%s</b> görev listesi kaldırıldı"
+
+#: src/gui/gtd-sidebar.c:422 src/gui/gtd-task-list-view.c:454
+msgid "Undo"
+msgstr "Geri Al"
+
+#. Translators: 'archived' as in 'archived task lists'
+#: src/gui/gtd-sidebar.ui:90
+msgid "Archived"
+msgstr "Arşivlenmiş"
+
+#: src/gui/gtd-sidebar.ui:127
+msgid "No Archived Lists"
+msgstr "Arşivlenmiş Liste Yok"
+
+#: src/gui/gtd-task-list-view.c:436
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "<b>%s</b> görevi kaldırıldı"
-
-#: src/gui/gtd-task-list-view.c:456
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:422
-msgid "Undo"
-msgstr "Geri Al"
 
 #: src/gui/gtd-task-list-view.ui:69
 msgid "Tasks Will Appear Here"
@@ -276,35 +343,25 @@ msgstr "Görevler Burada Görünecek"
 msgid "Add Tasks..."
 msgstr "Görev Ekle…"
 
-#: src/gui/gtd-task-row.c:127
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:152
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:175
-#: src/plugins/today-panel/gtd-panel-today.c:293
-msgid "Today"
-msgstr "Bugün"
-
-#: src/gui/gtd-task-row.c:131
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:136
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:156
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
-msgid "Tomorrow"
-msgstr "Yarın"
-
-#: src/gui/gtd-task-row.c:135
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:128
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
-msgid "Yesterday"
-msgstr "Dün"
-
-#: src/gui/gtd-window.c:84
+#: src/gui/gtd-window.c:104
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
 "Bu, Endeavourʼın geliştirme inşasıdır. Hatalar, yanlış davranışlar ve veri "
 "yitimi yaşayabilirsiniz."
+
+#: src/gui/gtd-window.c:363
+msgid "Close"
+msgstr "Kapat"
+
+#: src/gui/gtd-window.c:400
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#: src/gui/gtd-window.ui:45
+msgid "New List"
+msgstr "Yeni Liste"
 
 #: src/gui/menus.ui:7
 msgid "_Help"
@@ -343,119 +400,35 @@ msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Aşağıdaki panele/görünüme taşı"
 
-#. Translators: This message will never be used with '1 day ago'
-#. * but the singular form is required because some languages do not
-#. * have plurals, some languages reuse the singular form for numbers
-#. * like 21, 31, 41, etc.
-#.
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:124
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d gün önce"
+#~ msgid "Manage your personal tasks"
+#~ msgstr "Kişisel görevlerinizi yönetin"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
-msgid "All"
-msgstr "Tümü"
+#~ msgid "List of active extensions"
+#~ msgstr "Aktif uzantılar listesi"
 
-#: src/plugins/eds/gtd-plugin-eds.c:181
-msgid "Error loading GNOME Online Accounts"
-msgstr "GNOME Çevrim İçi Hesaplarʼı yüklerken hata"
+#~ msgid "The list of active extensions"
+#~ msgstr "Aktif uzantılar listesi"
 
-#: src/plugins/eds/gtd-provider-eds.c:190
-msgid "Failed to connect to task list"
-msgstr "Görev listesine bağlanamadı"
+#~ msgid "Sidebar revealed"
+#~ msgstr "Kenar çubuğu belirgin"
 
-#: src/plugins/eds/gtd-provider-local.c:50
-msgid "On This Computer"
-msgstr "Bu Bilgisayarda"
+#~ msgid "Whether the sidebar is revealed or not"
+#~ msgstr "Kenar çubuğunun belirgin olup olmaması"
 
-#: src/plugins/eds/gtd-provider-local.c:62
-msgid "Local"
-msgstr "Yerel"
+#~ msgid "Welcome"
+#~ msgstr "Hoş Geldiniz"
 
-#: src/plugins/eds/gtd-task-list-eds.c:407
-#: src/plugins/eds/gtd-task-list-eds.c:434
-#: src/plugins/eds/gtd-task-list-eds.c:458
-msgid "Error fetching tasks from list"
-msgstr "Listeden görevleri getirirken hata"
+#~ msgid "Log in to online accounts to access your tasks"
+#~ msgstr "Görevlerinize erişmek için çevrim içi hesaplarda oturum açın"
 
-#: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
-msgid "Inbox"
-msgstr "Gelen Kutusu"
+#~ msgid "Endeavour Setup"
+#~ msgstr "Endeavour Kurulumu"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:166
-msgid "Overdue"
-msgstr "Gecikmiş"
+#~ msgid "_Done"
+#~ msgstr "_Bitti"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
-msgid "Next 7 Days"
-msgstr "Sonraki 7 Gün"
+#~ msgid "Scheduled"
+#~ msgstr "Zamanlanmış"
 
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
-msgid "Scheduled"
-msgstr "Zamanlanmış"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:419
-#, c-format
-msgid "Task list <b>%s</b> removed"
-msgstr "<b>%s</b> görev listesi kaldırıldı"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Yükleniyor…"
-
-#. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Arşivlenmiş"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Arşivlenmiş Liste Yok"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-msgid "Unarchive"
-msgstr "Arşivden Çıkar"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
-msgid "Archive"
-msgstr "Arşivle"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:233
-msgid "An error occurred while updating a task"
-msgstr "Görev güncellenirken hata oluştu"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
-msgid "Rename"
-msgstr "Yeniden Adlandır"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
-msgid "Clear completed tasks…"
-msgstr "Tamamlanan görevleri temizle…"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
-msgid "Delete"
-msgstr "Sil"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:407
-msgid "Close"
-msgstr "Kapat"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:444
-msgid "Details"
-msgstr "Ayrıntılar"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:469
-msgid "Task Lists"
-msgstr "Görev Listeleri"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:32
-msgid "New List"
-msgstr "Yeni Liste"
+#~ msgid "Task Lists"
+#~ msgstr "Görev Listeleri"
