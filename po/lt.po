@@ -6,23 +6,23 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-11-04 22:30+0000\n"
-"PO-Revision-Date: 2022-03-07 18:19+0200\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
+"POT-Creation-Date: 2023-05-25 04:45+0000\n"
+"PO-Revision-Date: 2024-02-05 22:49+0200\n"
 "Last-Translator: Aurimas Černius <aurisc4@gmail.com>\n"
 "Language-Team: Lietuvių <gnome-lt@lists.akl.lt>\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n"
-"%100<10 || n%100>=20) ? 1 : 2)\n"
-"X-Generator: Gtranslator 40.0\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
-#: src/gui/gtd-omni-area.ui:44 src/main.c:37
-msgid "To Do"
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:133
+#: src/gui/gtd-omni-area.ui:45 src/main.c:37
+msgid "Endeavour"
 msgstr "Darbai"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:8
@@ -31,15 +31,15 @@ msgstr "Užduočių programa GNOME aplinkai"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:11
 msgid ""
-"GNOME To Do is a task management application designed to integrate with "
-"GNOME. Save and order your todos. Manage multiple todo lists. Keep your "
-"todos on your computer or sync them with cloud providers. Customize your "
-"experience with plugins."
+"Endeavour is a task management application designed to integrate with GNOME. "
+"Save and order your todos. Manage multiple todo lists. Keep your todos on "
+"your computer or sync them with cloud providers. Customize your experience "
+"with plugins."
 msgstr ""
-"GNOME Darbai yra paprasta užduočių tvarkymo programa, sukurta integracijai "
-"su GNOME aplinka. Įrašykite ir rikiuokite savo darbus. Tvarkykite daugelį "
-"darbų sąrašų. Saugokite savo darbus kompiuteryje arba sinchronizuokite juos "
-"su debesų tiekėjais. Prisitaikykite programą sau su įskiepiais."
+"Darbai yra paprasta užduočių tvarkymo programa, sukurta integracijai su "
+"GNOME aplinka. Įrašykite ir rikiuokite savo darbus. Tvarkykite daugelį darbų "
+"sąrašų. Saugokite savo darbus kompiuteryje arba sinchronizuokite juos su "
+"debesų tiekėjais. Prisitaikykite programą sau su įskiepiais."
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:25
 msgid "Welcome screen"
@@ -52,6 +52,10 @@ msgstr "Tuščia būsena"
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:33
 msgid "Task lists"
 msgstr "Užduočių sąrašai"
+
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:146
+msgid "Jamie Murphy"
+msgstr "Jamie Murphy"
 
 #: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your personal tasks"
@@ -79,14 +83,13 @@ msgid "Window size (width and height)."
 msgstr "Lango dydis (plotis ir aukštis)."
 
 #: data/org.gnome.todo.gschema.xml:16
-msgid "First run of GNOME To Do"
-msgstr "Pirmas GNOME Darbų paleidimas"
+msgid "First run of Endeavour"
+msgstr "Pirmas Darbų paleidimas"
 
 #: data/org.gnome.todo.gschema.xml:17
 msgid ""
-"Whether it’s the first run of GNOME To Do (to run the initial setup) or not"
-msgstr ""
-"Ar tai yra pirmas GNOME Darbų paleidimas (vykdyti pradinį nustatymą), ar ne"
+"Whether it’s the first run of Endeavour (to run the initial setup) or not"
+msgstr "Ar tai yra pirmas Darbų paleidimas (vykdyti pradinį nustatymą), ar ne"
 
 #: data/org.gnome.todo.gschema.xml:21
 msgid "Default provider to add new lists to"
@@ -125,18 +128,22 @@ msgstr ""
 "stiliaus schemą."
 
 #: src/gui/gtd-application.c:73
-msgid "Quit GNOME To Do"
-msgstr "Išeiti iš GNOME Darbų"
+msgid "Quit Endeavour"
+msgstr "Išeiti iš Darbų"
 
 #: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Įjungti derinimo pranešimus"
 
-#: src/gui/gtd-application.c:133
-msgid "Copyright © 2015–2020 The To Do authors"
-msgstr "Autorinės teisės © priklauso 2015–2020 Darbų autoriams"
+#: src/gui/gtd-application.c:75
+msgid "Print version information and exit"
+msgstr "Atspausdinti versijos informaciją ir išeiti"
 
-#: src/gui/gtd-application.c:138
+#: src/gui/gtd-application.c:136
+msgid "Copyright © 2015–2022 The Endeavour authors"
+msgstr "Autorių teisės © priklauso 2015–2022 Darbų autoriams"
+
+#: src/gui/gtd-application.c:142
 msgid "translator-credits"
 msgstr ""
 "Išvertė:\n"
@@ -236,8 +243,8 @@ msgid "Log in to online accounts to access your tasks"
 msgstr "Prisijunkite prie internetinių paskyrų savo užduotims pasiekti"
 
 #: src/gui/gtd-initial-setup-window.ui:53
-msgid "To Do Setup"
-msgstr "Darbų nustatymas"
+msgid "Endeavour Setup"
+msgstr "Darbų paleidimas"
 
 #: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
 msgid "_Cancel"
@@ -257,7 +264,7 @@ msgstr "%1$s \t <small>%2$s</small>"
 msgid "An error occurred while creating a task"
 msgstr "Kilo klaida kuriant užduotį"
 
-#: src/gui/gtd-new-task-row.ui:13
+#: src/gui/gtd-new-task-row.ui:14
 msgid "New task…"
 msgstr "Naujas užduotis…"
 
@@ -309,12 +316,12 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Arba galite tiesiog saugoti užduotis šiame kompiuteryje"
 
-#: src/gui/gtd-task-list-view.c:463
+#: src/gui/gtd-task-list-view.c:438
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Užduotis <b>%s</b> pašalinta"
 
-#: src/gui/gtd-task-list-view.c:482
+#: src/gui/gtd-task-list-view.c:457
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Atšaukti"
@@ -346,23 +353,27 @@ msgstr "Vakar"
 msgid "Use system style"
 msgstr "Naudoti sistemos stilių"
 
-#: src/gui/gtd-theme-selector.ui:41
+#: src/gui/gtd-theme-selector.ui:35
 msgid "Light style"
 msgstr "Šviesus stilius"
 
-#: src/gui/gtd-theme-selector.ui:61
+#: src/gui/gtd-theme-selector.ui:49
 msgid "Dark style"
 msgstr "Tamsus stilius"
 
 #: src/gui/gtd-window.c:99
 msgid ""
-"This is a development build of To Do. You may experience errors, wrong "
+"This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
 "Tai yra kuriama Darbų versija. Gali kilti klaidų, neteisingo veikimo ar "
 "duomenų praradimų."
 
-#: src/gui/gtd-window.c:298
+#: src/gui/gtd-window.c:148
+msgid "Close"
+msgstr "Užverti"
+
+#: src/gui/gtd-window.c:297
 msgid "Details"
 msgstr "Detali informacija"
 
@@ -371,8 +382,8 @@ msgid "_Help"
 msgstr "_Žinynas"
 
 #: src/gui/menus.ui:17
-msgid "_About To Do"
-msgstr "_Apie darbus"
+msgid "_About Endeavour"
+msgstr "_Apie Darbus"
 
 #. Translators: This message will never be used with '1 day ago'
 #. * but the singular form is required because some languages do not
@@ -409,27 +420,27 @@ msgstr[1] "Turite %d užduotis šiandienai"
 msgstr[2] "Turite %d užduočių šiandienai"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:6
-msgid "Run To Do on startup"
+msgid "Run Endeavour on startup"
 msgstr "Paleisti Darbus kartu su sistema"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:7
-msgid "Whether GNOME To Do should run on startup"
-msgstr "Ar paleisti GNOME darbus kartu su sistema"
+msgid "Whether Endeavour should run on startup"
+msgstr "Ar paleisti Darbus kartu su sistema"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:11
 msgid "Show notifications on startup"
 msgstr "Rodyti pranešimus paleidžiant sistemą"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:12
-msgid "Whether GNOME To Do should show notifications or not"
-msgstr "Ar GNOME Darbai turėtų rodyti pranešimus"
+msgid "Whether Endeavour should show notifications or not"
+msgstr "Ar Darbai turėtų rodyti pranešimus"
 
 #: src/plugins/background/ui/preferences.ui:41
 msgid "Run on Startup"
 msgstr "Paleisti su sistema"
 
 #: src/plugins/background/ui/preferences.ui:52
-msgid "Run To Do automatically when you log in"
+msgid "Run Endeavour automatically when you log in"
 msgstr "Automatiškai paleisti Darbus prisijungiant"
 
 #: src/plugins/background/ui/preferences.ui:101
@@ -437,7 +448,7 @@ msgid "Show Notifications"
 msgstr "Rodyti pranešimus"
 
 #: src/plugins/background/ui/preferences.ui:112
-msgid "When To Do runs, show a startup notification"
+msgid "When Endeavour runs, show a startup notification"
 msgstr "Paleidžiant Darbus rodyti pradžios pranešimą"
 
 #: src/plugins/eds/gtd-plugin-eds.c:181
@@ -564,7 +575,6 @@ msgid "Archived"
 msgstr "Archyvas"
 
 #: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-#| msgid "No archived lists"
 msgid "No Archived Lists"
 msgstr "Nėra archyvuotų sąrašų"
 
@@ -617,8 +627,8 @@ msgid "No tasks scheduled for today"
 msgstr "Nėra užduočių šiandienai"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:109
-msgid "GNOME To Do cannot connect to Todoist due to network issue"
-msgstr "GNOME Darbai negali prisijungti prie Todoist dėl tinklo problemų"
+msgid "Endeavour cannot connect to Todoist due to network issue"
+msgstr "Darbai negali prisijungti prie Todoist dėl tinklo problemų"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:110
 msgid ""
@@ -637,13 +647,13 @@ msgstr "Įsitikinkite, kad Todoist paskyra yra teisingai sukonfigūruota."
 #: src/plugins/todoist/gtd-provider-todoist.c:555
 #, c-format
 msgid ""
-"GNOME To Do doesn’t have the necessary permissions to perform this action: %s"
-msgstr "GNOME Darbai neturi reikiamų teisių šiam veiksmui atlikti: %s"
+"Endeavour doesn’t have the necessary permissions to perform this action: %s"
+msgstr "Darbai neturi reikiamų teisių šiam veiksmui atlikti: %s"
 
 #: src/plugins/todoist/gtd-provider-todoist.c:563
 #, c-format
 msgid ""
-"Invalid response received from Todoist servers. Please reload GNOME To Do."
+"Invalid response received from Todoist servers. Please reload Endeavour."
 msgstr ""
 "Netinkamas atsakas gautas iš Todoist serverių. Iš naujo paleiskite GNOME "
 "Darbus."
@@ -756,6 +766,18 @@ msgstr "Labas vakaras, %s"
 #: src/plugins/welcome/gtd-welcome-workspace.c:206
 msgid "Home"
 msgstr "Namai"
+
+#~ msgid "To Do"
+#~ msgstr "Darbai"
+
+#~ msgid "Quit GNOME To Do"
+#~ msgstr "Išeiti iš GNOME Darbų"
+
+#~ msgid "To Do Setup"
+#~ msgstr "Darbų nustatymas"
+
+#~ msgid "_About To Do"
+#~ msgstr "_Apie darbus"
 
 #~ msgid "GNOME To Do with the dark theme variant"
 #~ msgstr "GNOME Darbai su tamsiu temos variantu"
@@ -1098,8 +1120,8 @@ msgstr "Namai"
 #~ "The priority of the task. 0 means no priority set, and tasks will be "
 #~ "sorted alphabetically."
 #~ msgstr ""
-#~ "Užduoties prioritetas. 0 reiškia nenustatytą prioritetą ir užduotys bus r"
-#~ "\tikiuojamos abėcėlės tvarka."
+#~ "Užduoties prioritetas. 0 reiškia nenustatytą prioritetą ir užduotys bus "
+#~ "r\tikiuojamos abėcėlės tvarka."
 
 #~ msgid "Title of the task"
 #~ msgstr "Užduoties pavadinimas"
