@@ -29,9 +29,8 @@ code.
 
 ## Getting In Touch
 
-We use IRC as the main form of real-time communication. Asynchronous communication happens on
-[Endeavour GitLab Project][gitlab]. You can join us at the [#endeavour:gnome.org][matrix-channel] room on the
-[GNOME Matrix channels][matrix-wiki-page].
+We use Matrix as the main form of real-time communication. Asynchronous communication happens on
+[Endeavour GitLab Project][gitlab]. You can join us at the [#endeavour:gnome.org][matrix-channel] room on Matrix.
 
 All communications should follow the GNOME Code of Conduct. You can read more at our
 [Contribution Guidelines][contribution-guidelines]. It is expected from everyone to always be
@@ -39,12 +38,10 @@ respectful and kind.
 
 Stop by and say hello!
 
-
 [code-style]: https://gitlab.gnome.org/World/Endeavour/blob/main/doc/HACKING.md
 [contribution-guidelines]: https://gitlab.gnome.org/World/Endeavour/blob/main/doc/CONTRIBUTING.md
 [gitlab]: https://gitlab.gnome.org/World/Endeavour
 [matrix-channel]: https://matrix.to/#/#endeavour:gnome.org
-[matrix-wiki-page]: https://wiki.gnome.org/GettingInTouch/Matrix
 
 ## Download
 

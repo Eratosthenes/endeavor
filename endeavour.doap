@@ -7,7 +7,7 @@
   <name xml:lang="en">Endeavour</name>
   <shortdesc xml:lang="en">Task manager for GNOME</shortdesc>
   <description>Personal task manager for GNOME</description>
-  <homepage rdf:resource="https://wiki.gnome.org/Apps/Todo" />
+  <homepage rdf:resource="https://gitlab.gnome.org/World/Endeavour" />
   <download-page rdf:resource="http://download.gnome.org/sources/gnome-todo/" />
   <bug-database rdf:resource="https://gitlab.gnome.org/World/Endeavour/issues" />
   <category rdf:resource="http://api.gnome.org/doap-extensions#core" />
