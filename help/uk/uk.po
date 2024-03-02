@@ -2,12 +2,12 @@
 # Copyright (C) 2021 gnome-todo's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-todo package.
 #
-# Yuri Chornoivan <yurchor@ukr.net>, 2021, 2022.
+# Yuri Chornoivan <yurchor@ukr.net>, 2021, 2022, 2024.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
-"POT-Creation-Date: 2022-08-10 20:44+0000\n"
-"PO-Revision-Date: 2022-08-12 23:41+0300\n"
+"POT-Creation-Date: 2024-03-01 22:59+0000\n"
+"PO-Revision-Date: 2024-03-02 09:25+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Lokalize 20.12.0\n"
+"X-Generator: Lokalize 23.04.1\n"
 
 #. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
 msgctxt "_"
@@ -170,8 +170,9 @@ msgid ""
 "style=\"button\">Tomorrow</gui> or with the arrow icon to assign another "
 "date."
 msgstr ""
-"Натисніть кнопку із міткою <gui style=\"button\">Сьогодні</gui>, <gui style="
-"\"button\">Завтра</gui> або піктограмою стрілки, щоб призначити іншу дату."
+"Натисніть кнопку із міткою <gui style=\"button\">Сьогодні</gui>, <gui "
+"style=\"button\">Завтра</gui> або піктограмою стрілки, щоб призначити іншу "
+"дату."
 
 #. (itstool) path: page/p
 #: C/assign-date.page:16
@@ -220,13 +221,15 @@ msgstr ""
 
 #. (itstool) path: page/p
 #: C/contributing.page:19
+#| msgid ""
+#| "And for contributing code or translations go to the <link href=\"https://"
+#| "wiki.gnome.org/action/show/Newcomers\">newcomers guide</link>."
 msgid ""
 "And for contributing code or translations go to the <link href=\"https://"
-"wiki.gnome.org/action/show/Newcomers\">newcomers guide</link>."
+"welcome.gnome.org/\">welcome guide</link>."
 msgstr ""
-"Для ознайомлення зі способами надсилання коду та перекладів скористайтеся "
-"<link href=\"https://wiki.gnome.org/action/show/Newcomers\">підручником для "
-"початківців</link>."
+"Для ознайомлення зі способами надсилання коду та перекладів скористайтеся <"
+"link href=\"https://welcome.gnome.org/\">початковим підручником</link>."
 
 #. (itstool) path: page/title
 #: C/create-tasklists.page:9
@@ -249,8 +252,8 @@ msgstr "Введіть назву вашого списку завдань."
 #. (itstool) path: item/p
 #: C/create-tasklists.page:14
 msgid ""
-"Then hit <keyseq><key>Enter</key></keyseq> or click on <gui style=\"button"
-"\">Create List</gui>."
+"Then hit <keyseq><key>Enter</key></keyseq> or click on <gui "
+"style=\"button\">Create List</gui>."
 msgstr ""
 "Потім натисніть клавішу <keyseq><key>Enter</key></keyseq> або кнопку <gui "
 "style=\"button\">Створити список</gui>."
@@ -270,11 +273,11 @@ msgstr "Створити завдання"
 #. (itstool) path: item/p
 #: C/create-tasks.page:12
 msgid ""
-"Type the title of the new task in the textfield labeled with <gui style="
-"\"button\">New Task</gui> next to + ."
+"Type the title of the new task in the textfield labeled with <gui "
+"style=\"button\">New Task</gui> next to + ."
 msgstr ""
-"Введіть заголовок нового завдання у текстове поле з міткою <gui style="
-"\"button\">Нове завдання</gui> поряд із + ."
+"Введіть заголовок нового завдання у текстове поле з міткою <gui "
+"style=\"button\">Нове завдання</gui> поряд із + ."
 
 #. (itstool) path: item/p
 #: C/create-tasks.page:13
@@ -412,17 +415,13 @@ msgstr ""
 
 #. (itstool) path: page/p
 #: C/overview.page:19
-#| msgid ""
-#| "<gui>All</gui> shows all tasks in a chronological order and "
-#| "<gui>Archived</gui> archived task lists. At least there are also your "
-#| "custom task lists"
 msgid ""
 "<gui>All</gui> shows all tasks in a chronological order and <gui>Archived</"
 "gui> archived task lists. At last there are also your custom task lists"
 msgstr ""
 "<gui>Усі</gui> — показує усі завдання у хронологічному порядку, а "
-"<gui>Архівовані</gui> — архівовані списки завдань. Нарешті, передбачено "
-"ваші нетипові списки завдань."
+"<gui>Архівовані</gui> — архівовані списки завдань. Нарешті, передбачено ваші "
+"нетипові списки завдань."
 
 #. (itstool) path: page/title
 #: C/rename-tasks.page:9
@@ -431,7 +430,8 @@ msgstr "Перейменування завдання"
 
 #. (itstool) path: item/p
 #: C/rename-tasks.page:12
-msgid "Go to the title of the task in the list, the cursor should change then."
+msgid ""
+"Go to the title of the task in the list, the cursor should change then."
 msgstr "Перейдіть до заголовка завдання у списку, і курсор має змінитися."
 
 #. (itstool) path: item/p
@@ -467,8 +467,8 @@ msgid ""
 "Hit <keyseq><key>Enter</key></keyseq> or click <gui style=\"button\">Rename</"
 "gui>."
 msgstr ""
-"Натисніть клавішу <keyseq><key>Enter</key></keyseq> або кнопку <gui style="
-"\"button\">Перейменувати</gui>."
+"Натисніть клавішу <keyseq><key>Enter</key></keyseq> або кнопку <gui "
+"style=\"button\">Перейменувати</gui>."
 
 #. (itstool) path: page/title
 #: C/support.page:9
@@ -478,15 +478,6 @@ msgstr "Отримання підтримки"
 #. (itstool) path: page/p
 #: C/support.page:11
 msgid ""
-"In the <link href=\"https://wiki.gnome.org/apps/todo\">wiki</link> of "
-"Endeavour you can read more."
-msgstr ""
-"Докладніший опис можна знайти у <link href=\"https://wiki.gnome.org/apps/todo"
-"\">вікі</link> «Endeavour»."
-
-#. (itstool) path: page/p
-#: C/support.page:12
-msgid ""
 "When you have questions, ask them on <link href=\"https://discourse.gnome."
 "org/tag/todo\">gnome discourse</link>."
 msgstr ""
@@ -494,11 +485,11 @@ msgstr ""
 "gnome.org/tag/todo\">gnome discourse</link>."
 
 #. (itstool) path: page/p
-#: C/support.page:13
+#: C/support.page:12
 msgid ""
 "You can also get in conversation with the developers of Endeavour by joining "
-"the <link href=\"https://gnome.element.io/#/room/#gnome-todo:gnome.org"
-"\">matrix channel</link>."
+"the <link href=\"https://gnome.element.io/#/room/#gnome-todo:gnome."
+"org\">matrix channel</link>."
 msgstr ""
 "Ви також можете поспілкуватися із розробниками «Endeavour», долучившись до "
 "обговорення на <link href=\"https://gnome.element.io/#/room/#gnome-todo:"
@@ -595,7 +586,8 @@ msgstr ""
 
 #. (itstool) path: section/p
 #: C/workflow.page:29
-msgid "Captured tasks go to the inbox, which is the list of unprocessed tasks."
+msgid ""
+"Captured tasks go to the inbox, which is the list of unprocessed tasks."
 msgstr ""
 "Захоплені завдання потрапляють до вхідної теки, тобто списку необроблених "
 "завдань."
@@ -634,6 +626,13 @@ msgstr "3. Виконання"
 #: C/workflow.page:40
 msgid "Executing a task is what leads the task to its conclusion."
 msgstr "Виконання завдання — те, що переводить завдання у стан завершеності."
+
+#~ msgid ""
+#~ "In the <link href=\"https://wiki.gnome.org/apps/todo\">wiki</link> of "
+#~ "Endeavour you can read more."
+#~ msgstr ""
+#~ "Докладніший опис можна знайти у <link href=\"https://wiki.gnome.org/apps/"
+#~ "todo\">вікі</link> «Endeavour»."
 
 #~ msgid ""
 #~ "The user interface of Endeavour is composed of the utility pane on the "
