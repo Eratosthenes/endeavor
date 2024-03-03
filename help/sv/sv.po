@@ -1,13 +1,13 @@
 # Swedish translation for Endeavour.
-# Copyright © 2021, 2022 Endeavour's COPYRIGHT HOLDER
+# Copyright © 2021-2024 Endeavour's COPYRIGHT HOLDER
 # This file is distributed under the same license as the Endeavour package.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2021, 2022.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2021, 2022, 2024.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour main\n"
-"POT-Creation-Date: 2022-09-01 06:59+0000\n"
-"PO-Revision-Date: 2022-09-01 15:48+0200\n"
+"POT-Creation-Date: 2024-03-01 22:59+0000\n"
+"PO-Revision-Date: 2024-03-03 15:17+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
 msgctxt "_"
@@ -218,10 +218,10 @@ msgstr ""
 #: C/contributing.page:19
 msgid ""
 "And for contributing code or translations go to the <link href=\"https://"
-"wiki.gnome.org/action/show/Newcomers\">newcomers guide</link>."
+"welcome.gnome.org/\">welcome guide</link>."
 msgstr ""
-"Och gå till <link href=\"https://wiki.gnome.org/action/show/"
-"Newcomers\">nybörjarguiden</link> för att bidra med kod eller översättningar."
+"Och gå till <link href=\"https://welcome.gnome.org/\">välkomstguiden</link> "
+"för att bidra med kod eller översättningar."
 
 #. (itstool) path: page/title
 #: C/create-tasklists.page:9
@@ -369,6 +369,7 @@ msgstr ""
 msgid "Overview"
 msgstr "Översikt"
 
+# TODO: You can let you show... -> You can let it show you your tasks
 #. (itstool) path: page/p
 #: C/overview.page:13
 msgid ""
@@ -457,18 +458,9 @@ msgstr ""
 msgid "Getting support"
 msgstr "Få support"
 
-#. (itstool) path: page/p
-#: C/support.page:11
-msgid ""
-"In the <link href=\"https://wiki.gnome.org/apps/todo\">wiki</link> of "
-"Endeavour you can read more."
-msgstr ""
-"Du kan läsa mer på <link href=\"https://wiki.gnome.org/apps/"
-"todo\">wikisidan</link> för Endeavour."
-
 # TODO: GNOME, Discourse
 #. (itstool) path: page/p
-#: C/support.page:12
+#: C/support.page:11
 msgid ""
 "When you have questions, ask them on <link href=\"https://discourse.gnome."
 "org/tag/todo\">gnome discourse</link>."
@@ -478,7 +470,7 @@ msgstr ""
 
 # TODO: Matrix
 #. (itstool) path: page/p
-#: C/support.page:13
+#: C/support.page:12
 msgid ""
 "You can also get in conversation with the developers of Endeavour by joining "
 "the <link href=\"https://gnome.element.io/#/room/#gnome-todo:gnome."
@@ -616,26 +608,3 @@ msgstr "3. Utförande"
 #: C/workflow.page:40
 msgid "Executing a task is what leads the task to its conclusion."
 msgstr "Utförande av en uppgift är vad som leder till att uppgiften löses."
-
-# TODO: You can let you show... -> You can let it show you your tasks ?
-# At least -> at last
-#~ msgid ""
-#~ "The user interface of Endeavour is composed of the utility pane on the "
-#~ "left and the tasks in lists on the right. You can let you show your tasks "
-#~ "in different modes. They can be selected through the utility pane. "
-#~ "<gui>Inbox</gui> contains all tasks which have no date assigned to them "
-#~ "and are not in a task list, <gui>Today</gui> all tasks with the date of "
-#~ "today and <gui>Next 7 Days</gui> all tasks assigned to one of the next "
-#~ "seven days. <gui>All</gui> shows all tasks in a chronological order and "
-#~ "<gui>Archived</gui> archived task lists. At least there are also your "
-#~ "custom task lists"
-#~ msgstr ""
-#~ "Användargränssnittet för Endeavour består av nyttopanelen till vänster "
-#~ "och uppgifterna i listor till höger. Du kan låta det visa dig dina "
-#~ "uppgifter i olika lägen. De kan väljas genom nyttopanelen. <gui>Inkorg</"
-#~ "gui> innehåller alla uppgifter som inte har något tilldelat datum och "
-#~ "inte finns i en uppgiftslista, <gui>Idag</gui> alla uppgifter med dagens "
-#~ "datum och <gui>De närmaste 7 dagarna</gui> alla uppgifter tilldelade för "
-#~ "en av de närmaste sju dagarna. <gui>Alla</gui> visar alla uppgifter i "
-#~ "kronologisk ordning och <gui>Arkiverade</gui> visar arkiverade "
-#~ "uppgiftslistor. Slutligen finns också dina anpassade uppgiftslistor"
