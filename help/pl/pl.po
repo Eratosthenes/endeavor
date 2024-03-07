@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour-help\n"
-"POT-Creation-Date: 2023-04-02 12:03+0000\n"
+"POT-Creation-Date: 2024-03-01 22:59+0000\n"
 "PO-Revision-Date: 2023-04-02 14:44+0200\n"
 "Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <community-poland@mozilla.org>\n"
@@ -219,10 +219,10 @@ msgstr ""
 #: C/contributing.page:19
 msgid ""
 "And for contributing code or translations go to the <link href=\"https://"
-"wiki.gnome.org/action/show/Newcomers\">newcomers guide</link>."
+"welcome.gnome.org/\">welcome guide</link>."
 msgstr ""
-"<link href=\"https://wiki.gnome.org/action/show/Newcomers\">Przewodnik dla "
-"początkujących</link> zawiera informacje, jak zacząć pisać kod lub tłumaczyć."
+"<link href=\"https://welcome.gnome.org/\">Przewodnik powitalny</link> "
+"zawiera informacje, jak zacząć pisać kod lub tłumaczyć."
 
 #. (itstool) path: page/title
 #: C/create-tasklists.page:9
@@ -459,15 +459,6 @@ msgstr "Wsparcie"
 #. (itstool) path: page/p
 #: C/support.page:11
 msgid ""
-"In the <link href=\"https://wiki.gnome.org/apps/todo\">wiki</link> of "
-"Endeavour you can read more."
-msgstr ""
-"Więcej informacji znajduje się na <link href=\"https://wiki.gnome.org/apps/"
-"todo\">wiki</link> programu Endeavour."
-
-#. (itstool) path: page/p
-#: C/support.page:12
-msgid ""
 "When you have questions, ask them on <link href=\"https://discourse.gnome."
 "org/tag/todo\">gnome discourse</link>."
 msgstr ""
@@ -475,7 +466,7 @@ msgstr ""
 "Discourse</link> można zadawać pytania (w języku angielskim)."
 
 #. (itstool) path: page/p
-#: C/support.page:13
+#: C/support.page:12
 msgid ""
 "You can also get in conversation with the developers of Endeavour by joining "
 "the <link href=\"https://gnome.element.io/#/room/#gnome-todo:gnome."
