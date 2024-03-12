@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
-"POT-Creation-Date: 2022-09-16 11:05+0000\n"
-"PO-Revision-Date: 2022-09-17 22:56+1000\n"
+"POT-Creation-Date: 2024-03-01 22:59+0000\n"
+"PO-Revision-Date: 2024-03-09 10:01+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: Russian <gnome-cyr@gnome.org>\n"
 "Language: ru\n"
@@ -224,10 +224,11 @@ msgstr ""
 #: C/contributing.page:19
 msgid ""
 "And for contributing code or translations go to the <link href=\"https://"
-"wiki.gnome.org/action/show/Newcomers\">newcomers guide</link>."
+"welcome.gnome.org/\">welcome guide</link>."
 msgstr ""
-"А для внесения кода или перевода обратитесь к <link href=\"https://wiki."
-"gnome.org/action/show/Newcomers\">руководству для новичков</link>."
+"Для ознакомления со способами внесения изменений в код или перевод "
+"обратитесь к <link href=\"https://welcome.gnome.org/\">обзорной инструкции</"
+"link>."
 
 #. (itstool) path: page/title
 #: C/create-tasklists.page:9
@@ -472,15 +473,6 @@ msgstr "Получение поддержки"
 #. (itstool) path: page/p
 #: C/support.page:11
 msgid ""
-"In the <link href=\"https://wiki.gnome.org/apps/todo\">wiki</link> of "
-"Endeavour you can read more."
-msgstr ""
-"Подробное описание можно прочитать в <link href=\"https://wiki.gnome.org/"
-"apps/todo\">вики</link> «Endeavor»."
-
-#. (itstool) path: page/p
-#: C/support.page:12
-msgid ""
 "When you have questions, ask them on <link href=\"https://discourse.gnome."
 "org/tag/todo\">gnome discourse</link>."
 msgstr ""
@@ -488,7 +480,7 @@ msgstr ""
 "gnome.org/tag/todo\">gnome discourse</link>."
 
 #. (itstool) path: page/p
-#: C/support.page:13
+#: C/support.page:12
 msgid ""
 "You can also get in conversation with the developers of Endeavour by joining "
 "the <link href=\"https://gnome.element.io/#/room/#gnome-todo:gnome."
@@ -626,6 +618,13 @@ msgstr "3. Выполнение"
 #: C/workflow.page:40
 msgid "Executing a task is what leads the task to its conclusion."
 msgstr "Выполнение задачи - это то, что приводит задачу к завершению."
+
+#~ msgid ""
+#~ "In the <link href=\"https://wiki.gnome.org/apps/todo\">wiki</link> of "
+#~ "Endeavour you can read more."
+#~ msgstr ""
+#~ "Подробное описание можно прочитать в <link href=\"https://wiki.gnome.org/"
+#~ "apps/todo\">вики</link> «Endeavor»."
 
 #~ msgid ""
 #~ "The user interface of GNOME To Do is composed of the utility pane on the "
