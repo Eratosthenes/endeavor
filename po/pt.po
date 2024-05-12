@@ -6,14 +6,14 @@
 # Sérgio Cardeira <cardeira dot sergio at gmail dot com>, 2016.
 # Tiago Santos <tiagofsantos81@sapo.pt>, 2016.
 # Juliano de Souza Camargo <julianosc@protonmail.com>, 2020.
-# Hugo Carvalho <hugokarvalho@hotmail.com>, 2021, 2022, 2023.
+# Hugo Carvalho <hugokarvalho@hotmail.com>, 2021, 2022, 2023, 2024.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-01-25 16:09+0000\n"
-"PO-Revision-Date: 2023-01-27 23:14+0000\n"
+"POT-Creation-Date: 2024-04-29 13:18+0000\n"
+"PO-Revision-Date: 2024-05-12 23:26+0100\n"
 "Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>\n"
 "Language-Team: Portuguese (https://l10n.gnome.org/teams/pt/)\n"
 "Language: pt\n"
@@ -21,16 +21,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.4.4\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
-#: src/main.c:37
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:116
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:115
+#: src/gui/gtd-window.ui:119 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
+#: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your tasks"
 msgstr "Faça a gestão das suas tarefas"
 
@@ -55,14 +55,10 @@ msgstr "Listas de tarefas"
 msgid "Jamie Murphy"
 msgstr "Jamie Murphy"
 
-#: data/org.gnome.Todo.desktop.in.in:4
-msgid "Manage your personal tasks"
-msgstr "Gerir as suas tarefas pessoais"
-
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor"
-msgstr "Tarefa;Produtividade;A fazer;Endeavor"
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "Tarefa;Produtividade;A fazer;Endeavor;"
 
 #: data/org.gnome.todo.gschema.xml:6
 msgid "Window maximized"
@@ -99,39 +95,48 @@ msgstr "Localização predefinida onde adicionar as novas listas"
 msgid "The identifier of the default provider to add new lists to"
 msgstr "O identificador da localização predefinida onde adicionar novas listas"
 
-#: data/org.gnome.todo.gschema.xml:26
-msgid "List of active extensions"
-msgstr "Lista de extenções ativas"
+#: src/engine/gtd-engine.c:141
+msgid "Error loading GNOME Online Accounts"
+msgstr "Erro ao carregar as Contas online do GNOME"
 
-#: data/org.gnome.todo.gschema.xml:27
-msgid "The list of active extensions"
-msgstr "A lista de extenções ativas"
+#: src/engine/gtd-provider-eds.c:190
+msgid "Failed to connect to task list"
+msgstr "Falha ao ligar à origem da lista de tarefas"
 
-#: data/org.gnome.todo.gschema.xml:31
-msgid "Sidebar revealed"
-msgstr "A barra lateral revelada"
+#: src/engine/gtd-provider-local.c:50
+msgid "On This Computer"
+msgstr "Neste computador"
 
-#: data/org.gnome.todo.gschema.xml:32
-msgid "Whether the sidebar is revealed or not"
-msgstr "Se a barra lateral é revelada ou não"
+#: src/engine/gtd-provider-local.c:62
+msgid "Local"
+msgstr "Local"
 
-#: src/gui/gtd-application.c:66
+#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434
+#: src/engine/gtd-task-list-eds.c:458
+msgid "Error fetching tasks from list"
+msgstr "Erro ao obter tarefas da lista"
+
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:116
+msgid "Inbox"
+msgstr "Caixa de entrada"
+
+#: src/gui/gtd-application.c:65
 msgid "Quit Endeavour"
 msgstr "Sair do Endeavour"
 
-#: src/gui/gtd-application.c:67
+#: src/gui/gtd-application.c:66
 msgid "Enable debug messages"
 msgstr "Ativar mensagens de depuração"
 
-#: src/gui/gtd-application.c:68
+#: src/gui/gtd-application.c:67
 msgid "Print version information and exit"
 msgstr "Mostra informação sobre a versão e sai"
 
-#: src/gui/gtd-application.c:119
+#: src/gui/gtd-application.c:118
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Direitos de autor © 2015-2022 Os autores do Endeavour"
 
-#: src/gui/gtd-application.c:126
+#: src/gui/gtd-application.c:125
 msgid "translator-credits"
 msgstr ""
 "Pedro Albuquerque <palbuquerque73@gmail.com>\n"
@@ -141,10 +146,8 @@ msgstr ""
 "Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Hugo Carvalho <hugokarvalho@hotmail.com>"
 
-#: src/gui/gtd-edit-pane.c:93
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:140
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:113
+#: src/gui/gtd-panel-next-week.c:116
 msgid "No date set"
 msgstr "Sem data definida"
 
@@ -173,26 +176,6 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Nenhuma"
 
-#: src/gui/gtd-initial-setup-window.ui:20
-msgid "Welcome"
-msgstr "Boas vindas"
-
-#: src/gui/gtd-initial-setup-window.ui:31
-msgid "Log in to online accounts to access your tasks"
-msgstr "Inicie sessão nas suas contas online para aceder às suas tarefas"
-
-#: src/gui/gtd-initial-setup-window.ui:53
-msgid "Endeavour Setup"
-msgstr "Configuração do Endeavour"
-
-#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "_Cancelar"
-
-#: src/gui/gtd-initial-setup-window.ui:65
-msgid "_Done"
-msgstr "_Terminado"
-
 #. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
 #, c-format
@@ -207,6 +190,70 @@ msgstr "Erro ao criar tarefa"
 msgid "New task…"
 msgstr "Nova tarefa…"
 
+#. Translators: This message will never be used with '1 day ago'
+#. * but the singular form is required because some languages do not
+#. * have plurals, some languages reuse the singular form for numbers
+#. * like 21, 31, 41, etc.
+#.
+#: src/gui/gtd-panel-all-tasks.c:126
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "Há %d dia"
+msgstr[1] "Há %d dias"
+
+#: src/gui/gtd-panel-all-tasks.c:130 src/gui/gtd-task-row.c:133
+msgid "Yesterday"
+msgstr "Ontem"
+
+#: src/gui/gtd-panel-all-tasks.c:134 src/gui/gtd-panel-next-week.c:128
+#: src/gui/gtd-panel-today.c:152 src/gui/gtd-panel-today.c:270
+#: src/gui/gtd-task-row.c:125
+msgid "Today"
+msgstr "Hoje"
+
+#: src/gui/gtd-panel-all-tasks.c:138 src/gui/gtd-panel-next-week.c:132
+#: src/gui/gtd-task-row.c:129
+msgid "Tomorrow"
+msgstr "Amanhã"
+
+#: src/gui/gtd-panel-all-tasks.c:322
+msgid "All"
+msgstr "Tudo"
+
+#: src/gui/gtd-panel-next-week.c:124 src/gui/gtd-panel-today.c:143
+msgid "Overdue"
+msgstr "Atrasado"
+
+#: src/gui/gtd-panel-next-week.c:362
+msgid "Next 7 Days"
+msgstr "Próximos 7 dias"
+
+#: src/gui/gtd-panel-task-list.c:208
+msgid "Unarchive"
+msgstr "Desarquivar"
+
+#: src/gui/gtd-panel-task-list.c:208 src/gui/gtd-panel-task-list.ui:52
+msgid "Archive"
+msgstr "Arquivar"
+
+#: src/gui/gtd-panel-task-list.c:233
+msgid "An error occurred while updating a task"
+msgstr "Ocorreu um erro durante a atualização de uma tarefa"
+
+#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81
+#: src/gui/gtd-panel-task-list.ui:96
+msgid "Rename"
+msgstr "Renomear"
+
+#: src/gui/gtd-panel-task-list.ui:43
+msgid "Clear completed tasks…"
+msgstr "Limpar tarefas terminadas…"
+
+#: src/gui/gtd-panel-task-list.ui:58
+msgid "Delete"
+msgstr "Eliminar"
+
 #: src/gui/gtd-provider-popover.c:97
 msgid "An error occurred while creating a task list"
 msgstr "Erro ao criar uma lista de tarefas"
@@ -214,6 +261,10 @@ msgstr "Erro ao criar uma lista de tarefas"
 #: src/gui/gtd-provider-popover.ui:25
 msgid "Create _List"
 msgstr "Criar _Lista"
+
+#: src/gui/gtd-provider-popover.ui:42
+msgid "_Cancel"
+msgstr "_Cancelar"
 
 #: src/gui/gtd-provider-popover.ui:55
 msgid "List Name"
@@ -255,15 +306,32 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Ou pode só armazenar as tarefas neste computador"
 
-#: src/gui/gtd-task-list-view.c:438
+#: src/gui/gtd-sidebar-provider-row.ui:64
+msgid "Loading…"
+msgstr "A carregar…"
+
+#: src/gui/gtd-sidebar.c:419
+#, c-format
+msgid "Task list <b>%s</b> removed"
+msgstr "Lista de tarefas <b>%s</b> removida"
+
+#: src/gui/gtd-sidebar.c:422 src/gui/gtd-task-list-view.c:454
+msgid "Undo"
+msgstr "Desfazer"
+
+#. Translators: 'archived' as in 'archived task lists'
+#: src/gui/gtd-sidebar.ui:90
+msgid "Archived"
+msgstr "Arquivado"
+
+#: src/gui/gtd-sidebar.ui:127
+msgid "No Archived Lists"
+msgstr "Sem listas arquivadas"
+
+#: src/gui/gtd-task-list-view.c:436
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Tarefa <b>%s</b> removida"
-
-#: src/gui/gtd-task-list-view.c:456
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:422
-msgid "Undo"
-msgstr "Desfazer"
 
 #: src/gui/gtd-task-list-view.ui:69
 msgid "Tasks Will Appear Here"
@@ -273,35 +341,25 @@ msgstr "As tarefas aparecerão aqui"
 msgid "Add Tasks..."
 msgstr "Adicionar tarefas…"
 
-#: src/gui/gtd-task-row.c:127
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:152
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:175
-#: src/plugins/today-panel/gtd-panel-today.c:293
-msgid "Today"
-msgstr "Hoje"
-
-#: src/gui/gtd-task-row.c:131
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:136
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:156
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
-msgid "Tomorrow"
-msgstr "Amanhã"
-
-#: src/gui/gtd-task-row.c:135
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:128
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
-msgid "Yesterday"
-msgstr "Ontem"
-
-#: src/gui/gtd-window.c:84
+#: src/gui/gtd-window.c:104
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
 "Esta é uma compilação de desenvolvimento do Endeavour. Pode experimentar "
 "erros, comportamentos errados, e perda de dados."
+
+#: src/gui/gtd-window.c:363
+msgid "Close"
+msgstr "Fechar"
+
+#: src/gui/gtd-window.c:400
+msgid "Details"
+msgstr "Detalhes"
+
+#: src/gui/gtd-window.ui:45
+msgid "New List"
+msgstr "Nova lista"
 
 #: src/gui/menus.ui:7
 msgid "_Help"
@@ -340,123 +398,38 @@ msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Mover para o painel/visualização abaixo"
 
-#. Translators: This message will never be used with '1 day ago'
-#. * but the singular form is required because some languages do not
-#. * have plurals, some languages reuse the singular form for numbers
-#. * like 21, 31, 41, etc.
-#.
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:124
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "Há %d dia"
-msgstr[1] "Há %d dias"
+#~ msgid "Manage your personal tasks"
+#~ msgstr "Gerir as suas tarefas pessoais"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
-msgid "All"
-msgstr "Tudo"
+#~ msgid "List of active extensions"
+#~ msgstr "Lista de extenções ativas"
 
-#: src/plugins/eds/gtd-plugin-eds.c:181
-msgid "Error loading GNOME Online Accounts"
-msgstr "Erro ao carregar as Contas online do GNOME"
+#~ msgid "The list of active extensions"
+#~ msgstr "A lista de extenções ativas"
 
-#: src/plugins/eds/gtd-provider-eds.c:190
-msgid "Failed to connect to task list"
-msgstr "Falha ao ligar à origem da lista de tarefas"
+#~ msgid "Sidebar revealed"
+#~ msgstr "A barra lateral revelada"
 
-#: src/plugins/eds/gtd-provider-local.c:50
-msgid "On This Computer"
-msgstr "Neste computador"
+#~ msgid "Whether the sidebar is revealed or not"
+#~ msgstr "Se a barra lateral é revelada ou não"
 
-#: src/plugins/eds/gtd-provider-local.c:62
-msgid "Local"
-msgstr "Local"
+#~ msgid "Welcome"
+#~ msgstr "Boas vindas"
 
-#: src/plugins/eds/gtd-task-list-eds.c:407
-#: src/plugins/eds/gtd-task-list-eds.c:434
-#: src/plugins/eds/gtd-task-list-eds.c:458
-msgid "Error fetching tasks from list"
-msgstr "Erro ao obter tarefas da lista"
+#~ msgid "Log in to online accounts to access your tasks"
+#~ msgstr "Inicie sessão nas suas contas online para aceder às suas tarefas"
 
-#: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
-msgid "Inbox"
-msgstr "Caixa de entrada"
+#~ msgid "Endeavour Setup"
+#~ msgstr "Configuração do Endeavour"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:166
-msgid "Overdue"
-msgstr "Atrasado"
+#~ msgid "_Done"
+#~ msgstr "_Terminado"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
-msgid "Next 7 Days"
-msgstr "Próximos 7 dias"
+#~ msgid "Scheduled"
+#~ msgstr "Agendadas"
 
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
-msgid "Scheduled"
-msgstr "Agendadas"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:419
-#, c-format
-msgid "Task list <b>%s</b> removed"
-msgstr "Lista de tarefas <b>%s</b> removida"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "A carregar…"
-
-#. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Arquivado"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Sem listas arquivadas"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-msgid "Unarchive"
-msgstr "Desarquivar"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
-msgid "Archive"
-msgstr "Arquivar"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:233
-msgid "An error occurred while updating a task"
-msgstr "Ocorreu um erro durante a atualização de uma tarefa"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
-msgid "Rename"
-msgstr "Renomear"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
-msgid "Clear completed tasks…"
-msgstr "Limpar tarefas terminadas…"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
-msgid "Delete"
-msgstr "Eliminar"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:407
-msgid "Close"
-msgstr "Fechar"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:444
-msgid "Details"
-msgstr "Detalhes"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:469
-msgid "Task Lists"
-msgstr "Listas de tarefas"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:32
-msgid "New List"
-msgstr "Nova lista"
+#~ msgid "Task Lists"
+#~ msgstr "Listas de tarefas"
 
 #~ msgid "Did you drink some water today?"
 #~ msgstr "Bebeu alguma água hoje?"
