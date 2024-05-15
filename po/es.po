@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo.master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-11-04 22:30+0000\n"
-"PO-Revision-Date: 2021-11-26 17:59+0100\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
+"POT-Creation-Date: 2023-05-25 04:45+0000\n"
+"PO-Revision-Date: 2024-05-15 17:06+0200\n"
 "Last-Translator: Daniel Mustieles <daniel.mustieles@gmail.com>\n"
 "Language-Team: Spanish - Spain <gnome-es-list@gnome.org>\n"
 "Language: es_ES\n"
@@ -17,13 +17,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Gtranslator 41.0\n"
+"X-Generator: Poedit 3.4.3\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
-#: src/gui/gtd-omni-area.ui:44 src/main.c:37
-msgid "To Do"
-msgstr "Tareas pendientes"
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:133
+#: src/gui/gtd-omni-area.ui:45 src/main.c:37
+msgid "Endeavour"
+msgstr "Endeavour"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:8
 msgid "Task manager for GNOME"
@@ -31,15 +31,15 @@ msgstr "Gestor de tareas para GNOME"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:11
 msgid ""
-"GNOME To Do is a task management application designed to integrate with "
-"GNOME. Save and order your todos. Manage multiple todo lists. Keep your "
-"todos on your computer or sync them with cloud providers. Customize your "
-"experience with plugins."
+"Endeavour is a task management application designed to integrate with GNOME. "
+"Save and order your todos. Manage multiple todo lists. Keep your todos on "
+"your computer or sync them with cloud providers. Customize your experience "
+"with plugins."
 msgstr ""
-"Tareas pendientes de GNOME es un sencillo gestor de tareas diseñado para "
-"integrarse con GNOME. Guarde y ordene sus tareas pendientes. Gestione varias "
-"listas. Guarde sus tareas en su equipo o sincronícelas con proveedores en la "
-"nube. Personalice su experiencia con complementos."
+"Endeavour es un sencillo gestor de tareas diseñado para integrarse con "
+"GNOME. Guarde y ordene sus tareas pendientes. Gestione varias listas. Guarde "
+"sus tareas en su equipo o sincronícelas con proveedores en la nube. "
+"Personalice su experiencia con complementos."
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:25
 msgid "Welcome screen"
@@ -52,6 +52,10 @@ msgstr "Estado vacío"
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:33
 msgid "Task lists"
 msgstr "Listas de tareas"
+
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:146
+msgid "Jamie Murphy"
+msgstr "Jamie Murphy"
 
 #: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your personal tasks"
@@ -79,15 +83,15 @@ msgid "Window size (width and height)."
 msgstr "Tamaño de la ventana (anchura y altura)."
 
 #: data/org.gnome.todo.gschema.xml:16
-msgid "First run of GNOME To Do"
-msgstr "Primera ejecución de Tareas pendientes de GNOME"
+msgid "First run of Endeavour"
+msgstr "Primera ejecución de Endeavour"
 
 #: data/org.gnome.todo.gschema.xml:17
 msgid ""
-"Whether it’s the first run of GNOME To Do (to run the initial setup) or not"
+"Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr ""
-"Indica si es la primera vez que se ejecuta Tareas pendientes de GNOME (para "
-"ejecutar la configuración inicial)"
+"Indica si es la primera vez que se ejecuta Endeavour (para ejecutar la "
+"configuración inicial) o no"
 
 #: data/org.gnome.todo.gschema.xml:21
 msgid "Default provider to add new lists to"
@@ -127,20 +131,26 @@ msgstr ""
 "de GtkSourceView."
 
 #: src/gui/gtd-application.c:73
-msgid "Quit GNOME To Do"
-msgstr "Salir de Tareas pendientes de GNOME"
+msgid "Quit Endeavour"
+msgstr "Salir de Endeavour"
 
 #: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Activar mensajes de depurado"
 
-#: src/gui/gtd-application.c:133
-msgid "Copyright © 2015–2020 The To Do authors"
-msgstr "Copyright © 2015–2020 los autores de Tareas pendientes"
+#: src/gui/gtd-application.c:75
+msgid "Print version information and exit"
+msgstr "Imprimir información de la versión y salir"
 
-#: src/gui/gtd-application.c:138
+#: src/gui/gtd-application.c:136
+msgid "Copyright © 2015–2022 The Endeavour authors"
+msgstr "Copyright © 2015–2022 los autores de Endeavour"
+
+#: src/gui/gtd-application.c:142
 msgid "translator-credits"
-msgstr "Daniel Mustieles <daniel.mustieles@gmail.com>, 2015"
+msgstr ""
+"Daniel Mustieles <daniel.mustieles@gmail.com>, 2015\n"
+"Rodrigo Lledó <rodhos-hp@ubuntu.com>, 2024"
 
 #: src/gui/gtd-edit-pane.c:93
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:112
@@ -187,7 +197,7 @@ msgstr "Aquí no hay nada más que hacer"
 #: src/gui/gtd-empty-list-widget.c:52
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:55
 msgid "You made it!"
-msgstr "Conseguido"
+msgstr "¡Lo ha conseguido!"
 
 #: src/gui/gtd-empty-list-widget.c:53
 #: src/plugins/today-panel/gtd-today-omni-area-addin.c:56
@@ -204,7 +214,7 @@ msgstr "Disfrute el resto del día"
 
 #: src/gui/gtd-empty-list-widget.c:60
 msgid "Good job!"
-msgstr "Buen trabajo"
+msgstr "¡Buen trabajo!"
 
 #: src/gui/gtd-empty-list-widget.c:61
 msgid "Meanwhile, spread the love"
@@ -236,8 +246,8 @@ msgid "Log in to online accounts to access your tasks"
 msgstr "Inicie sesión en sus cuentas en línea para acceder a sus tareas"
 
 #: src/gui/gtd-initial-setup-window.ui:53
-msgid "To Do Setup"
-msgstr "Configuración de Tareas pendientes"
+msgid "Endeavour Setup"
+msgstr "Configuración de Endeavour"
 
 #: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
 msgid "_Cancel"
@@ -257,7 +267,7 @@ msgstr "%1$s \t <small>%2$s</small>"
 msgid "An error occurred while creating a task"
 msgstr "Ha ocurrido un error al crear una tarea"
 
-#: src/gui/gtd-new-task-row.ui:13
+#: src/gui/gtd-new-task-row.ui:14
 msgid "New task…"
 msgstr "Nueva tarea…"
 
@@ -309,12 +319,12 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "O simplemente puede guardar las tareas en este equipo"
 
-#: src/gui/gtd-task-list-view.c:463
+#: src/gui/gtd-task-list-view.c:438
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Tarea <b>%s</b> eliminada"
 
-#: src/gui/gtd-task-list-view.c:482
+#: src/gui/gtd-task-list-view.c:457
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Deshacer"
@@ -346,23 +356,27 @@ msgstr "Ayer"
 msgid "Use system style"
 msgstr "Usar el estilo del sistema"
 
-#: src/gui/gtd-theme-selector.ui:41
+#: src/gui/gtd-theme-selector.ui:35
 msgid "Light style"
 msgstr "Estilo claro"
 
-#: src/gui/gtd-theme-selector.ui:61
+#: src/gui/gtd-theme-selector.ui:49
 msgid "Dark style"
 msgstr "Estilo oscuro"
 
 #: src/gui/gtd-window.c:99
 msgid ""
-"This is a development build of To Do. You may experience errors, wrong "
+"This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
-"Esta es una versión de desarrollo de Tareas pendientes. Puede que tenga "
-"errores, comportamientos incorrectos y pérdida de datos."
+"Esta es una versión de desarrollo de Endeavour. Puede que tenga errores, "
+"comportamientos incorrectos y pérdida de datos."
 
-#: src/gui/gtd-window.c:298
+#: src/gui/gtd-window.c:148
+msgid "Close"
+msgstr "Cerrar"
+
+#: src/gui/gtd-window.c:297
 msgid "Details"
 msgstr "Detalles"
 
@@ -371,8 +385,8 @@ msgid "_Help"
 msgstr "A_yuda"
 
 #: src/gui/menus.ui:17
-msgid "_About To Do"
-msgstr "_Acerca de Tareas pendientes"
+msgid "_About Endeavour"
+msgstr "_Acerca de Endeavour"
 
 #. Translators: This message will never be used with '1 day ago'
 #. * but the singular form is required because some languages do not
@@ -406,38 +420,36 @@ msgstr[0] "Tiene %d tarea para hoy"
 msgstr[1] "Tiene %d tareas para hoy"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:6
-msgid "Run To Do on startup"
-msgstr "Ejecutar Tareas pendientes al iniciar"
+msgid "Run Endeavour on startup"
+msgstr "Ejecutar Endeavour al iniciar"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:7
-msgid "Whether GNOME To Do should run on startup"
-msgstr ""
-"Indica si se debe ejecutar Tareas pendientes de GNOME al iniciar la sesión"
+msgid "Whether Endeavour should run on startup"
+msgstr "Indica si se debe ejecutar Endeavour al iniciar la sesión"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:11
 msgid "Show notifications on startup"
 msgstr "Mostrar notificaciones al iniciar"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:12
-msgid "Whether GNOME To Do should show notifications or not"
-msgstr "Indica si Tareas pendientes de GNOME debe mostrar o no notificaciones"
+msgid "Whether Endeavour should show notifications or not"
+msgstr "Indica si Endeavour debe mostrar o no notificaciones"
 
 #: src/plugins/background/ui/preferences.ui:41
 msgid "Run on Startup"
 msgstr "Ejecutar al inicio"
 
 #: src/plugins/background/ui/preferences.ui:52
-msgid "Run To Do automatically when you log in"
-msgstr "Ejecutar automáticamente Tareas pendientes al iniciar la sesión"
+msgid "Run Endeavour automatically when you log in"
+msgstr "Ejecutar Endeavour automáticamente al iniciar la sesión"
 
 #: src/plugins/background/ui/preferences.ui:101
 msgid "Show Notifications"
 msgstr "Mostrar notificaciones"
 
 #: src/plugins/background/ui/preferences.ui:112
-msgid "When To Do runs, show a startup notification"
-msgstr ""
-"Cuando se ejecute Tareas pendientes, mostrar una notificación de inicio"
+msgid "When Endeavour runs, show a startup notification"
+msgstr "Cuando se ejecute Endeavour, mostrar una notificación de inicio"
 
 #: src/plugins/eds/gtd-plugin-eds.c:181
 msgid "Error loading GNOME Online Accounts"
@@ -563,7 +575,6 @@ msgid "Archived"
 msgstr "Archivada"
 
 #: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-#| msgid "No archived lists"
 msgid "No Archived Lists"
 msgstr "No hay listas archivadas"
 
@@ -615,10 +626,8 @@ msgid "No tasks scheduled for today"
 msgstr "No hay tareas programadas para hoy"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:109
-msgid "GNOME To Do cannot connect to Todoist due to network issue"
-msgstr ""
-"Tareas pendientes de GNOME no se puede conectar a Todoist debido a un "
-"problema de red"
+msgid "Endeavour cannot connect to Todoist due to network issue"
+msgstr "Endeavour no se puede conectar a Todoist debido a un problema de red"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:110
 msgid ""
@@ -637,18 +646,17 @@ msgstr "Asegúrese de que la cuenta de Todoist está correctamente configurada."
 #: src/plugins/todoist/gtd-provider-todoist.c:555
 #, c-format
 msgid ""
-"GNOME To Do doesn’t have the necessary permissions to perform this action: %s"
+"Endeavour doesn’t have the necessary permissions to perform this action: %s"
 msgstr ""
-"Tareas pendientes de GNOME no tiene los permisos necesarios para realizar "
-"esta acción: %s"
+"Endeavour no tiene los permisos necesarios para realizar esta acción: %s"
 
 #: src/plugins/todoist/gtd-provider-todoist.c:563
 #, c-format
 msgid ""
-"Invalid response received from Todoist servers. Please reload GNOME To Do."
+"Invalid response received from Todoist servers. Please reload Endeavour."
 msgstr ""
-"Respuesta recibida de los servidores de Todoist no válida. Recargue Tareas "
-"pendientes de GNOME."
+"Respuesta recibida de los servidores de Todoist no válida. Recargue "
+"Endeavour."
 
 #: src/plugins/todoist/gtd-provider-todoist.c:850
 msgid "An error occurred while updating a Todoist task"
@@ -758,6 +766,18 @@ msgstr "Buenas noches, %s"
 #: src/plugins/welcome/gtd-welcome-workspace.c:206
 msgid "Home"
 msgstr "Inicio"
+
+#~ msgid "To Do"
+#~ msgstr "Tareas pendientes"
+
+#~ msgid "Quit GNOME To Do"
+#~ msgstr "Salir de Tareas pendientes de GNOME"
+
+#~ msgid "To Do Setup"
+#~ msgstr "Configuración de Tareas pendientes"
+
+#~ msgid "_About To Do"
+#~ msgstr "_Acerca de Tareas pendientes"
 
 #~ msgid "GNOME To Do with the dark theme variant"
 #~ msgstr "Tareas pendientes de GNOME con la variante oscura del tema"
