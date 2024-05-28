@@ -101,6 +101,22 @@ gtd_star_widget_set_property (GObject      *object,
 }
 
 static void
+gtd_star_widget_dispose (GObject *object)
+{
+  GtkWidget *child = gtk_widget_get_first_child (GTK_WIDGET (object));
+
+  while (child)
+    {
+      GtkWidget *next = gtk_widget_get_next_sibling (child);
+
+      gtk_widget_unparent (child);
+      child = next;
+    }
+
+  G_OBJECT_CLASS (gtd_star_widget_parent_class)->dispose (object);
+}
+
+static void
 gtd_star_widget_class_init (GtdStarWidgetClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
@@ -108,6 +124,7 @@ gtd_star_widget_class_init (GtdStarWidgetClass *klass)
 
   object_class->get_property = gtd_star_widget_get_property;
   object_class->set_property = gtd_star_widget_set_property;
+  object_class->dispose = gtd_star_widget_dispose;
 
   /**
    * GtdStarWidget:active:
