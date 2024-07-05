@@ -1,4 +1,4 @@
-# Hindi translation for Endeavour.
+# Hindi translation for Endeavour-main.
 # Copyright (C) 2024 Endeavour's COPYRIGHT HOLDER
 # This file is distributed under the same license as the Endeavour package.
 # Scrambled777 <weblate.scrambled777@simplelogin.com>, 2024.
@@ -8,21 +8,21 @@ msgstr ""
 "Project-Id-Version: Endeavour main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
 "POT-Creation-Date: 2024-04-29 13:18+0000\n"
-"PO-Revision-Date: 2024-05-01 00:24+0530\n"
+"PO-Revision-Date: 2024-06-27 08:29+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
-"Language-Team: Hindi\n"
+"Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 46.1\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
 #: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:115
 #: src/gui/gtd-window.ui:119 src/main.c:37
 msgid "Endeavour"
-msgstr "Endeavour"
+msgstr "एंडेवर"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
 #: data/org.gnome.Todo.desktop.in.in:4
@@ -34,8 +34,8 @@ msgid ""
 "Endeavour is a task management application designed for simplicity. Save and "
 "order your todos. Manage multiple todo lists. And more"
 msgstr ""
-"Endeavour एक कार्य प्रबंधन अनुप्रयोग है जिसे सरलता के लिए डिज़ाइन किया गया है। अपने "
-"कार्य सहेजें और क्रमबंद करें। एकाधिक कार्यसूची प्रबंधित करें। और अधिक"
+"एंडेवर एक कार्य प्रबंधन अनुप्रयोग है जिसे सरलता के लिए डिज़ाइन किया गया है। अपने कार्य सहेजें "
+"और क्रमबंद करें। एकाधिक कार्यसूची प्रबंधित करें। और अधिक"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:23
 msgid "Empty state"
@@ -72,12 +72,12 @@ msgstr "खिड़की का आकर (चौड़ाई और ऊंचा
 
 #: data/org.gnome.todo.gschema.xml:16
 msgid "First run of Endeavour"
-msgstr "Endeavour की पहली शुरुवात"
+msgstr "एंडेवर की पहली शुरुआत"
 
 #: data/org.gnome.todo.gschema.xml:17
 msgid ""
 "Whether it’s the first run of Endeavour (to run the initial setup) or not"
-msgstr "क्या यह Endeavour की पहली शुरुवात है (प्रारंभिक स्थापना चलाने के लिए)"
+msgstr "क्या यह एंडेवर की पहली शुरुआत है (प्रारंभिक स्थापना चलाने के लिए)"
 
 #: data/org.gnome.todo.gschema.xml:21
 msgid "Default provider to add new lists to"
@@ -89,7 +89,7 @@ msgstr "नई सूचियां जोड़ने के लिए तय�
 
 #: src/engine/gtd-engine.c:141
 msgid "Error loading GNOME Online Accounts"
-msgstr "GNOME ऑनलाइन खाते लोड करने में त्रुटि"
+msgstr "गनोम ऑनलाइन खाते लोड करने में त्रुटि"
 
 #: src/engine/gtd-provider-eds.c:190
 msgid "Failed to connect to task list"
@@ -114,7 +114,7 @@ msgstr "इनबॉक्स"
 
 #: src/gui/gtd-application.c:65
 msgid "Quit Endeavour"
-msgstr "Endeavour छोड़ो"
+msgstr "एंडेवर छोड़ो"
 
 #: src/gui/gtd-application.c:66
 msgid "Enable debug messages"
@@ -126,7 +126,7 @@ msgstr "संस्करण जानकारी मुद्रित कर
 
 #: src/gui/gtd-application.c:118
 msgid "Copyright © 2015–2022 The Endeavour authors"
-msgstr "कॉपीराइट © 2015–2022 Endeavour लेखक"
+msgstr "कॉपीराइट © 2015–2022 एंडेवर लेखक"
 
 #: src/gui/gtd-application.c:125
 msgid "translator-credits"
@@ -332,8 +332,8 @@ msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
-"यह Endeavour का एक विकासात्मक निर्माण है। आपको त्रुटियां, गलत व्यवहार और डेटा हानि "
-"का अनुभव हो सकता है।"
+"यह एंडेवर का एक विकासात्मक निर्माण है। आपको त्रुटियां, गलत व्यवहार और डेटा हानि का "
+"अनुभव हो सकता है।"
 
 #: src/gui/gtd-window.c:363
 msgid "Close"
@@ -357,7 +357,7 @@ msgstr "कीबोर्ड शॉर्टकट (_K)"
 
 #: src/gui/menus.ui:15
 msgid "_About Endeavour"
-msgstr "Endeavour के बारे में (_A)"
+msgstr "एंडेवर के बारे में (_A)"
 
 #: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
