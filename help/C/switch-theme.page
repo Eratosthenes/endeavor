@@ -12,7 +12,7 @@
   <p>When you are in a dark environment, for example at night, a dark theme can be much more comfortable for the eyes.</p>
 
   <steps>
-    <item><p>Open the menu ( <media its:translate="no" type="image" src="figures/open-menu-symbolic.svg"></media> ) on the right side of the headerbar.</p></item>
+    <item><p>Open the menu (<media its:translate="no" type="image" src="figures/open-menu-symbolic.svg"></media>) on the right side of the headerbar.</p></item>
     <item><p>Click on the dark or light circle, and the theme switches to it.</p></item>
   </steps>
 

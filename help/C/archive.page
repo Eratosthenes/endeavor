@@ -12,7 +12,7 @@
 
   <steps>
     <item><p>Navigate to your task list.</p></item>
-    <item><p>Open the menu on the right side of the headerbar.</p></item>
+    <item><p>Open the menu (<media its:translate="no" type="image" src="figures/open-menu-symbolic.svg"></media>) on the right side of the headerbar.</p></item>
     <item><p>Click on the <gui style="button">Archive</gui> button to archive your task list.</p></item>
   </steps>
 
@@ -20,7 +20,7 @@
   <p>From there you can unarchive them:</p>
 
   <steps>
-    <item><p>Open the menu on the right side of the headerbar.</p></item>
+    <item><p>Open the menu (<media its:translate="no" type="image" src="figures/open-menu-symbolic.svg"></media>) on the right side of the headerbar.</p></item>
     <item><p>The <gui style="button">Unarchive</gui> button moves your task list again to all others.</p></item>
   </steps>
 
