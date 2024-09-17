@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-02-12 07:12+0000\n"
+"POT-Creation-Date: 2024-09-10 07:57+0000\n"
 "PO-Revision-Date: 2023-02-21 00:21+0100\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
@@ -21,13 +21,13 @@ msgstr ""
 "X-Generator: Lokalize 22.08.2\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
-#: src/main.c:37
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:116
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:115
+#: src/gui/gtd-window.ui:119 src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
+#: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your tasks"
 msgstr "Feladatok kezelése"
 
@@ -52,13 +52,8 @@ msgstr "Feladatlisták"
 msgid "Jamie Murphy"
 msgstr "Jamie Murphy"
 
-#: data/org.gnome.Todo.desktop.in.in:4
-msgid "Manage your personal tasks"
-msgstr "Személyes feladatok kezelése"
-
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-#| msgid "Task;Productivity;Todo;"
 msgid "Task;Productivity;Todo;Endeavor;"
 msgstr "Feladat;Produktivitás;Teendő;Tennivaló;Endeavor;"
 
@@ -96,46 +91,53 @@ msgid "The identifier of the default provider to add new lists to"
 msgstr ""
 "Az alapértelmezett szolgáltató azonosítója, ahová az új listák kerülnek"
 
-#: data/org.gnome.todo.gschema.xml:26
-msgid "List of active extensions"
-msgstr "Aktív bővítmények listája"
+#: src/engine/gtd-engine.c:142
+msgid "Error loading GNOME Online Accounts"
+msgstr "Hiba a GNOME Online fiókok betöltése során"
 
-#: data/org.gnome.todo.gschema.xml:27
-msgid "The list of active extensions"
-msgstr "Az aktív bővítmények listája"
+#: src/engine/gtd-provider-eds.c:189
+msgid "Failed to connect to task list"
+msgstr "Nem sikerült a kapcsolódás a feladatlistához"
 
-#: data/org.gnome.todo.gschema.xml:31
-msgid "Sidebar revealed"
-msgstr "Oldalsáv felfedve"
+#: src/engine/gtd-provider-local.c:50
+msgid "On This Computer"
+msgstr "Ezen a számítógépen"
 
-#: data/org.gnome.todo.gschema.xml:32
-msgid "Whether the sidebar is revealed or not"
-msgstr "Az oldalsáv fel van-e fedve vagy sem"
+#: src/engine/gtd-provider-local.c:62
+msgid "Local"
+msgstr "Helyi"
 
-#: src/gui/gtd-application.c:66
+#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434
+#: src/engine/gtd-task-list-eds.c:458
+msgid "Error fetching tasks from list"
+msgstr "Nem sikerült a feladatok lekérése a listából"
+
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:116
+msgid "Inbox"
+msgstr "Postaláda"
+
+#: src/gui/gtd-application.c:65
 msgid "Quit Endeavour"
 msgstr "Kilépés az Endeavour alkalmazásból"
 
-#: src/gui/gtd-application.c:67
+#: src/gui/gtd-application.c:66
 msgid "Enable debug messages"
 msgstr "Hibakeresési üzenetek engedélyezése"
 
-#: src/gui/gtd-application.c:68
+#: src/gui/gtd-application.c:67
 msgid "Print version information and exit"
 msgstr "Verzióinformációk kiírása és kilépés"
 
-#: src/gui/gtd-application.c:119
+#: src/gui/gtd-application.c:118
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Copyright © 2015–2022 Az Endeavour szerzői"
 
-#: src/gui/gtd-application.c:126
+#: src/gui/gtd-application.c:125
 msgid "translator-credits"
 msgstr "Meskó Balázs <mesko.balazs at fsf dot hu>"
 
-#: src/gui/gtd-edit-pane.c:93
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:140
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:113
+#: src/gui/gtd-panel-next-week.c:116
 msgid "No date set"
 msgstr "Nincs dátum beállítva"
 
@@ -164,26 +166,6 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Nincs"
 
-#: src/gui/gtd-initial-setup-window.ui:20
-msgid "Welcome"
-msgstr "Üdvözöljük"
-
-#: src/gui/gtd-initial-setup-window.ui:31
-msgid "Log in to online accounts to access your tasks"
-msgstr "Jelentkezzen be online fiókokba a feladatai eléréséhez"
-
-#: src/gui/gtd-initial-setup-window.ui:53
-msgid "Endeavour Setup"
-msgstr "Endeavour beállítás"
-
-#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "_Mégse"
-
-#: src/gui/gtd-initial-setup-window.ui:65
-msgid "_Done"
-msgstr "_Kész"
-
 #. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
 #, c-format
@@ -198,6 +180,70 @@ msgstr "Hiba történt egy feladat létrehozásakor"
 msgid "New task…"
 msgstr "Új feladat…"
 
+#. Translators: This message will never be used with '1 day ago'
+#. * but the singular form is required because some languages do not
+#. * have plurals, some languages reuse the singular form for numbers
+#. * like 21, 31, 41, etc.
+#.
+#: src/gui/gtd-panel-all-tasks.c:126
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d napja"
+msgstr[1] "%d napja"
+
+#: src/gui/gtd-panel-all-tasks.c:130 src/gui/gtd-task-row.c:133
+msgid "Yesterday"
+msgstr "Tegnap"
+
+#: src/gui/gtd-panel-all-tasks.c:134 src/gui/gtd-panel-next-week.c:128
+#: src/gui/gtd-panel-today.c:152 src/gui/gtd-panel-today.c:270
+#: src/gui/gtd-task-row.c:125
+msgid "Today"
+msgstr "Ma"
+
+#: src/gui/gtd-panel-all-tasks.c:138 src/gui/gtd-panel-next-week.c:132
+#: src/gui/gtd-task-row.c:129
+msgid "Tomorrow"
+msgstr "Holnap"
+
+#: src/gui/gtd-panel-all-tasks.c:322
+msgid "All"
+msgstr "Összes"
+
+#: src/gui/gtd-panel-next-week.c:124 src/gui/gtd-panel-today.c:143
+msgid "Overdue"
+msgstr "Megkésett"
+
+#: src/gui/gtd-panel-next-week.c:362
+msgid "Next 7 Days"
+msgstr "Következő 7 nap"
+
+#: src/gui/gtd-panel-task-list.c:208
+msgid "Unarchive"
+msgstr "Archiválás megszüntetése"
+
+#: src/gui/gtd-panel-task-list.c:208 src/gui/gtd-panel-task-list.ui:52
+msgid "Archive"
+msgstr "Archiválás"
+
+#: src/gui/gtd-panel-task-list.c:233
+msgid "An error occurred while updating a task"
+msgstr "Hiba történt egy feladat frissítésekor"
+
+#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81
+#: src/gui/gtd-panel-task-list.ui:96
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: src/gui/gtd-panel-task-list.ui:43
+msgid "Clear completed tasks…"
+msgstr "Befejezett feladatok törlése…"
+
+#: src/gui/gtd-panel-task-list.ui:58
+msgid "Delete"
+msgstr "Törlés"
+
 #: src/gui/gtd-provider-popover.c:97
 msgid "An error occurred while creating a task list"
 msgstr "Hiba történt egy feladatlista létrehozásakor"
@@ -205,6 +251,10 @@ msgstr "Hiba történt egy feladatlista létrehozásakor"
 #: src/gui/gtd-provider-popover.ui:25
 msgid "Create _List"
 msgstr "_Lista létrehozása"
+
+#: src/gui/gtd-provider-popover.ui:42
+msgid "_Cancel"
+msgstr "_Mégse"
 
 #: src/gui/gtd-provider-popover.ui:55
 msgid "List Name"
@@ -246,15 +296,32 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Vagy tárolhatja a feladatait ezen a számítógépen"
 
-#: src/gui/gtd-task-list-view.c:438
+#: src/gui/gtd-sidebar-provider-row.ui:64
+msgid "Loading…"
+msgstr "Betöltés…"
+
+#: src/gui/gtd-sidebar.c:419
+#, c-format
+msgid "Task list <b>%s</b> removed"
+msgstr "A feladatlista (<b>%s</b>) törölve"
+
+#: src/gui/gtd-sidebar.c:422 src/gui/gtd-task-list-view.c:454
+msgid "Undo"
+msgstr "Visszavonás"
+
+#. Translators: 'archived' as in 'archived task lists'
+#: src/gui/gtd-sidebar.ui:90
+msgid "Archived"
+msgstr "Archiválva"
+
+#: src/gui/gtd-sidebar.ui:127
+msgid "No Archived Lists"
+msgstr "Nincsenek archivált listák"
+
+#: src/gui/gtd-task-list-view.c:436
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "A feladat (<b>%s</b>) törölve"
-
-#: src/gui/gtd-task-list-view.c:456
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:422
-msgid "Undo"
-msgstr "Visszavonás"
 
 #: src/gui/gtd-task-list-view.ui:69
 msgid "Tasks Will Appear Here"
@@ -264,35 +331,25 @@ msgstr "A feladatok itt jelennek meg"
 msgid "Add Tasks..."
 msgstr "Feladatok hozzáadása…"
 
-#: src/gui/gtd-task-row.c:127
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:152
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:175
-#: src/plugins/today-panel/gtd-panel-today.c:293
-msgid "Today"
-msgstr "Ma"
-
-#: src/gui/gtd-task-row.c:131
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:136
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:156
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
-msgid "Tomorrow"
-msgstr "Holnap"
-
-#: src/gui/gtd-task-row.c:135
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:128
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
-msgid "Yesterday"
-msgstr "Tegnap"
-
-#: src/gui/gtd-window.c:84
+#: src/gui/gtd-window.c:104
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
 "Ez az Endeavour fejlesztői verziója. Hibákat, hibás viselkedéseket és "
 "adatvesztést tapasztalhat."
+
+#: src/gui/gtd-window.c:363
+msgid "Close"
+msgstr "Bezárás"
+
+#: src/gui/gtd-window.c:400
+msgid "Details"
+msgstr "Részletek"
+
+#: src/gui/gtd-window.ui:45
+msgid "New List"
+msgstr "Új lista"
 
 #: src/gui/menus.ui:7
 msgid "_Help"
@@ -330,121 +387,3 @@ msgstr "A panel vagy nézet mozgatása fel"
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "A panel vagy nézet mozgatása le"
-
-#. Translators: This message will never be used with '1 day ago'
-#. * but the singular form is required because some languages do not
-#. * have plurals, some languages reuse the singular form for numbers
-#. * like 21, 31, 41, etc.
-#.
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:124
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d napja"
-msgstr[1] "%d napja"
-
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
-msgid "All"
-msgstr "Összes"
-
-#: src/plugins/eds/gtd-plugin-eds.c:181
-msgid "Error loading GNOME Online Accounts"
-msgstr "Hiba a GNOME Online fiókok betöltése során"
-
-#: src/plugins/eds/gtd-provider-eds.c:190
-msgid "Failed to connect to task list"
-msgstr "Nem sikerült a kapcsolódás a feladatlistához"
-
-#: src/plugins/eds/gtd-provider-local.c:50
-msgid "On This Computer"
-msgstr "Ezen a számítógépen"
-
-#: src/plugins/eds/gtd-provider-local.c:62
-msgid "Local"
-msgstr "Helyi"
-
-#: src/plugins/eds/gtd-task-list-eds.c:407
-#: src/plugins/eds/gtd-task-list-eds.c:434
-#: src/plugins/eds/gtd-task-list-eds.c:458
-msgid "Error fetching tasks from list"
-msgstr "Nem sikerült a feladatok lekérése a listából"
-
-#: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
-msgid "Inbox"
-msgstr "Beérkezett üzenetek"
-
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:166
-msgid "Overdue"
-msgstr "Megkésett"
-
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
-msgid "Next 7 Days"
-msgstr "Következő 7 nap"
-
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
-msgid "Scheduled"
-msgstr "Ütemezett"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:419
-#, c-format
-msgid "Task list <b>%s</b> removed"
-msgstr "A feladatlista (<b>%s</b>) törölve"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Betöltés…"
-
-#. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Archiválva"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Nincsenek archivált listák"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-msgid "Unarchive"
-msgstr "Archiválás megszüntetése"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
-msgid "Archive"
-msgstr "Archiválás"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:233
-msgid "An error occurred while updating a task"
-msgstr "Hiba történt egy feladat frissítésekor"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
-msgid "Rename"
-msgstr "Átnevezés"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
-msgid "Clear completed tasks…"
-msgstr "Befejezett feladatok törlése…"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
-msgid "Delete"
-msgstr "Törlés"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:407
-msgid "Close"
-msgstr "Bezárás"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:444
-msgid "Details"
-msgstr "Részletek"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:469
-msgid "Task Lists"
-msgstr "Feladatlisták"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:32
-msgid "New List"
-msgstr "Új lista"
