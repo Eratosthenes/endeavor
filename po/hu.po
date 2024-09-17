@@ -8,8 +8,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-08-24 15:54+0000\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
+"POT-Creation-Date: 2023-01-25 16:08+0000\n"
 "PO-Revision-Date: 2021-09-10 20:48+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
@@ -44,7 +44,6 @@ msgstr ""
 "bővítményekkel."
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:25
-#| msgid "Welcome"
 msgid "Welcome screen"
 msgstr "Üdvözlőképernyő"
 
@@ -53,7 +52,6 @@ msgid "Empty state"
 msgstr "Üres állapot"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:33
-#| msgid "Task Lists"
 msgid "Task lists"
 msgstr "Feladatlisták"
 
@@ -125,8 +123,8 @@ msgid ""
 "Use the light or dark variant of the GTK theme and/or GtkSourceView style "
 "scheme."
 msgstr ""
-"A GTK-téma és/vagy a GtkSourceView stílusséma világos vagy sötét változatának"
-" használata."
+"A GTK-téma és/vagy a GtkSourceView stílusséma világos vagy sötét "
+"változatának használata."
 
 #: src/gui/gtd-application.c:73
 msgid "Quit GNOME To Do"
@@ -461,7 +459,7 @@ msgstr "Nem sikerült a feladatok lekérése a listából"
 #: src/plugins/inbox-panel/gtd-inbox-panel.c:111
 #: src/plugins/welcome/gtd-welcome-workspace.ui:47
 msgid "Inbox"
-msgstr "Beérkezett üzenetek"
+msgstr "Postaláda"
 
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:148
 #: src/plugins/today-panel/gtd-panel-today.c:168
