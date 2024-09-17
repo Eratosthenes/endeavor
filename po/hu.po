@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-07-31 12:52+0000\n"
+"POT-Creation-Date: 2024-08-18 20:37+0000\n"
 "PO-Revision-Date: 2022-08-29 21:11+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
@@ -31,11 +31,6 @@ msgid "Task manager for GNOME"
 msgstr "Tennivaló-kezelő a GNOME-hoz"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:11
-#| msgid ""
-#| "GNOME To Do is a task management application designed to integrate with "
-#| "GNOME. Save and order your todos. Manage multiple todo lists. Keep your "
-#| "todos on your computer or sync them with cloud providers. Customize your "
-#| "experience with plugins."
 msgid ""
 "Endeavour is a task management application designed to integrate with GNOME. "
 "Save and order your todos. Manage multiple todo lists. Keep your todos on "
@@ -90,14 +85,10 @@ msgid "Window size (width and height)."
 msgstr "Ablak mérete (szélesség és magasság)."
 
 #: data/org.gnome.todo.gschema.xml:16
-#| msgid "First run of GNOME To Do"
 msgid "First run of Endeavour"
 msgstr "Az Endeavour első indítása"
 
 #: data/org.gnome.todo.gschema.xml:17
-#| msgid ""
-#| "Whether it’s the first run of GNOME To Do (to run the initial setup) or "
-#| "not"
 msgid ""
 "Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr "Ez-e az Endeavour első indítása (a kezdeti beállítás futtatása miatt)"
@@ -152,7 +143,6 @@ msgid "Print version information and exit"
 msgstr "Verzióinformációk kiírása és kilépés"
 
 #: src/gui/gtd-application.c:136
-#| msgid "Copyright © 2015–2020 The To Do authors"
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Copyright © 2015–2022 Az Endeavour szerzői"
 
@@ -373,15 +363,12 @@ msgid "Dark style"
 msgstr "Sötét stílus"
 
 #: src/gui/gtd-window.c:99
-#| msgid ""
-#| "This is a development build of To Do. You may experience errors, wrong "
-#| "behaviors, and data loss."
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
-"Ez az Endeavour fejlesztői verziója. Hibákat, hibás viselkedéseket és"
-" adatvesztést tapasztalhat."
+"Ez az Endeavour fejlesztői verziója. Hibákat, hibás viselkedéseket és "
+"adatvesztést tapasztalhat."
 
 #: src/gui/gtd-window.c:148
 msgid "Close"
@@ -431,12 +418,10 @@ msgstr[0] "%d feladata van mára"
 msgstr[1] "%d feladata van mára"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:6
-#| msgid "Run To Do on startup"
 msgid "Run Endeavour on startup"
 msgstr "Az Endeavour futtatása indításkor"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:7
-#| msgid "Whether GNOME To Do should run on startup"
 msgid "Whether Endeavour should run on startup"
 msgstr "Fusson-e az Endeavour a rendszer indításakor"
 
@@ -445,7 +430,6 @@ msgid "Show notifications on startup"
 msgstr "Értesítések megjelenítése indításkor"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:12
-#| msgid "Whether GNOME To Do should show notifications or not"
 msgid "Whether Endeavour should show notifications or not"
 msgstr "Az Endeavour jelenítsen-e meg értesítéseket"
 
@@ -454,7 +438,6 @@ msgid "Run on Startup"
 msgstr "Futtatás indításkor"
 
 #: src/plugins/background/ui/preferences.ui:52
-#| msgid "Run To Do automatically when you log in"
 msgid "Run Endeavour automatically when you log in"
 msgstr "Az Endeavour automatikus futtatása bejelentkezéskor"
 
@@ -463,7 +446,6 @@ msgid "Show Notifications"
 msgstr "Értesítések megjelenítése"
 
 #: src/plugins/background/ui/preferences.ui:112
-#| msgid "When To Do runs, show a startup notification"
 msgid "When Endeavour runs, show a startup notification"
 msgstr "Amikor az Endeavour fut, akkor indítási értesítést jelenít meg"
 
@@ -493,7 +475,7 @@ msgstr "Nem sikerült a feladatok lekérése a listából"
 #: src/plugins/inbox-panel/gtd-inbox-panel.c:111
 #: src/plugins/welcome/gtd-welcome-workspace.ui:55
 msgid "Inbox"
-msgstr "Beérkezett üzenetek"
+msgstr "Postaláda"
 
 #: src/plugins/next-week-panel/gtd-next-week-panel.c:148
 #: src/plugins/today-panel/gtd-panel-today.c:168
@@ -642,7 +624,6 @@ msgid "No tasks scheduled for today"
 msgstr "Nincsenek mára ütemezett feladatok"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:109
-#| msgid "GNOME To Do cannot connect to Todoist due to network issue"
 msgid "Endeavour cannot connect to Todoist due to network issue"
 msgstr "Az Endeavour nem tud kapcsolódni a Todoisthez hálózati probléma miatt"
 
@@ -663,24 +644,19 @@ msgstr "Ellenőrizze, hogy a Todoist fiók helyesen van beállítva."
 
 #: src/plugins/todoist/gtd-provider-todoist.c:555
 #, c-format
-#| msgid ""
-#| "GNOME To Do doesn’t have the necessary permissions to perform this "
-#| "action: %s"
 msgid ""
 "Endeavour doesn’t have the necessary permissions to perform this action: %s"
 msgstr ""
-"Az Endeavour nem rendelkezik a szükséges jogosultságokkal ezen művelet"
-" végrehajtásához: %s"
+"Az Endeavour nem rendelkezik a szükséges jogosultságokkal ezen művelet "
+"végrehajtásához: %s"
 
 #: src/plugins/todoist/gtd-provider-todoist.c:563
 #, c-format
-#| msgid ""
-#| "Invalid response received from Todoist servers. Please reload GNOME To Do."
 msgid ""
 "Invalid response received from Todoist servers. Please reload Endeavour."
 msgstr ""
-"Érvénytelen válasz fogadva a Todoist kiszolgálóktól. Töltse újra az Endeavour"
-" alkalmazást."
+"Érvénytelen válasz fogadva a Todoist kiszolgálóktól. Töltse újra az "
+"Endeavour alkalmazást."
 
 #: src/plugins/todoist/gtd-provider-todoist.c:850
 msgid "An error occurred while updating a Todoist task"
