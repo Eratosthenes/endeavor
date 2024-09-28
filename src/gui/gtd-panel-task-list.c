@@ -209,6 +209,12 @@ update_archive_button (GtdPanelTaskList *self)
   GTD_EXIT;
 }
 
+static void
+update_task_list_view_hide_list_selector (GtdPanelTaskList *self)
+{
+  gtd_task_list_view_set_hide_list_selector(self->task_list_view, TRUE);
+}
+
 
 /*
  * Callbacks
@@ -596,6 +602,7 @@ gtd_panel_task_list_set_task_list (GtdPanelTaskList *self,
 
   update_selected_color (self);
   update_archive_button (self);
+  update_task_list_view_hide_list_selector(self);
 
   g_object_notify (G_OBJECT (self), "title");
 }

@@ -38,7 +38,7 @@ struct _GtdNewTaskRow
   GtkEntry           *entry;
   GtdTaskListPopover *tasklist_popover;
 
-  gboolean            show_list_selector;
+  gboolean            hide_list_selector;
 };
 
 G_DEFINE_TYPE (GtdNewTaskRow, gtd_new_task_row, GTK_TYPE_LIST_BOX_ROW)
@@ -69,8 +69,9 @@ update_secondary_icon (GtdNewTaskRow *self)
   g_autoptr (GdkRGBA) color = NULL;
   g_autofree gchar *tooltip = NULL;
   GtdTaskList *selected_list;
+  GdkRGBA rgba;
 
-  if (!self->show_list_selector)
+  if (self->hide_list_selector)
     {
       gtk_entry_set_icon_from_paintable (self->entry, GTK_ENTRY_ICON_SECONDARY, NULL);
       return;
@@ -79,7 +80,18 @@ update_secondary_icon (GtdNewTaskRow *self)
   selected_list = gtd_task_list_popover_get_task_list (GTD_TASK_LIST_POPOVER (self->tasklist_popover));
 
   if (!selected_list)
-    return;
+    {
+      gdk_rgba_parse (&rgba, "#ffffff");
+      color = gdk_rgba_copy (&rgba);
+      paintable = gtd_create_circular_paintable (color, 12);
+
+      gtk_entry_set_icon_from_paintable (self->entry, GTK_ENTRY_ICON_SECONDARY, paintable);
+
+      tooltip = g_strdup_printf(_("Select list"));
+      gtk_entry_set_icon_tooltip_markup (self->entry, GTK_ENTRY_ICON_SECONDARY, tooltip);
+      GTD_EXIT;
+      return;
+    }
 
   color = gtd_task_list_get_color (selected_list);
   paintable = gtd_create_circular_paintable (color, 12);
@@ -361,14 +373,14 @@ gtd_new_task_row_set_active (GtdNewTaskRow *self,
 }
 
 void
-gtd_new_task_row_set_show_list_selector (GtdNewTaskRow *self,
-                                         gboolean       show_list_selector)
+gtd_new_task_row_set_hide_list_selector (GtdNewTaskRow *self,
+                                         gboolean       hide_list_selector)
 {
   g_return_if_fail (GTD_IS_NEW_TASK_ROW (self));
 
-  if (self->show_list_selector == show_list_selector)
+  if (self->hide_list_selector == hide_list_selector)
     return;
 
-  self->show_list_selector = show_list_selector;
+  self->hide_list_selector = hide_list_selector;
   update_secondary_icon (self);
 }

@@ -74,6 +74,7 @@ struct _GtdTaskListView
   gboolean               can_toggle;
   gboolean               show_due_date;
   gboolean               show_list_name;
+  gboolean               hide_list_selector;
   GtdTaskListViewModel  *view_model;
   GListModel            *model;
   GDateTime             *default_date;
@@ -1144,6 +1145,30 @@ gtd_task_list_view_set_show_due_date (GtdTaskListView *self,
     }
 
   g_object_notify (G_OBJECT (self), "show-due-date");
+}
+
+/**
+ * gtd_task_list_view_set_hide_list_selector:
+ * @self: a #GtdTaskListView
+ * @hide_list_selector: %TRUE to hide list selector, %FALSE otherwise
+ *
+ * Sets whether @self shows the list selector button under new task row entry.
+ */
+void
+gtd_task_list_view_set_hide_list_selector (GtdTaskListView *self,
+                                           gboolean         hide_list_selector)
+{
+  GtkWidget *new_task_row;
+
+  g_return_if_fail (GTD_IS_TASK_LIST_VIEW (self));
+
+  if (self->hide_list_selector == hide_list_selector)
+    return;
+
+  self->hide_list_selector = hide_list_selector;
+
+  new_task_row = gtk_widget_get_last_child (GTK_WIDGET (self->listbox));
+  gtd_new_task_row_set_hide_list_selector((GtdNewTaskRow *) new_task_row, hide_list_selector);
 }
 
 /**

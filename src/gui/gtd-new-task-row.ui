@@ -13,6 +13,7 @@
         <property name="hexpand">1</property>
         <property name="placeholder-text" translatable="yes">New task…</property>
         <property name="primary-icon-name">list-add-symbolic</property>
+        <property name="primary-icon-tooltip-text">Add task</property>
         <signal name="activate" handler="entry_activated_cb" object="GtdNewTaskRow" swapped="yes"/>
         <signal name="icon-release" handler="on_entry_icon_released_cb" object="GtdNewTaskRow" swapped="no"/>
         <child>

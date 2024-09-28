@@ -42,31 +42,34 @@ typedef GtkWidget* (*GtdTaskListViewHeaderFunc) (GtdTask              *task,
                                                  GtdTask              *previous_task,
                                                  gpointer              user_data);
 
-GtkWidget*                gtd_task_list_view_new                (void);
+GtkWidget*                gtd_task_list_view_new                    (void);
 
-GListModel*               gtd_task_list_view_get_model          (GtdTaskListView        *view);
+GListModel*               gtd_task_list_view_get_model              (GtdTaskListView        *view);
 
-void                      gtd_task_list_view_set_model          (GtdTaskListView        *view,
-                                                                 GListModel             *model);
+void                      gtd_task_list_view_set_model              (GtdTaskListView        *view,
+                                                                     GListModel             *model);
 
-gboolean                  gtd_task_list_view_get_show_list_name (GtdTaskListView        *view);
+gboolean                  gtd_task_list_view_get_show_list_name     (GtdTaskListView        *view);
 
-void                      gtd_task_list_view_set_show_list_name (GtdTaskListView        *view,
-                                                                 gboolean                show_list_name);
+void                      gtd_task_list_view_set_show_list_name     (GtdTaskListView        *view,
+                                                                     gboolean                show_list_name);
 
-gboolean                  gtd_task_list_view_get_show_due_date  (GtdTaskListView        *self);
+gboolean                  gtd_task_list_view_get_show_due_date      (GtdTaskListView        *self);
 
-void                      gtd_task_list_view_set_show_due_date  (GtdTaskListView        *self,
-                                                                 gboolean                show_due_date);
+void                      gtd_task_list_view_set_show_due_date      (GtdTaskListView        *self,
+                                                                     gboolean                show_due_date);
 
-void                      gtd_task_list_view_set_header_func    (GtdTaskListView           *view,
-                                                                 GtdTaskListViewHeaderFunc  func,
-                                                                 gpointer                   user_data);
+void                      gtd_task_list_view_set_hide_list_selector (GtdTaskListView        *self,
+                                                                     gboolean                show_due_date);
 
-GDateTime*                gtd_task_list_view_get_default_date   (GtdTaskListView        *self);
+void                      gtd_task_list_view_set_header_func        (GtdTaskListView           *view,
+                                                                     GtdTaskListViewHeaderFunc  func,
+                                                                     gpointer                   user_data);
 
-void                      gtd_task_list_view_set_default_date   (GtdTaskListView        *self,
-                                                                 GDateTime              *default_date);
+GDateTime*                gtd_task_list_view_get_default_date       (GtdTaskListView        *self);
+
+void                      gtd_task_list_view_set_default_date       (GtdTaskListView        *self,
+                                                                     GDateTime              *default_date);
 
 G_END_DECLS
 
