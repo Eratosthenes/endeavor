@@ -5,42 +5,37 @@
 # Марко М. Костић (Marko M. Kostić) <marko.m.kostic@gmail.com>, 2015—2017.
 # Милош Поповић <gpopac@gmail.com>, 2015, 2016.
 # Борисав Живановић <borisavzivanovic@gmail.com>, 2017
-# Мирослав Николић <miroslavnikolic@rocketmail.com>, 2016—2022.
+# Мирослав Николић <miroslavnikolic@rocketmail.com>, 2016—2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-10-08 23:18+0000\n"
-"PO-Revision-Date: 2022-10-12 11:17+0200\n"
+"POT-Creation-Date: 2025-01-12 11:03+0000\n"
+"PO-Revision-Date: 2025-01-21 21:52+0100\n"
 "Last-Translator: Мирослав Николић <miroslavnikolic@rocketmail.com>\n"
 "Language-Team: Serbian <српски <gnome-sr@googlegroups.org>>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2\n"
+"Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : "
+"n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Project-Style: gnome\n"
-"X-Generator: Gtranslator 3.36.0\n"
+"X-Generator: Poedit 3.5\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:121
-#: src/gui/gtd-omni-area.ui:44 src/main.c:37
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:115
+#: src/gui/gtd-window.ui:119 src/main.c:37
 msgid "Endeavour"
 msgstr "Роковник"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#| msgid "Manage your personal tasks"
+#: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your tasks"
 msgstr "Управљајте вашим задацима"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:10
-#| msgid ""
-#| "Endeavour is a task management application designed to integrate with "
-#| "GNOME. Save and order your todos. Manage multiple todo lists. Keep your "
-#| "todos on your computer or sync them with cloud providers. Customize your "
-#| "experience with plugins."
 msgid ""
 "Endeavour is a task management application designed for simplicity. Save and "
 "order your todos. Manage multiple todo lists. And more"
@@ -57,20 +52,16 @@ msgstr "Празно стање"
 msgid "Task lists"
 msgstr "Спискови задатака"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:131
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
 msgid "Jamie Murphy"
 msgstr "Џами Марфи"
 
-#: data/org.gnome.Todo.desktop.in.in:4
-msgid "Manage your personal tasks"
-msgstr "Управљајте личним задацима"
-
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;"
+msgid "Task;Productivity;Todo;Endeavor;"
 msgstr ""
-"задаци;продуктивност;заказано;zadaci;produktivnost;zakazano;Task;"
-"Productivity;Todo;"
+"задатак;продуктивност;заказано;ендеавор;zadaci;produktivnost;zakazano;"
+"endeavor;Task;Productivity;Todo;"
 
 #: data/org.gnome.todo.gschema.xml:6
 msgid "Window maximized"
@@ -107,39 +98,48 @@ msgstr "Подразумевана путања за смештај нових �
 msgid "The identifier of the default provider to add new lists to"
 msgstr "Одређује место подразумеване путање за смештај нових спискова"
 
-#: data/org.gnome.todo.gschema.xml:26
-msgid "List of active extensions"
-msgstr "Списак активних проширења"
+#: src/engine/gtd-engine.c:142
+msgid "Error loading GNOME Online Accounts"
+msgstr "Грешка приликом учитавања Гномових налога на мрежи"
 
-#: data/org.gnome.todo.gschema.xml:27
-msgid "The list of active extensions"
-msgstr "Списак активних проширења"
+#: src/engine/gtd-provider-eds.c:189
+msgid "Failed to connect to task list"
+msgstr "Неуспех повезивања са списком задатака"
 
-#: data/org.gnome.todo.gschema.xml:31
-msgid "Sidebar revealed"
-msgstr "Приказана бочна трака"
+#: src/engine/gtd-provider-local.c:50
+msgid "On This Computer"
+msgstr "На овом рачунару"
 
-#: data/org.gnome.todo.gschema.xml:32
-msgid "Whether the sidebar is revealed or not"
-msgstr "Да ли се бочна трака види или не"
+#: src/engine/gtd-provider-local.c:62
+msgid "Local"
+msgstr "Локално"
 
-#: src/gui/gtd-application.c:70
+#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434
+#: src/engine/gtd-task-list-eds.c:458
+msgid "Error fetching tasks from list"
+msgstr "Грешка приликом преузимања задатака из списка"
+
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:116
+msgid "Inbox"
+msgstr "Сандуче"
+
+#: src/gui/gtd-application.c:65
 msgid "Quit Endeavour"
 msgstr "Затвори Роковник"
 
-#: src/gui/gtd-application.c:71
+#: src/gui/gtd-application.c:66
 msgid "Enable debug messages"
 msgstr "Омогући поруке за прочишћавање"
 
-#: src/gui/gtd-application.c:72
+#: src/gui/gtd-application.c:67
 msgid "Print version information and exit"
 msgstr "Испиши податке о издању и изађи"
 
-#: src/gui/gtd-application.c:124
+#: src/gui/gtd-application.c:118
 msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Ауторска права © 2015–2022 аутори Роковника"
 
-#: src/gui/gtd-application.c:130
+#: src/gui/gtd-application.c:125
 msgid "translator-credits"
 msgstr ""
 "Милош Поповић <gpopac@gmail.com>\n"
@@ -149,10 +149,8 @@ msgstr ""
 "\n"
 "http://prevod.org — превод на српски језик"
 
-#: src/gui/gtd-edit-pane.c:93
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:140
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:113
+#: src/gui/gtd-panel-next-week.c:116
 msgid "No date set"
 msgstr "Није постављен датум"
 
@@ -181,26 +179,6 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Ништа"
 
-#: src/gui/gtd-initial-setup-window.ui:20
-msgid "Welcome"
-msgstr "Добродошли"
-
-#: src/gui/gtd-initial-setup-window.ui:31
-msgid "Log in to online accounts to access your tasks"
-msgstr "Пријавите се на налоге на мрежи да приступите вашим задацима"
-
-#: src/gui/gtd-initial-setup-window.ui:53
-msgid "Endeavour Setup"
-msgstr "Подешавање Роковника"
-
-#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "От_кажи"
-
-#: src/gui/gtd-initial-setup-window.ui:65
-msgid "_Done"
-msgstr "_Готово"
-
 #. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
 #, c-format
@@ -215,6 +193,72 @@ msgstr "Јавила се грешка приликом прављења зад�
 msgid "New task…"
 msgstr "Нови задатак…"
 
+#. Translators: This message will never be used with '1 day ago'
+#. * but the singular form is required because some languages do not
+#. * have plurals, some languages reuse the singular form for numbers
+#. * like 21, 31, 41, etc.
+#.
+#: src/gui/gtd-panel-all-tasks.c:126
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "пре %d дан"
+msgstr[1] "пре %d дана"
+msgstr[2] "пре %d дана"
+msgstr[3] "јуче"
+
+#: src/gui/gtd-panel-all-tasks.c:130 src/gui/gtd-task-row.c:133
+msgid "Yesterday"
+msgstr "Јуче"
+
+#: src/gui/gtd-panel-all-tasks.c:134 src/gui/gtd-panel-next-week.c:128
+#: src/gui/gtd-panel-today.c:152 src/gui/gtd-panel-today.c:270
+#: src/gui/gtd-task-row.c:125
+msgid "Today"
+msgstr "Данас"
+
+#: src/gui/gtd-panel-all-tasks.c:138 src/gui/gtd-panel-next-week.c:132
+#: src/gui/gtd-task-row.c:129
+msgid "Tomorrow"
+msgstr "Сутра"
+
+#: src/gui/gtd-panel-all-tasks.c:322
+msgid "All"
+msgstr "Све"
+
+#: src/gui/gtd-panel-next-week.c:124 src/gui/gtd-panel-today.c:143
+msgid "Overdue"
+msgstr "Прекорачени"
+
+#: src/gui/gtd-panel-next-week.c:362
+msgid "Next 7 Days"
+msgstr "У следећих 7 дана"
+
+#: src/gui/gtd-panel-task-list.c:208
+msgid "Unarchive"
+msgstr "Распакуј"
+
+#: src/gui/gtd-panel-task-list.c:208 src/gui/gtd-panel-task-list.ui:52
+msgid "Archive"
+msgstr "Запакуј"
+
+#: src/gui/gtd-panel-task-list.c:233
+msgid "An error occurred while updating a task"
+msgstr "Дошло је до грешке приликом освежавања задатка"
+
+#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81
+#: src/gui/gtd-panel-task-list.ui:96
+msgid "Rename"
+msgstr "Преименуј"
+
+#: src/gui/gtd-panel-task-list.ui:43
+msgid "Clear completed tasks…"
+msgstr "Очисти завршене задатке…"
+
+#: src/gui/gtd-panel-task-list.ui:58
+msgid "Delete"
+msgstr "Обриши"
+
 #: src/gui/gtd-provider-popover.c:97
 msgid "An error occurred while creating a task list"
 msgstr "Јавила се грешка приликом прављења списка задатака"
@@ -222,6 +266,10 @@ msgstr "Јавила се грешка приликом прављења спи�
 #: src/gui/gtd-provider-popover.ui:25
 msgid "Create _List"
 msgstr "Н_аправи списак"
+
+#: src/gui/gtd-provider-popover.ui:42
+msgid "_Cancel"
+msgstr "От_кажи"
 
 #: src/gui/gtd-provider-popover.ui:55
 msgid "List Name"
@@ -263,39 +311,42 @@ msgstr "Мајкрософтова размена"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Или само чувајте ваше задатке на овом рачунару"
 
-#: src/gui/gtd-task-list-view.c:438
+#: src/gui/gtd-sidebar-provider-row.ui:64
+msgid "Loading…"
+msgstr "Учитавам…"
+
+#: src/gui/gtd-sidebar.c:419
+#, c-format
+msgid "Task list <b>%s</b> removed"
+msgstr "Списак задатака <b>„%s“</b> је уклоњен"
+
+#: src/gui/gtd-sidebar.c:422 src/gui/gtd-task-list-view.c:454
+msgid "Undo"
+msgstr "Опозови"
+
+#. Translators: 'archived' as in 'archived task lists'
+#: src/gui/gtd-sidebar.ui:90
+msgid "Archived"
+msgstr "Архивирани"
+
+#: src/gui/gtd-sidebar.ui:127
+msgid "No Archived Lists"
+msgstr "Нема спискова архивираних"
+
+#: src/gui/gtd-task-list-view.c:436
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Задатак <b>%s</b> уклоњен"
 
-#: src/gui/gtd-task-list-view.c:456
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:422
-msgid "Undo"
-msgstr "Опозови"
+#: src/gui/gtd-task-list-view.ui:69
+msgid "Tasks Will Appear Here"
+msgstr "Задаци биће приказани овде"
 
-#: src/gui/gtd-task-row.c:127
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:152
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:177
-#: src/plugins/today-panel/gtd-panel-today.c:295
-msgid "Today"
-msgstr "Данас"
+#: src/gui/gtd-task-list-view.ui:78
+msgid "Add Tasks..."
+msgstr "Додај задатке…"
 
-#: src/gui/gtd-task-row.c:131
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:136
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:156
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
-msgid "Tomorrow"
-msgstr "Сутра"
-
-#: src/gui/gtd-task-row.c:135
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:128
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
-msgid "Yesterday"
-msgstr "Јуче"
-
-#: src/gui/gtd-window.c:87
+#: src/gui/gtd-window.c:104
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -303,265 +354,164 @@ msgstr ""
 "Ово је развојно издање Роковника. Можете наићи на грешке, лоше понашање и "
 "губитак података."
 
+#: src/gui/gtd-window.c:363
+msgid "Close"
+msgstr "Затвори"
+
+#: src/gui/gtd-window.c:400
+msgid "Details"
+msgstr "Појединости"
+
+#: src/gui/gtd-window.ui:45
+msgid "New List"
+msgstr "Нови списак"
+
 #: src/gui/menus.ui:7
 msgid "_Help"
 msgstr "По_моћ"
 
 #: src/gui/menus.ui:11
-msgid "Keyboard Shortcuts"
-msgstr "Пречице тастатуре"
+msgid "_Keyboard Shortcuts"
+msgstr "_Пречице тастатуре"
 
 #: src/gui/menus.ui:15
 msgid "_About Endeavour"
 msgstr "_О Роковнику"
 
-#: src/gui/shortcuts-dialog.ui:16
+#: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Опште"
 
-#: src/gui/shortcuts-dialog.ui:21
-#| msgid "_Quit"
+#: src/gui/shortcuts-dialog.ui:18
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Излазак"
 
-#: src/gui/shortcuts-dialog.ui:28
-#| msgid "_Help"
+#: src/gui/shortcuts-dialog.ui:24
 msgctxt "shortcut window"
 msgid "Help"
 msgstr "Помоћ"
 
-#: src/gui/shortcuts-dialog.ui:37
+#: src/gui/shortcuts-dialog.ui:32 src/gui/shortcuts-dialog.ui:39
 msgctxt "shortcut window"
 msgid "Move to the panel/view up"
 msgstr "Премешта панел/преглед горе"
 
-#: src/gui/shortcuts-dialog.ui:45
+#: src/gui/shortcuts-dialog.ui:46 src/gui/shortcuts-dialog.ui:53
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Премешта панел/преглед доле"
 
-#. Translators: This message will never be used with '1 day ago'
-#. * but the singular form is required because some languages do not
-#. * have plurals, some languages reuse the singular form for numbers
-#. * like 21, 31, 41, etc.
-#.
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:124
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
+#~ msgid "Manage your personal tasks"
+#~ msgstr "Управљајте личним задацима"
+
+#~ msgid "List of active extensions"
+#~ msgstr "Списак активних проширења"
+
+#~ msgid "The list of active extensions"
+#~ msgstr "Списак активних проширења"
+
+#~ msgid "Sidebar revealed"
+#~ msgstr "Приказана бочна трака"
+
+#~ msgid "Whether the sidebar is revealed or not"
+#~ msgstr "Да ли се бочна трака види или не"
+
+#~ msgid "Welcome"
+#~ msgstr "Добродошли"
+
+#~ msgid "Log in to online accounts to access your tasks"
+#~ msgstr "Пријавите се на налоге на мрежи да приступите вашим задацима"
+
+#~ msgid "Endeavour Setup"
+#~ msgstr "Подешавање Роковника"
+
+#~ msgid "_Done"
+#~ msgstr "_Готово"
+
+#~ msgid "Did you drink some water today?"
+#~ msgstr "Да ли сте пили мало воде данас?"
+
+#~ msgid "What are your goals for today?"
+#~ msgstr "Шта желите да радите данас?"
+
+#~ msgid "Can you let your creativity flow?"
+#~ msgstr "А да пустите да тече ваша креативност?"
+
+#~ msgid "How are you feeling right now?"
+#~ msgstr "Како се сада осећате?"
+
+#~ msgid "At what point is it good enough?"
+#~ msgstr "Када ће бити довољно добро?"
+
+#~ msgid "Remember to breathe. Good. Don't stop."
+#~ msgstr "Не заборавите да дишете. Добро је. Немојте да стајете."
+
+#~ msgid "Don't forget to drink some water"
+#~ msgstr "Не заборавите да пијете мало воде"
+
+#~ msgid "Remember to take some time off"
+#~ msgstr "Не заборавите да се одморите мало"
+
+#~ msgid "Eat fruits if you can 🍐️"
+#~ msgstr "Једите воће ако можете 🍐️"
+
+#~ msgid "Take care of yourself"
+#~ msgstr "Чувајте се"
+
+#~ msgid "Remember to have some fun"
+#~ msgstr "Не заборавите да се мало забавите"
+
+#~ msgid "You're doing great"
+#~ msgstr "Одлично вам иде"
+
+#~ msgid "Smile, breathe and go slowly"
+#~ msgstr "Насмешите се, дишите и само полако"
+
+#~ msgid "Wherever you go, there you are"
+#~ msgstr "Где год да идете, стижете"
+
+#~ msgid "Working hard is always rewarded"
+#~ msgstr "Тежак рад се увек исплати"
+
+#~ msgid "Keep calm"
+#~ msgstr "Смирите се"
+
+#~ msgid "You can do it"
+#~ msgstr "Можете ви то"
+
+#~ msgid "Meanwhile, spread the love ♥️"
+#~ msgstr "У међувремену, певушите неку песмицу ♥️"
+
+#~ msgid "Scheduled"
+#~ msgstr "Заказано"
+
+#~ msgid "Task Lists"
+#~ msgstr "Спискови задатака"
+
+#~ msgid "No more tasks left"
+#~ msgstr "Нема више задатака"
+
+#~ msgid "Nothing else to do here"
+#~ msgstr "Овде је све одрађено"
+
+#~ msgid "You made it!"
+#~ msgstr "Урадили сте га!"
+
+#~ msgid "Looks like there’s nothing else left here"
+#~ msgstr "Изгледа да овде нема више ничега"
+
 #, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "пре %d дан"
-msgstr[1] "пре %d дана"
-msgstr[2] "пре %d дана"
-msgstr[3] "јуче"
+#~ msgid "%d task for today"
+#~ msgid_plural "%d tasks for today"
+#~ msgstr[0] "Имате %d задатак за данас"
+#~ msgstr[1] "Имате %d задатка за данас"
+#~ msgstr[2] "Имате %d задатака за данас"
+#~ msgstr[3] "Имате један задатак за данас"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:322
-msgid "All"
-msgstr "Све"
-
-#: src/plugins/eds/gtd-plugin-eds.c:181
-msgid "Error loading GNOME Online Accounts"
-msgstr "Грешка приликом учитавања Гномових налога на мрежи"
-
-#: src/plugins/eds/gtd-provider-eds.c:190
-msgid "Failed to connect to task list"
-msgstr "Неуспех повезивања са списком задатака"
-
-#: src/plugins/eds/gtd-provider-local.c:50
-msgid "On This Computer"
-msgstr "На овом рачунару"
-
-#: src/plugins/eds/gtd-provider-local.c:62
-msgid "Local"
-msgstr "Локално"
-
-#: src/plugins/eds/gtd-task-list-eds.c:407
-#: src/plugins/eds/gtd-task-list-eds.c:434
-#: src/plugins/eds/gtd-task-list-eds.c:458
-msgid "Error fetching tasks from list"
-msgstr "Грешка приликом преузимања задатака из списка"
-
-#: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:111
-msgid "Inbox"
-msgstr "Сандуче"
-
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:168
-msgid "Overdue"
-msgstr "Прекорачени"
-
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:388
-msgid "Next 7 Days"
-msgstr "У следећих 7 дана"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:56
-msgid "Did you drink some water today?"
-msgstr "Да ли сте пили мало воде данас?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:57
-msgid "What are your goals for today?"
-msgstr "Шта желите да радите данас?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:58
-msgid "Can you let your creativity flow?"
-msgstr "А да пустите да тече ваша креативност?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:59
-msgid "How are you feeling right now?"
-msgstr "Како се сада осећате?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:60
-msgid "At what point is it good enough?"
-msgstr "Када ће бити довољно добро?"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:65
-msgid "Remember to breathe. Good. Don't stop."
-msgstr "Не заборавите да дишете. Добро је. Немојте да стајете."
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:66
-msgid "Don't forget to drink some water"
-msgstr "Не заборавите да пијете мало воде"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:67
-msgid "Remember to take some time off"
-msgstr "Не заборавите да се одморите мало"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:68
-msgid "Eat fruits if you can 🍐️"
-msgstr "Једите воће ако можете 🍐️"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:69
-msgid "Take care of yourself"
-msgstr "Чувајте се"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:70
-msgid "Remember to have some fun"
-msgstr "Не заборавите да се мало забавите"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:71
-msgid "You're doing great"
-msgstr "Одлично вам иде"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:76
-msgid "Smile, breathe and go slowly"
-msgstr "Насмешите се, дишите и само полако"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:77
-msgid "Wherever you go, there you are"
-msgstr "Где год да идете, стижете"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:78
-msgid "Working hard is always rewarded"
-msgstr "Тежак рад се увек исплати"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:79
-msgid "Keep calm"
-msgstr "Смирите се"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:80
-msgid "You can do it"
-msgstr "Можете ви то"
-
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:81
-msgid "Meanwhile, spread the love ♥️"
-msgstr "У међувремену, певушите неку песмицу ♥️"
-
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:345
-msgid "Scheduled"
-msgstr "Заказано"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:419
-#, c-format
-msgid "Task list <b>%s</b> removed"
-msgstr "Списак задатака <b>„%s“</b> је уклоњен"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Учитавам…"
-
-#. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Архивирани"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Нема спискова архивираних"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-msgid "Unarchive"
-msgstr "Распакуј"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
-msgid "Archive"
-msgstr "Запакуј"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:233
-msgid "An error occurred while updating a task"
-msgstr "Дошло је до грешке приликом освежавања задатка"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
-msgid "Rename"
-msgstr "Преименуј"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
-msgid "Clear completed tasks…"
-msgstr "Очисти завршене задатке…"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
-msgid "Delete"
-msgstr "Обриши"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:407
-msgid "Close"
-msgstr "Затвори"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:444
-msgid "Details"
-msgstr "Појединости"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:469
-msgid "Task Lists"
-msgstr "Спискови задатака"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:32
-msgid "New List"
-msgstr "Нови списак"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:53
-msgid "No more tasks left"
-msgstr "Нема више задатака"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:54
-msgid "Nothing else to do here"
-msgstr "Овде је све одрађено"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:55
-msgid "You made it!"
-msgstr "Урадили сте га!"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:56
-msgid "Looks like there’s nothing else left here"
-msgstr "Изгледа да овде нема више ничега"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:94
-#, c-format
-msgid "%d task for today"
-msgid_plural "%d tasks for today"
-msgstr[0] "Имате %d задатак за данас"
-msgstr[1] "Имате %d задатка за данас"
-msgstr[2] "Имате %d задатака за данас"
-msgstr[3] "Имате један задатак за данас"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:109
-msgid "No tasks scheduled for today"
-msgstr "Ниједан задатак није заказан за данас"
+#~ msgid "No tasks scheduled for today"
+#~ msgstr "Ниједан задатак није заказан за данас"
 
 #~ msgid "Task manager for GNOME"
 #~ msgstr "Управник задатака за Гном"
@@ -590,12 +540,6 @@ msgstr "Ниједан задатак није заказан за данас"
 
 #~ msgid "Meanwhile, spread the love"
 #~ msgstr "У међувремену, певушите неку песмицу"
-
-#~ msgid "Tasks Will Appear Here"
-#~ msgstr "Задаци биће приказани овде"
-
-#~ msgid "Add Tasks…"
-#~ msgstr "Додај задатке…"
 
 #~ msgid "Add More Tasks…"
 #~ msgstr "Додај још задатака…"
