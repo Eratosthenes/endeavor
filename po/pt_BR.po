@@ -9,21 +9,22 @@
 # Enrico Nicoletto <hiko@duck.com>, 2015-2016, 2021-2022.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2015-2023.
 # Marcos Patrick <marcosgnr2002@yahoo.com.br>, 2024.
+# Álvaro Burns <>, 2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2024-05-28 05:26+0000\n"
-"PO-Revision-Date: 2023-01-02 14:33-0300\n"
-"Last-Translator: Marcos Patrick <marcosgnr2002@yahoo.com.br>\n"
-"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
+"POT-Creation-Date: 2025-02-23 16:47+0000\n"
+"PO-Revision-Date: 2025-02-26 02:18-0300\n"
+"Last-Translator: Álvaro Burns <>\n"
+"Language-Team: Brazilian Portuguese\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1)\n"
-"X-Generator: Gtranslator 42.0\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Gtranslator 47.1\n"
 "X-Project-Style: gnome\n"
 "X-DL-Team: pt_BR\n"
 "X-DL-Module: gnome-todo\n"
@@ -47,9 +48,9 @@ msgid ""
 "Endeavour is a task management application designed for simplicity. Save and "
 "order your todos. Manage multiple todo lists. And more"
 msgstr ""
-"Endeavour é um aplicativo de gerenciamento de tarefas projetado para atingir "
-"a simplicidade. Salve e ordene suas tarefas. Gerencie várias listas de "
-"tarefas. E muito mais"
+"Endeavour é um aplicativo de gerenciamento de tarefas projetado para ser "
+"simples. Salve e ordene suas tarefas. Gerencie várias listas de tarefas. E "
+"muito mais"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:23
 msgid "Empty state"
@@ -353,7 +354,7 @@ msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
-"Essa é uma compilação de desenvolvimento do Endeavour. Você pode presenciar "
+"Essa é uma versão de desenvolvimento do Endeavour. Você pode presenciar "
 "erros, comportamentos errôneos e perda de dados."
 
 #: src/gui/gtd-window.c:363
