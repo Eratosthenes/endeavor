@@ -158,5 +158,5 @@
   <launchable type="desktop-id">org.gnome.Todo.desktop</launchable>
   <developer_name>Jamie Murphy</developer_name>
   <update_contact>hello@itsjamie.dev</update_contact>
-  <translation type="gettext">gnome-todo</translation>
+  <translation type="gettext">endeavour</translation>
 </component>
