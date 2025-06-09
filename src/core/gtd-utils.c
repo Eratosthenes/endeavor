@@ -18,7 +18,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "gtd-max-size-layout.h"
 #include "gtd-task.h"
 #include "gtd-utils.h"
 
