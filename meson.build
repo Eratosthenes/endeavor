@@ -5,7 +5,7 @@ project(
           version: '45.alpha',
           license: 'GPL3+',
   default_options: [ 'buildtype=debugoptimized', 'warning_level=1' ],
-    meson_version: '>= 0.57.0'
+    meson_version: '>= 0.58.0'
 )
 
 ###########

@@ -1,4 +1,5 @@
 subdir('assets')
+subdir('gtk')
 
 endeavour_incs += include_directories('.')
 
