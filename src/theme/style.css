@@ -1,6 +1,21 @@
 @import url("resource:///org/gnome/todo/_taskrow.css");
 @import url("resource:///org/gnome/todo/_widgets.css");
 
+sidebarprovidergroup list.navigation-sidebar row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+sidebarprovidergroup box.header {
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+sidebarprovidergroup box.header button.circular {
+  min-height: 28px;
+  min-width: 28px;
+}
+
 tasklistview list:drop(active) {
     border: none;
 }
