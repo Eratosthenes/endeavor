@@ -28,13 +28,11 @@
 
 struct _GtdSidebarProviderRow
 {
-  GtkListBoxRow       parent;
+  AdwActionRow  parent;
 
-  GtkWidget          *loading_label;
-  GtkLabel           *provider_label;
-  GtkStack           *stack;
+  GtkStack     *stack;
 
-  GtdProvider        *provider;
+  GtdProvider  *provider;
 };
 
 static void          on_provider_changed_cb                      (GtdManager            *manager,
@@ -49,7 +47,7 @@ static void          on_provider_notify_loading_cb               (GtdProvider   
                                                                   GParamSpec            *pspec,
                                                                   GtdSidebarProviderRow *self);
 
-G_DEFINE_TYPE (GtdSidebarProviderRow, gtd_sidebar_provider_row, GTK_TYPE_LIST_BOX_ROW)
+G_DEFINE_TYPE (GtdSidebarProviderRow, gtd_sidebar_provider_row, ADW_TYPE_ACTION_ROW)
 
 enum
 {
@@ -99,7 +97,7 @@ update_provider_label (GtdSidebarProviderRow *self)
   else
     title = gtd_provider_get_description (self->provider);
 
-  gtk_label_set_label (self->provider_label, title);
+  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (self), title);
 }
 
 static void
@@ -121,8 +119,7 @@ update_loading_state (GtdSidebarProviderRow *self)
                  is_loading,
                  has_lists);
 
-  gtk_stack_set_visible_child_name (self->stack, is_loading ? "spinner" : "empty");
-  gtk_widget_set_visible (self->loading_label, is_loading && !has_lists);
+  gtk_stack_set_visible_child_name (self->stack, is_loading ? "spinner" : "new-list");
 }
 
 static void
@@ -241,8 +238,8 @@ gtd_sidebar_provider_row_set_property (GObject      *object,
 }
 
 static void
-on_new_list_clicked_cb (GtdSidebarProviderRow *self,
-                        GtkButton             *btn)
+on_new_list_button_clicked_cb (GtdSidebarProviderRow *self,
+                               GtkButton             *btn)
 {
   GtkWidget *root = GTK_WIDGET (gtk_widget_get_root (GTK_WIDGET (self)));
 
@@ -274,11 +271,9 @@ gtd_sidebar_provider_row_class_init (GtdSidebarProviderRowClass *klass)
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-sidebar-provider-row.ui");
 
-  gtk_widget_class_bind_template_child (widget_class, GtdSidebarProviderRow, loading_label);
-  gtk_widget_class_bind_template_child (widget_class, GtdSidebarProviderRow, provider_label);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebarProviderRow, stack);
 
-  gtk_widget_class_bind_template_callback (widget_class, on_new_list_clicked_cb);
+  gtk_widget_class_bind_template_callback (widget_class, on_new_list_button_clicked_cb);
 }
 
 static void
@@ -301,12 +296,4 @@ gtd_sidebar_provider_row_get_provider (GtdSidebarProviderRow *self)
   g_return_val_if_fail (GTD_IS_SIDEBAR_PROVIDER_ROW (self), NULL);
 
   return self->provider;
-}
-
-void
-gtd_sidebar_provider_row_popup_menu (GtdSidebarProviderRow *self)
-{
-  g_assert (GTD_IS_SIDEBAR_PROVIDER_ROW (self));
-
-  /* TODO: Implement me */
 }
