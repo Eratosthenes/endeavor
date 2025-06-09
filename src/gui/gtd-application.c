@@ -37,15 +37,10 @@
 
 struct _GtdApplication
 {
-  AdwApplication         application;
+  AdwApplication         parent;
 
   GtkWidget             *window;
-  // FIXME: Context?
 };
-
-static void           gtd_application_activate_action             (GSimpleAction        *simple,
-                                                                   GVariant             *parameter,
-                                                                   gpointer              user_data);
 
 static void           gtd_application_show_about                  (GSimpleAction        *simple,
                                                                    GVariant             *parameter,
@@ -61,29 +56,21 @@ static void           gtd_application_show_help                   (GSimpleAction
 
 G_DEFINE_TYPE (GtdApplication, gtd_application, ADW_TYPE_APPLICATION)
 
+static gboolean show_version = FALSE;
+
 static GOptionEntry cmd_options[] = {
+  /* FIXME: This is only really useful if Endeavour is ran as a service. Is that desired functionality? */
   { "quit", 'q', 0,G_OPTION_ARG_NONE, NULL, N_("Quit Endeavour"), NULL },
   { "debug", 'd', 0, G_OPTION_ARG_NONE, NULL, N_("Enable debug messages"), NULL },
-  { "version", 'v', 0, G_OPTION_ARG_NONE, NULL, N_("Print version information and exit"), NULL },
+  { "version", 'v', 0, G_OPTION_ARG_NONE, &show_version, N_("Print version information"), NULL },
   { NULL }
 };
 
 static const GActionEntry gtd_application_entries[] = {
-  { "activate", gtd_application_activate_action },
   { "about",  gtd_application_show_about },
   { "quit",   gtd_application_quit },
   { "help",   gtd_application_show_help }
 };
-
-static void
-gtd_application_activate_action (GSimpleAction *simple,
-                                 GVariant      *parameter,
-                                 gpointer       user_data)
-{
-  GtdApplication *self = GTD_APPLICATION (user_data);
-
-  gtk_window_present (GTK_WINDOW (self->window));
-}
 
 static gchar*
 build_about_copyright (void)
@@ -214,6 +201,30 @@ gtd_application_show_help (GSimpleAction *simple,
   gtk_file_launcher_launch (file_launcher, GTK_WINDOW (self->window), NULL, NULL, NULL);
 }
 
+/*
+ * GObject overrides
+ */
+
+static void
+gtd_application_activate (GApplication *application)
+{
+  GtdApplication *self;
+
+  GTD_ENTRY;
+
+  self = GTD_APPLICATION (application);
+
+  if (!self->window) {
+    self->window = gtd_window_new (self);
+
+    g_object_add_weak_pointer (G_OBJECT (self->window), (gpointer*) &self->window);
+  }
+
+  gtk_window_present (GTK_WINDOW (self->window));
+
+  GTD_EXIT;
+}
+
 static void
 set_accel_for_action (GtdApplication *self,
                       const gchar    *detailed_action_name,
@@ -222,22 +233,6 @@ set_accel_for_action (GtdApplication *self,
   const char *accels[] = { accel, NULL };
 
   gtk_application_set_accels_for_action (GTK_APPLICATION (self), detailed_action_name, accels);
-}
-
-/*
- * GObject overrides
- */
-
-static void
-gtd_application_activate (GApplication *application)
-{
-  GTD_ENTRY;
-  GtdApplication *self = GTD_APPLICATION (application);
-
-  /* TODO: Add a new Initial Setup screen */
-  gtk_window_present (GTK_WINDOW (self->window));
-
-  GTD_EXIT;
 }
 
 static void
@@ -249,22 +244,36 @@ gtd_application_startup (GApplication *application)
 
   self = GTD_APPLICATION (application);
 
+  gtk_window_set_default_icon_name (APPLICATION_ID);
+
   /* add actions */
   g_action_map_add_action_entries (G_ACTION_MAP (self),
                                    gtd_application_entries,
                                    G_N_ELEMENTS (gtd_application_entries),
                                    self);
 
-  set_accel_for_action (self, "app.quit", "<Control>q");
-  set_accel_for_action (self, "app.help", "F1");
-
   G_APPLICATION_CLASS (gtd_application_parent_class)->startup (application);
 
-  /* window */
-  gtk_window_set_default_icon_name (APPLICATION_ID);
-  self->window = gtd_window_new (self);
+  set_accel_for_action (self, "app.quit", "<Control>Q");
+  set_accel_for_action (self, "app.help", "F1");
 
   GTD_EXIT;
+}
+
+static gint
+gtd_application_handle_local_options (GApplication *app,
+                                      GVariantDict *options)
+{
+  /* Initialize logging */
+  if (g_variant_dict_contains (options, "debug"))
+    gtd_log_init ();
+  
+  if (show_version) {
+    g_print ("endeavour: Version %s\n", PACKAGE_VERSION);
+    return 0;
+  }
+
+  return -1;
 }
 
 static void
@@ -274,14 +283,13 @@ gtd_application_class_init (GtdApplicationClass *klass)
 
   application_class->activate = gtd_application_activate;
   application_class->startup = gtd_application_startup;
+  application_class->handle_local_options = gtd_application_handle_local_options;
 }
 
 static void
 gtd_application_init (GtdApplication *self)
 {
   g_application_add_main_option_entries (G_APPLICATION (self), cmd_options);
-
-  gtd_log_init ();
 }
 
 /* Public API */
