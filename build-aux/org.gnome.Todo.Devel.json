@@ -79,75 +79,26 @@
             ]
         },
         {
-            "name" : "libpeas",
-            "buildsystem" : "meson",
-            "cleanup" : [
-                "/bin/*",
-                "/lib/peas-demo"
-            ],
-            "config-opts" : [
-                "-Dwidgetry=false",
-                "-Ddemos=false"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/libpeas.git",
-                    "branch" : "1.36"
-                }
-            ]
-        },
-        {
-            "name" : "rest",
-            "config-opts": [
-            	"-Dintrospection=false",
-                "-Dgtk_doc=false"
-            ],
-            "buildsystem" : "meson",
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/librest.git"
-                }
-            ]
-        },
-        {
-            "name" : "intltool",
-            "buildsystem" : "autotools",
-            "sources" : [
-                {
-                    "type" : "archive",
-                    "url" : "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz",
-                    "sha256" : "67c74d94196b153b774ab9f89b2fa6c6ba79352407037c8c14d5aeb334e959cd"
-                }
-            ]
-        },
-        {
             "name" : "evolution-data-server",
-            "cleanup" : [
-                "/share/GConf"
-            ],
+            "cleanup": [ "/share/GConf" ],
+            "buildsystem" : "cmake-ninja",
             "config-opts" : [
                 "-DENABLE_CANBERRA=OFF",
+                "-DENABLE_GOA=ON",
                 "-DENABLE_DOT_LOCKING=OFF",
                 "-DENABLE_FILE_LOCKING=fcntl",
                 "-DENABLE_GTK=OFF",
-                "-DENABLE_GOOGLE=OFF",
-                "-DENABLE_VALA_BINDINGS=ON",
+                "-DENABLE_GTK4=ON",
+                "-DENABLE_VALA_BINDINGS=OFF",
                 "-DENABLE_WEATHER=OFF",
                 "-DWITH_OPENLDAP=OFF",
                 "-DWITH_LIBDB=OFF",
-                "-DENABLE_INTROSPECTION=ON",
+                "-DENABLE_INTROSPECTION=OFF",
                 "-DENABLE_INSTALLED_TESTS=OFF",
                 "-DENABLE_GTK_DOC=OFF",
                 "-DENABLE_EXAMPLES=OFF",
-                "-DENABLE_VALA_BINDINGS=OFF",
-                "-DENABLE_INTROSPECTION=OFF",
-                "-DWITH_PHONENUMBER=OFF",
-                "-DWITH_SYSTEMDUSERUNITDIR=OFF",
-                "-DENABLE_OAUTH2=OFF"
+                "-DENABLE_OAUTH2_WEBKITGTK4=OFF"
             ],
-            "buildsystem" : "cmake-ninja",
             "sources" : [
                 {
                     "type" : "git",
@@ -164,8 +115,8 @@
             ],
             "sources" : [
                 {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/World/Endeavour.git"
+                    "type" : "dir",
+                    "path" : "../"
                 }
             ]
         }
