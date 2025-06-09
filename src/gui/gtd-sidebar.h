@@ -21,13 +21,14 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include <adwaita.h>
 
 #include "gtd-panel.h"
 
 G_BEGIN_DECLS
 
 #define GTD_TYPE_SIDEBAR (gtd_sidebar_get_type())
-G_DECLARE_FINAL_TYPE (GtdSidebar, gtd_sidebar, GTD, SIDEBAR, GtkWidget)
+G_DECLARE_FINAL_TYPE (GtdSidebar, gtd_sidebar, GTD, SIDEBAR, AdwBin)
 
 void                 gtd_sidebar_set_panel_stack                 (GtdSidebar         *self,
                                                                   GtkStack           *stack);
@@ -36,9 +37,6 @@ void                 gtd_sidebar_set_task_list_panel             (GtdSidebar    
                                                                   GtdPanel           *task_list_panel);
 
 void                 gtd_sidebar_activate                        (GtdSidebar         *self);
-
-void                 gtd_sidebar_set_archive_visible             (GtdSidebar         *self,
-                                                                  gboolean            show_archive);
 
 void                 gtd_sidebar_connect                         (GtdSidebar         *self,
                                                                   GtkWidget          *workspace);

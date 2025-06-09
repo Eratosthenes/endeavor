@@ -1,0 +1,99 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GtdSidebar: Adw.Bin {
+    Adw.NavigationView view {
+
+        ShortcutController {
+            name: "Sidebar Keyboard Shortcuts";
+            scope: global;
+
+            Shortcut {
+                trigger: "<Control>Page_Down";
+                action: "action(sidebar.move-down)";
+            }
+            Shortcut {
+                trigger: "<Alt>Down";
+                action: "action(sidebar.move-down)";
+            }
+
+            Shortcut {
+                trigger: "<Control>Page_Up";
+                action: "action(sidebar.move-up)";
+            }
+            Shortcut {
+                trigger: "<Alt>Up";
+                action: "action(sidebar.move-up)";
+            }
+        }
+
+        Adw.NavigationPage {
+            title: _("Lists");
+            
+            Adw.ToolbarView {
+                [top]
+                Adw.HeaderBar {}
+
+                // FIXME: Using a single Listbox here is weirdly hacky
+                content: Gtk.ListBox listbox {
+                    hexpand: true;
+                    vexpand: true;
+                    selection-mode: browse;
+                    row-activated => $on_listbox_row_activated_cb(template) not-swapped;
+                    styles [
+                        "navigation-sidebar",
+                    ]
+
+                    Adw.ActionRow archive_row {
+                        [prefix]
+                        Gtk.Image {
+                            icon-name: 'folder-symbolic';
+                        }
+
+                        activatable: true;
+                        title: C_("Translators: 'archived' as in 'archived task lists'", "Archived");
+
+                        [suffix]
+                        Gtk.Image {
+                            icon-name: 'go-next-symbolic';
+
+                            styles [
+                                'dimmed',
+                            ]
+                        }
+                    }
+                };
+            }
+        }
+
+        Adw.NavigationPage {
+            title: _("Archived");
+            tag: "archived";
+
+            Adw.ToolbarView {
+                [top]
+                Adw.HeaderBar {}
+
+                content: Gtk.ListBox archive_listbox {
+                    hexpand: true;
+                    vexpand: true;
+                    selection-mode: browse;
+                    row-activated => $on_listbox_row_activated_cb(template) not-swapped;
+                    styles [
+                        "navigation-sidebar",
+                    ]
+
+                    [placeholder]
+                    Adw.StatusPage {
+                        title: _("No Archived Lists");
+                        icon-name: 'folder-symbolic';
+
+                        styles [
+                            "compact",
+                        ]
+                    }
+                };
+            }
+        }
+    }
+}
