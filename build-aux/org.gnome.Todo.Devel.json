@@ -1,5 +1,5 @@
 {
-    "app-id" : "org.gnome.Todo.Devel",
+    "id" : "org.gnome.Todo.Devel",
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "master",
     "sdk" : "org.gnome.Sdk",
@@ -19,9 +19,6 @@
         "--talk-name=org.gnome.evolution.dataserver.Sources5",
         "--talk-name=org.gnome.evolution.dataserver.Subprocess.Backend.*",
         "--talk-name=org.gnome.OnlineAccounts"
-    ],
-    "x-run-args" : [
-        "--debug"
     ],
     "cleanup" : [
         "/include",

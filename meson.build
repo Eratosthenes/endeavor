@@ -7,6 +7,15 @@ project(
     meson_version: '>= 0.57.0'
 )
 
+###########
+# Version #
+###########
+
+endeavour_version = meson.project_version()
+version_array = endeavour_version.split('.')
+endeavour_major_version = version_array[0]
+endeavour_minor_version = version_array[1]
+
 endeavour_prefix = get_option('prefix')
 endeavour_bindir = join_paths(endeavour_prefix, get_option('bindir'))
 endeavour_datadir = join_paths(endeavour_prefix, get_option('datadir'))
@@ -47,10 +56,10 @@ config_h.set10('ENABLE_TRACING', endeavour_tracing)
 # package
 set_defines = [
   ['APPLICATION_ID', application_id],
-  ['AUTOSTART_FILE', application_id + '.Autostart.desktop'],
   ['PACKAGE', meson.project_name()],
   ['PACKAGE_NAME_SUFFIX', name_suffix],
   ['PACKAGE_VERSION', meson.project_version()],
+  ['MAJOR_VERSION', endeavour_major_version + '.' + '0'],
   # i18n
   ['GETTEXT_PACKAGE', meson.project_name()]
 ]
@@ -127,7 +136,7 @@ add_project_arguments(common_flags + compiler_flags, language: 'c')
 endeavour_deps = [
   dependency('glib-2.0', version: '>= 2.58.0'),
   dependency('gtk4', version: '>= 3.92.0'),
-  dependency('libadwaita-1', version: '>= 1.4.alpha'),
+  dependency('libadwaita-1', version: '>= 1.8.alpha'),
   dependency('gio-2.0', version: '>= 2.43.4'),
   dependency('gmodule-export-2.0'),
   dependency('goa-1.0', version: '>= 3.2.0'),

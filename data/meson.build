@@ -33,5 +33,4 @@ install_data(
   install_dir: endeavour_schemadir
 )
 
-subdir('appdata')
 subdir('icons')

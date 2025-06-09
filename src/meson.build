@@ -36,6 +36,7 @@ incs = include_directories(
 # Subdirs #
 ###########
 
+subdir('appdata')
 subdir('gui')
 
 ################

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop">
-  <id>@appid@</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
+
+  <id>@appid@</id>
+
+  <!-- The app ID is org.gnome but this is a World/Circle app, so we shouldn't claim GNOME Project development right now -->
+  <developer id="dev.itsjamie">
+    <name>Jamie Murphy</name>
+  </developer>
+
   <name>Endeavour</name>
   <summary>Manage your tasks</summary>
 
@@ -15,29 +22,37 @@
 
   <url type="homepage">https://gitlab.gnome.org/World/Endeavour</url>
   <url type="bugtracker">https://gitlab.gnome.org/World/Endeavour/issues</url>
+  <url type="vcs-browser">https://gitlab.gnome.org/World/Endeavour</url>
+  <url type="translate">https://l10n.gnome.org/module/gnome-calendar/</url>
+  <url type="contact">https://matrix.to/#/#endeavour:gnome.org</url>
+  
+  <!-- FIXME: Should we include the project group?-->
   <project_group>GNOME</project_group>
 
   <screenshots>
     <screenshot width="1920" height="1080">
-      <image>https://gitlab.gnome.org/World/Endeavour/raw/main/data/appdata/no-tasks.png</image>
+      <image>https://gitlab.gnome.org/World/Endeavour/raw/main/src/appdata/no-tasks.png</image>
       <caption>Empty state</caption>
     </screenshot>
-    <screenshot width="1920" height="1080">
-      <image>https://gitlab.gnome.org/World/Endeavour/raw/main/data/appdata/task-list.png</image>
+    <screenshot width="1920" height="1080" type="default">
+      <image>https://gitlab.gnome.org/World/Endeavour/raw/main/src/appdata/task-list.png</image>
       <caption>Task lists</caption>
     </screenshot>
   </screenshots>
 
-  <kudos>
-    <kudo>AppMenu</kudo>
-    <kudo>ModernToolkit</kudo>
-  </kudos>
+  <keywords>
+    <keyword translate="no">Endeavor</keyword>
+  </keywords>
 
-    <keywords>
-      <keyword translate="no">Endeavor</keyword>
-    </keywords>
+  <content_rating type="oars-1.1" />
+
+  <translation type="gettext">gnome-todo</translation>
+  <launchable type="desktop-id">org.gnome.Todo.desktop</launchable>
+  <update_contact>jmurphy@gnome.org</update_contact>
 
   <releases>
+    <release date="2025-06-08" version="45~alpha" type="development" />
+    
     <release date="2022-11-02" version="43.0">
       <description>
         <p>
@@ -126,37 +141,4 @@
       </description>
     </release>
   </releases>
-  <content_rating type="oars-1.1">
-    <content_attribute id="violence-cartoon">none</content_attribute>
-    <content_attribute id="violence-fantasy">none</content_attribute>
-    <content_attribute id="violence-realistic">none</content_attribute>
-    <content_attribute id="violence-bloodshed">none</content_attribute>
-    <content_attribute id="violence-sexual">none</content_attribute>
-    <content_attribute id="violence-desecration">none</content_attribute>
-    <content_attribute id="violence-slavery">none</content_attribute>
-    <content_attribute id="violence-worship">none</content_attribute>
-    <content_attribute id="drugs-alcohol">none</content_attribute>
-    <content_attribute id="drugs-narcotics">none</content_attribute>
-    <content_attribute id="drugs-tobacco">none</content_attribute>
-    <content_attribute id="sex-nudity">none</content_attribute>
-    <content_attribute id="sex-themes">none</content_attribute>
-    <content_attribute id="sex-homosexuality">none</content_attribute>
-    <content_attribute id="sex-prostitution">none</content_attribute>
-    <content_attribute id="sex-adultery">none</content_attribute>
-    <content_attribute id="sex-appearance">none</content_attribute>
-    <content_attribute id="language-profanity">none</content_attribute>
-    <content_attribute id="language-humor">none</content_attribute>
-    <content_attribute id="language-discrimination">none</content_attribute>
-    <content_attribute id="social-chat">none</content_attribute>
-    <content_attribute id="social-info">none</content_attribute>
-    <content_attribute id="social-audio">none</content_attribute>
-    <content_attribute id="social-location">none</content_attribute>
-    <content_attribute id="social-contacts">none</content_attribute>
-    <content_attribute id="money-purchasing">none</content_attribute>
-    <content_attribute id="money-gambling">none</content_attribute>
-  </content_rating>
-  <launchable type="desktop-id">org.gnome.Todo.desktop</launchable>
-  <developer_name>Jamie Murphy</developer_name>
-  <update_contact>hello@itsjamie.dev</update_contact>
-  <translation type="gettext">gnome-todo</translation>
 </component>
