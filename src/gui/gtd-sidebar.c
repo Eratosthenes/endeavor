@@ -22,7 +22,6 @@
 
 #include "gtd-debug.h"
 #include "gtd-manager.h"
-#include "gtd-max-size-layout.h"
 #include "gtd-notification.h"
 #include "gtd-panel.h"
 #include "gtd-provider.h"
@@ -38,12 +37,12 @@
 
 struct _GtdSidebar
 {
-  GtkWidget           parent;
+  AdwBin              parent;
 
   GtkListBox         *archive_listbox;
   GtkListBoxRow      *archive_row;
   GtkListBox         *listbox;
-  GtkStack           *stack;
+  AdwNavigationView  *view;
 
   GtkStack           *panel_stack;
   GtdPanel           *task_list_panel;
@@ -51,7 +50,7 @@ struct _GtdSidebar
   GSimpleActionGroup *action_group;
 };
 
-G_DEFINE_TYPE (GtdSidebar, gtd_sidebar, GTK_TYPE_WIDGET)
+G_DEFINE_TYPE (GtdSidebar, gtd_sidebar, ADW_TYPE_BIN)
 
 
 /*
@@ -255,10 +254,7 @@ activate_appropriate_row (GtdSidebar    *self,
   if (activate_row_below (self, GTD_SIDEBAR_LIST_ROW (row)))
     return;
 
-  gtk_widget_activate_action (GTK_WIDGET (self),
-                              "win.toggle-archive",
-                              "b",
-                              FALSE);
+  adw_navigation_view_pop (self->view);
 
   to_be_activated = gtk_list_box_get_row_at_index (self->listbox, 0);
   g_signal_emit_by_name (to_be_activated, "activate");
@@ -477,10 +473,7 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
     }
   else if (row == self->archive_row)
     {
-      gtk_widget_activate_action (GTK_WIDGET (self),
-                                  "win.toggle-archive",
-                                  "b",
-                                  TRUE);
+      adw_navigation_view_push_by_tag (self->view, "archived");
     }
   else
     {
@@ -837,18 +830,14 @@ gtd_sidebar_class_init (GtdSidebarClass *klass)
   object_class->constructed = gtd_sidebar_constructed;
   object_class->dispose = gtd_sidebar_dispose;
 
-  g_type_ensure (GTD_TYPE_MAX_SIZE_LAYOUT);
-
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-sidebar.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_listbox);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_row);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, listbox);
-  gtk_widget_class_bind_template_child (widget_class, GtdSidebar, stack);
+  gtk_widget_class_bind_template_child (widget_class, GtdSidebar, view);
 
   gtk_widget_class_bind_template_callback (widget_class, on_listbox_row_activated_cb);
-
-  gtk_widget_class_set_css_name (widget_class, "sidebar");
 }
 
 static void
@@ -923,18 +912,6 @@ gtd_sidebar_activate (GtdSidebar *self)
 
   first_row = gtk_list_box_get_row_at_index (self->listbox, 0);
   g_signal_emit_by_name (first_row, "activate");
-}
-
-void
-gtd_sidebar_set_archive_visible (GtdSidebar *self,
-                                 gboolean    show_archive)
-{
-  g_assert (GTD_IS_SIDEBAR (self));
-
-  if (show_archive)
-    gtk_stack_set_visible_child (self->stack, GTK_WIDGET (self->archive_listbox));
-  else
-    gtk_stack_set_visible_child (self->stack, GTK_WIDGET (self->listbox));
 }
 
 void
