@@ -35,33 +35,38 @@ template $GtdSidebar: Adw.Bin {
                 Adw.HeaderBar {}
 
                 // FIXME: Using a single Listbox here is weirdly hacky
-                content: Gtk.ListBox listbox {
-                    hexpand: true;
-                    vexpand: true;
-                    selection-mode: browse;
-                    row-activated => $on_listbox_row_activated_cb(template) not-swapped;
-                    styles [
-                        "navigation-sidebar",
-                    ]
+                content: Box box {
+                  orientation: vertical;
+                  spacing: 6;
 
-                    Adw.ActionRow archive_row {
-                        [prefix]
-                        Gtk.Image {
-                            icon-name: 'folder-symbolic';
-                        }
+                  Adw.PreferencesGroup {
+                    Gtk.ListBox listbox {
+                        selection-mode: browse;
+                        row-activated => $on_listbox_row_activated_cb(template) not-swapped;
+                        styles [
+                            "navigation-sidebar",
+                        ]
 
-                        activatable: true;
-                        title: C_("Translators: 'archived' as in 'archived task lists'", "Archived");
+                        Adw.ActionRow archive_row {
+                            [prefix]
+                            Gtk.Image {
+                                icon-name: 'folder-symbolic';
+                            }
 
-                        [suffix]
-                        Gtk.Image {
-                            icon-name: 'go-next-symbolic';
+                            activatable: true;
+                            title: C_("Translators: 'archived' as in 'archived task lists'", "Archived");
 
-                            styles [
-                                'dimmed',
-                            ]
+                            [suffix]
+                            Gtk.Image {
+                                icon-name: 'go-next-symbolic';
+
+                                styles [
+                                    'dimmed',
+                                ]
+                            }
                         }
                     }
+                  }
                 };
             }
         }
