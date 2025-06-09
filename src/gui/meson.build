@@ -7,6 +7,9 @@ blueprints = custom_target(
   'blueprints',
   input: files(
     'gtd-new-task-list-dialog.blp',
+    'gtd-sidebar-panel-row.blp',
+    'gtd-sidebar-provider-row.blp',
+    'gtd-sidebar.blp',
     'gtd-window.blp',
   ),
   output: '.',
@@ -31,7 +34,6 @@ sources += files(
   'gtd-color-button.c',
   'gtd-edit-pane.c',
   'gtd-markdown-renderer.c',
-  'gtd-max-size-layout.c',
   'gtd-new-task-list-dialog.c',
   'gtd-new-task-row.c',
   'gtd-panel-all-tasks.c',

@@ -22,18 +22,16 @@
 
 #include "gtd-types.h"
 
-#include <gtk/gtk.h>
+#include <adwaita.h>
 
 G_BEGIN_DECLS
 
 #define GTD_TYPE_SIDEBAR_PROVIDER_ROW (gtd_sidebar_provider_row_get_type())
 
-G_DECLARE_FINAL_TYPE (GtdSidebarProviderRow, gtd_sidebar_provider_row, GTD, SIDEBAR_PROVIDER_ROW, GtkListBoxRow)
+G_DECLARE_FINAL_TYPE (GtdSidebarProviderRow, gtd_sidebar_provider_row, GTD, SIDEBAR_PROVIDER_ROW, AdwActionRow)
 
 GtkWidget*           gtd_sidebar_provider_row_new                (GtdProvider           *provider);
 
 GtdProvider*         gtd_sidebar_provider_row_get_provider       (GtdSidebarProviderRow *self);
-
-void                 gtd_sidebar_provider_row_popup_menu         (GtdSidebarProviderRow *self);
 
 G_END_DECLS
