@@ -28,7 +28,7 @@
 #include "gtd-sidebar.h"
 #include "gtd-sidebar-list-row.h"
 #include "gtd-sidebar-panel-row.h"
-#include "gtd-sidebar-provider-row.h"
+#include "gtd-sidebar-provider-group.h"
 #include "gtd-task-list.h"
 #include "gtd-panel-task-list.h"
 #include "gtd-utils.h"
@@ -43,9 +43,11 @@ struct _GtdSidebar
   GtkListBoxRow      *archive_row;
   GtkListBox         *listbox;
   AdwNavigationView  *view;
+  GtkBox             *box;
 
   GtkStack           *panel_stack;
   GtdPanel           *task_list_panel;
+  GPtrArray          *providers;
 
   GSimpleActionGroup *action_group;
 };
@@ -98,19 +100,33 @@ activate_row_below (GtdSidebar        *self,
   return next_row != NULL;
 }
 
+static gboolean
+compare_func (GtdSidebarProviderGroup *group,
+              GtdProvider             *list_provider)
+{
+  return list_provider == gtd_sidebar_provider_group_get_provider (group);
+}
+
 static void
 add_task_list (GtdSidebar  *self,
                GtdTaskList *list)
 {
+  guint position;
+  GtdSidebarProviderGroup *group;
+
   if (gtd_task_list_is_inbox (list))
     return;
 
   g_debug ("Adding task list '%s'", gtd_task_list_get_name (list));
 
+  if (!g_ptr_array_find_with_equal_func (self->providers, gtd_task_list_get_provider (list), (GEqualFunc)compare_func, &position))
+    g_assert_not_reached ();
+
+  group = g_ptr_array_index (self->providers, position);
+
   if (!gtd_task_list_get_archived (list))
     {
-      gtk_list_box_prepend (self->listbox, gtd_sidebar_list_row_new (list));
-      gtk_list_box_invalidate_filter (self->listbox);
+      gtd_sidebar_provider_group_add (group, gtd_sidebar_list_row_new (list));
     }
   else
     {
@@ -136,56 +152,14 @@ static void
 add_provider (GtdSidebar  *self,
               GtdProvider *provider)
 {
+  GtdSidebarProviderGroup *group;
+
   g_debug ("Adding provider '%s'", gtd_provider_get_name (provider));
 
-  gtk_list_box_prepend (self->listbox, gtd_sidebar_provider_row_new (provider));
-  gtk_list_box_prepend (self->archive_listbox, gtd_sidebar_provider_row_new (provider));
-}
+  group = gtd_sidebar_provider_group_new (provider);
 
-static gint
-compare_panels (GtdSidebarPanelRow *row_a,
-                GtdSidebarPanelRow *row_b)
-{
-  GtdPanel *panel_a;
-  GtdPanel *panel_b;
-
-  panel_a = gtd_sidebar_panel_row_get_panel (row_a);
-  panel_b = gtd_sidebar_panel_row_get_panel (row_b);
-
-  return gtd_panel_get_priority (panel_b) - gtd_panel_get_priority (panel_a);
-}
-
-static gint
-compare_providers (GtdSidebarProviderRow *row_a,
-                   GtdSidebarProviderRow *row_b)
-{
-  GtdProvider *provider_a;
-  GtdProvider *provider_b;
-
-  provider_a = gtd_sidebar_provider_row_get_provider (row_a);
-  provider_b = gtd_sidebar_provider_row_get_provider (row_b);
-
-  return gtd_provider_compare (provider_a, provider_b);
-}
-
-static gint
-compare_lists (GtdSidebarListRow *row_a,
-               GtdSidebarListRow *row_b)
-{
-  GtdTaskList *list_a;
-  GtdTaskList *list_b;
-  gint result;
-
-  list_a = gtd_sidebar_list_row_get_task_list (row_a);
-  list_b = gtd_sidebar_list_row_get_task_list (row_b);
-
-  /* First, compare by their providers */
-  result = gtd_provider_compare (gtd_task_list_get_provider (list_a), gtd_task_list_get_provider (list_b));
-
-  if (result != 0)
-    return result;
-
-  return gtd_collate_compare_strings (gtd_task_list_get_name (list_a), gtd_task_list_get_name (list_b));
+  g_ptr_array_add (self->providers, group);
+  gtk_box_append (self->box, GTK_WIDGET (group));
 }
 
 typedef gpointer (*GetDataFunc) (gpointer data);
@@ -219,18 +193,6 @@ get_row_for_panel (GtdSidebar *self,
                            GTD_TYPE_SIDEBAR_PANEL_ROW,
                            (GetDataFunc) gtd_sidebar_panel_row_get_panel,
                            panel);
-}
-
-static GtkListBoxRow*
-get_row_for_provider (GtdSidebar  *self,
-                      GtkListBox  *listbox,
-                      GtdProvider *provider)
-{
-  return get_row_internal (self,
-                           listbox,
-                           GTD_TYPE_SIDEBAR_PROVIDER_ROW,
-                           (GetDataFunc) gtd_sidebar_provider_row_get_provider,
-                           provider);
 }
 
 static GtkListBoxRow*
@@ -444,10 +406,6 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
                                   gtd_panel_get_panel_name (panel),
                                   g_variant_new_maybe (G_VARIANT_TYPE_VARIANT, NULL));
     }
-  else if (GTD_IS_SIDEBAR_PROVIDER_ROW (row))
-    {
-      /* Do nothing */
-    }
   else if (GTD_IS_SIDEBAR_LIST_ROW (row))
     {
       GVariantBuilder builder;
@@ -538,23 +496,6 @@ on_provider_added_cb (GtdManager  *manager,
 }
 
 static void
-on_provider_removed_cb (GtdManager  *manager,
-                        GtdProvider *provider,
-                        GtdSidebar  *self)
-{
-  GtkListBoxRow *row;
-
-  g_debug ("Removing provider '%s'", gtd_provider_get_name (provider));
-
-  row = get_row_for_provider (self, self->listbox, provider);
-  gtk_list_box_remove (self->listbox, GTK_WIDGET (row));
-
-  row = get_row_for_provider (self, self->archive_listbox, provider);
-  gtk_list_box_remove (self->archive_listbox, GTK_WIDGET (row));
-}
-
-
-static void
 on_task_list_added_cb (GtdManager  *manager,
                        GtdTaskList *list,
                        GtdSidebar  *self)
@@ -628,42 +569,6 @@ on_task_list_removed_cb (GtdManager  *manager,
 }
 
 static gboolean
-filter_archive_listbox_cb (GtkListBoxRow *row,
-                           gpointer       user_data)
-{
-  if (GTD_IS_SIDEBAR_LIST_ROW (row))
-    {
-      GtdTaskList *list;
-
-      list = gtd_sidebar_list_row_get_task_list (GTD_SIDEBAR_LIST_ROW (row));
-      return gtd_task_list_get_archived (list);
-    }
-  else if (GTD_IS_SIDEBAR_PROVIDER_ROW (row))
-    {
-      g_autoptr (GList) lists = NULL;
-      GtdProvider *provider;
-      GList *l;
-
-      provider = gtd_sidebar_provider_row_get_provider (GTD_SIDEBAR_PROVIDER_ROW (row));
-      lists = gtd_provider_get_task_lists (provider);
-
-      for (l = lists; l; l = l->next)
-        {
-          if (gtd_task_list_get_archived (l->data))
-            return TRUE;
-        }
-
-      return FALSE;
-    }
-  else
-    {
-      g_assert_not_reached ();
-    }
-
-  return FALSE;
-}
-
-static gboolean
 filter_listbox_cb (GtkListBoxRow *row,
                    gpointer       user_data)
 {
@@ -675,92 +580,6 @@ filter_listbox_cb (GtkListBoxRow *row,
   list = gtd_sidebar_list_row_get_task_list (GTD_SIDEBAR_LIST_ROW (row));
   return !gtd_task_list_get_archived (list);
 }
-
-static gint
-sort_listbox_cb (GtkListBoxRow *row_a,
-                 GtkListBoxRow *row_b,
-                 gpointer       user_data)
-{
-  GtdSidebar *self = GTD_SIDEBAR (user_data);
-
-  /* Special-case the Archive row */
-  if (row_a == self->archive_row || row_b == self->archive_row)
-    {
-      if (GTD_IS_SIDEBAR_PANEL_ROW (row_b))
-        return 1;
-      else
-        return -1;
-    }
-
-  if (G_OBJECT_TYPE (row_a) != G_OBJECT_TYPE (row_b))
-    {
-      gint result;
-
-      /* Panels go above everything else */
-      if (GTD_IS_SIDEBAR_PANEL_ROW (row_b) != GTD_IS_SIDEBAR_PANEL_ROW (row_a))
-        return GTD_IS_SIDEBAR_PANEL_ROW (row_b) - GTD_IS_SIDEBAR_PANEL_ROW (row_a);
-
-      /*
-       * At this point, we know that row_a and row_b are either provider rows, or
-       * tasklist rows. We also know that they're different, i.e. if row_a is a
-       * provider row, row_b will be a list one, and vice-versa.
-       */
-      if (GTD_IS_SIDEBAR_PROVIDER_ROW (row_a))
-        {
-          GtdProvider *provider_a;
-          GtdTaskList *list_b;
-
-          provider_a = gtd_sidebar_provider_row_get_provider (GTD_SIDEBAR_PROVIDER_ROW (row_a));
-          list_b = gtd_sidebar_list_row_get_task_list (GTD_SIDEBAR_LIST_ROW (row_b));
-
-          /*
-           * If the providers are different, respect the provider order. If the providers are the
-           * same, we must put the provider row above the tasklist row.
-           */
-          result = gtd_provider_compare (provider_a, gtd_task_list_get_provider (list_b));
-
-          if (result != 0)
-            return result;
-
-          return -1;
-        }
-      else
-        {
-          GtdTaskList *list_a;
-          GtdProvider *provider_b;
-
-          list_a = gtd_sidebar_list_row_get_task_list (GTD_SIDEBAR_LIST_ROW (row_a));
-          provider_b = gtd_sidebar_provider_row_get_provider (GTD_SIDEBAR_PROVIDER_ROW (row_b));
-
-          /* See comment above */
-          result = gtd_provider_compare (gtd_task_list_get_provider (list_a), provider_b);
-
-          if (result != 0)
-            return result;
-
-          return 1;
-        }
-    }
-  else
-    {
-      /*
-       * We only reach this section of the code if both rows are of the same type,
-       * so it doesn't matter which one we get the type from.
-       */
-
-      if (GTD_IS_SIDEBAR_PANEL_ROW (row_a))
-        return compare_panels (GTD_SIDEBAR_PANEL_ROW (row_a), GTD_SIDEBAR_PANEL_ROW (row_b));
-
-      if (GTD_IS_SIDEBAR_PROVIDER_ROW (row_a))
-        return compare_providers (GTD_SIDEBAR_PROVIDER_ROW (row_a), GTD_SIDEBAR_PROVIDER_ROW (row_b));
-
-      if (GTD_IS_SIDEBAR_LIST_ROW (row_a))
-        return compare_lists (GTD_SIDEBAR_LIST_ROW (row_a), GTD_SIDEBAR_LIST_ROW (row_b));
-    }
-
-  return 0;
-}
-
 
 /*
  * GObject overrides
@@ -788,7 +607,6 @@ gtd_sidebar_constructed (GObject *object)
     add_provider (self, l->data);
 
   g_signal_connect (manager, "provider-added", G_CALLBACK (on_provider_added_cb), self);
-  g_signal_connect (manager, "provider-removed", G_CALLBACK (on_provider_removed_cb), self);
 
   /* Add task lists */
   lists = gtd_manager_get_task_lists_model (manager);
@@ -809,6 +627,9 @@ static void
 gtd_sidebar_dispose (GObject *object)
 {
   GtkWidget *child = gtk_widget_get_first_child (GTK_WIDGET (object));
+  GtdSidebar *self = GTD_SIDEBAR (object);
+
+  g_clear_pointer (&self->providers, g_ptr_array_unref);
 
   while (child)
     {
@@ -834,6 +655,7 @@ gtd_sidebar_class_init (GtdSidebarClass *klass)
 
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_listbox);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_row);
+  gtk_widget_class_bind_template_child (widget_class, GtdSidebar, box);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, listbox);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, view);
 
@@ -849,13 +671,11 @@ gtd_sidebar_init (GtdSidebar *self)
   };
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  gtk_list_box_set_sort_func (self->listbox, sort_listbox_cb, self, NULL);
   gtk_list_box_set_filter_func (self->listbox, filter_listbox_cb, self, NULL);
 
-  gtk_list_box_set_sort_func (self->archive_listbox, sort_listbox_cb, self, NULL);
-  gtk_list_box_set_filter_func (self->archive_listbox, filter_archive_listbox_cb, self, NULL);
-
   self->action_group = g_simple_action_group_new ();
+
+  self->providers = g_ptr_array_new ();
 
   g_action_map_add_action_entries (G_ACTION_MAP (self->action_group),
                                    entries,
