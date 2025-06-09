@@ -26,15 +26,11 @@
                 <property name="min-content-height">320</property>
                 <property name="hscrollbar-policy">never</property>
                 <child>
-                  <object class="AdwBin">
+                  <object class="AdwClamp">
                     <property name="hexpand">1</property>
                     <property name="vexpand">1</property>
-                    <property name="halign">center</property>
-                    <property name="layout-manager">
-                      <object class="GtdMaxSizeLayout">
-                        <property name="max-width">700</property>
-                      </object>
-                    </property>
+                    <property name="maximum-size">700</property>
+                    <property name="halign">fill</property>
                     <child>
                       <object class="GtkBox">
                         <property name="margin-top">6</property>
