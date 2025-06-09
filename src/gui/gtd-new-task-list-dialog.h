@@ -1,6 +1,6 @@
-/* gtd-provider-popover.h
+/* gtd-new-task-list-dialog.h
  *
- * Copyright (C) 2015 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright (C) 2025 Jamie Murphy <jmurphy@gnome.org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,19 +16,18 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef GTD_PROVIDER_POPOVER_H
-#define GTD_PROVIDER_POPOVER_H
+#pragma once
 
-#include <gtk/gtk.h>
+#include <adwaita.h>
+
+#include "gtd-provider.h"
 
 G_BEGIN_DECLS
 
-#define GTD_TYPE_PROVIDER_POPOVER (gtd_provider_popover_get_type())
+#define GTD_TYPE_NEW_TASK_LIST_DIALOG (gtd_new_task_list_dialog_get_type())
 
-G_DECLARE_FINAL_TYPE (GtdProviderPopover, gtd_provider_popover, GTD, PROVIDER_POPOVER, GtkPopover)
+G_DECLARE_FINAL_TYPE (GtdNewTaskListDialog, gtd_new_task_list_dialog, GTD, NEW_TASK_LIST_DIALOG, AdwDialog)
 
-GtkWidget*         gtd_provider_popover_new                       (void);
+GtdNewTaskListDialog *gtd_new_task_list_dialog_new (GtdProvider *provider);
 
 G_END_DECLS
-
-#endif /* GTD_PROVIDER_POPOVER_H */

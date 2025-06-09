@@ -32,6 +32,11 @@ gint                 gtd_collate_compare_strings                 (const gchar   
 GdkPaintable*        gtd_create_circular_paintable               (GdkRGBA             *color,
                                                                   gint                 size);
 
+void                 gtd_launch_gnome_settings                   (GDBusConnection *connection,
+                                                                  const gchar     *panel_id,
+                                                                  const gchar     *action);
+
+
 void                 gtd_ensure_types                            (void);
 
 G_END_DECLS

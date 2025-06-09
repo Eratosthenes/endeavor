@@ -24,6 +24,7 @@
 #include "gtd-manager.h"
 #include "gtd-provider.h"
 #include "gtd-sidebar-provider-row.h"
+#include "gtd-window.h"
 
 struct _GtdSidebarProviderRow
 {
@@ -239,6 +240,15 @@ gtd_sidebar_provider_row_set_property (GObject      *object,
     }
 }
 
+static void
+on_new_list_clicked_cb (GtdSidebarProviderRow *self,
+                        GtkButton             *btn)
+{
+  GtkWidget *root = GTK_WIDGET (gtk_widget_get_root (GTK_WIDGET (self)));
+
+  if (GTD_WINDOW (root))
+    gtd_window_show_new_task_list (GTD_WINDOW (root), self->provider);
+}
 
 /*
  * GtkWidget overrides
@@ -267,6 +277,8 @@ gtd_sidebar_provider_row_class_init (GtdSidebarProviderRowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdSidebarProviderRow, loading_label);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebarProviderRow, provider_label);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebarProviderRow, stack);
+
+  gtk_widget_class_bind_template_callback (widget_class, on_new_list_clicked_cb);
 }
 
 static void

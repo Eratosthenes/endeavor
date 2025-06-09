@@ -27,6 +27,8 @@
 
 #include <adwaita.h>
 
+#include "gtd-provider.h"
+
 G_BEGIN_DECLS
 
 #define GTD_TYPE_WINDOW (gtd_window_get_type())
@@ -34,6 +36,9 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (GtdWindow, gtd_window, GTD, WINDOW, AdwApplicationWindow)
 
 GtkWidget*                gtd_window_new                    (GtdApplication       *application);
+
+void                      gtd_window_show_new_task_list     (GtdWindow   *window,
+                                                             GtdProvider *provider);
 
 G_END_DECLS
 

@@ -25,11 +25,11 @@
 
 #include "gtd-application.h"
 #include "gtd-debug.h"
+#include "gtd-new-task-list-dialog.h"
 #include "gtd-task-list-view.h"
 #include "gtd-manager.h"
 #include "gtd-notification.h"
 #include "gtd-provider.h"
-#include "gtd-provider-popover.h"
 #include "gtd-panel.h"
 #include "gtd-panel-all-tasks.h"
 #include "gtd-panel-inbox.h"
@@ -445,7 +445,6 @@ gtd_window_init (GtdWindow *self)
 {
   static const GActionEntry actions[] = {
     { "activate-panel", on_action_activate_panel_activated_cb, "(sv)" },
-    { "toggle-archive", on_action_toggle_archive_activated_cb, "b" },
   };
 
   g_action_map_add_action_entries (G_ACTION_MAP (self),
@@ -477,4 +476,13 @@ gtd_window_new (GtdApplication *application)
   return g_object_new (GTD_TYPE_WINDOW,
                        "application", GTK_APPLICATION (application),
                        NULL);
+}
+
+void
+gtd_window_show_new_task_list (GtdWindow   *window,
+                               GtdProvider *provider)
+{
+  GtdNewTaskListDialog *dialog = gtd_new_task_list_dialog_new (provider);
+
+  adw_dialog_present (ADW_DIALOG (dialog), GTK_WIDGET (window));
 }

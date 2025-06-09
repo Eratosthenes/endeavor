@@ -23,6 +23,7 @@
 #include "gtd-utils.h"
 
 #include <gtk/gtk.h>
+#include <glib.h>
 
 #include <string.h>
 
@@ -144,4 +145,71 @@ gtd_collate_compare_strings (const gchar *string_a,
   collated_b = g_utf8_collate_key (string_b, -1);
 
   return g_strcmp0 (collated_a, collated_b);
+}
+
+static GDBusProxy *
+create_dbus_proxy (GDBusConnection *connection,
+                   const gchar     *name,
+                   const gchar     *object_path)
+{
+  return g_dbus_proxy_new_sync (connection,
+                                G_DBUS_PROXY_FLAGS_NONE,
+                                NULL,
+                                name,
+                                object_path,
+                                "org.gtk.Actions",
+                                NULL,
+                                NULL);
+}
+
+/* We use Gnome Online Accounts for some providers */
+void
+gtd_launch_gnome_settings (GDBusConnection *connection,
+                           const gchar     *panel_id,
+                           const gchar     *action)
+{
+  g_autoptr (GDBusProxy) proxy = NULL;
+  GVariantBuilder builder;
+  GVariant *params[3];
+  GVariant *array[1];
+
+  g_variant_builder_init (&builder, G_VARIANT_TYPE ("av"));
+
+  g_assert (panel_id != NULL && *panel_id != '\0');
+
+  if (!action)
+    {
+      g_variant_builder_add (&builder, "v", g_variant_new_string (""));
+    }
+  else
+    {
+      g_variant_builder_add (&builder, "v", g_variant_new_string (action));
+    }
+
+  array[0] = g_variant_new ("v", g_variant_new ("(sav)", panel_id, &builder));
+
+  params[0] = g_variant_new_string ("launch-panel");
+  params[1] = g_variant_new_array (G_VARIANT_TYPE ("v"), array, 1);
+  params[2] = g_variant_new_array (G_VARIANT_TYPE ("{sv}"), NULL, 0);
+
+  proxy = create_dbus_proxy (connection, "org.gnome.Settings", "/org/gnome/Settings");
+
+  /* Fallback for old GNOME versions */
+  if (!proxy)
+    proxy = create_dbus_proxy (connection, "org.gnome.ControlCenter", "/org/gnome/ControlCenter");
+
+  if (!proxy)
+    {
+      g_warning ("Couldn't open panel '%s'", panel_id);
+      return;
+    }
+
+  g_dbus_proxy_call_sync (proxy,
+                          "Activate",
+                          g_variant_new_tuple (params, 3),
+                          G_DBUS_CALL_FLAGS_NONE,
+                          -1,
+                          NULL,
+                          NULL);
+
 }
