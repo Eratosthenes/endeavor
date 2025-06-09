@@ -1,5 +1,5 @@
-@import url("resource:///org/gnome/todo/themes/_taskrow.css");
-@import url("resource:///org/gnome/todo/themes/_widgets.css");
+@import url("resource:///org/gnome/todo/_taskrow.css");
+@import url("resource:///org/gnome/todo/_widgets.css");
 
 tasklistview list:drop(active) {
     border: none;

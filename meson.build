@@ -1,6 +1,7 @@
 project(
      'endeavour',
               'c',
+              # FIXME: Version Scheme?
           version: '45.alpha',
           license: 'GPL3+',
   default_options: [ 'buildtype=debugoptimized', 'warning_level=1' ],
@@ -16,57 +17,68 @@ version_array = endeavour_version.split('.')
 endeavour_major_version = version_array[0]
 endeavour_minor_version = version_array[1]
 
+#########
+# Paths #
+#########
+
 endeavour_prefix = get_option('prefix')
-endeavour_bindir = join_paths(endeavour_prefix, get_option('bindir'))
-endeavour_datadir = join_paths(endeavour_prefix, get_option('datadir'))
-endeavour_includedir = join_paths(endeavour_prefix, get_option('includedir'))
-endeavour_libdir = join_paths(endeavour_prefix, get_option('libdir'))
-endeavour_localedir = join_paths(endeavour_prefix, get_option('localedir'))
+endeavour_bindir = endeavour_prefix / get_option('bindir')
+endeavour_localedir = endeavour_prefix / get_option('localedir')
+endeavour_datadir = endeavour_prefix / get_option('datadir')
+endeavour_pkgdatadir = endeavour_datadir / meson.project_name()
+endeavour_schemadir = endeavour_datadir / 'glib-2.0' / 'schemas'
 
-endeavour_pkgdatadir = join_paths(endeavour_datadir, meson.project_name())
-endeavour_pkgincludedir = join_paths(endeavour_includedir, meson.project_name())
-endeavour_pkglibdir = join_paths(endeavour_libdir, meson.project_name())
-
-endeavour_schemadir = join_paths(endeavour_datadir, 'glib-2.0', 'schemas')
-
-endeavour_debug = get_option('buildtype').contains('debug')
-endeavour_tracing = get_option('tracing')
-
-cc = meson.get_compiler('c')
+###########
+# Options #
+###########
 
 if get_option('profile') == 'development'
+  find_program('git')
+  rev_txt = run_command('git','rev-parse','--short','HEAD', check: true).stdout().strip()
   profile = 'Devel'
-  name_suffix = ' (Devel)'
+  name_suffix = ' (Development)'
+  rev = '-@0@'.format(rev_txt)
   application_id = 'org.gnome.Todo.Devel'
 else
   profile = ''
   name_suffix = ''
+  rev = ''
   application_id = 'org.gnome.Todo'
 endif
 
+enable_tracing = get_option('tracing')
+
+development_release = endeavour_minor_version.startswith('alpha') or \
+                      endeavour_minor_version.startswith('beta') or \
+                      endeavour_minor_version.startswith('rc')
+endeavour_debug = development_release or get_option('buildtype').contains('debug')
+
+cc = meson.get_compiler('c')
+
 config_h = configuration_data()
-
-# development build
-config_h.set('DEVELOPMENT_BUILD', profile == 'Devel')
-
-# debug options
-config_h.set('ENDEAVOUR_ENABLE_DEBUG', endeavour_debug)
-config_h.set10('ENABLE_TRACING', endeavour_tracing)
 
 # package
 set_defines = [
-  ['APPLICATION_ID', application_id],
   ['PACKAGE', meson.project_name()],
+  ['PACKAGE_NAME', meson.project_name()],
   ['PACKAGE_NAME_SUFFIX', name_suffix],
-  ['PACKAGE_VERSION', meson.project_version()],
   ['MAJOR_VERSION', endeavour_major_version + '.' + '0'],
-  # i18n
-  ['GETTEXT_PACKAGE', meson.project_name()]
+  ['PACKAGE_VERSION', endeavour_version + rev],
+  ['PROFILE', profile],
+  ['APPLICATION_ID', application_id],
+    # i18n
+  ['GETTEXT_PACKAGE', meson.project_name()],
 ]
 
 foreach define: set_defines
   config_h.set_quoted(define[0], define[1])
 endforeach
+
+# development build
+config_h.set('DEVELOPMENT_BUILD', profile == 'Devel')
+
+# debug options
+config_h.set10('ENABLE_TRACING', enable_tracing)
 
 ##########
 # Checks #
@@ -111,7 +123,11 @@ foreach func: check_functions
 endforeach
 
 # Compiler flags
-common_flags = ['-DHAVE_CONFIG_H']
+common_flags = [
+  '-DHAVE_CONFIG_H',
+  '-DPACKAGE_LOCALE_DIR="@0@"'.format(endeavour_localedir),
+  '-DPACKAGE_DATA_DIR="@0@"'.format(endeavour_pkgdatadir),
+]
 compiler_flags = []
 
 if endeavour_debug
@@ -149,28 +165,32 @@ gnome = import('gnome')
 i18n = import('i18n')
 pkg = import('pkgconfig')
 
-data_dir = join_paths(meson.project_source_root(), 'data')
-icons_dir = join_paths(data_dir, 'icons')
-po_dir = join_paths(meson.project_source_root(), 'po')
+data_dir = meson.global_source_root() / 'data'
+icons_dir = data_dir / 'icons'
+po_dir = meson.global_source_root() / 'po'
+src_dir = meson.global_source_root() / 'src'
+
+###########
+# Subdirs #
+###########
 
 subdir('data')
 subdir('src')
 subdir('po')
 subdir('help')
 
-gnome.post_install(
-  glib_compile_schemas: true,
-  gtk_update_icon_cache: true,
-)
-
 summary({
-  'Source': meson.project_source_root(),
+  'Source': meson.global_source_root(),
   'Prefix': endeavour_prefix,
 })
 
 summary({
   'Debug': endeavour_debug,
-  'Tracing': endeavour_tracing,
+  'Tracing': enable_tracing,
   'App ID': application_id,
 }, section: 'Development')
 
+gnome.post_install(
+  glib_compile_schemas: true,
+  gtk_update_icon_cache: true,
+)

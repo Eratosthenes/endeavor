@@ -1,6 +1,36 @@
+subdir('assets')
+
+endeavour_incs += include_directories('.')
+
 sources += gnome.compile_resources(
-  'gtd-gui-resources',
+  'gui-resources',
   'gui.gresource.xml',
-  c_name: 'gtd_gui',
-  export: true,
+  c_name: 'gui'
+)
+
+sources += files(
+  'gtd-application.c',
+  'gtd-color-button.c',
+  'gtd-edit-pane.c',
+  'gtd-markdown-renderer.c',
+  'gtd-max-size-layout.c',
+  'gtd-new-task-row.c',
+  'gtd-panel-all-tasks.c',
+  'gtd-panel-inbox.c',
+  'gtd-panel-next-week.c',
+  'gtd-panel-task-list.c',
+  'gtd-panel-today.c',
+  'gtd-panel.c',
+  'gtd-provider-popover.c',
+  'gtd-provider-row.c',
+  'gtd-provider-selector.c',
+  'gtd-sidebar-list-row.c',
+  'gtd-sidebar-panel-row.c',
+  'gtd-sidebar-provider-row.c',
+  'gtd-sidebar.c',
+  'gtd-star-widget.c',
+  'gtd-task-list-popover.c',
+  'gtd-task-list-view.c',
+  'gtd-task-row.c',
+  'gtd-window.c'
 )

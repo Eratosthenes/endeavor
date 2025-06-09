@@ -27,7 +27,6 @@
 #include "gtd-debug.h"
 #include "gtd-log.h"
 #include "gtd-manager.h"
-#include "gtd-vcs.h"
 #include "gtd-window.h"
 
 #include <glib.h>
@@ -102,7 +101,7 @@ build_about_sysinfo (void)
 {
   GString *str = g_string_new (NULL);
 
-  g_string_append_printf (str, "Endeavour ('%s')\n\n", GTD_VCS_TAG);
+  g_string_append_printf (str, "Endeavour ('%s')\n\n", PACKAGE_VERSION);
 
   /* Check Flatpak */
   if (g_file_test ("/.flatpak-info", G_FILE_TEST_EXISTS))
@@ -180,7 +179,6 @@ gtd_application_show_about (GSimpleAction *simple,
   copyright = build_about_copyright ();
   sysinfo = build_about_sysinfo ();
 
-  // FIXME: Provide MAJOR_VERSION, VERSION, VCS Tags
   about = adw_about_dialog_new_from_appdata ("/org/gnome/todo/appdata", MAJOR_VERSION);
 
   adw_about_dialog_set_designers (ADW_ABOUT_DIALOG (about), designers);
@@ -190,21 +188,7 @@ gtd_application_show_about (GSimpleAction *simple,
   adw_about_dialog_set_debug_info_filename (ADW_ABOUT_DIALOG (about), "Endeavour.txt");
   adw_about_dialog_set_translator_credits (ADW_ABOUT_DIALOG (about), _("translator-credits"));
 
-  adw_about_dialog_set_version (ADW_ABOUT_DIALOG (about), GTD_VCS_TAG);
-
-  // adw_show_about_window (GTK_WINDOW (self->window),
-  //                        "application-name", g_strjoin (NULL, _("Endeavour"), PACKAGE_NAME_SUFFIX, NULL),
-  //                        "application-icon", APPLICATION_ID,
-  //                        "version", GTD_VCS_TAG,
-  //                        "copyright", _("Copyright \xC2\xA9 2015–2022 The Endeavour authors"),
-  //                        "issue-url", "https://gitlab.gnome.org/World/Endeavour/-/issues",
-  //                        "support-url", "https://matrix.to/#/#endeavour:gnome.org",
-  //                        "website", "https://gitlab.gnome.org/World/Endeavour",
-  //                        "license-type", GTK_LICENSE_GPL_3_0,
-  //                        "developers", developers,
-  //                        "designers", designers,
-  //                        "translator-credits", _("translator-credits"),
-  //                        NULL);
+  adw_about_dialog_set_version (ADW_ABOUT_DIALOG (about), PACKAGE_VERSION);
 
   adw_dialog_present (about, GTK_WIDGET (self->window));
 }

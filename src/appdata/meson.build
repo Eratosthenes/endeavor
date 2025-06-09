@@ -1,3 +1,7 @@
+###########
+# Appdata #
+###########
+
 appdata_conf = configuration_data()
 appdata_conf.set('appid', application_id)
 appdata = i18n.merge_file(
@@ -24,7 +28,10 @@ if appstreamcli.found()
   )
 endif
 
-## GResource
+#############
+# GResource #
+#############
+
 gresource = configure_file(
   input: 'appdata.gresource.xml.in',
   output: 'appdata.gresource.xml',
