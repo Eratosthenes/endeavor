@@ -23,16 +23,15 @@
 
 struct _GtdSidebarPanelRow
 {
-  GtkListBoxRow       parent;
+  AdwActionRow  parent;
 
-  GtkWidget          *panel_icon;
-  GtkWidget          *subtitle_label;
-  GtkWidget          *title_label;
+  GtkImage     *panel_icon;
+  GtkLabel     *list_count;
 
-  GtdPanel           *panel;
+  GtdPanel     *panel;
 };
 
-G_DEFINE_TYPE (GtdSidebarPanelRow, gtd_sidebar_panel_row, GTK_TYPE_LIST_BOX_ROW)
+G_DEFINE_TYPE (GtdSidebarPanelRow, gtd_sidebar_panel_row, ADW_TYPE_ACTION_ROW)
 
 enum
 {
@@ -66,13 +65,13 @@ set_panel (GtdSidebarPanelRow *self,
 
   g_object_bind_property (self->panel,
                           "title",
-                          self->title_label,
-                          "label",
+                          self,
+                          "title",
                           G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
 
   g_object_bind_property (self->panel,
                           "subtitle",
-                          self->subtitle_label,
+                          self->list_count,
                           "label",
                           G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
 
@@ -153,8 +152,7 @@ gtd_sidebar_panel_row_class_init (GtdSidebarPanelRowClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-sidebar-panel-row.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GtdSidebarPanelRow, panel_icon);
-  gtk_widget_class_bind_template_child (widget_class, GtdSidebarPanelRow, subtitle_label);
-  gtk_widget_class_bind_template_child (widget_class, GtdSidebarPanelRow, title_label);
+  gtk_widget_class_bind_template_child (widget_class, GtdSidebarPanelRow, list_count);
 }
 
 static void

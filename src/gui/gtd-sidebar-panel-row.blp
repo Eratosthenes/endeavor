@@ -1,0 +1,19 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GtdSidebarPanelRow: Adw.ActionRow {
+    activatable: true;
+
+    [prefix]
+    Gtk.Image panel_icon {}
+
+    [suffix]
+    Gtk.Label list_count {
+        xalign: 1.0;
+
+        styles [
+            "caption",
+            "dimmed"
+        ]
+    }
+}
