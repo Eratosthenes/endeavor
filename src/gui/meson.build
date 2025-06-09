@@ -6,6 +6,7 @@ endeavour_incs += include_directories('.')
 blueprints = custom_target(
   'blueprints',
   input: files(
+    'gtd-new-task-list-dialog.blp',
     'gtd-window.blp',
   ),
   output: '.',
@@ -31,6 +32,7 @@ sources += files(
   'gtd-edit-pane.c',
   'gtd-markdown-renderer.c',
   'gtd-max-size-layout.c',
+  'gtd-new-task-list-dialog.c',
   'gtd-new-task-row.c',
   'gtd-panel-all-tasks.c',
   'gtd-panel-inbox.c',
@@ -38,9 +40,6 @@ sources += files(
   'gtd-panel-task-list.c',
   'gtd-panel-today.c',
   'gtd-panel.c',
-  'gtd-provider-popover.c',
-  'gtd-provider-row.c',
-  'gtd-provider-selector.c',
   'gtd-sidebar-list-row.c',
   'gtd-sidebar-panel-row.c',
   'gtd-sidebar-provider-row.c',

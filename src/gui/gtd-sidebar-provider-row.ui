@@ -27,6 +27,15 @@
               </object>
             </child>
             <child>
+              <object class="GtkButton" id="new_list">
+                <property name="icon-name">list-add-symbolic</property>
+                <signal name="clicked" handler="on_new_list_clicked_cb" object="GtdSidebarProviderRow" swapped="yes" />
+                <style>
+                  <class name="image-button" />
+                </style>
+              </object>
+            </child>
+            <child>
               <object class="GtkStack" id="stack">
                 <property name="transition-type">crossfade</property>
                 <child>
