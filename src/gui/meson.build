@@ -3,10 +3,26 @@ subdir('gtk')
 
 endeavour_incs += include_directories('.')
 
+blueprints = custom_target(
+  'blueprints',
+  input: files(
+    'gtd-window.blp',
+  ),
+  output: '.',
+  command: [
+    find_program('blueprint-compiler'),
+    'batch-compile',
+    '@OUTPUT@',
+    '@CURRENT_SOURCE_DIR@',
+    '@INPUT@',
+  ],
+)
+
 sources += gnome.compile_resources(
   'gui-resources',
   'gui.gresource.xml',
-  c_name: 'gui'
+  c_name: 'gui',
+  dependencies: blueprints
 )
 
 sources += files(

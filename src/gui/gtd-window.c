@@ -1,7 +1,7 @@
 /* gtd-window.c
  *
  * Copyright (C) 2015-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
- * Copyright (C) 2022-2023 Jamie Murphy <hello@itsjamie.dev>
+ * Copyright (C) 2022-2025 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -47,25 +47,17 @@ struct _GtdWindow
 {
   AdwApplicationWindow application;
 
-  GtkWidget          *back_button;
-  GtkWidget          *content_box;
-  GtkMenuButton      *gear_menu_button;
-  AdwLeaflet         *leaflet;
-  GtkWidget          *new_list_button;
-  GtkMenuButton      *primary_menu_button;
-  GtkStack           *stack;
-  GtdSidebar         *sidebar;
-  GtkWidget          *sidebar_box;
+  AdwToastOverlay        *overlay;
+  AdwViewStack           *stack;
+  AdwNavigationSplitView *split_view;
 
-  AdwToastOverlay    *notification_overlay;
+  GtdSidebar             *sidebar;
 
-  GtdPanel           *active_panel;
-  GtdPanel           *task_list_panel;
+  GtdPanel               *task_list_panel;
 
-  GHashTable         *notification_list;
+  GHashTable             *notification_list;
 
-  GList              *panels_set;
-  GSimpleActionGroup *action_group;
+  GList                  *panels_set;
 };
 
 typedef struct
@@ -145,10 +137,10 @@ add_panel (gpointer data,
   GtdPanel *panel = GTD_PANEL (data);
   GtdWindow *self = GTD_WINDOW (user_data);
 
-  gtk_stack_add_titled (self->stack,
-                        GTK_WIDGET (g_object_ref_sink (panel)),
-                        gtd_panel_get_panel_name (panel),
-                        gtd_panel_get_panel_title (panel));
+  adw_view_stack_add_titled (self->stack,
+                             GTK_WIDGET (g_object_ref_sink (panel)),
+                             gtd_panel_get_panel_name (panel),
+                             gtd_panel_get_panel_title (panel));
 
   g_signal_emit (self, signals[PANEL_ADDED], 0, panel);
 }
@@ -161,32 +153,10 @@ remove_panel (gpointer data,
   GtdWindow *self = GTD_WINDOW (user_data);
   g_object_ref (panel);
 
-  gtk_stack_remove (self->stack, GTK_WIDGET (panel));
+  adw_view_stack_remove (self->stack, GTK_WIDGET (panel));
   g_signal_emit (self, signals[PANEL_REMOVED], 0, panel);
 
   g_object_unref (panel);
-}
-
-static void
-update_panel_menu (GtdWindow *self)
-{
-  GtkPopover *popover;
-  const GMenu *menu;
-
-  popover = gtd_panel_get_popover (self->active_panel);
-  menu = gtd_panel_get_menu (self->active_panel);
-
-  gtk_widget_set_visible (GTK_WIDGET (self->gear_menu_button), popover || menu);
-
-  if (popover)
-    {
-      gtk_menu_button_set_popover (self->gear_menu_button, GTK_WIDGET (popover));
-    }
-  else
-    {
-      gtk_menu_button_set_popover (self->gear_menu_button, NULL);
-      gtk_menu_button_set_menu_model (self->gear_menu_button, G_MENU_MODEL (menu));
-    }
 }
 
 /*
@@ -209,77 +179,14 @@ on_action_activate_panel_activated_cb (GSimpleAction *simple,
 
   g_debug ("Activating panel '%s'", panel_id);
 
-  panel = (GtdPanel *) gtk_stack_get_child_by_name (self->stack, panel_id);
+  panel = (GtdPanel *) adw_view_stack_get_child_by_name (self->stack, panel_id);
   g_return_if_fail (panel && GTD_IS_PANEL (panel));
 
   gtd_panel_activate (panel, panel_parameters);
+  adw_view_stack_set_visible_child (self->stack, GTK_WIDGET (panel));
 
-  gtk_stack_set_visible_child (self->stack, GTK_WIDGET (panel));
-  adw_leaflet_navigate (self->leaflet, ADW_NAVIGATION_DIRECTION_FORWARD);
-}
-
-static void
-on_action_toggle_archive_activated_cb (GSimpleAction *simple,
-                                       GVariant      *state,
-                                       gpointer       user_data)
-{
-  GtdWindow *self = GTD_WINDOW (user_data);
-  gboolean archive_visible = g_variant_get_boolean (state);
-
-  gtk_widget_set_visible (self->new_list_button, !archive_visible);
-  gtd_sidebar_set_archive_visible (self->sidebar, archive_visible);
-}
-
-static void
-on_back_sidebar_button_clicked_cb (GtkButton *button,
-                                   GtdWindow *self)
-{
-  adw_leaflet_navigate (self->leaflet, ADW_NAVIGATION_DIRECTION_BACK);
-}
-
-static void
-on_back_button_clicked_cb (GtkButton *button,
-                           GtdWindow *self)
-{
-  gtk_widget_activate_action (GTK_WIDGET (self),
-                              "win.toggle-archive",
-                              "b",
-                              FALSE);
-}
-
-static void
-on_panel_menu_changed_cb (GObject    *object,
-                          GParamSpec *pspec,
-                          GtdWindow  *self)
-{
-  if (GTD_PANEL (object) != self->active_panel)
-    return;
-
-  update_panel_menu (self);
-}
-
-static void
-on_stack_visible_child_cb (GtdWindow  *self,
-                           GParamSpec *pspec,
-                           GtkStack   *stack)
-{
-  GtkWidget *visible_child;
-  GtdPanel *panel;
-
-  GTD_ENTRY;
-
-  visible_child = gtk_stack_get_visible_child (stack);
-  panel = GTD_PANEL (visible_child);
-
-  g_signal_connect (panel, "notify::menu", G_CALLBACK (on_panel_menu_changed_cb), self);
-
-  /* Set panel as the new active panel */
-  g_set_object (&self->active_panel, panel);
-
-  /* Setup the panel's menu */
-  update_panel_menu (self);
-
-  GTD_EXIT;
+  // FIXME: Review whether this is the proper way to switch NavSplitView in smaller UIs
+  adw_navigation_split_view_set_show_content (self->split_view, TRUE);
 }
 
 static void
@@ -333,7 +240,7 @@ on_show_notification_cb (GtdManager      *manager,
   g_hash_table_insert (self->notification_list, (char *) g_value_get_string (&btn_label), toast);
   g_signal_connect (toast, "dismissed", G_CALLBACK (on_toast_dismissed_cb), notification);
 
-  adw_toast_overlay_add_toast (self->notification_overlay, toast);
+  adw_toast_overlay_add_toast (self->overlay, toast);
 }
 
 static void
@@ -347,27 +254,20 @@ static void
 error_message_notification_secondary_action (GtdNotification *notification,
                                              gpointer         user_data)
 {
-  GtkWidget *dialog;
+  AdwDialog *dialog;
   ErrorData *data;
 
   data = user_data;
-  dialog = adw_message_dialog_new (GTK_WINDOW (data->window),
-                                   data->primary_text,
-                                   NULL);
+  dialog = adw_alert_dialog_new (data->primary_text,
+                                 data->secondary_text);
+  adw_alert_dialog_add_response (ADW_ALERT_DIALOG (dialog),
+                                 "close", _("Close"));
 
-  adw_message_dialog_format_body (ADW_MESSAGE_DIALOG (dialog),
-                                  "%s",
-                                  data->secondary_text);
+  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "close");
+  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "close");
 
-  adw_message_dialog_add_response (ADW_MESSAGE_DIALOG (dialog),
-                                   "close", _("Close"));
-
-  g_signal_connect (dialog,
-                    "response",
-                    G_CALLBACK (gtk_window_destroy),
-                    NULL);
-
-  gtk_widget_set_visible (dialog, TRUE);
+  adw_dialog_present (dialog,
+                      GTK_WIDGET (data->window));
 
   error_data_free (data);
 }
@@ -528,25 +428,14 @@ gtd_window_class_init (GtdWindowClass *klass)
                                          1,
                                          GTD_TYPE_PANEL);
 
-  g_type_ensure (GTD_TYPE_PROVIDER_POPOVER);
   g_type_ensure (GTD_TYPE_SIDEBAR);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-window.ui");
 
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, back_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, content_box);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, gear_menu_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, leaflet);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, new_list_button);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, primary_menu_button);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, sidebar_box);
+  gtk_widget_class_bind_template_child (widget_class, GtdWindow, split_view);
   gtk_widget_class_bind_template_child (widget_class, GtdWindow, stack);
-  gtk_widget_class_bind_template_child (widget_class, GtdWindow, notification_overlay);
-
-  gtk_widget_class_bind_template_callback (widget_class, on_back_button_clicked_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_back_sidebar_button_clicked_cb);
-  gtk_widget_class_bind_template_callback (widget_class, on_stack_visible_child_cb);
+  gtk_widget_class_bind_template_child (widget_class, GtdWindow, overlay);
 
   gtk_widget_class_install_action (widget_class, "toast.activated", "s", (GtkWidgetActionActivateFunc) toast_activated_cb);
 }
@@ -554,38 +443,28 @@ gtd_window_class_init (GtdWindowClass *klass)
 static void
 gtd_window_init (GtdWindow *self)
 {
-  GtkApplication *application;
-  GMenu *primary_menu;
-
-  static const GActionEntry entries[] = {
+  static const GActionEntry actions[] = {
     { "activate-panel", on_action_activate_panel_activated_cb, "(sv)" },
     { "toggle-archive", on_action_toggle_archive_activated_cb, "b" },
   };
 
+  g_action_map_add_action_entries (G_ACTION_MAP (self),
+                                   actions,
+                                   G_N_ELEMENTS (actions),
+                                   self);
+
   gtk_widget_init_template (GTK_WIDGET (self));
 
   self->notification_list = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
-
-  g_action_map_add_action_entries (G_ACTION_MAP (self),
-                                   entries,
-                                   G_N_ELEMENTS (entries),
-                                   self);
-
-  gtk_actionable_set_action_target_value (GTK_ACTIONABLE (self->back_button),
-                                          g_variant_new_boolean (FALSE));
 
   /* Task list panel */
   self->task_list_panel = GTD_PANEL (gtd_panel_task_list_new ());
   add_panel (self->task_list_panel, self);
 
   gtd_sidebar_connect (self->sidebar, GTK_WIDGET (self));
-  gtd_sidebar_set_panel_stack (self->sidebar, self->stack);
+  // FIXME: Panel Stack
+  // gtd_sidebar_set_panel_stack (self->sidebar, self->stack);
   gtd_sidebar_set_task_list_panel (self->sidebar, self->task_list_panel);
-
-  /* Fancy primary menu */
-  application = GTK_APPLICATION (g_application_get_default ());
-  primary_menu = gtk_application_get_menu_by_id (application, "primary-menu");
-  gtk_menu_button_set_menu_model (self->primary_menu_button, G_MENU_MODEL (primary_menu));
 
   /* Development build */
   if (is_development_build ())
@@ -596,6 +475,6 @@ GtkWidget*
 gtd_window_new (GtdApplication *application)
 {
   return g_object_new (GTD_TYPE_WINDOW,
-                       "application", application,
+                       "application", GTK_APPLICATION (application),
                        NULL);
 }
