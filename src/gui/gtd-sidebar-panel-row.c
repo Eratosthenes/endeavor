@@ -23,15 +23,15 @@
 
 struct _GtdSidebarPanelRow
 {
-  AdwActionRow  parent;
+  AdwPreferencesRow  parent;
 
-  GtkImage     *panel_icon;
-  GtkLabel     *list_count;
+  GtkImage          *panel_icon;
+  GtkLabel          *list_count;
 
-  GtdPanel     *panel;
+  GtdPanel          *panel;
 };
 
-G_DEFINE_TYPE (GtdSidebarPanelRow, gtd_sidebar_panel_row, ADW_TYPE_ACTION_ROW)
+G_DEFINE_TYPE (GtdSidebarPanelRow, gtd_sidebar_panel_row, ADW_TYPE_PREFERENCES_ROW)
 
 enum
 {
