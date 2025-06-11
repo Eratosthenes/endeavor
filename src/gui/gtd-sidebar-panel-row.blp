@@ -1,19 +1,31 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $GtdSidebarPanelRow: Adw.ActionRow {
-    activatable: true;
+template $GtdSidebarPanelRow: Adw.PreferencesRow {
+  child: Box {
+    spacing: 6;
+    margin-start: 6;
+    margin-end: 6;
 
-    [prefix]
     Gtk.Image panel_icon {}
 
-    [suffix]
-    Gtk.Label list_count {
-        xalign: 1.0;
+    Label {
+      hexpand: true;
+      label: bind template.title;
+      xalign: 0.0;
 
-        styles [
-            "caption",
-            "dimmed"
-        ]
+      styles [
+        "title",
+      ]
     }
+
+    Gtk.Label list_count {
+      xalign: 1.0;
+
+      styles [
+        "caption",
+        "dimmed",
+      ]
+    }
+  };
 }

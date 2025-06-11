@@ -29,7 +29,7 @@ G_BEGIN_DECLS
 
 #define GTD_TYPE_SIDEBAR_PANEL_ROW (gtd_sidebar_panel_row_get_type())
 
-G_DECLARE_FINAL_TYPE (GtdSidebarPanelRow, gtd_sidebar_panel_row, GTD, SIDEBAR_PANEL_ROW, AdwActionRow)
+G_DECLARE_FINAL_TYPE (GtdSidebarPanelRow, gtd_sidebar_panel_row, GTD, SIDEBAR_PANEL_ROW, AdwPreferencesRow)
 
 GtkWidget*           gtd_sidebar_panel_row_new                   (GtdPanel           *panel);
 

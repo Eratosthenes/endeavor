@@ -47,23 +47,36 @@ template $GtdSidebar: Adw.Bin {
                             "navigation-sidebar",
                         ]
 
-                        Adw.ActionRow archive_row {
-                            [prefix]
-                            Gtk.Image {
-                                icon-name: 'folder-symbolic';
-                            }
-
-                            activatable: true;
+                        Adw.PreferencesRow archive_row {
                             title: C_("Translators: 'archived' as in 'archived task lists'", "Archived");
 
-                            [suffix]
-                            Gtk.Image {
-                                icon-name: 'go-next-symbolic';
+                            child: Box {
+                                spacing: 6;
+                                margin-start: 6;
+                                margin-end: 6;
 
-                                styles [
-                                    'dimmed',
-                                ]
-                            }
+                                Gtk.Image {
+                                    icon-name: 'folder-symbolic';
+                                }
+
+                                Label {
+                                    hexpand: true;
+                                    label: bind archive_row.title;
+                                    xalign: 0.0;
+
+                                    styles [
+                                        'title',
+                                    ]
+                                }
+
+                                Gtk.Image {
+                                    icon-name: 'go-next-symbolic';
+
+                                    styles [
+                                        'dimmed',
+                                    ]
+                                }
+                            };
                         }
                     }
                   }
