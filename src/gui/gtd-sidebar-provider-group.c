@@ -26,19 +26,23 @@
 #include "gtd-debug.h"
 #include "gtd-manager.h"
 #include "gtd-provider.h"
-#include "gtd-window.h"
+#include "gtd-provider-task-list-model.h"
+#include "gtd-sidebar-list-row.h"
 #include "gtd-sidebar-provider-group.h"
+#include "gtd-window.h"
 
 struct _GtdSidebarProviderGroup
 {
-  AdwPreferencesGroup  parent_instance;
+  AdwPreferencesGroup       parent_instance;
 
-  GtkStack            *stack;
-  GtkWidget           *spinner;
-  GtkWidget           *button;
-  GtkListBox          *list_box;
+  GtkStack                 *stack;
+  GtkWidget                *spinner;
+  GtkWidget                *button;
+  GtkListBox               *list_box;
 
-  GtdProvider         *provider;
+  GtdProvider              *provider;
+  GtdProviderTaskListModel *model;
+  gboolean                  archived;
 };
 
 G_DEFINE_FINAL_TYPE (GtdSidebarProviderGroup, gtd_sidebar_provider_group, ADW_TYPE_PREFERENCES_GROUP)
@@ -46,11 +50,11 @@ G_DEFINE_FINAL_TYPE (GtdSidebarProviderGroup, gtd_sidebar_provider_group, ADW_TY
 enum {
   PROP_0,
   PROP_PROVIDER,
+  PROP_ARCHIVED,
   N_PROPS
 };
 
 static GParamSpec *properties [N_PROPS];
-
 
 /*
  * Auxiliary methods
@@ -115,6 +119,47 @@ update_loading_state (GtdSidebarProviderGroup *self)
   gtk_stack_set_visible_child (self->stack, is_loading ? self->spinner : self->button);
 }
 
+static GtkWidget*
+create_list_row_cb (GtdTaskList             *list,
+                    GtdSidebarProviderGroup *self)
+{
+  GtkWidget *row;
+
+  g_assert (list != NULL);
+
+  row = gtd_sidebar_list_row_new (list);
+
+  return row;
+}
+
+/*
+ * Callbacks
+ */
+
+static void
+on_row_activated_cb (GtdSidebarProviderGroup *self,
+                     GtkListBoxRow           *row)
+{
+  GVariantBuilder builder;
+  GtdTaskList *list;
+
+  list = gtd_sidebar_list_row_get_task_list (GTD_SIDEBAR_LIST_ROW (row));
+
+  g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
+  g_variant_builder_add (&builder, "{sv}",
+                         "provider-id",
+                         g_variant_new_string (gtd_provider_get_id (self->provider)));
+  g_variant_builder_add (&builder, "{sv}",
+                         "task-list-id",
+                         g_variant_new_string (gtd_object_get_uid (GTD_OBJECT (list))));
+
+  gtk_widget_activate_action (GTK_WIDGET (self),
+                              "win.activate-panel",
+                              "(sv)",
+                              "panel-task-list",
+                              g_variant_builder_end (&builder));
+}
+
 static void
 on_provider_changed_cb (GtdManager              *manager,
                         GtdProvider             *provider,
@@ -137,6 +182,25 @@ on_provider_notify_loading_cb (GtdProvider             *provider,
                                GtdSidebarProviderGroup *self)
 {
   update_loading_state (self);
+}
+
+static void
+on_new_list_button_clicked_cb (GtdSidebarProviderGroup *self,
+                               GtkButton               *btn)
+{
+  GtkWidget *root = GTK_WIDGET (gtk_widget_get_root (GTK_WIDGET (self)));
+
+  if (GTD_WINDOW (root))
+    gtd_window_show_new_task_list (GTD_WINDOW (root), self->provider);
+}
+
+static void
+on_n_items_changed_cb (GtdSidebarProviderGroup  *self)
+{
+  if (!self->archived)
+    return;
+  
+  gtk_widget_set_visible (GTK_WIDGET (self), g_list_model_get_n_items (G_LIST_MODEL (self->model)));
 }
 
 static void
@@ -172,15 +236,9 @@ set_provider (GtdSidebarProviderGroup *self,
   update_loading_state (self);
 }
 
-static void
-on_new_list_button_clicked_cb (GtdSidebarProviderGroup *self,
-                               GtkButton               *btn)
-{
-  GtkWidget *root = GTK_WIDGET (gtk_widget_get_root (GTK_WIDGET (self)));
-
-  if (GTD_WINDOW (root))
-    gtd_window_show_new_task_list (GTD_WINDOW (root), self->provider);
-}
+/*
+ * GObject overrides
+ */
 
 static void
 gtd_sidebar_provider_group_finalize (GObject *object)
@@ -190,6 +248,31 @@ gtd_sidebar_provider_group_finalize (GObject *object)
   g_clear_object (&self->provider);
 
   G_OBJECT_CLASS (gtd_sidebar_provider_group_parent_class)->finalize (object);
+}
+
+static void
+gtd_sidebar_provider_group_constructed (GObject *object)
+{
+  GtdSidebarProviderGroup *self = GTD_SIDEBAR_PROVIDER_GROUP (object);
+
+  G_OBJECT_CLASS (gtd_sidebar_provider_group_parent_class)->constructed (object);
+
+  g_assert (self->provider != NULL);
+
+  self->model = gtd_provider_task_list_model_new (self->provider, self->archived);
+
+  /* Bind providers */
+  gtk_list_box_bind_model (GTK_LIST_BOX (self->list_box),
+                           G_LIST_MODEL (self->model),
+                           (GtkListBoxCreateWidgetFunc) create_list_row_cb,
+                           self,
+                           NULL);
+
+  /* Bind visible (if archived) */
+  if (self->archived) {
+    g_signal_connect_swapped (self->model, "notify::n-items", G_CALLBACK (on_n_items_changed_cb), self);
+    on_n_items_changed_cb (self);
+  }
 }
 
 static void
@@ -204,6 +287,10 @@ gtd_sidebar_provider_group_get_property (GObject    *object,
     {
     case PROP_PROVIDER:
       g_value_set_object (value, self->provider);
+      break;
+
+    case PROP_ARCHIVED:
+      g_value_set_boolean (value, self->archived);
       break;
 
     default:
@@ -225,6 +312,10 @@ gtd_sidebar_provider_group_set_property (GObject      *object,
       set_provider (self, g_value_get_object (value));
       break;
 
+    case PROP_ARCHIVED:
+      self->archived = g_value_get_boolean (value);
+      break;
+
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
     }
@@ -237,6 +328,7 @@ gtd_sidebar_provider_group_class_init (GtdSidebarProviderGroupClass *klass)
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
   object_class->finalize = gtd_sidebar_provider_group_finalize;
+  object_class->constructed = gtd_sidebar_provider_group_constructed;
   object_class->get_property = gtd_sidebar_provider_group_get_property;
   object_class->set_property = gtd_sidebar_provider_group_set_property;
 
@@ -245,6 +337,12 @@ gtd_sidebar_provider_group_class_init (GtdSidebarProviderGroupClass *klass)
                                                    "Provider of the group",
                                                    GTD_TYPE_PROVIDER,
                                                    G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS);
+
+  properties[PROP_ARCHIVED] = g_param_spec_boolean ("archived",
+                                                    "Archived",
+                                                    "Whether to show archived lists",
+                                                    FALSE,
+                                                    G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
@@ -256,6 +354,7 @@ gtd_sidebar_provider_group_class_init (GtdSidebarProviderGroupClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GtdSidebarProviderGroup, stack);
 
   gtk_widget_class_bind_template_callback (widget_class, on_new_list_button_clicked_cb);
+  gtk_widget_class_bind_template_callback (widget_class, on_row_activated_cb);
 
   gtk_widget_class_set_css_name (widget_class, "sidebarprovidergroup");
 }
@@ -271,10 +370,12 @@ gtd_sidebar_provider_group_init (GtdSidebarProviderGroup *self)
  */
 
 GtdSidebarProviderGroup *
-gtd_sidebar_provider_group_new (GtdProvider *provider)
+gtd_sidebar_provider_group_new (GtdProvider *provider,
+                                gboolean     archived)
 {
   return g_object_new (GTD_TYPE_SIDEBAR_PROVIDER_GROUP,
                        "provider", provider,
+                       "archived", archived,
                        NULL);
 }
 
@@ -284,16 +385,4 @@ gtd_sidebar_provider_group_get_provider (GtdSidebarProviderGroup *self)
   g_return_val_if_fail (GTD_IS_SIDEBAR_PROVIDER_GROUP (self), NULL);
 
   return self->provider;
-}
-
-void
-gtd_sidebar_provider_group_add (GtdSidebarProviderGroup *self,
-                                GtkWidget               *row)
-{
-  g_assert (GTD_IS_SIDEBAR_PROVIDER_GROUP (self));
-  g_assert (GTK_LIST_BOX_ROW (row));
-
-  gtk_widget_set_visible (GTK_WIDGET (self), TRUE);
-
-  gtk_list_box_append (self->list_box, row);
 }

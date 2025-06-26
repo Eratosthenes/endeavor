@@ -33,11 +33,9 @@ G_BEGIN_DECLS
 
 G_DECLARE_FINAL_TYPE (GtdSidebarProviderGroup, gtd_sidebar_provider_group, GTD, SIDEBAR_PROVIDER_GROUP, AdwPreferencesGroup)
 
-GtdSidebarProviderGroup *gtd_sidebar_provider_group_new          (GtdProvider             *provider);
+GtdSidebarProviderGroup *gtd_sidebar_provider_group_new          (GtdProvider             *provider,
+                                                                  gboolean                 archived);
 
 GtdProvider             *gtd_sidebar_provider_group_get_provider (GtdSidebarProviderGroup *self);
-
-void                     gtd_sidebar_provider_group_add          (GtdSidebarProviderGroup *self,
-                                                                  GtkWidget               *row);
 
 G_END_DECLS
