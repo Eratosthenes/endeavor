@@ -83,4 +83,7 @@ GListModel*          gtd_manager_get_inbox_model                 (GtdManager    
 
 GListModel*          gtd_manager_get_providers_model             (GtdManager         *self);
 
+GListModel*          gtd_manager_get_archived_tasks_model        (GtdManager         *self);
+
+
 G_END_DECLS

@@ -59,6 +59,7 @@ struct _GtdManager
   GListModel         *providers_model;
   GListModel         *tasks_model;
   GListModel         *unarchived_tasks_model;
+  GListModel         *archived_tasks_model;
 
   GtdEngine          *engine;
   GList              *providers;
@@ -118,7 +119,7 @@ check_provider_is_default (GtdManager  *self,
  */
 
 static gboolean
-filter_archived_lists_func (gpointer item,
+filter_unarchived_lists_func (gpointer item,
                             gpointer user_data)
 {
   GtdTaskList *list;
@@ -128,6 +129,19 @@ filter_archived_lists_func (gpointer item,
   list = gtd_task_get_list (task);
 
   return !gtd_task_list_get_archived (list);
+}
+
+static gboolean
+filter_archived_lists_func (gpointer item,
+                            gpointer user_data)
+{
+  GtdTaskList *list;
+  GtdTask *task;
+
+  task = (GtdTask*) item;
+  list = gtd_task_get_list (task);
+
+  return gtd_task_list_get_archived (list);
 }
 
 static gboolean
@@ -483,10 +497,12 @@ gtd_manager_class_init (GtdManagerClass *klass)
 static void
 gtd_manager_init (GtdManager *self)
 {
+  GtkCustomFilter *unarchived_lists_filter;
   GtkCustomFilter *archived_lists_filter;
   GtkCustomFilter *inbox_filter;
 
   inbox_filter = gtk_custom_filter_new (filter_inbox_cb, self, NULL);
+  unarchived_lists_filter = gtk_custom_filter_new (filter_unarchived_lists_func, self, NULL);
   archived_lists_filter = gtk_custom_filter_new (filter_archived_lists_func, self, NULL);
 
   self->settings = g_settings_new ("org.gnome.todo");
@@ -498,7 +514,9 @@ gtd_manager_init (GtdManager *self)
                                                                GTK_FILTER (inbox_filter));
   self->tasks_model = (GListModel*) _gtd_task_model_new (self);
   self->unarchived_tasks_model = (GListModel*) gtk_filter_list_model_new (self->tasks_model,
-                                                                          GTK_FILTER (archived_lists_filter));
+                                                                          GTK_FILTER (unarchived_lists_filter));
+  self->archived_tasks_model = (GListModel*) gtk_filter_list_model_new (self->tasks_model,
+                                                                        GTK_FILTER (archived_lists_filter));
   self->providers_model = (GListModel*) gtd_list_store_new (GTD_TYPE_PROVIDER);
 }
 
@@ -890,4 +908,24 @@ gtd_manager_get_providers_model (GtdManager *self)
   g_return_val_if_fail (GTD_IS_MANAGER (self), NULL);
 
   return self->providers_model;
+}
+
+/**
+ * gtd_manager_get_archived_tasks_model:
+ * @self: a #GtdManager
+ *
+ * Retrieves the #GListModel containing #GtdTasks from
+ * @self. You can use the this model to bind to GtkListBox
+ * or other widgets.
+ *
+ * The model is sorted.
+ *
+ * Returns: (transfer none): a #GListModel
+ */
+GListModel*
+gtd_manager_get_archived_tasks_model (GtdManager *self)
+{
+  g_return_val_if_fail (GTD_IS_MANAGER (self), NULL);
+
+  return self->archived_tasks_model;
 }
