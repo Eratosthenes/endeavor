@@ -27,6 +27,7 @@ template $GtdSidebarProviderGroup: Adw.PreferencesGroup {
     selection-mode: browse;
     margin-start: 6;
     margin-end: 6;
+    row-activated => $on_row_activated_cb(template);
 
     styles [
       'navigation-sidebar',

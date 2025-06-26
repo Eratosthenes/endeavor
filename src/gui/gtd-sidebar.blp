@@ -92,17 +92,15 @@ template $GtdSidebar: Adw.Bin {
                 [top]
                 Adw.HeaderBar {}
 
-                content: Gtk.ListBox archive_listbox {
-                    hexpand: true;
-                    vexpand: true;
-                    selection-mode: browse;
-                    row-activated => $on_listbox_row_activated_cb(template) not-swapped;
-                    styles [
-                        "navigation-sidebar",
-                    ]
+                content: Stack archive_stack {
+                    transition-type: crossfade;
 
-                    [placeholder]
-                    Adw.StatusPage {
+                    Box archive_box {
+                        orientation: vertical;
+                        spacing: 6;
+                    }
+
+                    Adw.StatusPage archive_placeholder {
                         title: _("No Archived Lists");
                         icon-name: 'folder-symbolic';
 

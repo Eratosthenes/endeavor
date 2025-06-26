@@ -1,6 +1,7 @@
 /* gtd-sidebar.c
  *
  * Copyright 2018-2020 Georges Basile Stavracas Neto <georges.stavracas@gmail.com>
+ * Copyright 2025 Jamie Murphy <hello@itsjamie.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -39,15 +40,18 @@ struct _GtdSidebar
 {
   AdwBin              parent;
 
-  GtkListBox         *archive_listbox;
   GtkListBoxRow      *archive_row;
   GtkListBox         *listbox;
   AdwNavigationView  *view;
   GtkBox             *box;
+  GtkBox             *archive_box;
+  GtkStack           *archive_stack;
+  AdwStatusPage      *archive_placeholder;
 
   GtkStack           *panel_stack;
   GtdPanel           *task_list_panel;
   GPtrArray          *providers;
+  GPtrArray          *archived_providers;
 
   GSimpleActionGroup *action_group;
 };
@@ -100,41 +104,6 @@ activate_row_below (GtdSidebar        *self,
   return next_row != NULL;
 }
 
-static gboolean
-compare_func (GtdSidebarProviderGroup *group,
-              GtdProvider             *list_provider)
-{
-  return list_provider == gtd_sidebar_provider_group_get_provider (group);
-}
-
-static void
-add_task_list (GtdSidebar  *self,
-               GtdTaskList *list)
-{
-  guint position;
-  GtdSidebarProviderGroup *group;
-
-  if (gtd_task_list_is_inbox (list))
-    return;
-
-  g_debug ("Adding task list '%s'", gtd_task_list_get_name (list));
-
-  if (!g_ptr_array_find_with_equal_func (self->providers, gtd_task_list_get_provider (list), (GEqualFunc)compare_func, &position))
-    g_assert_not_reached ();
-
-  group = g_ptr_array_index (self->providers, position);
-
-  if (!gtd_task_list_get_archived (list))
-    {
-      gtd_sidebar_provider_group_add (group, gtd_sidebar_list_row_new (list));
-    }
-  else
-    {
-      gtk_list_box_prepend (self->archive_listbox, gtd_sidebar_list_row_new (list));
-      gtk_list_box_invalidate_filter (self->archive_listbox);
-    }
-}
-
 static void
 add_panel (GtdSidebar *self,
            GtdPanel   *panel)
@@ -153,13 +122,17 @@ add_provider (GtdSidebar  *self,
               GtdProvider *provider)
 {
   GtdSidebarProviderGroup *group;
+  GtdSidebarProviderGroup *archived_group;
 
   g_debug ("Adding provider '%s'", gtd_provider_get_name (provider));
 
-  group = gtd_sidebar_provider_group_new (provider);
+  group = gtd_sidebar_provider_group_new (provider, FALSE);
+  archived_group = gtd_sidebar_provider_group_new (provider, TRUE);
 
   g_ptr_array_add (self->providers, group);
+  g_ptr_array_add (self->archived_providers, archived_group);
   gtk_box_append (self->box, GTK_WIDGET (group));
+  gtk_box_append (self->archive_box, GTK_WIDGET (archived_group));
 }
 
 typedef gpointer (*GetDataFunc) (gpointer data);
@@ -365,10 +338,7 @@ on_task_list_panel_list_deleted_cb (GtdPanelTaskList *panel,
   GtdNotification *notification;
   g_autofree gchar *title = NULL;
 
-  if (gtd_task_list_get_archived (list))
-    row = (GtdSidebarListRow*) get_row_for_task_list (self, self->archive_listbox, list);
-  else
-    row = (GtdSidebarListRow*) get_row_for_task_list (self, self->listbox, list);
+  row = (GtdSidebarListRow*) get_row_for_task_list (self, self->listbox, list);
 
   g_assert (row != NULL && GTD_IS_SIDEBAR_LIST_ROW (row));
 
@@ -405,29 +375,6 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
                                   "(sv)",
                                   gtd_panel_get_panel_name (panel),
                                   g_variant_new_maybe (G_VARIANT_TYPE_VARIANT, NULL));
-    }
-  else if (GTD_IS_SIDEBAR_LIST_ROW (row))
-    {
-      GVariantBuilder builder;
-      GtdProvider *provider;
-      GtdTaskList *list;
-
-      list = gtd_sidebar_list_row_get_task_list (GTD_SIDEBAR_LIST_ROW (row));
-      provider = gtd_task_list_get_provider (list);
-
-      g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
-      g_variant_builder_add (&builder, "{sv}",
-                             "provider-id",
-                             g_variant_new_string (gtd_provider_get_id (provider)));
-      g_variant_builder_add (&builder, "{sv}",
-                             "task-list-id",
-                             g_variant_new_string (gtd_object_get_uid (GTD_OBJECT (list))));
-
-      gtk_widget_activate_action (GTK_WIDGET (self),
-                                  "win.activate-panel",
-                                  "(sv)",
-                                  "panel-task-list",
-                                  g_variant_builder_end (&builder));
     }
   else if (row == self->archive_row)
     {
@@ -468,12 +415,6 @@ on_panel_stack_visible_child_changed_cb (GtkStack   *panel_stack,
       g_assert (task_list != NULL);
 
       panel_row = get_row_for_task_list (self, self->listbox, task_list);
-
-      if (!panel_row)
-        {
-          panel_row = get_row_for_task_list (self, self->archive_listbox, task_list);
-          listbox = self->archive_listbox;
-        }
     }
   else
     {
@@ -495,90 +436,44 @@ on_provider_added_cb (GtdManager  *manager,
   add_provider (self, provider);
 }
 
-static void
-on_task_list_added_cb (GtdManager  *manager,
-                       GtdTaskList *list,
-                       GtdSidebar  *self)
-{
-  add_task_list (self, list);
-}
-
-static void
-on_task_list_changed_cb (GtdManager  *manager,
-                         GtdTaskList *list,
-                         GtdSidebar  *self)
-{
-  GtkListBoxRow *row;
-  GtkListBox *listbox;
-  gboolean archived;
-
-  archived = gtd_task_list_get_archived (list);
-  listbox = archived ? self->archive_listbox : self->listbox;
-  row = get_row_for_task_list (self, listbox, list);
-
-  /*
-   * The task was either archived or unarchived; remove it and add to
-   * the appropriate listbox.
-   */
-  if (!row)
-    {
-      listbox = archived ? self->listbox : self->archive_listbox;
-      row = get_row_for_task_list (self, listbox, list);
-
-      if (!row)
-        goto out;
-
-      /* Change to another panel or taklist */
-      if (gtk_list_box_row_is_selected (row))
-        activate_appropriate_row (self, row);
-
-      /* Destroy the old row */
-      gtk_list_box_remove (listbox, GTK_WIDGET (row));
-
-      /* Add a new row */
-      add_task_list (self, list);
-    }
-
-out:
-  gtk_list_box_invalidate_filter (listbox);
-}
-
-static void
-on_task_list_removed_cb (GtdManager  *manager,
-                         GtdTaskList *list,
-                         GtdSidebar  *self)
-{
-  GtkListBoxRow *row;
-  GtkListBox *listbox;
-
-  g_debug ("Removing task list '%s'", gtd_task_list_get_name (list));
-
-  g_assert (!gtd_task_list_is_inbox (list));
-
-  if (!gtd_task_list_get_archived (list))
-    listbox = self->listbox;
-  else
-    listbox = self->archive_listbox;
-
-  row = get_row_for_task_list (self, listbox, list);
-  if (!row)
-    return;
-
-  gtk_list_box_remove (listbox, GTK_WIDGET (row));
-  gtk_list_box_invalidate_filter (listbox);
-}
-
 static gboolean
-filter_listbox_cb (GtkListBoxRow *row,
-                   gpointer       user_data)
+compare_func (GtdSidebarProviderGroup *group,
+              GtdProvider             *list_provider)
 {
-  GtdTaskList *list;
+  return list_provider == gtd_sidebar_provider_group_get_provider (group);
+}
 
-  if (!GTD_IS_SIDEBAR_LIST_ROW (row))
-    return TRUE;
+static void
+on_provider_removed_cb (GtdManager  *manager,
+                        GtdProvider *provider,
+                        GtdSidebar  *self)
+{
+  guint position;
+  GtdSidebarProviderGroup *group;
 
-  list = gtd_sidebar_list_row_get_task_list (GTD_SIDEBAR_LIST_ROW (row));
-  return !gtd_task_list_get_archived (list);
+  if (!g_ptr_array_find_with_equal_func (self->providers, provider, (GEqualFunc)compare_func, &position))
+    g_assert_not_reached ();
+
+  group = g_ptr_array_index (self->providers, position);
+  gtk_box_remove (self->box, GTK_WIDGET (group));
+
+  if (!g_ptr_array_find_with_equal_func (self->archived_providers, provider, (GEqualFunc)compare_func, &position))
+    g_assert_not_reached ();
+
+  group = g_ptr_array_index (self->archived_providers, position);
+  gtk_box_remove (self->archive_box, GTK_WIDGET (group));
+}
+
+static void
+on_n_items_changed_cb (GtdSidebar *self)
+{
+  GtdManager *manager;
+  guint n_items;
+
+  manager = gtd_manager_get_default ();
+  n_items = g_list_model_get_n_items (gtd_manager_get_archived_tasks_model (manager));
+
+  gtk_stack_set_visible_child (self->archive_stack, n_items ? GTK_WIDGET (self->archive_box) : GTK_WIDGET (self->archive_placeholder));
 }
 
 /*
@@ -589,11 +484,9 @@ static void
 gtd_sidebar_constructed (GObject *object)
 {
   g_autoptr (GList) providers = NULL;
-  GListModel *lists;
   GtdManager *manager;
   GtdSidebar *self;
   GList *l;
-  guint i;
 
   self = (GtdSidebar *)object;
   manager = gtd_manager_get_default ();
@@ -607,20 +500,11 @@ gtd_sidebar_constructed (GObject *object)
     add_provider (self, l->data);
 
   g_signal_connect (manager, "provider-added", G_CALLBACK (on_provider_added_cb), self);
+  g_signal_connect (manager, "provider-removed", G_CALLBACK (on_provider_removed_cb), self);
 
-  /* Add task lists */
-  lists = gtd_manager_get_task_lists_model (manager);
-
-  for (i = 0; i < g_list_model_get_n_items (lists); i++)
-    {
-      g_autoptr (GtdTaskList) list = g_list_model_get_item (lists, i);
-
-      add_task_list (self, list);
-    }
-
-  g_signal_connect (manager, "list-added", G_CALLBACK (on_task_list_added_cb), self);
-  g_signal_connect (manager, "list-changed", G_CALLBACK (on_task_list_changed_cb), self);
-  g_signal_connect (manager, "list-removed", G_CALLBACK (on_task_list_removed_cb), self);
+  /* Bind Archived visibility */
+  g_signal_connect_swapped (gtd_manager_get_archived_tasks_model (manager), "notify::n-items", G_CALLBACK (on_n_items_changed_cb), self);
+  on_n_items_changed_cb (self);
 }
 
 static void
@@ -630,6 +514,7 @@ gtd_sidebar_dispose (GObject *object)
   GtdSidebar *self = GTD_SIDEBAR (object);
 
   g_clear_pointer (&self->providers, g_ptr_array_unref);
+  g_clear_pointer (&self->archived_providers, g_ptr_array_unref);
 
   while (child)
     {
@@ -653,11 +538,13 @@ gtd_sidebar_class_init (GtdSidebarClass *klass)
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/todo/ui/gtd-sidebar.ui");
 
-  gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_listbox);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_row);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, box);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, listbox);
   gtk_widget_class_bind_template_child (widget_class, GtdSidebar, view);
+  gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_box);
+  gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_stack);
+  gtk_widget_class_bind_template_child (widget_class, GtdSidebar, archive_placeholder);
 
   gtk_widget_class_bind_template_callback (widget_class, on_listbox_row_activated_cb);
 }
@@ -671,11 +558,10 @@ gtd_sidebar_init (GtdSidebar *self)
   };
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  gtk_list_box_set_filter_func (self->listbox, filter_listbox_cb, self, NULL);
-
   self->action_group = g_simple_action_group_new ();
 
   self->providers = g_ptr_array_new ();
+  self->archived_providers = g_ptr_array_new ();
 
   g_action_map_add_action_entries (G_ACTION_MAP (self->action_group),
                                    entries,
