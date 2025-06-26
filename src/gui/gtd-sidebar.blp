@@ -49,6 +49,8 @@ template $GtdSidebar: Adw.Bin {
 
                         Adw.PreferencesRow archive_row {
                             title: C_("Translators: 'archived' as in 'archived task lists'", "Archived");
+                            action-name: 'navigation.push';
+                            action-target: "'archived'";
 
                             child: Box {
                                 spacing: 6;

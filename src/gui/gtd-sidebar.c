@@ -376,10 +376,6 @@ on_listbox_row_activated_cb (GtkListBox    *panels_listbox,
                                   gtd_panel_get_panel_name (panel),
                                   g_variant_new_maybe (G_VARIANT_TYPE_VARIANT, NULL));
     }
-  else if (row == self->archive_row)
-    {
-      adw_navigation_view_push_by_tag (self->view, "archived");
-    }
   else
     {
       g_assert_not_reached ();
