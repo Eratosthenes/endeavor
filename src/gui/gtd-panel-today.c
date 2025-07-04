@@ -52,15 +52,12 @@ G_DEFINE_TYPE_EXTENDED (GtdPanelToday, gtd_panel_today, GTK_TYPE_BOX,
 
 
 #define GTD_PANEL_TODAY_NAME     "panel-today"
-#define GTD_PANEL_TODAY_PRIORITY 1000
 
 enum
 {
   PROP_0,
   PROP_ICON,
-  PROP_MENU,
   PROP_NAME,
-  PROP_PRIORITY,
   PROP_SUBTITLE,
   PROP_TITLE,
   N_PROPS
@@ -270,22 +267,10 @@ gtd_panel_today_get_panel_title (GtdPanel *panel)
   return _("Today");
 }
 
-static const GMenu*
-gtd_panel_today_get_menu (GtdPanel *panel)
-{
-  return NULL;
-}
-
 static GIcon*
 gtd_panel_today_get_icon (GtdPanel *panel)
 {
   return g_object_ref (GTD_PANEL_TODAY (panel)->icon);
-}
-
-static guint32
-gtd_panel_today_get_priority (GtdPanel *panel)
-{
-  return GTD_PANEL_TODAY_PRIORITY;
 }
 
 static gchar*
@@ -301,9 +286,7 @@ gtd_panel_iface_init (GtdPanelInterface *iface)
 {
   iface->get_panel_name = gtd_panel_today_get_panel_name;
   iface->get_panel_title = gtd_panel_today_get_panel_title;
-  iface->get_menu = gtd_panel_today_get_menu;
   iface->get_icon = gtd_panel_today_get_icon;
-  iface->get_priority = gtd_panel_today_get_priority;
   iface->get_subtitle = gtd_panel_today_get_subtitle;
 }
 
@@ -334,16 +317,8 @@ gtd_panel_today_get_property (GObject    *object,
       g_value_set_object (value, self->icon);
       break;
 
-    case PROP_MENU:
-      g_value_set_object (value, NULL);
-      break;
-
     case PROP_NAME:
       g_value_set_string (value, GTD_PANEL_TODAY_NAME);
-      break;
-
-    case PROP_PRIORITY:
-      g_value_set_uint (value, GTD_PANEL_TODAY_PRIORITY);
       break;
 
     case PROP_SUBTITLE:
@@ -378,9 +353,7 @@ gtd_panel_today_class_init (GtdPanelTodayClass *klass)
   object_class->set_property = gtd_panel_today_set_property;
 
   g_object_class_override_property (object_class, PROP_ICON, "icon");
-  g_object_class_override_property (object_class, PROP_MENU, "menu");
   g_object_class_override_property (object_class, PROP_NAME, "name");
-  g_object_class_override_property (object_class, PROP_PRIORITY, "priority");
   g_object_class_override_property (object_class, PROP_SUBTITLE, "subtitle");
   g_object_class_override_property (object_class, PROP_TITLE, "title");
 }

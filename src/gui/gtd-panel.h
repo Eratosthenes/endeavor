@@ -37,13 +37,9 @@ struct _GtdPanelInterface
 
   const gchar*       (*get_panel_title)                    (GtdPanel        *panel);
 
-  const GMenu*       (*get_menu)                           (GtdPanel        *panel);
-
   GIcon*             (*get_icon)                           (GtdPanel        *self);
 
   GtkPopover*        (*get_popover)                        (GtdPanel        *self);
-
-  guint32            (*get_priority)                       (GtdPanel        *self);
 
   gchar*             (*get_subtitle)                       (GtdPanel        *self);
 
@@ -55,13 +51,9 @@ const gchar*         gtd_panel_get_panel_name                    (GtdPanel      
 
 const gchar*         gtd_panel_get_panel_title                   (GtdPanel           *panel);
 
-const GMenu*         gtd_panel_get_menu                          (GtdPanel           *panel);
-
 GIcon*               gtd_panel_get_icon                          (GtdPanel           *self);
 
 GtkPopover*          gtd_panel_get_popover                       (GtdPanel           *self);
-
-guint32              gtd_panel_get_priority                      (GtdPanel           *self);
 
 gchar*               gtd_panel_get_subtitle                      (GtdPanel           *self);
 

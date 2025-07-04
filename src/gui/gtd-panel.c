@@ -33,7 +33,7 @@
  * A panel must have a unique name (see #GtdPanel:name) and a title.
  * The title can change dynamically. Avoid long titles.
  *
- * The #GtdPanel:icon and #GtdPanel:priority properties are used by
+ * The #GtdPanel:icon properties are used by
  * the sidebar. The former is used to display the icon, and the latter
  * is used to determine the position of the panel relative to the
  * others panels.
@@ -77,20 +77,6 @@ gtd_panel_default_init (GtdPanelInterface *iface)
                                                             G_PARAM_READABLE));
 
   /**
-   * GtdPanel::priority:
-   *
-   * The priority of the panel.
-   */
-  g_object_interface_install_property (iface,
-                                       g_param_spec_uint ("priority",
-                                                          "Priority of the panel",
-                                                          "The priority of the panel",
-                                                          0,
-                                                          G_MAXUINT32,
-                                                          0,
-                                                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS));
-
-  /**
    * GtdPanel::subtitle:
    *
    * The subtitle of the panel. It usually is the counter of not
@@ -115,19 +101,6 @@ gtd_panel_default_init (GtdPanelInterface *iface)
                                                             "The user-visible title of the panel",
                                                             NULL,
                                                             G_PARAM_READABLE));
-
-  /**
-   * GtdPanel::menu:
-   *
-   * A #GMenu of entries of the window menu.
-   */
-  g_object_interface_install_property (iface,
-                                       g_param_spec_object ("menu",
-                                                            "The title of the panel",
-                                                            "The user-visible title of the panel",
-                                                            G_TYPE_MENU,
-                                                            G_PARAM_READABLE));
-
 }
 
 /**
@@ -165,23 +138,6 @@ gtd_panel_get_panel_title (GtdPanel *panel)
 }
 
 /**
- * gtd_panel_get_menu:
- * @panel: a #GtdPanel
- *
- * Retrieves the gear menu of @panel.
- *
- * Returns: (transfer none): a #GMenu
- */
-const GMenu*
-gtd_panel_get_menu (GtdPanel *panel)
-{
-  g_return_val_if_fail (GTD_IS_PANEL (panel), NULL);
-  g_return_val_if_fail (GTD_PANEL_GET_IFACE (panel)->get_menu, NULL);
-
-  return GTD_PANEL_GET_IFACE (panel)->get_menu (panel);
-}
-
-/**
  * gtd_panel_get_icon:
  * @self: a #GtdPanel
  *
@@ -216,24 +172,6 @@ gtd_panel_get_popover (GtdPanel *self)
     return GTD_PANEL_GET_IFACE (self)->get_popover (self);
 
   return NULL;
-}
-
-/**
- * gtd_panel_get_priority:
- * @self: a #GtdPanel
- *
- * Retrieves the priority of @self. This value is used to
- * determine the position of the panel in the sidebar.
- *
- * Returns: the priority of @self
- */
-guint32
-gtd_panel_get_priority (GtdPanel *self)
-{
-  g_return_val_if_fail (GTD_IS_PANEL (self), 0);
-  g_return_val_if_fail (GTD_PANEL_GET_IFACE (self)->get_priority, 0);
-
-  return GTD_PANEL_GET_IFACE (self)->get_priority (self);
 }
 
 /**
