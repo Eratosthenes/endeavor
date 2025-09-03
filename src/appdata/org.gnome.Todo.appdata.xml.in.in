@@ -47,7 +47,7 @@
   <content_rating type="oars-1.1" />
 
   <translation type="gettext">gnome-todo</translation>
-  <launchable type="desktop-id">org.gnome.Todo.desktop</launchable>
+  <launchable type="desktop-id">@appid@.desktop</launchable>
   <update_contact>jmurphy@gnome.org</update_contact>
 
   <releases>
@@ -57,7 +57,8 @@
       <description>
         <p>
           Endeavour 43 brings major improvements:
-          <ul>
+        </p>
+        <ul>
             <li>
               The Welcome screen has been removed, as its design didn't really
               work out.
@@ -73,7 +74,6 @@
               Lots of bugs have been squashed, leading to a more stable experience.
             </li>
           </ul>
-        </p>
       </description>
     </release>
 
@@ -115,7 +115,8 @@
         </p>
         <p>
           GNOME To Do 40 brings major improvements:
-          <ul>
+        </p>
+        <ul>
             <li>
               Loading, saving, and editing tasks is now completely asynchronous. This
               should bring much better performance, particularly when dealing with
@@ -131,7 +132,6 @@
               rewarding and engaging to use.
             </li>
           </ul>
-        </p>
         <p>
           Unfortunately, Todoist and Todo.txt are disabled now. The future of these
           integration points is uncertain, given that the featureset they support is
