@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2024-04-27 14:31+0000\n"
-"PO-Revision-Date: 2024-04-29 15:17+0200\n"
+"POT-Creation-Date: 2025-09-04 07:24+0000\n"
+"PO-Revision-Date: 2025-09-04 11:01+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -21,18 +21,23 @@ msgstr ""
 "X-Poedit-SourceCharset: utf-8\n"
 "X-Generator: Poedit 2.2.1\n"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:115
-#: src/gui/gtd-window.ui:119 src/main.c:37
+#: data/org.gnome.Todo.desktop.in.in:2
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
+#: src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:4
+#: data/org.gnome.Todo.desktop.in.in:3
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:14
 msgid "Manage your tasks"
 msgstr "Upravljajte z osebnimi opravili in dnevnimi nalogami"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:10
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Todo.desktop.in.in:12
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "naloga;produktivnost;delo;opomniki;endeavour;opravilo;opravila;naloge;"
+
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
 "Endeavour is a task management application designed for simplicity. Save and "
 "order your todos. Manage multiple todo lists. And more"
@@ -41,63 +46,54 @@ msgstr ""
 "Shranite in razvrščajte svoja opravila. Upravljajte različne sezname opravil "
 "in še več."
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:23
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:35
 msgid "Empty state"
 msgstr "Prazno stanje"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:27
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:39
 msgid "Task lists"
 msgstr "Seznami nalog"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
-msgid "Jamie Murphy"
-msgstr "Jamie Murphy"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "naloga;produktivnost;delo;opomniki;endeavour;opravilo;opravila;naloge;"
-
-#: data/org.gnome.todo.gschema.xml:6
+#: data/org.gnome.todo.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Razpeto okno"
 
-#: data/org.gnome.todo.gschema.xml:7
+#: data/org.gnome.todo.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Razpeto glavno okno"
 
-#: data/org.gnome.todo.gschema.xml:11
+#: data/org.gnome.todo.gschema.xml.in:11
 msgid "Window size"
 msgstr "Velikost okna"
 
-#: data/org.gnome.todo.gschema.xml:12
+#: data/org.gnome.todo.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Določena velikost okna (širina in višina)."
 
-#: data/org.gnome.todo.gschema.xml:16
+#: data/org.gnome.todo.gschema.xml.in:16
 msgid "First run of Endeavour"
 msgstr "Prvi zagon programa Endeavour"
 
-#: data/org.gnome.todo.gschema.xml:17
+#: data/org.gnome.todo.gschema.xml.in:17
 msgid ""
 "Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr ""
 "Ali je to prvi zagon programa Endeavour (za zagon začetnih nastavitev) ali "
 "ne?"
 
-#: data/org.gnome.todo.gschema.xml:21
+#: data/org.gnome.todo.gschema.xml.in:21
 msgid "Default provider to add new lists to"
 msgstr "Privzeti ponudnik za dodajanje seznama"
 
-#: data/org.gnome.todo.gschema.xml:22
+#: data/org.gnome.todo.gschema.xml.in:22
 msgid "The identifier of the default provider to add new lists to"
 msgstr "Določilo trenutnega ponudnika za dodajanje novega seznama"
 
-#: src/engine/gtd-engine.c:141
+#: src/engine/gtd-engine.c:142
 msgid "Error loading GNOME Online Accounts"
 msgstr "Napaka nalaganja programa Spletni računi GNOME"
 
-#: src/engine/gtd-provider-eds.c:190
+#: src/engine/gtd-provider-eds.c:189
 msgid "Failed to connect to task list"
 msgstr "Nalaganje seznama nalog je spodletelo."
 
@@ -114,32 +110,34 @@ msgstr "Krajevno"
 msgid "Error fetching tasks from list"
 msgstr "Napaka pridobivanja nalog iz seznama"
 
-#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:116
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:113
 msgid "Inbox"
 msgstr "Prejeto"
 
-#: src/gui/gtd-application.c:65
+#. FIXME: This is only really useful if Endeavour is ran as a service. Is that desired functionality?
+#: src/gui/gtd-application.c:63
 msgid "Quit Endeavour"
 msgstr "Izhod iz programa Endeavour"
 
-#: src/gui/gtd-application.c:66
+#: src/gui/gtd-application.c:64
 msgid "Enable debug messages"
 msgstr "Omogoči sporočila za razhroščevanje"
 
-#: src/gui/gtd-application.c:67
-msgid "Print version information and exit"
-msgstr "Izpiši podatke o različici in končaj"
+#: src/gui/gtd-application.c:65
+msgid "Print version information"
+msgstr "Izpiši podrobnosti o različici"
 
-#: src/gui/gtd-application.c:118
-msgid "Copyright © 2015–2022 The Endeavour authors"
-msgstr "Avtorske pravice © 2015–2022 Avtorji programa Endeavour"
+#: src/gui/gtd-application.c:82
+#, c-format
+msgid "Copyright © 2015–%d The Endeavour authors"
+msgstr "Avtorske pravice © 2015–%d avtorji programa Endeavour"
 
-#: src/gui/gtd-application.c:125
+#: src/gui/gtd-application.c:176
 msgid "translator-credits"
 msgstr "Matej Urbančič <mateju@src.gnome.org>"
 
-#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:113
-#: src/gui/gtd-panel-next-week.c:116
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:110
+#: src/gui/gtd-panel-next-week.c:113
 msgid "No date set"
 msgstr "Datum ..."
 
@@ -168,6 +166,42 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Izbriši datum"
 
+#: src/gui/gtd-new-task-list-dialog.blp:5
+msgid "New Task List"
+msgstr "Nov seznam nalog"
+
+#: src/gui/gtd-new-task-list-dialog.blp:16
+msgid "Create a Task List"
+msgstr "Ustvari seznam nalog"
+
+#: src/gui/gtd-new-task-list-dialog.blp:19
+msgid "Task List Name"
+msgstr "Ime seznama nalog"
+
+#: src/gui/gtd-new-task-list-dialog.blp:25
+msgid "Color"
+msgstr "Barva"
+
+#: src/gui/gtd-new-task-list-dialog.blp:33
+msgid "Connect to an Online Task List"
+msgstr "Poveži se s spletnim seznamom nalog"
+
+#: src/gui/gtd-new-task-list-dialog.blp:36
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"Koledarje, ki so dostopni prek storitev in zahtevajo prijavo, je mogoče "
+"dodati med  <a href=\"GOA\">nastavitvami spletnih računov</a>."
+
+#: src/gui/gtd-new-task-list-dialog.blp:53
+msgid "Create _List"
+msgstr "Ustvari _seznam"
+
+#: src/gui/gtd-new-task-list-dialog.c:69
+msgid "An error occurred while creating a task list"
+msgstr "Med ustvarjanjem seznama nalog je prišlo do napake."
+
 #. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
 #, c-format
@@ -187,7 +221,7 @@ msgstr "Nova naloga …"
 #. * have plurals, some languages reuse the singular form for numbers
 #. * like 21, 31, 41, etc.
 #.
-#: src/gui/gtd-panel-all-tasks.c:126
+#: src/gui/gtd-panel-all-tasks.c:123
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -196,42 +230,42 @@ msgstr[1] "pred %d dnem"
 msgstr[2] "pred %d dnevoma"
 msgstr[3] "pred %d dnevi"
 
-#: src/gui/gtd-panel-all-tasks.c:130 src/gui/gtd-task-row.c:133
+#: src/gui/gtd-panel-all-tasks.c:127 src/gui/gtd-task-row.c:133
 msgid "Yesterday"
 msgstr "Včeraj"
 
-#: src/gui/gtd-panel-all-tasks.c:134 src/gui/gtd-panel-next-week.c:128
-#: src/gui/gtd-panel-today.c:152 src/gui/gtd-panel-today.c:270
+#: src/gui/gtd-panel-all-tasks.c:131 src/gui/gtd-panel-next-week.c:125
+#: src/gui/gtd-panel-today.c:149 src/gui/gtd-panel-today.c:267
 #: src/gui/gtd-task-row.c:125
 msgid "Today"
 msgstr "Danes"
 
-#: src/gui/gtd-panel-all-tasks.c:138 src/gui/gtd-panel-next-week.c:132
+#: src/gui/gtd-panel-all-tasks.c:135 src/gui/gtd-panel-next-week.c:129
 #: src/gui/gtd-task-row.c:129
 msgid "Tomorrow"
 msgstr "Jutri"
 
-#: src/gui/gtd-panel-all-tasks.c:322
+#: src/gui/gtd-panel-all-tasks.c:319
 msgid "All"
 msgstr "Vse"
 
-#: src/gui/gtd-panel-next-week.c:124 src/gui/gtd-panel-today.c:143
+#: src/gui/gtd-panel-next-week.c:121 src/gui/gtd-panel-today.c:140
 msgid "Overdue"
 msgstr "Prekoračeno"
 
-#: src/gui/gtd-panel-next-week.c:362
+#: src/gui/gtd-panel-next-week.c:359
 msgid "Next 7 Days"
 msgstr "Naslednjih 7 dni"
 
-#: src/gui/gtd-panel-task-list.c:208
+#: src/gui/gtd-panel-task-list.c:206
 msgid "Unarchive"
 msgstr "Odstrani iz arhiva"
 
-#: src/gui/gtd-panel-task-list.c:208 src/gui/gtd-panel-task-list.ui:52
+#: src/gui/gtd-panel-task-list.c:206 src/gui/gtd-panel-task-list.ui:52
 msgid "Archive"
 msgstr "Arhiviraj"
 
-#: src/gui/gtd-panel-task-list.c:233
+#: src/gui/gtd-panel-task-list.c:231
 msgid "An error occurred while updating a task"
 msgstr "Med posodabljanjem naloge je prišlo do napake"
 
@@ -248,94 +282,66 @@ msgstr "Počisti končane naloge …"
 msgid "Delete"
 msgstr "Izbriši"
 
-#: src/gui/gtd-provider-popover.c:97
-msgid "An error occurred while creating a task list"
-msgstr "Med ustvarjanjem seznama nalog je prišlo do napake."
+#: src/gui/gtd-sidebar.blp:31
+msgid "Lists"
+msgstr "Seznami"
 
-#: src/gui/gtd-provider-popover.ui:25
-msgid "Create _List"
-msgstr "Ustvari _seznam"
+#: src/gui/gtd-sidebar.blp:51
+msgctxt "Translators: 'archived' as in 'archived task lists'"
+msgid "Archived"
+msgstr "Arhivirano"
 
-#: src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "_Prekliči"
+#: src/gui/gtd-sidebar.blp:90
+msgid "Archived"
+msgstr "Arhivirano"
 
-#: src/gui/gtd-provider-popover.ui:55
-msgid "List Name"
-msgstr "Ime seznama"
+#: src/gui/gtd-sidebar.blp:106
+msgid "No Archived Lists"
+msgstr "Ni arhiviranih seznamov"
 
-#: src/gui/gtd-provider-popover.ui:116
-msgid "Select a storage location"
-msgstr "Izbor mesta shranjevanja"
-
-#: src/gui/gtd-provider-row.ui:60
-msgid "Off"
-msgstr "Izklopljeno"
-
-#: src/gui/gtd-provider-selector.ui:22
-msgid "Click to add a new Google account"
-msgstr "Kliknite za dodajanje novega računa Google"
-
-#: src/gui/gtd-provider-selector.ui:38
-msgid "Google"
-msgstr "Google"
-
-#: src/gui/gtd-provider-selector.ui:48
-msgid "Click to add a new ownCloud account"
-msgstr "Kliknite za dodajanje novega računa ownCloud"
-
-#: src/gui/gtd-provider-selector.ui:64
-msgid "ownCloud"
-msgstr "ownCloud"
-
-#: src/gui/gtd-provider-selector.ui:74
-msgid "Click to add a new Microsoft Exchange account"
-msgstr "Kliknite za dodajanje novega računa Microsoft Exchange"
-
-#: src/gui/gtd-provider-selector.ui:90
-msgid "Microsoft Exchange"
-msgstr "Microsoft Exchange"
-
-#: src/gui/gtd-provider-selector.ui:103
-msgid "Or you can just store your tasks on this computer"
-msgstr "Ali pa shranite naloge na disku računalnika."
-
-#: src/gui/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Poteka nalaganje …"
-
-#: src/gui/gtd-sidebar.c:419
+#: src/gui/gtd-sidebar.c:347
 #, c-format
 msgid "Task list <b>%s</b> removed"
 msgstr "Seznam nalog <b>%s</b> je odstranjen."
 
-#: src/gui/gtd-sidebar.c:422 src/gui/gtd-task-list-view.c:454
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:454
 msgid "Undo"
 msgstr "Razveljavi"
 
-#. Translators: 'archived' as in 'archived task lists'
-#: src/gui/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Arhivirano"
-
-#: src/gui/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Ni arhiviranih seznamov"
+#: src/gui/gtd-sidebar-provider-group.blp:17
+msgid "Add New List to This Provider"
+msgstr "Dodaj nov seznam temu ponudniku"
 
 #: src/gui/gtd-task-list-view.c:436
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Naloga <b>%s</b> je odstranjena."
 
-#: src/gui/gtd-task-list-view.ui:69
+#: src/gui/gtd-task-list-view.ui:65
 msgid "Tasks Will Appear Here"
 msgstr "Naloge bodo izpisane na tem mestu"
 
-#: src/gui/gtd-task-list-view.ui:78
+#: src/gui/gtd-task-list-view.ui:74
 msgid "Add Tasks..."
 msgstr "Dodaj naloge …"
 
-#: src/gui/gtd-window.c:104
+#: src/gui/gtd-window.blp:48
+msgid "Main Menu"
+msgstr "Glavni meni"
+
+#: src/gui/gtd-window.blp:70 src/gui/menus.ui:7
+msgid "_Help"
+msgstr "_Pomoč"
+
+#: src/gui/gtd-window.blp:75 src/gui/menus.ui:11
+msgid "_Keyboard Shortcuts"
+msgstr "_Tipkovne bližnjice"
+
+#: src/gui/gtd-window.blp:80 src/gui/menus.ui:15
+msgid "_About Endeavour"
+msgstr "_O programu Endeavour"
+
+#: src/gui/gtd-window.c:96
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -343,29 +349,13 @@ msgstr ""
 "Uporabljate razvojno različico programa Endeavour. Lahko se pojavijo napake, "
 "nenavadno delovanje, pride pa lahko celo do izgube podatkov."
 
-#: src/gui/gtd-window.c:363
+#: src/gui/gtd-window.c:264
 msgid "Close"
 msgstr "Zapri"
 
-#: src/gui/gtd-window.c:400
+#: src/gui/gtd-window.c:300
 msgid "Details"
 msgstr "Podrobnosti"
-
-#: src/gui/gtd-window.ui:45
-msgid "New List"
-msgstr "Nov seznam"
-
-#: src/gui/menus.ui:7
-msgid "_Help"
-msgstr "_Pomoč"
-
-#: src/gui/menus.ui:11
-msgid "_Keyboard Shortcuts"
-msgstr "_Tipkovne bližnjice"
-
-#: src/gui/menus.ui:15
-msgid "_About Endeavour"
-msgstr "_O programu Endeavour"
 
 #: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
