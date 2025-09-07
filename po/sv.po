@@ -1,8 +1,8 @@
 # Swedish translation for Endeavour.
-# Copyright © 2015-2023 Endeavour's COPYRIGHT HOLDER
+# Copyright © 2015-2025 Endeavour's COPYRIGHT HOLDER
 # This file is distributed under the same license as the Endeavour package.
 # Marcus Gisslen <marcus.gisslen@gmail.com>, 2015.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2025.
 # Sebastian Rasmussen <sebras@gmail.com>, 2015.
 # Luna Jernberg <droidbittin@gmail.com>, 2020, 2021, 2023.
 #
@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-02-12 07:12+0000\n"
-"PO-Revision-Date: 2023-03-12 16:07+0100\n"
+"POT-Creation-Date: 2025-09-03 18:03+0000\n"
+"PO-Revision-Date: 2025-09-03 20:07+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -19,20 +19,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.7\n"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
+#: data/org.gnome.Todo.desktop.in.in:2
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
 #: src/main.c:37
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:116
 msgid "Endeavour"
 msgstr "Endeavour"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
+#: data/org.gnome.Todo.desktop.in.in:3
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:14
 msgid "Manage your tasks"
 msgstr "Hantera dina uppgifter"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:10
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Todo.desktop.in.in:12
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "Uppgift;Produktivitet;Effektivitet;Todo;Endeavor;"
+
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
 "Endeavour is a task management application designed for simplicity. Save and "
 "order your todos. Manage multiple todo lists. And more"
@@ -41,96 +46,93 @@ msgstr ""
 "åtanke. Spara och sortera vad du vill göra. Hantera flera uppgiftslistor med "
 "mera"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:23
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:35
 msgid "Empty state"
 msgstr "Tomt tillstånd"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:27
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:39
 msgid "Task lists"
 msgstr "Uppgiftslistor"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
-msgid "Jamie Murphy"
-msgstr "Jamie Murphy"
-
-# Ändrat ordval eftersom "personliga uppgifter" låter integritetsrelaterat på svenska.
-#: data/org.gnome.Todo.desktop.in.in:4
-msgid "Manage your personal tasks"
-msgstr "Hantera dina uppgifter som ska göras"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "Uppgift;Produktivitet;Effektivitet;Todo;Endeavor;"
-
-#: data/org.gnome.todo.gschema.xml:6
+#: data/org.gnome.todo.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Fönster maximerat"
 
-#: data/org.gnome.todo.gschema.xml:7
+#: data/org.gnome.todo.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Fönster maximerat läge"
 
-#: data/org.gnome.todo.gschema.xml:11
+#: data/org.gnome.todo.gschema.xml.in:11
 msgid "Window size"
 msgstr "Fönsterstorlek"
 
-#: data/org.gnome.todo.gschema.xml:12
+#: data/org.gnome.todo.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Fönsterstorlek (bredd och höjd)."
 
-#: data/org.gnome.todo.gschema.xml:16
+#: data/org.gnome.todo.gschema.xml.in:16
 msgid "First run of Endeavour"
 msgstr "Första körningen av Endeavour"
 
-#: data/org.gnome.todo.gschema.xml:17
+#: data/org.gnome.todo.gschema.xml.in:17
 msgid ""
 "Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr ""
 "Huruvida det är den första körningen av Endeavour (för att ställa in "
 "grundinställningarna) eller inte"
 
-#: data/org.gnome.todo.gschema.xml:21
+#: data/org.gnome.todo.gschema.xml.in:21
 msgid "Default provider to add new lists to"
 msgstr "Standardleverantör att lägga till nya listor till"
 
-#: data/org.gnome.todo.gschema.xml:22
+#: data/org.gnome.todo.gschema.xml.in:22
 msgid "The identifier of the default provider to add new lists to"
 msgstr "Identifieraren för standardleverantören att lägga till nya listor till"
 
-#: data/org.gnome.todo.gschema.xml:26
-msgid "List of active extensions"
-msgstr "Lista över aktiva tillägg"
+#: src/engine/gtd-engine.c:142
+msgid "Error loading GNOME Online Accounts"
+msgstr "Fel vid inläsning av GNOME Nätkonton"
 
-#: data/org.gnome.todo.gschema.xml:27
-msgid "The list of active extensions"
-msgstr "Listan över aktiva tillägg"
+#: src/engine/gtd-provider-eds.c:189
+msgid "Failed to connect to task list"
+msgstr "Misslyckades med att ansluta till uppgiftslista"
 
-#: data/org.gnome.todo.gschema.xml:31
-msgid "Sidebar revealed"
-msgstr "Sidofält visas"
+#: src/engine/gtd-provider-local.c:50
+msgid "On This Computer"
+msgstr "På den här datorn"
 
-#: data/org.gnome.todo.gschema.xml:32
-msgid "Whether the sidebar is revealed or not"
-msgstr "Huruvida sidofältet visas eller inte"
+#: src/engine/gtd-provider-local.c:62
+msgid "Local"
+msgstr "Lokal"
 
-#: src/gui/gtd-application.c:66
+#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434
+#: src/engine/gtd-task-list-eds.c:458
+msgid "Error fetching tasks from list"
+msgstr "Fel vid hämtning av uppgifter från lista"
+
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:113
+msgid "Inbox"
+msgstr "Inkorg"
+
+#. FIXME: This is only really useful if Endeavour is ran as a service. Is that desired functionality?
+#: src/gui/gtd-application.c:63
 msgid "Quit Endeavour"
 msgstr "Avsluta Endeavour"
 
-#: src/gui/gtd-application.c:67
+#: src/gui/gtd-application.c:64
 msgid "Enable debug messages"
 msgstr "Aktivera felsökningsmeddelanden"
 
-#: src/gui/gtd-application.c:68
-msgid "Print version information and exit"
-msgstr "Skriv ut versionsinformation och avsluta"
+#: src/gui/gtd-application.c:65
+msgid "Print version information"
+msgstr "Skriv ut versionsinformation"
 
-#: src/gui/gtd-application.c:119
-msgid "Copyright © 2015–2022 The Endeavour authors"
-msgstr "Copyright © 2015–2022 Endeavour-upphovsmännen"
+#: src/gui/gtd-application.c:82
+#, c-format
+msgid "Copyright © 2015–%d The Endeavour authors"
+msgstr "Copyright © 2015–%d Endeavour-upphovsmännen"
 
-#: src/gui/gtd-application.c:126
+#: src/gui/gtd-application.c:176
 msgid "translator-credits"
 msgstr ""
 "Marcus Gisslén <marcus.gisslen@gmail.com>\n"
@@ -140,10 +142,8 @@ msgstr ""
 "Skicka synpunkter på översättningen till\n"
 "<tp-sv@listor.tp-sv.se>."
 
-#: src/gui/gtd-edit-pane.c:93
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:140
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:110
+#: src/gui/gtd-panel-next-week.c:113
 msgid "No date set"
 msgstr "Inget datum angivet"
 
@@ -172,26 +172,41 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Inget"
 
-#: src/gui/gtd-initial-setup-window.ui:20
-msgid "Welcome"
-msgstr "Välkommen"
+#: src/gui/gtd-new-task-list-dialog.blp:5
+msgid "New Task List"
+msgstr "Ny uppgiftslista"
 
-# Nätkonto (direkt från Empathy)
-#: src/gui/gtd-initial-setup-window.ui:31
-msgid "Log in to online accounts to access your tasks"
-msgstr "Logga in på nätkonton för att komma åt dina uppgifter"
+#: src/gui/gtd-new-task-list-dialog.blp:16
+msgid "Create a Task List"
+msgstr "Skapa en uppgiftslista"
 
-#: src/gui/gtd-initial-setup-window.ui:53
-msgid "Endeavour Setup"
-msgstr "Konfiguration av Endeavour"
+#: src/gui/gtd-new-task-list-dialog.blp:19
+msgid "Task List Name"
+msgstr "Namn på uppgiftslista"
 
-#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "A_vbryt"
+#: src/gui/gtd-new-task-list-dialog.blp:25
+msgid "Color"
+msgstr "Färg"
 
-#: src/gui/gtd-initial-setup-window.ui:65
-msgid "_Done"
-msgstr "_Färdig"
+#: src/gui/gtd-new-task-list-dialog.blp:33
+msgid "Connect to an Online Task List"
+msgstr "Anslut till en uppgiftslista på nätet"
+
+#: src/gui/gtd-new-task-list-dialog.blp:36
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"Om kalendern hör till ett av dina nätkonton kan du lägga till den genom <a "
+"href=\"GOA\">inställningarna för nätkonton</a>."
+
+#: src/gui/gtd-new-task-list-dialog.blp:53
+msgid "Create _List"
+msgstr "Skapa _lista"
+
+#: src/gui/gtd-new-task-list-dialog.c:69
+msgid "An error occurred while creating a task list"
+msgstr "Ett fel uppstod vid skapande av en uppgiftslista"
 
 #. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
@@ -207,95 +222,130 @@ msgstr "Ett fel uppstod vid skapande av en uppgift"
 msgid "New task…"
 msgstr "Ny uppgift…"
 
-#: src/gui/gtd-provider-popover.c:97
-msgid "An error occurred while creating a task list"
-msgstr "Ett fel uppstod vid skapande av en uppgiftslista"
+#. Translators: This message will never be used with '1 day ago'
+#. * but the singular form is required because some languages do not
+#. * have plurals, some languages reuse the singular form for numbers
+#. * like 21, 31, 41, etc.
+#.
+#: src/gui/gtd-panel-all-tasks.c:123
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d dag sedan"
+msgstr[1] "%d dagar sedan"
 
-#: src/gui/gtd-provider-popover.ui:25
-msgid "Create _List"
-msgstr "Skapa _lista"
+#: src/gui/gtd-panel-all-tasks.c:127 src/gui/gtd-task-row.c:133
+msgid "Yesterday"
+msgstr "I går"
 
-#: src/gui/gtd-provider-popover.ui:55
-msgid "List Name"
-msgstr "Listnamn"
+#: src/gui/gtd-panel-all-tasks.c:131 src/gui/gtd-panel-next-week.c:125
+#: src/gui/gtd-panel-today.c:149 src/gui/gtd-panel-today.c:267
+#: src/gui/gtd-task-row.c:125
+msgid "Today"
+msgstr "I dag"
 
-#: src/gui/gtd-provider-popover.ui:116
-msgid "Select a storage location"
-msgstr "Välj en lagringsplats"
+#: src/gui/gtd-panel-all-tasks.c:135 src/gui/gtd-panel-next-week.c:129
+#: src/gui/gtd-task-row.c:129
+msgid "Tomorrow"
+msgstr "I morgon"
 
-#: src/gui/gtd-provider-row.ui:60
-msgid "Off"
-msgstr "Av"
+#: src/gui/gtd-panel-all-tasks.c:319
+msgid "All"
+msgstr "Alla"
 
-#: src/gui/gtd-provider-selector.ui:22
-msgid "Click to add a new Google account"
-msgstr "Klicka för att lägga till ett nytt Google-konto"
+#: src/gui/gtd-panel-next-week.c:121 src/gui/gtd-panel-today.c:140
+msgid "Overdue"
+msgstr "Försenade"
 
-#: src/gui/gtd-provider-selector.ui:38
-msgid "Google"
-msgstr "Google"
+#: src/gui/gtd-panel-next-week.c:359
+msgid "Next 7 Days"
+msgstr "De närmaste 7 dagarna"
 
-#: src/gui/gtd-provider-selector.ui:48
-msgid "Click to add a new ownCloud account"
-msgstr "Klicka för att lägga till ett nytt ownCloud-konto"
+#: src/gui/gtd-panel-task-list.c:206
+msgid "Unarchive"
+msgstr "Återställ från arkiv"
 
-#: src/gui/gtd-provider-selector.ui:64
-msgid "ownCloud"
-msgstr "ownCloud"
+#: src/gui/gtd-panel-task-list.c:206 src/gui/gtd-panel-task-list.ui:52
+msgid "Archive"
+msgstr "Arkivera"
 
-#: src/gui/gtd-provider-selector.ui:74
-msgid "Click to add a new Microsoft Exchange account"
-msgstr "Klicka för att lägga till ett nytt Microsoft Exchange-konto"
+#: src/gui/gtd-panel-task-list.c:231
+msgid "An error occurred while updating a task"
+msgstr "Ett fel uppstod när en uppgift skulle uppdateras"
 
-#: src/gui/gtd-provider-selector.ui:90
-msgid "Microsoft Exchange"
-msgstr "Microsoft Exchange"
+#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81
+#: src/gui/gtd-panel-task-list.ui:96
+msgid "Rename"
+msgstr "Byt namn"
 
-#: src/gui/gtd-provider-selector.ui:103
-msgid "Or you can just store your tasks on this computer"
-msgstr "Eller spara dina uppgifter på den här datorn"
+#: src/gui/gtd-panel-task-list.ui:43
+msgid "Clear completed tasks…"
+msgstr "Rensa utförda uppgifter…"
 
-#: src/gui/gtd-task-list-view.c:438
+#: src/gui/gtd-panel-task-list.ui:58
+msgid "Delete"
+msgstr "Ta bort"
+
+#: src/gui/gtd-sidebar.blp:31
+msgid "Lists"
+msgstr "Listor"
+
+#: src/gui/gtd-sidebar.blp:51
+msgctxt "Translators: 'archived' as in 'archived task lists'"
+msgid "Archived"
+msgstr "Arkiverade"
+
+#: src/gui/gtd-sidebar.blp:90
+msgid "Archived"
+msgstr "Arkiverade"
+
+#: src/gui/gtd-sidebar.blp:106
+msgid "No Archived Lists"
+msgstr "Inga arkiverade listor"
+
+#: src/gui/gtd-sidebar.c:347
+#, c-format
+msgid "Task list <b>%s</b> removed"
+msgstr "Uppgiftslistan <b>%s</b> togs bort"
+
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:454
+msgid "Undo"
+msgstr "Ångra"
+
+#: src/gui/gtd-sidebar-provider-group.blp:17
+msgid "Add New List to This Provider"
+msgstr "Lägg till ny lista till denna leverantör"
+
+#: src/gui/gtd-task-list-view.c:436
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Uppgiften <b>%s</b> togs bort"
 
-#: src/gui/gtd-task-list-view.c:456
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:422
-msgid "Undo"
-msgstr "Ångra"
-
-#: src/gui/gtd-task-list-view.ui:69
+#: src/gui/gtd-task-list-view.ui:65
 msgid "Tasks Will Appear Here"
 msgstr "Uppgifter kommer att visas här"
 
-#: src/gui/gtd-task-list-view.ui:78
+#: src/gui/gtd-task-list-view.ui:74
 msgid "Add Tasks..."
 msgstr "Lägg till uppgifter…"
 
-#: src/gui/gtd-task-row.c:127
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:152
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:175
-#: src/plugins/today-panel/gtd-panel-today.c:293
-msgid "Today"
-msgstr "I dag"
+#: src/gui/gtd-window.blp:48
+msgid "Main Menu"
+msgstr "Huvudmeny"
 
-#: src/gui/gtd-task-row.c:131
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:136
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:156
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
-msgid "Tomorrow"
-msgstr "I morgon"
+#: src/gui/gtd-window.blp:70 src/gui/menus.ui:7
+msgid "_Help"
+msgstr "_Hjälp"
 
-#: src/gui/gtd-task-row.c:135
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:128
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
-msgid "Yesterday"
-msgstr "I går"
+#: src/gui/gtd-window.blp:75 src/gui/menus.ui:11
+msgid "_Keyboard Shortcuts"
+msgstr "_Tangentbordsgenvägar"
 
-#: src/gui/gtd-window.c:84
+#: src/gui/gtd-window.blp:80 src/gui/menus.ui:15
+msgid "_About Endeavour"
+msgstr "_Om Endeavour"
+
+#: src/gui/gtd-window.c:96
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -303,17 +353,13 @@ msgstr ""
 "Detta är ett utvecklingsbygge av Endeavour. Du kan uppleva fel, felaktigt "
 "beteende samt dataförlust."
 
-#: src/gui/menus.ui:7
-msgid "_Help"
-msgstr "_Hjälp"
+#: src/gui/gtd-window.c:264
+msgid "Close"
+msgstr "Stäng"
 
-#: src/gui/menus.ui:11
-msgid "_Keyboard Shortcuts"
-msgstr "_Tangentbordsgenvägar"
-
-#: src/gui/menus.ui:15
-msgid "_About Endeavour"
-msgstr "_Om Endeavour"
+#: src/gui/gtd-window.c:300
+msgid "Details"
+msgstr "Detaljer"
 
 #: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
@@ -340,123 +386,76 @@ msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Gå till panelen/vyn nedan"
 
-#. Translators: This message will never be used with '1 day ago'
-#. * but the singular form is required because some languages do not
-#. * have plurals, some languages reuse the singular form for numbers
-#. * like 21, 31, 41, etc.
-#.
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:124
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d dag sedan"
-msgstr[1] "%d dagar sedan"
+#~ msgid "Jamie Murphy"
+#~ msgstr "Jamie Murphy"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
-msgid "All"
-msgstr "Alla"
+# Ändrat ordval eftersom "personliga uppgifter" låter integritetsrelaterat på svenska.
+#~ msgid "Manage your personal tasks"
+#~ msgstr "Hantera dina uppgifter som ska göras"
 
-#: src/plugins/eds/gtd-plugin-eds.c:181
-msgid "Error loading GNOME Online Accounts"
-msgstr "Fel vid inläsning av GNOME Nätkonton"
+#~ msgid "List of active extensions"
+#~ msgstr "Lista över aktiva tillägg"
 
-#: src/plugins/eds/gtd-provider-eds.c:190
-msgid "Failed to connect to task list"
-msgstr "Misslyckades med att ansluta till uppgiftslista"
+#~ msgid "The list of active extensions"
+#~ msgstr "Listan över aktiva tillägg"
 
-#: src/plugins/eds/gtd-provider-local.c:50
-msgid "On This Computer"
-msgstr "På den här datorn"
+#~ msgid "Sidebar revealed"
+#~ msgstr "Sidofält visas"
 
-#: src/plugins/eds/gtd-provider-local.c:62
-msgid "Local"
-msgstr "Lokal"
+#~ msgid "Whether the sidebar is revealed or not"
+#~ msgstr "Huruvida sidofältet visas eller inte"
 
-#: src/plugins/eds/gtd-task-list-eds.c:407
-#: src/plugins/eds/gtd-task-list-eds.c:434
-#: src/plugins/eds/gtd-task-list-eds.c:458
-msgid "Error fetching tasks from list"
-msgstr "Fel vid hämtning av uppgifter från lista"
+#~ msgid "Welcome"
+#~ msgstr "Välkommen"
 
-#: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
-msgid "Inbox"
-msgstr "Inkorg"
+# Nätkonto (direkt från Empathy)
+#~ msgid "Log in to online accounts to access your tasks"
+#~ msgstr "Logga in på nätkonton för att komma åt dina uppgifter"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:166
-msgid "Overdue"
-msgstr "Försenade"
+#~ msgid "Endeavour Setup"
+#~ msgstr "Konfiguration av Endeavour"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
-msgid "Next 7 Days"
-msgstr "De närmaste 7 dagarna"
+#~ msgid "_Cancel"
+#~ msgstr "A_vbryt"
 
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
-msgid "Scheduled"
-msgstr "Schemalagd"
+#~ msgid "_Done"
+#~ msgstr "_Färdig"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:419
-#, c-format
-msgid "Task list <b>%s</b> removed"
-msgstr "Uppgiftslistan <b>%s</b> togs bort"
+#~ msgid "Select a storage location"
+#~ msgstr "Välj en lagringsplats"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Läser in…"
+#~ msgid "Off"
+#~ msgstr "Av"
 
-#. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Arkiverade"
+#~ msgid "Click to add a new Google account"
+#~ msgstr "Klicka för att lägga till ett nytt Google-konto"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Inga arkiverade listor"
+#~ msgid "Google"
+#~ msgstr "Google"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-msgid "Unarchive"
-msgstr "Återställ från arkiv"
+#~ msgid "Click to add a new ownCloud account"
+#~ msgstr "Klicka för att lägga till ett nytt ownCloud-konto"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
-msgid "Archive"
-msgstr "Arkivera"
+#~ msgid "ownCloud"
+#~ msgstr "ownCloud"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:233
-msgid "An error occurred while updating a task"
-msgstr "Ett fel uppstod när en uppgift skulle uppdateras"
+#~ msgid "Click to add a new Microsoft Exchange account"
+#~ msgstr "Klicka för att lägga till ett nytt Microsoft Exchange-konto"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
-msgid "Rename"
-msgstr "Byt namn"
+#~ msgid "Microsoft Exchange"
+#~ msgstr "Microsoft Exchange"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
-msgid "Clear completed tasks…"
-msgstr "Rensa utförda uppgifter…"
+#~ msgid "Or you can just store your tasks on this computer"
+#~ msgstr "Eller spara dina uppgifter på den här datorn"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
-msgid "Delete"
-msgstr "Ta bort"
+#~ msgid "Scheduled"
+#~ msgstr "Schemalagd"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:407
-msgid "Close"
-msgstr "Stäng"
+#~ msgid "Loading…"
+#~ msgstr "Läser in…"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:444
-msgid "Details"
-msgstr "Detaljer"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:469
-msgid "Task Lists"
-msgstr "Uppgiftslistor"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:32
-msgid "New List"
-msgstr "Ny lista"
+#~ msgid "New List"
+#~ msgstr "Ny lista"
 
 #~ msgid "Did you drink some water today?"
 #~ msgstr "Har du druckit lite vatten i dag?"
@@ -671,8 +670,8 @@ msgstr "Ny lista"
 #~ "recommended to use Todo.txt integration on production systems."
 #~ msgstr ""
 #~ "<b>Varning!</b> Todo.txt-stöd är experimentellt och instabilt. Du kan "
-#~ "uppleva instabilitet, fel och eventuellt dataförlust. Användning av Todo."
-#~ "txt-integration i produktionssystem rekommenderas inte."
+#~ "uppleva instabilitet, fel och eventuellt dataförlust. Användning av "
+#~ "Todo.txt-integration i produktionssystem rekommenderas inte."
 
 #~ msgid "Error while opening the file monitor. Todo.txt will not be monitored"
 #~ msgstr ""
