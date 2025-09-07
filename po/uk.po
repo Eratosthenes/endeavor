@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-09-04 09:01+0000\n"
-"PO-Revision-Date: 2025-09-04 19:21+0300\n"
+"POT-Creation-Date: 2025-09-07 11:51+0000\n"
+"PO-Revision-Date: 2025-09-07 19:24+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -124,13 +124,11 @@ msgid "Enable debug messages"
 msgstr "Увімкнути зневаджувальні повідомлення"
 
 #: src/gui/gtd-application.c:65
-#| msgid "Print version information and exit"
 msgid "Print version information"
 msgstr "Показати дані щодо версії"
 
 #: src/gui/gtd-application.c:82
 #, c-format
-#| msgid "Copyright © 2015–2022 The Endeavour authors"
 msgid "Copyright © 2015–%d The Endeavour authors"
 msgstr "© Автори «Endeavour», 2015–%d"
 
@@ -169,17 +167,14 @@ msgid "None"
 msgstr "Немає"
 
 #: src/gui/gtd-new-task-list-dialog.blp:5
-#| msgid "Task Lists"
 msgid "New Task List"
 msgstr "Новий список завдань"
 
 #: src/gui/gtd-new-task-list-dialog.blp:16
-#| msgid "Create _List"
 msgid "Create a Task List"
 msgstr "Створити список завдань"
 
 #: src/gui/gtd-new-task-list-dialog.blp:19
-#| msgid "List Name"
 msgid "Task List Name"
 msgstr "Назва списку завдань"
 
@@ -208,13 +203,19 @@ msgstr "Створити _список"
 msgid "An error occurred while creating a task list"
 msgstr "Під час створення списку завдань сталася помилка"
 
-#. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
+#, c-format
+#| msgid "Select a file"
+msgid "Select list"
+msgstr "Вибрати список"
+
+#. Translators: %1$s is the task list name, %2$s is the provider name
+#: src/gui/gtd-new-task-row.c:102
 #, c-format
 msgid "%1$s \t <small>%2$s</small>"
 msgstr "%1$s \t <small>%2$s</small>"
 
-#: src/gui/gtd-new-task-row.c:127
+#: src/gui/gtd-new-task-row.c:139
 msgid "An error occurred while creating a task"
 msgstr "Під час створення завдання сталася помилка"
 
@@ -271,7 +272,7 @@ msgstr "Розархівувати"
 msgid "Archive"
 msgstr "Архівувати"
 
-#: src/gui/gtd-panel-task-list.c:231
+#: src/gui/gtd-panel-task-list.c:237
 msgid "An error occurred while updating a task"
 msgstr "Під час оновлення завдання сталася помилка"
 
@@ -289,12 +290,10 @@ msgid "Delete"
 msgstr "Вилучити"
 
 #: src/gui/gtd-sidebar.blp:31
-#| msgid "Task Lists"
 msgid "Lists"
 msgstr "Списки"
 
 #: src/gui/gtd-sidebar.blp:51
-#| msgid "Archived"
 msgctxt "Translators: 'archived' as in 'archived task lists'"
 msgid "Archived"
 msgstr "Архівований"
@@ -312,7 +311,7 @@ msgstr "Немає архівованих списків"
 msgid "Task list <b>%s</b> removed"
 msgstr "Завдання <b>%s</b> вилучено"
 
-#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:454
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:455
 msgid "Undo"
 msgstr "Повернути"
 
@@ -320,7 +319,7 @@ msgstr "Повернути"
 msgid "Add New List to This Provider"
 msgstr "Додати новий список до цього запису надавача даних"
 
-#: src/gui/gtd-task-list-view.c:436
+#: src/gui/gtd-task-list-view.c:437
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Завдання <b>%s</b> вилучено"
@@ -664,9 +663,6 @@ msgstr "Перейти до панелі/перегляду нижче"
 
 #~ msgid "Select a Todo.txt-formatted file:"
 #~ msgstr "Виберіть файл у форматі Todo.txt:"
-
-#~ msgid "Select a file"
-#~ msgstr "Вибрати файл"
 
 #~ msgid "Error opening Todo.txt file"
 #~ msgstr "Помилка відкриття Todo.txt"
