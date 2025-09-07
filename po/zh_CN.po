@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-09-03 20:23+0000\n"
-"PO-Revision-Date: 2025-09-04 10:34+0800\n"
+"POT-Creation-Date: 2025-09-07 00:23+0000\n"
+"PO-Revision-Date: 2025-09-07 08:34+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -208,13 +208,18 @@ msgstr "创建列表(_L)"
 msgid "An error occurred while creating a task list"
 msgstr "创建任务列表时出错"
 
-#. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
+#, c-format
+msgid "Select list"
+msgstr "选择列表"
+
+#. Translators: %1$s is the task list name, %2$s is the provider name
+#: src/gui/gtd-new-task-row.c:102
 #, c-format
 msgid "%1$s \t <small>%2$s</small>"
 msgstr "%1$s \t <small>%2$s</small>"
 
-#: src/gui/gtd-new-task-row.c:127
+#: src/gui/gtd-new-task-row.c:139
 msgid "An error occurred while creating a task"
 msgstr "创建任务时出错"
 
@@ -268,7 +273,7 @@ msgstr "取消归档"
 msgid "Archive"
 msgstr "归档"
 
-#: src/gui/gtd-panel-task-list.c:231
+#: src/gui/gtd-panel-task-list.c:237
 msgid "An error occurred while updating a task"
 msgstr "更新任务时出错"
 
@@ -307,7 +312,7 @@ msgstr "无归档列表"
 msgid "Task list <b>%s</b> removed"
 msgstr "任务列表 <b>%s</b> 已移除"
 
-#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:454
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:455
 msgid "Undo"
 msgstr "撤消"
 
@@ -315,7 +320,7 @@ msgstr "撤消"
 msgid "Add New List to This Provider"
 msgstr "添加新列表至此供应者"
 
-#: src/gui/gtd-task-list-view.c:436
+#: src/gui/gtd-task-list-view.c:437
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "任务 <b>%s</b> 已移除"
@@ -663,9 +668,6 @@ msgstr "移至下方面板/视图"
 
 #~ msgid "Select a Todo.txt-formatted file:"
 #~ msgstr "请选择 Todo.txt 格式的文件："
-
-#~ msgid "Select a file"
-#~ msgstr "选择文件"
 
 #~ msgid "Error opening Todo.txt file"
 #~ msgstr "打开 Todo.txt 文件出错"
