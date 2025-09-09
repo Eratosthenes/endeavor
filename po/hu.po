@@ -1,37 +1,42 @@
 # Hungarian translation for Endeavour.
-# Copyright (C) 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 Free Software Foundation, Inc.
+# Copyright (C) 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2025 Free Software Foundation, Inc.
 # This file is distributed under the same license as the endeavour package.
 #
 # Balázs Meskó <mesko.balazs at fsf dot hu>, 2015, 2020, 2021.
 # Gabor Kelemen <kelemeng at ubuntu dot com>, 2015, 2016, 2017.
-# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2018, 2019, 2020, 2021, 2022, 2023.
+# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2024-09-10 07:57+0000\n"
-"PO-Revision-Date: 2023-02-21 00:21+0100\n"
+"POT-Creation-Date: 2025-09-07 16:25+0000\n"
+"PO-Revision-Date: 2025-09-09 16:59+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
-"Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
+"Language-Team: Hungarian <openscope at fsf dot hu>\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 22.08.2\n"
+"X-Generator: Lokalize 24.12.3\n"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:115
-#: src/gui/gtd-window.ui:119 src/main.c:37
+#: data/org.gnome.Todo.desktop.in.in:2
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
+#: src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:4
+#: data/org.gnome.Todo.desktop.in.in:3
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:14
 msgid "Manage your tasks"
 msgstr "Feladatok kezelése"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:10
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Todo.desktop.in.in:12
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "Feladat;Produktivitás;Teendő;Tennivaló;Endeavor;"
+
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
 "Endeavour is a task management application designed for simplicity. Save and "
 "order your todos. Manage multiple todo lists. And more"
@@ -40,53 +45,44 @@ msgstr ""
 "és rendezze a tennivalóit. Kezeljen több tennivalólistát. És további "
 "funkciók."
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:23
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:35
 msgid "Empty state"
 msgstr "Üres állapot"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:27
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:39
 msgid "Task lists"
 msgstr "Feladatlisták"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
-msgid "Jamie Murphy"
-msgstr "Jamie Murphy"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "Feladat;Produktivitás;Teendő;Tennivaló;Endeavor;"
-
-#: data/org.gnome.todo.gschema.xml:6
+#: data/org.gnome.todo.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Ablak teljes méretű"
 
-#: data/org.gnome.todo.gschema.xml:7
+#: data/org.gnome.todo.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Az ablak maximalizált állapota"
 
-#: data/org.gnome.todo.gschema.xml:11
+#: data/org.gnome.todo.gschema.xml.in:11
 msgid "Window size"
 msgstr "Ablakméret"
 
-#: data/org.gnome.todo.gschema.xml:12
+#: data/org.gnome.todo.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Ablak mérete (szélesség és magasság)."
 
-#: data/org.gnome.todo.gschema.xml:16
+#: data/org.gnome.todo.gschema.xml.in:16
 msgid "First run of Endeavour"
 msgstr "Az Endeavour első indítása"
 
-#: data/org.gnome.todo.gschema.xml:17
+#: data/org.gnome.todo.gschema.xml.in:17
 msgid ""
 "Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr "Ez-e az Endeavour első indítása (a kezdeti beállítás futtatása miatt)"
 
-#: data/org.gnome.todo.gschema.xml:21
+#: data/org.gnome.todo.gschema.xml.in:21
 msgid "Default provider to add new lists to"
 msgstr "Alapértelmezett szolgáltató, ahová az új listák kerülnek"
 
-#: data/org.gnome.todo.gschema.xml:22
+#: data/org.gnome.todo.gschema.xml.in:22
 msgid "The identifier of the default provider to add new lists to"
 msgstr ""
 "Az alapértelmezett szolgáltató azonosítója, ahová az új listák kerülnek"
@@ -112,32 +108,36 @@ msgstr "Helyi"
 msgid "Error fetching tasks from list"
 msgstr "Nem sikerült a feladatok lekérése a listából"
 
-#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:116
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:113
 msgid "Inbox"
 msgstr "Postaláda"
 
-#: src/gui/gtd-application.c:65
+#. FIXME: This is only really useful if Endeavour is ran as a service. Is that desired functionality?
+#: src/gui/gtd-application.c:63
 msgid "Quit Endeavour"
 msgstr "Kilépés az Endeavour alkalmazásból"
 
-#: src/gui/gtd-application.c:66
+#: src/gui/gtd-application.c:64
 msgid "Enable debug messages"
 msgstr "Hibakeresési üzenetek engedélyezése"
 
-#: src/gui/gtd-application.c:67
-msgid "Print version information and exit"
-msgstr "Verzióinformációk kiírása és kilépés"
+#: src/gui/gtd-application.c:65
+#| msgid "Print version information and exit"
+msgid "Print version information"
+msgstr "Verzióinformációk kiírása"
 
-#: src/gui/gtd-application.c:118
-msgid "Copyright © 2015–2022 The Endeavour authors"
-msgstr "Copyright © 2015–2022 Az Endeavour szerzői"
+#: src/gui/gtd-application.c:82
+#, c-format
+#| msgid "Copyright © 2015–2022 The Endeavour authors"
+msgid "Copyright © 2015–%d The Endeavour authors"
+msgstr "Copyright © 2015–%d Az Endeavour szerzői"
 
-#: src/gui/gtd-application.c:125
+#: src/gui/gtd-application.c:176
 msgid "translator-credits"
 msgstr "Meskó Balázs <mesko.balazs at fsf dot hu>"
 
-#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:113
-#: src/gui/gtd-panel-next-week.c:116
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:110
+#: src/gui/gtd-panel-next-week.c:113
 msgid "No date set"
 msgstr "Nincs dátum beállítva"
 
@@ -166,13 +166,57 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Nincs"
 
-#. Translators: %1$s is the task list name, %2$s is the provider name
+#: src/gui/gtd-new-task-list-dialog.blp:5
+#| msgid "New List"
+msgid "New Task List"
+msgstr "Új feladatlista"
+
+#: src/gui/gtd-new-task-list-dialog.blp:16
+#| msgid "Create _List"
+msgid "Create a Task List"
+msgstr "Feladatlista létrehozása"
+
+#: src/gui/gtd-new-task-list-dialog.blp:19
+#| msgid "List Name"
+msgid "Task List Name"
+msgstr "Feladatlista neve"
+
+#: src/gui/gtd-new-task-list-dialog.blp:25
+msgid "Color"
+msgstr "Szín"
+
+#: src/gui/gtd-new-task-list-dialog.blp:33
+msgid "Connect to an Online Task List"
+msgstr "Kapcsolódás internetes feladatlistához"
+
+#: src/gui/gtd-new-task-list-dialog.blp:36
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"Ha a naptár az internetes fiókjai egyikéhez tartozik, akkor az <a href=\"GOA\""
+">internetes fiók beállításain</a> keresztül is hozzáadhatja."
+
+#: src/gui/gtd-new-task-list-dialog.blp:53
+msgid "Create _List"
+msgstr "_Lista létrehozása"
+
+#: src/gui/gtd-new-task-list-dialog.c:69
+msgid "An error occurred while creating a task list"
+msgstr "Hiba történt egy feladatlista létrehozásakor"
+
 #: src/gui/gtd-new-task-row.c:90
+#, c-format
+msgid "Select list"
+msgstr "Lista kiválasztása"
+
+#. Translators: %1$s is the task list name, %2$s is the provider name
+#: src/gui/gtd-new-task-row.c:102
 #, c-format
 msgid "%1$s \t <small>%2$s</small>"
 msgstr "%1$s \t <small>%2$s</small>"
 
-#: src/gui/gtd-new-task-row.c:127
+#: src/gui/gtd-new-task-row.c:139
 msgid "An error occurred while creating a task"
 msgstr "Hiba történt egy feladat létrehozásakor"
 
@@ -185,49 +229,49 @@ msgstr "Új feladat…"
 #. * have plurals, some languages reuse the singular form for numbers
 #. * like 21, 31, 41, etc.
 #.
-#: src/gui/gtd-panel-all-tasks.c:126
+#: src/gui/gtd-panel-all-tasks.c:123
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d napja"
 msgstr[1] "%d napja"
 
-#: src/gui/gtd-panel-all-tasks.c:130 src/gui/gtd-task-row.c:133
+#: src/gui/gtd-panel-all-tasks.c:127 src/gui/gtd-task-row.c:133
 msgid "Yesterday"
 msgstr "Tegnap"
 
-#: src/gui/gtd-panel-all-tasks.c:134 src/gui/gtd-panel-next-week.c:128
-#: src/gui/gtd-panel-today.c:152 src/gui/gtd-panel-today.c:270
+#: src/gui/gtd-panel-all-tasks.c:131 src/gui/gtd-panel-next-week.c:125
+#: src/gui/gtd-panel-today.c:149 src/gui/gtd-panel-today.c:267
 #: src/gui/gtd-task-row.c:125
 msgid "Today"
 msgstr "Ma"
 
-#: src/gui/gtd-panel-all-tasks.c:138 src/gui/gtd-panel-next-week.c:132
+#: src/gui/gtd-panel-all-tasks.c:135 src/gui/gtd-panel-next-week.c:129
 #: src/gui/gtd-task-row.c:129
 msgid "Tomorrow"
 msgstr "Holnap"
 
-#: src/gui/gtd-panel-all-tasks.c:322
+#: src/gui/gtd-panel-all-tasks.c:319
 msgid "All"
 msgstr "Összes"
 
-#: src/gui/gtd-panel-next-week.c:124 src/gui/gtd-panel-today.c:143
+#: src/gui/gtd-panel-next-week.c:121 src/gui/gtd-panel-today.c:140
 msgid "Overdue"
 msgstr "Megkésett"
 
-#: src/gui/gtd-panel-next-week.c:362
+#: src/gui/gtd-panel-next-week.c:359
 msgid "Next 7 Days"
 msgstr "Következő 7 nap"
 
-#: src/gui/gtd-panel-task-list.c:208
+#: src/gui/gtd-panel-task-list.c:206
 msgid "Unarchive"
 msgstr "Archiválás megszüntetése"
 
-#: src/gui/gtd-panel-task-list.c:208 src/gui/gtd-panel-task-list.ui:52
+#: src/gui/gtd-panel-task-list.c:206 src/gui/gtd-panel-task-list.ui:52
 msgid "Archive"
 msgstr "Archiválás"
 
-#: src/gui/gtd-panel-task-list.c:233
+#: src/gui/gtd-panel-task-list.c:237
 msgid "An error occurred while updating a task"
 msgstr "Hiba történt egy feladat frissítésekor"
 
@@ -244,94 +288,68 @@ msgstr "Befejezett feladatok törlése…"
 msgid "Delete"
 msgstr "Törlés"
 
-#: src/gui/gtd-provider-popover.c:97
-msgid "An error occurred while creating a task list"
-msgstr "Hiba történt egy feladatlista létrehozásakor"
+#: src/gui/gtd-sidebar.blp:31
+#| msgid "New List"
+msgid "Lists"
+msgstr "Listák"
 
-#: src/gui/gtd-provider-popover.ui:25
-msgid "Create _List"
-msgstr "_Lista létrehozása"
+#: src/gui/gtd-sidebar.blp:51
+#| msgid "Archived"
+msgctxt "Translators: 'archived' as in 'archived task lists'"
+msgid "Archived"
+msgstr "Archiválva"
 
-#: src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "_Mégse"
+#: src/gui/gtd-sidebar.blp:90
+msgid "Archived"
+msgstr "Archiválva"
 
-#: src/gui/gtd-provider-popover.ui:55
-msgid "List Name"
-msgstr "Listanév"
+#: src/gui/gtd-sidebar.blp:106
+msgid "No Archived Lists"
+msgstr "Nincsenek archivált listák"
 
-#: src/gui/gtd-provider-popover.ui:116
-msgid "Select a storage location"
-msgstr "Válassza ki a tárolási helyet"
-
-#: src/gui/gtd-provider-row.ui:60
-msgid "Off"
-msgstr "Ki"
-
-#: src/gui/gtd-provider-selector.ui:22
-msgid "Click to add a new Google account"
-msgstr "Kattintson egy új Google fiók hozzáadásához"
-
-#: src/gui/gtd-provider-selector.ui:38
-msgid "Google"
-msgstr "Google"
-
-#: src/gui/gtd-provider-selector.ui:48
-msgid "Click to add a new ownCloud account"
-msgstr "Kattintson egy új ownCloud fiók hozzáadásához"
-
-#: src/gui/gtd-provider-selector.ui:64
-msgid "ownCloud"
-msgstr "ownCloud"
-
-#: src/gui/gtd-provider-selector.ui:74
-msgid "Click to add a new Microsoft Exchange account"
-msgstr "Kattintson egy új Microsoft Exchange fiók hozzáadásához"
-
-#: src/gui/gtd-provider-selector.ui:90
-msgid "Microsoft Exchange"
-msgstr "Microsoft Exchange"
-
-#: src/gui/gtd-provider-selector.ui:103
-msgid "Or you can just store your tasks on this computer"
-msgstr "Vagy tárolhatja a feladatait ezen a számítógépen"
-
-#: src/gui/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Betöltés…"
-
-#: src/gui/gtd-sidebar.c:419
+#: src/gui/gtd-sidebar.c:347
 #, c-format
 msgid "Task list <b>%s</b> removed"
 msgstr "A feladatlista (<b>%s</b>) törölve"
 
-#: src/gui/gtd-sidebar.c:422 src/gui/gtd-task-list-view.c:454
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:455
 msgid "Undo"
 msgstr "Visszavonás"
 
-#. Translators: 'archived' as in 'archived task lists'
-#: src/gui/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Archiválva"
+#: src/gui/gtd-sidebar-provider-group.blp:17
+msgid "Add New List to This Provider"
+msgstr "Új lista hozzáadása ehhez a szolgáltatóhoz"
 
-#: src/gui/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Nincsenek archivált listák"
-
-#: src/gui/gtd-task-list-view.c:436
+#: src/gui/gtd-task-list-view.c:437
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "A feladat (<b>%s</b>) törölve"
 
-#: src/gui/gtd-task-list-view.ui:69
+#: src/gui/gtd-task-list-view.ui:65
 msgid "Tasks Will Appear Here"
 msgstr "A feladatok itt jelennek meg"
 
-#: src/gui/gtd-task-list-view.ui:78
+#: src/gui/gtd-task-list-view.ui:74
 msgid "Add Tasks..."
 msgstr "Feladatok hozzáadása…"
 
-#: src/gui/gtd-window.c:104
+#: src/gui/gtd-window.blp:48
+msgid "Main Menu"
+msgstr "Főmenü"
+
+#: src/gui/gtd-window.blp:70 src/gui/menus.ui:7
+msgid "_Help"
+msgstr "_Súgó"
+
+#: src/gui/gtd-window.blp:75 src/gui/menus.ui:11
+msgid "_Keyboard Shortcuts"
+msgstr "_Gyorsbillentyűk"
+
+#: src/gui/gtd-window.blp:80 src/gui/menus.ui:15
+msgid "_About Endeavour"
+msgstr "Az Endeavour _névjegye"
+
+#: src/gui/gtd-window.c:96
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -339,29 +357,13 @@ msgstr ""
 "Ez az Endeavour fejlesztői verziója. Hibákat, hibás viselkedéseket és "
 "adatvesztést tapasztalhat."
 
-#: src/gui/gtd-window.c:363
+#: src/gui/gtd-window.c:264
 msgid "Close"
 msgstr "Bezárás"
 
-#: src/gui/gtd-window.c:400
+#: src/gui/gtd-window.c:300
 msgid "Details"
 msgstr "Részletek"
-
-#: src/gui/gtd-window.ui:45
-msgid "New List"
-msgstr "Új lista"
-
-#: src/gui/menus.ui:7
-msgid "_Help"
-msgstr "_Súgó"
-
-#: src/gui/menus.ui:11
-msgid "_Keyboard Shortcuts"
-msgstr "_Gyorsbillentyűk"
-
-#: src/gui/menus.ui:15
-msgid "_About Endeavour"
-msgstr "Az Endeavour _névjegye"
 
 #: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
