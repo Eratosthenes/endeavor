@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2023-02-12 07:12+0000\n"
-"PO-Revision-Date: 2023-03-18 20:21+0200\n"
+"POT-Creation-Date: 2025-09-12 16:03+0000\n"
+"PO-Revision-Date: 2025-09-13 19:58+0300\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos+l10n@iki.fi>\n"
 "Language-Team: suomi <lokalisointi-lista@googlegroups.com>\n"
 "Language: fi\n"
@@ -17,20 +17,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.7\n"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
+#: data/org.gnome.Todo.desktop.in.in:2
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
 #: src/main.c:37
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:116
 msgid "Endeavour"
 msgstr "Endeavour"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
+#: data/org.gnome.Todo.desktop.in.in:3
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:14
 msgid "Manage your tasks"
 msgstr "Hallitse tehtäviäsi"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:10
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Todo.desktop.in.in:12
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "Task;Productivity;Todo;Endeavor;tehtävä;tuottavuus;"
+
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
 "Endeavour is a task management application designed for simplicity. Save and "
 "order your todos. Manage multiple todo lists. And more"
@@ -38,102 +43,99 @@ msgstr ""
 "Endeavour on helppokäyttöinen työkalu tehtävien hallintaan. Tallenna ja "
 "järjestä tehtäviä. Hallitse useita tehtävälistoja. Ja paljon muuta"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:23
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:35
 msgid "Empty state"
 msgstr "Tyhjä tila"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:27
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:39
 msgid "Task lists"
 msgstr "Tehtävälistat"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
-msgid "Jamie Murphy"
-msgstr "Jamie Murphy"
-
-#: data/org.gnome.Todo.desktop.in.in:4
-msgid "Manage your personal tasks"
-msgstr "Hallitse omia tehtäviäsi"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "Task;Productivity;Todo;Endeavor;tehtävä;tuottavuus;"
-
-#: data/org.gnome.todo.gschema.xml:6
+#: data/org.gnome.todo.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Ikkuna suurennettu"
 
-#: data/org.gnome.todo.gschema.xml:7
+#: data/org.gnome.todo.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Ikkunan suurennettu tila"
 
-#: data/org.gnome.todo.gschema.xml:11
+#: data/org.gnome.todo.gschema.xml.in:11
 msgid "Window size"
 msgstr "Ikkunan koko"
 
-#: data/org.gnome.todo.gschema.xml:12
+#: data/org.gnome.todo.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Ikkunan koko (leveys ja korkeus)."
 
-#: data/org.gnome.todo.gschema.xml:16
+#: data/org.gnome.todo.gschema.xml.in:16
 msgid "First run of Endeavour"
 msgstr "Endeavourin ensimmäinen käynnistyskerta"
 
-#: data/org.gnome.todo.gschema.xml:17
+#: data/org.gnome.todo.gschema.xml.in:17
 msgid ""
 "Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr ""
 "Käynnistetäänkö Endeavour ensimmäistä kertaa vai ei (eli käynnistetäänkö "
 "ensikerran toimenpiteet)"
 
-#: data/org.gnome.todo.gschema.xml:21
+#: data/org.gnome.todo.gschema.xml.in:21
 msgid "Default provider to add new lists to"
 msgstr "Oletuspalvelu, johon uudet listat lisätään"
 
-#: data/org.gnome.todo.gschema.xml:22
+#: data/org.gnome.todo.gschema.xml.in:22
 msgid "The identifier of the default provider to add new lists to"
 msgstr "Tunniste oletuspalvelulle, johon uudet listat lisätään"
 
-#: data/org.gnome.todo.gschema.xml:26
-msgid "List of active extensions"
-msgstr "Luettelo aktiivisista laajennuksista"
+#: src/engine/gtd-engine.c:142
+msgid "Error loading GNOME Online Accounts"
+msgstr "Virhe ladatessa Gnomen verkkotilejä"
 
-#: data/org.gnome.todo.gschema.xml:27
-msgid "The list of active extensions"
-msgstr "Luettelo aktiivisista laajennuksista"
+#: src/engine/gtd-provider-eds.c:189
+msgid "Failed to connect to task list"
+msgstr "Yhteys tehtävälistaan epäonnistui"
 
-#: data/org.gnome.todo.gschema.xml:31
-msgid "Sidebar revealed"
-msgstr "Sivupalkki tuotu esiin"
+#: src/engine/gtd-provider-local.c:50
+msgid "On This Computer"
+msgstr "Tällä tietokoneella"
 
-#: data/org.gnome.todo.gschema.xml:32
-msgid "Whether the sidebar is revealed or not"
-msgstr "Näytetäänkö sivupalkki vai ei"
+#: src/engine/gtd-provider-local.c:62
+msgid "Local"
+msgstr "Paikallinen"
 
-#: src/gui/gtd-application.c:66
+#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434
+#: src/engine/gtd-task-list-eds.c:458
+msgid "Error fetching tasks from list"
+msgstr "Virhe hakiessa tehtäviä listalta"
+
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:113
+msgid "Inbox"
+msgstr "Saapuneet"
+
+#. FIXME: This is only really useful if Endeavour is ran as a service. Is that desired functionality?
+#: src/gui/gtd-application.c:63
 msgid "Quit Endeavour"
 msgstr "Lopeta Endeavour"
 
-#: src/gui/gtd-application.c:67
+#: src/gui/gtd-application.c:64
 msgid "Enable debug messages"
 msgstr "Ota käyttöön vianjäljitysviestit"
 
-#: src/gui/gtd-application.c:68
-msgid "Print version information and exit"
-msgstr "Tulosta versiotiedot ja lopeta"
+#: src/gui/gtd-application.c:65
+msgid "Print version information"
+msgstr "Tulosta versiotiedot"
 
-#: src/gui/gtd-application.c:119
-msgid "Copyright © 2015–2022 The Endeavour authors"
-msgstr "Tekijänoikeus © 2015–2022 Endeavourin kehittäjät"
+#: src/gui/gtd-application.c:82
+#, c-format
+#| msgid "Copyright © 2015–2022 The Endeavour authors"
+msgid "Copyright © 2015–%d The Endeavour authors"
+msgstr "Tekijänoikeus © 2015–%d Endeavourin kehittäjät"
 
-#: src/gui/gtd-application.c:126
+#: src/gui/gtd-application.c:176
 msgid "translator-credits"
 msgstr "Jiri Grönroos"
 
-#: src/gui/gtd-edit-pane.c:93
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:140
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:110
+#: src/gui/gtd-panel-next-week.c:113
 msgid "No date set"
 msgstr "Päivää ei ole asetettu"
 
@@ -162,33 +164,54 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Ei päiväystä"
 
-#: src/gui/gtd-initial-setup-window.ui:20
-msgid "Welcome"
-msgstr "Tervetuloa"
+#: src/gui/gtd-new-task-list-dialog.blp:5
+msgid "New Task List"
+msgstr "Uusi tehtävälista"
 
-#: src/gui/gtd-initial-setup-window.ui:31
-msgid "Log in to online accounts to access your tasks"
-msgstr "Kirjaudu verkkotileihisi käyttääksesi tehtävälistoja"
+#: src/gui/gtd-new-task-list-dialog.blp:16
+msgid "Create a Task List"
+msgstr "Luo uusi tehtävälista"
 
-#: src/gui/gtd-initial-setup-window.ui:53
-msgid "Endeavour Setup"
-msgstr "Endeavourin määritys"
+#: src/gui/gtd-new-task-list-dialog.blp:19
+msgid "Task List Name"
+msgstr "Tehtävälistan nimi"
 
-#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "_Peru"
+#: src/gui/gtd-new-task-list-dialog.blp:25
+msgid "Color"
+msgstr "Väri"
 
-#: src/gui/gtd-initial-setup-window.ui:65
-msgid "_Done"
-msgstr "_Valmis"
+#: src/gui/gtd-new-task-list-dialog.blp:33
+msgid "Connect to an Online Task List"
+msgstr "Yhdistä verkossa olevaan tehtävälistaan"
+
+#: src/gui/gtd-new-task-list-dialog.blp:36
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"Jos kalenteri kuuluu johonkin verkkotileistäsi, voit lisätä sen <a "
+"href=\"GOA\">verkkotilien asetuksista</a>."
+
+#: src/gui/gtd-new-task-list-dialog.blp:53
+msgid "Create _List"
+msgstr "Luo l_ista"
+
+#: src/gui/gtd-new-task-list-dialog.c:69
+msgid "An error occurred while creating a task list"
+msgstr "Tehtävälistaa luotaessa tapahtui virhe"
+
+#: src/gui/gtd-new-task-row.c:90
+#, c-format
+msgid "Select list"
+msgstr "Listat"
 
 #. Translators: %1$s is the task list name, %2$s is the provider name
-#: src/gui/gtd-new-task-row.c:90
+#: src/gui/gtd-new-task-row.c:102
 #, c-format
 msgid "%1$s \t <small>%2$s</small>"
 msgstr "%1$s \t <small>%2$s</small>"
 
-#: src/gui/gtd-new-task-row.c:127
+#: src/gui/gtd-new-task-row.c:139
 msgid "An error occurred while creating a task"
 msgstr "Tehtävää luotaessa tapahtui virhe"
 
@@ -196,95 +219,130 @@ msgstr "Tehtävää luotaessa tapahtui virhe"
 msgid "New task…"
 msgstr "Uusi tehtävä…"
 
-#: src/gui/gtd-provider-popover.c:97
-msgid "An error occurred while creating a task list"
-msgstr "Tehtävälistaa luotaessa tapahtui virhe"
+#. Translators: This message will never be used with '1 day ago'
+#. * but the singular form is required because some languages do not
+#. * have plurals, some languages reuse the singular form for numbers
+#. * like 21, 31, 41, etc.
+#.
+#: src/gui/gtd-panel-all-tasks.c:123
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d päivä sitten"
+msgstr[1] "%d päivää sitten"
 
-#: src/gui/gtd-provider-popover.ui:25
-msgid "Create _List"
-msgstr "Luo l_ista"
+#: src/gui/gtd-panel-all-tasks.c:127 src/gui/gtd-task-row.c:133
+msgid "Yesterday"
+msgstr "Eilen"
 
-#: src/gui/gtd-provider-popover.ui:55
-msgid "List Name"
-msgstr "Listan nimi"
+#: src/gui/gtd-panel-all-tasks.c:131 src/gui/gtd-panel-next-week.c:125
+#: src/gui/gtd-panel-today.c:149 src/gui/gtd-panel-today.c:267
+#: src/gui/gtd-task-row.c:125
+msgid "Today"
+msgstr "Tänään"
 
-#: src/gui/gtd-provider-popover.ui:116
-msgid "Select a storage location"
-msgstr "Valitse tallennustilan sijainti"
+#: src/gui/gtd-panel-all-tasks.c:135 src/gui/gtd-panel-next-week.c:129
+#: src/gui/gtd-task-row.c:129
+msgid "Tomorrow"
+msgstr "Huomenna"
 
-#: src/gui/gtd-provider-row.ui:60
-msgid "Off"
-msgstr "Pois"
+#: src/gui/gtd-panel-all-tasks.c:319
+msgid "All"
+msgstr "Kaikki"
 
-#: src/gui/gtd-provider-selector.ui:22
-msgid "Click to add a new Google account"
-msgstr "Napsauta lisätäksesi Google-tilin"
+#: src/gui/gtd-panel-next-week.c:121 src/gui/gtd-panel-today.c:140
+msgid "Overdue"
+msgstr "Myöhässä"
 
-#: src/gui/gtd-provider-selector.ui:38
-msgid "Google"
-msgstr "Google"
+#: src/gui/gtd-panel-next-week.c:359
+msgid "Next 7 Days"
+msgstr "Seuraavat 7 päivää"
 
-#: src/gui/gtd-provider-selector.ui:48
-msgid "Click to add a new ownCloud account"
-msgstr "Napsauta lisätäksesi ownCloud-tilin"
+#: src/gui/gtd-panel-task-list.c:206
+msgid "Unarchive"
+msgstr "Poista arkistosta"
 
-#: src/gui/gtd-provider-selector.ui:64
-msgid "ownCloud"
-msgstr "ownCloud"
+#: src/gui/gtd-panel-task-list.c:206 src/gui/gtd-panel-task-list.ui:52
+msgid "Archive"
+msgstr "Arkistoi"
 
-#: src/gui/gtd-provider-selector.ui:74
-msgid "Click to add a new Microsoft Exchange account"
-msgstr "Napsauta lisätäksesi Microsoft Exchange -tilin"
+#: src/gui/gtd-panel-task-list.c:237
+msgid "An error occurred while updating a task"
+msgstr "Tehtävää päivittäessä tapahtui virhe"
 
-#: src/gui/gtd-provider-selector.ui:90
-msgid "Microsoft Exchange"
-msgstr "Microsoft Exchange"
+#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81
+#: src/gui/gtd-panel-task-list.ui:96
+msgid "Rename"
+msgstr "Nimeä uudelleen"
 
-#: src/gui/gtd-provider-selector.ui:103
-msgid "Or you can just store your tasks on this computer"
-msgstr "Tai halutessasi voit tallettaa tehtäväsi tälle tietokoneelle"
+#: src/gui/gtd-panel-task-list.ui:43
+msgid "Clear completed tasks…"
+msgstr "Tyhjennä valmistuneet tehtävät…"
 
-#: src/gui/gtd-task-list-view.c:438
+#: src/gui/gtd-panel-task-list.ui:58
+msgid "Delete"
+msgstr "Poista"
+
+#: src/gui/gtd-sidebar.blp:31
+msgid "Lists"
+msgstr "Luettelot"
+
+#: src/gui/gtd-sidebar.blp:51
+msgctxt "Translators: 'archived' as in 'archived task lists'"
+msgid "Archived"
+msgstr "Arkistoidut"
+
+#: src/gui/gtd-sidebar.blp:90
+msgid "Archived"
+msgstr "Arkistoitu"
+
+#: src/gui/gtd-sidebar.blp:106
+msgid "No Archived Lists"
+msgstr "Ei arkistoituja listoja"
+
+#: src/gui/gtd-sidebar.c:347
+#, c-format
+msgid "Task list <b>%s</b> removed"
+msgstr "Tehtävälista <b>%s</b> poistettu"
+
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:455
+msgid "Undo"
+msgstr "Kumoa"
+
+#: src/gui/gtd-sidebar-provider-group.blp:17
+msgid "Add New List to This Provider"
+msgstr "Lisää uusi lista tähän palveluntarjoajaan"
+
+#: src/gui/gtd-task-list-view.c:437
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Tehtävä <b>%s</b> poistettu"
 
-#: src/gui/gtd-task-list-view.c:456
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:422
-msgid "Undo"
-msgstr "Kumoa"
-
-#: src/gui/gtd-task-list-view.ui:69
+#: src/gui/gtd-task-list-view.ui:65
 msgid "Tasks Will Appear Here"
 msgstr "Tehtävät ilmestyvät tänne"
 
-#: src/gui/gtd-task-list-view.ui:78
+#: src/gui/gtd-task-list-view.ui:74
 msgid "Add Tasks..."
 msgstr "Lisää tehtäviä…"
 
-#: src/gui/gtd-task-row.c:127
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:152
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:175
-#: src/plugins/today-panel/gtd-panel-today.c:293
-msgid "Today"
-msgstr "Tänään"
+#: src/gui/gtd-window.blp:48
+msgid "Main Menu"
+msgstr "Päävalikko"
 
-#: src/gui/gtd-task-row.c:131
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:136
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:156
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
-msgid "Tomorrow"
-msgstr "Huomenna"
+#: src/gui/gtd-window.blp:70 src/gui/menus.ui:7
+msgid "_Help"
+msgstr "_Ohje"
 
-#: src/gui/gtd-task-row.c:135
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:128
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
-msgid "Yesterday"
-msgstr "Eilen"
+#: src/gui/gtd-window.blp:75 src/gui/menus.ui:11
+msgid "_Keyboard Shortcuts"
+msgstr "_Pikanäppäimet"
 
-#: src/gui/gtd-window.c:84
+#: src/gui/gtd-window.blp:80 src/gui/menus.ui:15
+msgid "_About Endeavour"
+msgstr "_Tietoja - Endeavour"
+
+#: src/gui/gtd-window.c:96
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -292,17 +350,13 @@ msgstr ""
 "Tämä on kehitysversio Endeavourista. Saatat kohdata virheitä, vääränlaista "
 "toimintaa ja tietojen menetystä."
 
-#: src/gui/menus.ui:7
-msgid "_Help"
-msgstr "_Ohje"
+#: src/gui/gtd-window.c:264
+msgid "Close"
+msgstr "Sulje"
 
-#: src/gui/menus.ui:11
-msgid "_Keyboard Shortcuts"
-msgstr "_Pikanäppäimet"
-
-#: src/gui/menus.ui:15
-msgid "_About Endeavour"
-msgstr "_Tietoja - Endeavour"
+#: src/gui/gtd-window.c:300
+msgid "Details"
+msgstr "Tiedot"
 
 #: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
@@ -329,123 +383,74 @@ msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Vieritä paneelia/näkymää alas"
 
-#. Translators: This message will never be used with '1 day ago'
-#. * but the singular form is required because some languages do not
-#. * have plurals, some languages reuse the singular form for numbers
-#. * like 21, 31, 41, etc.
-#.
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:124
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d päivä sitten"
-msgstr[1] "%d päivää sitten"
+#~ msgid "Jamie Murphy"
+#~ msgstr "Jamie Murphy"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
-msgid "All"
-msgstr "Kaikki"
+#~ msgid "Manage your personal tasks"
+#~ msgstr "Hallitse omia tehtäviäsi"
 
-#: src/plugins/eds/gtd-plugin-eds.c:181
-msgid "Error loading GNOME Online Accounts"
-msgstr "Virhe ladatessa Gnomen verkkotilejä"
+#~ msgid "List of active extensions"
+#~ msgstr "Luettelo aktiivisista laajennuksista"
 
-#: src/plugins/eds/gtd-provider-eds.c:190
-msgid "Failed to connect to task list"
-msgstr "Yhteys tehtävälistaan epäonnistui"
+#~ msgid "The list of active extensions"
+#~ msgstr "Luettelo aktiivisista laajennuksista"
 
-#: src/plugins/eds/gtd-provider-local.c:50
-msgid "On This Computer"
-msgstr "Tällä tietokoneella"
+#~ msgid "Sidebar revealed"
+#~ msgstr "Sivupalkki tuotu esiin"
 
-#: src/plugins/eds/gtd-provider-local.c:62
-msgid "Local"
-msgstr "Paikallinen"
+#~ msgid "Whether the sidebar is revealed or not"
+#~ msgstr "Näytetäänkö sivupalkki vai ei"
 
-#: src/plugins/eds/gtd-task-list-eds.c:407
-#: src/plugins/eds/gtd-task-list-eds.c:434
-#: src/plugins/eds/gtd-task-list-eds.c:458
-msgid "Error fetching tasks from list"
-msgstr "Virhe hakiessa tehtäviä listalta"
+#~ msgid "Welcome"
+#~ msgstr "Tervetuloa"
 
-#: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
-msgid "Inbox"
-msgstr "Saapuneet"
+#~ msgid "Log in to online accounts to access your tasks"
+#~ msgstr "Kirjaudu verkkotileihisi käyttääksesi tehtävälistoja"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:166
-msgid "Overdue"
-msgstr "Myöhässä"
+#~ msgid "Endeavour Setup"
+#~ msgstr "Endeavourin määritys"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
-msgid "Next 7 Days"
-msgstr "Seuraavat 7 päivää"
+#~ msgid "_Cancel"
+#~ msgstr "_Peru"
 
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
-msgid "Scheduled"
-msgstr "Ajastetut"
+#~ msgid "_Done"
+#~ msgstr "_Valmis"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:419
-#, c-format
-msgid "Task list <b>%s</b> removed"
-msgstr "Tehtävälista <b>%s</b> poistettu"
+#~ msgid "Select a storage location"
+#~ msgstr "Valitse tallennustilan sijainti"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Ladataan…"
+#~ msgid "Off"
+#~ msgstr "Pois"
 
-#. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Arkistoitu"
+#~ msgid "Click to add a new Google account"
+#~ msgstr "Napsauta lisätäksesi Google-tilin"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Ei arkistoituja listoja"
+#~ msgid "Google"
+#~ msgstr "Google"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-msgid "Unarchive"
-msgstr "Poista arkistosta"
+#~ msgid "Click to add a new ownCloud account"
+#~ msgstr "Napsauta lisätäksesi ownCloud-tilin"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
-msgid "Archive"
-msgstr "Arkistoi"
+#~ msgid "ownCloud"
+#~ msgstr "ownCloud"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:233
-msgid "An error occurred while updating a task"
-msgstr "Tehtävää päivittäessä tapahtui virhe"
+#~ msgid "Click to add a new Microsoft Exchange account"
+#~ msgstr "Napsauta lisätäksesi Microsoft Exchange -tilin"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
-msgid "Rename"
-msgstr "Nimeä uudelleen"
+#~ msgid "Microsoft Exchange"
+#~ msgstr "Microsoft Exchange"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
-msgid "Clear completed tasks…"
-msgstr "Tyhjennä valmistuneet tehtävät…"
+#~ msgid "Or you can just store your tasks on this computer"
+#~ msgstr "Tai halutessasi voit tallettaa tehtäväsi tälle tietokoneelle"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
-msgid "Delete"
-msgstr "Poista"
+#~ msgid "Scheduled"
+#~ msgstr "Ajastetut"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:407
-msgid "Close"
-msgstr "Sulje"
+#~ msgid "Loading…"
+#~ msgstr "Ladataan…"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:444
-msgid "Details"
-msgstr "Tiedot"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:469
-msgid "Task Lists"
-msgstr "Tehtävälistat"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:32
-msgid "New List"
-msgstr "Uusi lista"
+#~ msgid "New List"
+#~ msgstr "Uusi lista"
 
 #~ msgid "Did you drink some water today?"
 #~ msgstr "Joitko vettä tänään?"
@@ -670,9 +675,6 @@ msgstr "Uusi lista"
 #~ msgid "Select a Todo.txt-formatted file:"
 #~ msgstr "Valitse Todo.txt-muotoiltu tiedosto:"
 
-#~ msgid "Select a file"
-#~ msgstr "Valitse tiedosto"
-
 #~ msgid "Error opening Todo.txt file"
 #~ msgstr "Virhe avattaessa Todo.txt-tiedostoa"
 
@@ -763,8 +765,8 @@ msgstr "Uusi lista"
 
 #~ msgid "The current list selector. Can be “grid” or “list”."
 #~ msgstr ""
-#~ "Nykyinen luettelovalitsin. Voi olla “grid” (ruudukko) tai "
-#~ "“list” (luettelo)."
+#~ "Nykyinen luettelovalitsin. Voi olla “grid” (ruudukko) tai “list” "
+#~ "(luettelo)."
 
 #~ msgid "An error occurred while modifying a task"
 #~ msgstr "Tehtävää muokatessa tapahtui virhe"
