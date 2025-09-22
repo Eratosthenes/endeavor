@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-09-03 18:03+0000\n"
-"PO-Revision-Date: 2025-09-03 20:07+0200\n"
+"POT-Creation-Date: 2025-09-07 00:23+0000\n"
+"PO-Revision-Date: 2025-09-07 02:24+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -208,13 +208,18 @@ msgstr "Skapa _lista"
 msgid "An error occurred while creating a task list"
 msgstr "Ett fel uppstod vid skapande av en uppgiftslista"
 
-#. Translators: %1$s is the task list name, %2$s is the provider name
 #: src/gui/gtd-new-task-row.c:90
+#, c-format
+msgid "Select list"
+msgstr "Välj lista"
+
+#. Translators: %1$s is the task list name, %2$s is the provider name
+#: src/gui/gtd-new-task-row.c:102
 #, c-format
 msgid "%1$s \t <small>%2$s</small>"
 msgstr "%1$s \t <small>%2$s</small>"
 
-#: src/gui/gtd-new-task-row.c:127
+#: src/gui/gtd-new-task-row.c:139
 msgid "An error occurred while creating a task"
 msgstr "Ett fel uppstod vid skapande av en uppgift"
 
@@ -269,7 +274,7 @@ msgstr "Återställ från arkiv"
 msgid "Archive"
 msgstr "Arkivera"
 
-#: src/gui/gtd-panel-task-list.c:231
+#: src/gui/gtd-panel-task-list.c:237
 msgid "An error occurred while updating a task"
 msgstr "Ett fel uppstod när en uppgift skulle uppdateras"
 
@@ -308,7 +313,7 @@ msgstr "Inga arkiverade listor"
 msgid "Task list <b>%s</b> removed"
 msgstr "Uppgiftslistan <b>%s</b> togs bort"
 
-#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:454
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:455
 msgid "Undo"
 msgstr "Ångra"
 
@@ -316,7 +321,7 @@ msgstr "Ångra"
 msgid "Add New List to This Provider"
 msgstr "Lägg till ny lista till denna leverantör"
 
-#: src/gui/gtd-task-list-view.c:436
+#: src/gui/gtd-task-list-view.c:437
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Uppgiften <b>%s</b> togs bort"
@@ -657,9 +662,6 @@ msgstr "Gå till panelen/vyn nedan"
 
 #~ msgid "Select a Todo.txt-formatted file:"
 #~ msgstr "Välj en Todo.txt-formaterad fil:"
-
-#~ msgid "Select a file"
-#~ msgstr "Välj en fil"
 
 #~ msgid "Error opening Todo.txt file"
 #~ msgstr "Fel vid öppnande av filen Todo.txt"
