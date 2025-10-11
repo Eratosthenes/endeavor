@@ -4,133 +4,137 @@
 #
 # Justin van Steijn <jvs@fsfe.org>, 2015, 2016, 2017.
 # Hannie Dumoleyn <hannie@ubuntu-nl.org>, 2015, 2016, 2017, 2018, 2020, 2021.
-# Nathan Follens <nfollens@gnome.org>, 2016, 2018-2019, 2021-2022.
+# Nathan Follens <nfollens@gnome.org>, 2016, 2018-2019, 2021-2022, 2025.
 # Philip Goto <philip.goto@gmail.com>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2022-11-05 22:45+0000\n"
-"PO-Revision-Date: 2022-11-06 13:16+0100\n"
+"POT-Creation-Date: 2025-10-10 16:54+0000\n"
+"PO-Revision-Date: 2025-10-12 00:55+0200\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
-"Language-Team: Dutch <gnome-nl-list@gnome.org>\n"
+"Language-Team: GNOME-NL https://matrix.to/#/#nl:gnome.org\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.6\n"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:116
-#: src/gui/gtd-omni-area.ui:44 src/main.c:37
+#: data/org.gnome.Todo.desktop.in.in:2
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
+#: src/main.c:37
 msgid "Endeavour"
 msgstr "Endeavour"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
+#: data/org.gnome.Todo.desktop.in.in:3
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:14
 msgid "Manage your tasks"
 msgstr "Beheer uw taken"
 
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Todo.desktop.in.in:12
+msgid "Task;Productivity;Todo;Endeavor;"
+msgstr "Task;Productivity;Todo;Endeavor;Taak;Productiviteit;Todo;Taken;To-do;"
+
 # Providers: diensten of aanbieders?
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:10
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
 "Endeavour is a task management application designed for simplicity. Save and "
 "order your todos. Manage multiple todo lists. And more"
 msgstr ""
 "Endeavour is een toepassing om taken te beheren en is ontworpen voor "
 "simpliciteit. Sla uw taken op en orden deze, beheer meerdere takenlijsten, "
-"en meer."
+"en meer"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:23
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:35
 msgid "Empty state"
 msgstr "Leeg"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:27
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:39
 msgid "Task lists"
 msgstr "Takenlijsten"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:155
-msgid "Jamie Murphy"
-msgstr "Jamie Murphy"
-
-#: data/org.gnome.Todo.desktop.in.in:4
-msgid "Manage your personal tasks"
-msgstr "Uw persoonlijke taken beheren"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;"
-msgstr "Task;Productivity;Taak;Productiviteit;Todo;Taken;"
-
-#: data/org.gnome.todo.gschema.xml:6
+#: data/org.gnome.todo.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Venster gemaximaliseerd"
 
-#: data/org.gnome.todo.gschema.xml:7
+#: data/org.gnome.todo.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Venster in gemaximaliseerde staat"
 
-#: data/org.gnome.todo.gschema.xml:11
+#: data/org.gnome.todo.gschema.xml.in:11
 msgid "Window size"
 msgstr "Venstergrootte"
 
-#: data/org.gnome.todo.gschema.xml:12
+#: data/org.gnome.todo.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Venstergrootte (breedte en hoogte)."
 
-#: data/org.gnome.todo.gschema.xml:16
+#: data/org.gnome.todo.gschema.xml.in:16
 msgid "First run of Endeavour"
 msgstr "Eerste keer starten van Endeavour"
 
-#: data/org.gnome.todo.gschema.xml:17
+#: data/org.gnome.todo.gschema.xml.in:17
 msgid ""
 "Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr ""
 "Of het de eerste keer is dat Endeavour wordt gestart (om de eerste "
 "installatie uit te voeren) of niet"
 
-#: data/org.gnome.todo.gschema.xml:21
+#: data/org.gnome.todo.gschema.xml.in:21
 msgid "Default provider to add new lists to"
 msgstr "Standaardprovider om nieuwe lijsten aan toe te voegen"
 
-#: data/org.gnome.todo.gschema.xml:22
+#: data/org.gnome.todo.gschema.xml.in:22
 msgid "The identifier of the default provider to add new lists to"
 msgstr ""
 "De identificatie van de standaardprovider om nieuwe lijsten aan toe te voegen"
 
-#: data/org.gnome.todo.gschema.xml:26
-msgid "List of active extensions"
-msgstr "Lijst met actieve extensies"
+#: src/engine/gtd-engine.c:142
+msgid "Error loading GNOME Online Accounts"
+msgstr "Fout bij laden van Gnome Online-accounts"
 
-#: data/org.gnome.todo.gschema.xml:27
-msgid "The list of active extensions"
-msgstr "De lijst met actieve extensies"
+#: src/engine/gtd-provider-eds.c:189
+msgid "Failed to connect to task list"
+msgstr "Verbinden met takenlijst mislukt"
 
-#: data/org.gnome.todo.gschema.xml:31
-msgid "Sidebar revealed"
-msgstr "Zijpaneel getoond"
+#: src/engine/gtd-provider-local.c:50
+msgid "On This Computer"
+msgstr "Op deze computer"
 
-#: data/org.gnome.todo.gschema.xml:32
-msgid "Whether the sidebar is revealed or not"
-msgstr "Is het zijpaneel zichtbaar of niet"
+#: src/engine/gtd-provider-local.c:62
+msgid "Local"
+msgstr "Lokaal"
 
-#: src/gui/gtd-application.c:66
+#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434
+#: src/engine/gtd-task-list-eds.c:458
+msgid "Error fetching tasks from list"
+msgstr "Fout bij het ophalen van taken uit lijst"
+
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:113
+msgid "Inbox"
+msgstr "Postvak IN"
+
+#. FIXME: This is only really useful if Endeavour is ran as a service. Is that desired functionality?
+#: src/gui/gtd-application.c:63
 msgid "Quit Endeavour"
 msgstr "Endeavour sluiten"
 
-#: src/gui/gtd-application.c:67
+#: src/gui/gtd-application.c:64
 msgid "Enable debug messages"
 msgstr "Debug-berichten inschakelen"
 
-#: src/gui/gtd-application.c:68
-msgid "Print version information and exit"
-msgstr "Versie-informatie weergeven en afsluiten"
+#: src/gui/gtd-application.c:65
+msgid "Print version information"
+msgstr "Versie-informatie tonen"
 
-#: src/gui/gtd-application.c:119
-msgid "Copyright © 2015–2022 The Endeavour authors"
-msgstr "Copyright © 2015–2022 De auteurs van Endeavour"
+#: src/gui/gtd-application.c:82
+#, c-format
+msgid "Copyright © 2015–%d The Endeavour authors"
+msgstr "Copyright © 2015–%d De auteurs van Endeavour"
 
-#: src/gui/gtd-application.c:125
+#: src/gui/gtd-application.c:176
 msgid "translator-credits"
 msgstr ""
 "Justin van Steijn\n"
@@ -138,12 +142,10 @@ msgstr ""
 "Hannie Dumoleyn\n"
 "Erwin van Eijk\n"
 "Philip Goto <philip.goto@gmail.com>\n"
-"Meer info over Gnome-NL https://nl.gnome.org/"
+"Meer info over GNOME-NL https://nl.gnome.org/"
 
-#: src/gui/gtd-edit-pane.c:93
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:111
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:140
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:103
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:110
+#: src/gui/gtd-panel-next-week.c:113
 msgid "No date set"
 msgstr "Geen datum ingesteld"
 
@@ -172,33 +174,54 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Geen"
 
-#: src/gui/gtd-initial-setup-window.ui:20
-msgid "Welcome"
-msgstr "Welkom"
+#: src/gui/gtd-new-task-list-dialog.blp:5
+msgid "New Task List"
+msgstr "Nieuwe takenlijst"
 
-#: src/gui/gtd-initial-setup-window.ui:31
-msgid "Log in to online accounts to access your tasks"
-msgstr "Meld u aan bij uw online-accounts om toegang te krijgen tot uw taken"
+#: src/gui/gtd-new-task-list-dialog.blp:16
+msgid "Create a Task List"
+msgstr "Een takenlijst aanmaken"
 
-#: src/gui/gtd-initial-setup-window.ui:53
-msgid "Endeavour Setup"
-msgstr "Endeavour-setup"
+#: src/gui/gtd-new-task-list-dialog.blp:19
+msgid "Task List Name"
+msgstr "Naam van takenlijst"
 
-#: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "_Annuleren"
+#: src/gui/gtd-new-task-list-dialog.blp:25
+msgid "Color"
+msgstr "Kleur"
 
-#: src/gui/gtd-initial-setup-window.ui:65
-msgid "_Done"
-msgstr "_Klaar"
+#: src/gui/gtd-new-task-list-dialog.blp:33
+msgid "Connect to an Online Task List"
+msgstr "Verbinden met een online takenlijst"
+
+#: src/gui/gtd-new-task-list-dialog.blp:36
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"Als de agenda deel uitmaakt van een van uw online-accounts, kunt u deze "
+"toevoegen via de <a href=\"GOA\">online-accountinstellingen</a>."
+
+#: src/gui/gtd-new-task-list-dialog.blp:53
+msgid "Create _List"
+msgstr "_Lijst aanmaken"
+
+#: src/gui/gtd-new-task-list-dialog.c:69
+msgid "An error occurred while creating a task list"
+msgstr "Er is een fout opgetreden bij het aanmaken van een takenlijst"
+
+#: src/gui/gtd-new-task-row.c:90
+#, c-format
+msgid "Select list"
+msgstr "Lijst selecteren"
 
 #. Translators: %1$s is the task list name, %2$s is the provider name
-#: src/gui/gtd-new-task-row.c:90
+#: src/gui/gtd-new-task-row.c:102
 #, c-format
 msgid "%1$s \t <small>%2$s</small>"
 msgstr "%1$s \t <small>%2$s</small>"
 
-#: src/gui/gtd-new-task-row.c:127
+#: src/gui/gtd-new-task-row.c:139
 msgid "An error occurred while creating a task"
 msgstr "Er is een fout opgetreden bij het aanmaken van een taak"
 
@@ -206,87 +229,130 @@ msgstr "Er is een fout opgetreden bij het aanmaken van een taak"
 msgid "New task…"
 msgstr "Nieuwe taak…"
 
-#: src/gui/gtd-provider-popover.c:97
-msgid "An error occurred while creating a task list"
-msgstr "Er is een fout opgetreden bij het aanmaken van een takenlijst"
+#. Translators: This message will never be used with '1 day ago'
+#. * but the singular form is required because some languages do not
+#. * have plurals, some languages reuse the singular form for numbers
+#. * like 21, 31, 41, etc.
+#.
+#: src/gui/gtd-panel-all-tasks.c:123
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d dag geleden"
+msgstr[1] "%d dagen geleden"
 
-#: src/gui/gtd-provider-popover.ui:25
-msgid "Create _List"
-msgstr "_Lijst aanmaken"
+#: src/gui/gtd-panel-all-tasks.c:127 src/gui/gtd-task-row.c:133
+msgid "Yesterday"
+msgstr "Gisteren"
 
-#: src/gui/gtd-provider-popover.ui:55
-msgid "List Name"
-msgstr "Lijstnaam"
+#: src/gui/gtd-panel-all-tasks.c:131 src/gui/gtd-panel-next-week.c:125
+#: src/gui/gtd-panel-today.c:149 src/gui/gtd-panel-today.c:267
+#: src/gui/gtd-task-row.c:125
+msgid "Today"
+msgstr "Vandaag"
 
-#: src/gui/gtd-provider-popover.ui:116
-msgid "Select a storage location"
-msgstr "Een opslaglocatie selecteren"
+#: src/gui/gtd-panel-all-tasks.c:135 src/gui/gtd-panel-next-week.c:129
+#: src/gui/gtd-task-row.c:129
+msgid "Tomorrow"
+msgstr "Morgen"
 
-#: src/gui/gtd-provider-row.ui:60
-msgid "Off"
-msgstr "Uit"
+#: src/gui/gtd-panel-all-tasks.c:319
+msgid "All"
+msgstr "Alles"
 
-#: src/gui/gtd-provider-selector.ui:22
-msgid "Click to add a new Google account"
-msgstr "Klik om een nieuw Google-account toe te voegen"
+#: src/gui/gtd-panel-next-week.c:121 src/gui/gtd-panel-today.c:140
+msgid "Overdue"
+msgstr "Verlopen"
 
-#: src/gui/gtd-provider-selector.ui:38
-msgid "Google"
-msgstr "Google"
+#: src/gui/gtd-panel-next-week.c:359
+msgid "Next 7 Days"
+msgstr "De komende 7 dagen"
 
-#: src/gui/gtd-provider-selector.ui:48
-msgid "Click to add a new ownCloud account"
-msgstr "Klik om een nieuw ownCloud-account toe te voegen"
+#: src/gui/gtd-panel-task-list.c:206
+msgid "Unarchive"
+msgstr "Dearchiveren"
 
-#: src/gui/gtd-provider-selector.ui:64
-msgid "ownCloud"
-msgstr "ownCloud"
+#: src/gui/gtd-panel-task-list.c:206 src/gui/gtd-panel-task-list.ui:52
+msgid "Archive"
+msgstr "Archiveren"
 
-#: src/gui/gtd-provider-selector.ui:74
-msgid "Click to add a new Microsoft Exchange account"
-msgstr "Klik om een nieuw Microsoft Exchange-account toe te voegen"
+#: src/gui/gtd-panel-task-list.c:237
+msgid "An error occurred while updating a task"
+msgstr "Er is een fout opgetreden bij het bijwerken van een taak"
 
-#: src/gui/gtd-provider-selector.ui:90
-msgid "Microsoft Exchange"
-msgstr "Microsoft Exchange"
+#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81
+#: src/gui/gtd-panel-task-list.ui:96
+msgid "Rename"
+msgstr "Hernoemen"
 
-#: src/gui/gtd-provider-selector.ui:103
-msgid "Or you can just store your tasks on this computer"
-msgstr "Of u kunt taken gewoon opslaan op deze computer"
+#: src/gui/gtd-panel-task-list.ui:43
+msgid "Clear completed tasks…"
+msgstr "Voltooide taken wissen…"
 
-#: src/gui/gtd-task-list-view.c:438
+#: src/gui/gtd-panel-task-list.ui:58
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: src/gui/gtd-sidebar.blp:31
+msgid "Lists"
+msgstr "Lijsten"
+
+#: src/gui/gtd-sidebar.blp:51
+msgctxt "Translators: 'archived' as in 'archived task lists'"
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+#: src/gui/gtd-sidebar.blp:90
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+#: src/gui/gtd-sidebar.blp:106
+msgid "No Archived Lists"
+msgstr "Geen gearchiveerde lijsten"
+
+#: src/gui/gtd-sidebar.c:347
+#, c-format
+msgid "Task list <b>%s</b> removed"
+msgstr "Takenlijst <b>%s</b> verwijderd"
+
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:455
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+#: src/gui/gtd-sidebar-provider-group.blp:17
+msgid "Add New List to This Provider"
+msgstr "Nieuwe lijst toevoegen aan deze provider"
+
+#: src/gui/gtd-task-list-view.c:437
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Taak <b>%s</b> verwijderd"
 
-#: src/gui/gtd-task-list-view.c:456
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:422
-msgid "Undo"
-msgstr "Ongedaan maken"
+#: src/gui/gtd-task-list-view.ui:65
+msgid "Tasks Will Appear Here"
+msgstr "Taken zullen hier verschijnen"
 
-#: src/gui/gtd-task-row.c:127
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:132
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:152
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
-#: src/plugins/today-panel/gtd-panel-today.c:175
-#: src/plugins/today-panel/gtd-panel-today.c:293
-msgid "Today"
-msgstr "Vandaag"
+#: src/gui/gtd-task-list-view.ui:74
+msgid "Add Tasks..."
+msgstr "Taken toevoegen…"
 
-#: src/gui/gtd-task-row.c:131
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:136
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:156
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:128
-msgid "Tomorrow"
-msgstr "Morgen"
+#: src/gui/gtd-window.blp:48
+msgid "Main Menu"
+msgstr "Hoofdmenu"
 
-#: src/gui/gtd-task-row.c:135
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:128
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:120
-msgid "Yesterday"
-msgstr "Gisteren"
+#: src/gui/gtd-window.blp:70 src/gui/menus.ui:7
+msgid "_Help"
+msgstr "_Hulp"
 
-#: src/gui/gtd-window.c:85
+#: src/gui/gtd-window.blp:75 src/gui/menus.ui:11
+msgid "_Keyboard Shortcuts"
+msgstr "Snel_toetsen"
+
+#: src/gui/gtd-window.blp:80 src/gui/menus.ui:15
+msgid "_About Endeavour"
+msgstr "_Over Endeavour"
+
+#: src/gui/gtd-window.c:96
 msgid ""
 "This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
@@ -294,260 +360,184 @@ msgstr ""
 "Dit is een ontwikkelingsversie van Endeavour. Het kan zijn dat u fouten, "
 "verkeerd gedrag en verlies van gegevens tegenkomt."
 
-#: src/gui/menus.ui:7
-msgid "_Help"
-msgstr "_Hulp"
+#: src/gui/gtd-window.c:264
+msgid "Close"
+msgstr "Sluiten"
 
-#: src/gui/menus.ui:11
-msgid "_Keyboard Shortcuts"
-msgstr "Snel_toetsen"
+#: src/gui/gtd-window.c:300
+msgid "Details"
+msgstr "Details"
 
-#: src/gui/menus.ui:15
-msgid "_About Endeavour"
-msgstr "_Over Endeavour"
-
-#: src/gui/shortcuts-dialog.ui:16
+#: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Algemeen"
 
-#: src/gui/shortcuts-dialog.ui:21
+#: src/gui/shortcuts-dialog.ui:18
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Sluiten"
 
-#: src/gui/shortcuts-dialog.ui:28
+#: src/gui/shortcuts-dialog.ui:24
 msgctxt "shortcut window"
 msgid "Help"
 msgstr "Hulp"
 
-#: src/gui/shortcuts-dialog.ui:37 src/gui/shortcuts-dialog.ui:45
+#: src/gui/shortcuts-dialog.ui:32 src/gui/shortcuts-dialog.ui:39
 msgctxt "shortcut window"
 msgid "Move to the panel/view up"
 msgstr "Naar de weergave boven schakelen"
 
-#: src/gui/shortcuts-dialog.ui:53 src/gui/shortcuts-dialog.ui:61
+#: src/gui/shortcuts-dialog.ui:46 src/gui/shortcuts-dialog.ui:53
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Naar de weergave onder schakelen"
 
-#. Translators: This message will never be used with '1 day ago'
-#. * but the singular form is required because some languages do not
-#. * have plurals, some languages reuse the singular form for numbers
-#. * like 21, 31, 41, etc.
-#.
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:124
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "% dag geleden"
-msgstr[1] "%d dagen geleden"
+#~ msgid "Jamie Murphy"
+#~ msgstr "Jamie Murphy"
 
-#: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:320
-msgid "All"
-msgstr "Alles"
+#~ msgid "Manage your personal tasks"
+#~ msgstr "Uw persoonlijke taken beheren"
 
-#: src/plugins/eds/gtd-plugin-eds.c:181
-msgid "Error loading GNOME Online Accounts"
-msgstr "Fout bij laden van Gnome Online-accounts"
+#~ msgid "List of active extensions"
+#~ msgstr "Lijst met actieve extensies"
 
-#: src/plugins/eds/gtd-provider-eds.c:190
-msgid "Failed to connect to task list"
-msgstr "Verbinden met takenlijst mislukt"
+#~ msgid "The list of active extensions"
+#~ msgstr "De lijst met actieve extensies"
 
-#: src/plugins/eds/gtd-provider-local.c:50
-msgid "On This Computer"
-msgstr "Op deze computer"
+#~ msgid "Sidebar revealed"
+#~ msgstr "Zijpaneel getoond"
 
-#: src/plugins/eds/gtd-provider-local.c:62
-msgid "Local"
-msgstr "Lokaal"
+#~ msgid "Whether the sidebar is revealed or not"
+#~ msgstr "Is het zijpaneel zichtbaar of niet"
 
-#: src/plugins/eds/gtd-task-list-eds.c:407
-#: src/plugins/eds/gtd-task-list-eds.c:434
-#: src/plugins/eds/gtd-task-list-eds.c:458
-msgid "Error fetching tasks from list"
-msgstr "Fout bij het ophalen van taken uit lijst"
+#~ msgid "Welcome"
+#~ msgstr "Welkom"
 
-#: src/plugins/eds/gtd-task-list-eds.c:828
-#: src/plugins/inbox-panel/gtd-inbox-panel.c:113
-msgid "Inbox"
-msgstr "Postvak IN"
+#~ msgid "Log in to online accounts to access your tasks"
+#~ msgstr ""
+#~ "Meld u aan bij uw online-accounts om toegang te krijgen tot uw taken"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:148
-#: src/plugins/today-panel/gtd-panel-today.c:166
-msgid "Overdue"
-msgstr "Verlopen"
+#~ msgid "Endeavour Setup"
+#~ msgstr "Endeavour-setup"
 
-#: src/plugins/next-week-panel/gtd-next-week-panel.c:386
-msgid "Next 7 Days"
-msgstr "De komende 7 dagen"
+#~ msgid "_Cancel"
+#~ msgstr "_Annuleren"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:56
-msgid "Did you drink some water today?"
-msgstr "Heeft u water gedronken vandaag?"
+#~ msgid "_Done"
+#~ msgstr "_Klaar"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:57
-msgid "What are your goals for today?"
-msgstr "Wat zijn uw doelen voor vandaag?"
+#~ msgid "Select a storage location"
+#~ msgstr "Een opslaglocatie selecteren"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:58
-msgid "Can you let your creativity flow?"
-msgstr "Kunt u uw creativiteit de vrije loop laten?"
+#~ msgid "Off"
+#~ msgstr "Uit"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:59
-msgid "How are you feeling right now?"
-msgstr "Hoe voelt u zich nu?"
+#~ msgid "Click to add a new Google account"
+#~ msgstr "Klik om een nieuw Google-account toe te voegen"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:60
-msgid "At what point is it good enough?"
-msgstr "Wanneer is het goed genoeg?"
+#~ msgid "Google"
+#~ msgstr "Google"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:65
-msgid "Remember to breathe. Good. Don't stop."
-msgstr "Vergeet niet om adem te halen. Goed zo. Niet stoppen."
+#~ msgid "Click to add a new ownCloud account"
+#~ msgstr "Klik om een nieuw ownCloud-account toe te voegen"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:66
-msgid "Don't forget to drink some water"
-msgstr "Vergeet niet om water te drinken"
+#~ msgid "ownCloud"
+#~ msgstr "ownCloud"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:67
-msgid "Remember to take some time off"
-msgstr "Vergeet niet om wat tijd vrij te nemen"
+#~ msgid "Click to add a new Microsoft Exchange account"
+#~ msgstr "Klik om een nieuw Microsoft Exchange-account toe te voegen"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:68
-msgid "Eat fruits if you can 🍐️"
-msgstr "Eet fruit als het kan🍐️"
+#~ msgid "Microsoft Exchange"
+#~ msgstr "Microsoft Exchange"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:69
-msgid "Take care of yourself"
-msgstr "Zorg goed voor uzelf"
+#~ msgid "Or you can just store your tasks on this computer"
+#~ msgstr "Of u kunt taken gewoon opslaan op deze computer"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:70
-msgid "Remember to have some fun"
-msgstr "Vergeet niet om ook plezier te hebben"
+#~ msgid "Did you drink some water today?"
+#~ msgstr "Heeft u water gedronken vandaag?"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:71
-msgid "You're doing great"
-msgstr "U doet het goed"
+#~ msgid "What are your goals for today?"
+#~ msgstr "Wat zijn uw doelen voor vandaag?"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:76
-msgid "Smile, breathe and go slowly"
-msgstr "Lach, adem en doe kalm aan"
+#~ msgid "Can you let your creativity flow?"
+#~ msgstr "Kunt u uw creativiteit de vrije loop laten?"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:77
-msgid "Wherever you go, there you are"
-msgstr "Waar u gaat, daar bent u"
+#~ msgid "How are you feeling right now?"
+#~ msgstr "Hoe voelt u zich nu?"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:78
-msgid "Working hard is always rewarded"
-msgstr "Hard werken is altijd lonend"
+#~ msgid "At what point is it good enough?"
+#~ msgstr "Wanneer is het goed genoeg?"
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:79
-msgid "Keep calm"
-msgstr "Weest rustig"
+#~ msgid "Remember to breathe. Good. Don't stop."
+#~ msgstr "Vergeet niet om adem te halen. Goed zo. Niet stoppen."
 
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:80
-msgid "You can do it"
-msgstr "U kunt het"
+#~ msgid "Don't forget to drink some water"
+#~ msgstr "Vergeet niet om water te drinken"
+
+#~ msgid "Remember to take some time off"
+#~ msgstr "Vergeet niet om wat tijd vrij te nemen"
+
+#~ msgid "Eat fruits if you can 🍐️"
+#~ msgstr "Eet fruit als het kan🍐️"
+
+#~ msgid "Take care of yourself"
+#~ msgstr "Zorg goed voor uzelf"
+
+#~ msgid "Remember to have some fun"
+#~ msgstr "Vergeet niet om ook plezier te hebben"
+
+#~ msgid "You're doing great"
+#~ msgstr "U doet het goed"
+
+#~ msgid "Smile, breathe and go slowly"
+#~ msgstr "Lach, adem en doe kalm aan"
+
+#~ msgid "Wherever you go, there you are"
+#~ msgstr "Waar u gaat, daar bent u"
+
+#~ msgid "Working hard is always rewarded"
+#~ msgstr "Hard werken is altijd lonend"
+
+#~ msgid "Keep calm"
+#~ msgstr "Weest rustig"
+
+#~ msgid "You can do it"
+#~ msgstr "U kunt het"
 
 # De liefde verspreiden is wel erg theatraal.
-#: src/plugins/peace/gtd-peace-omni-area-addin.c:81
-msgid "Meanwhile, spread the love ♥️"
-msgstr "Doe intussen iets leuks"
+#~ msgid "Meanwhile, spread the love ♥️"
+#~ msgstr "Doe intussen iets leuks"
 
-#: src/plugins/scheduled-panel/gtd-panel-scheduled.c:343
-msgid "Scheduled"
-msgstr "Gepland"
+#~ msgid "Scheduled"
+#~ msgstr "Gepland"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.c:419
+#~ msgid "Loading…"
+#~ msgstr "Laden…"
+
+#~ msgid "New List"
+#~ msgstr "Nieuwe lijst"
+
+#~ msgid "No more tasks left"
+#~ msgstr "Geen taken meer"
+
+#~ msgid "Nothing else to do here"
+#~ msgstr "Niets meer te doen hier"
+
+#~ msgid "You made it!"
+#~ msgstr "Gelukt!"
+
+#~ msgid "Looks like there’s nothing else left here"
+#~ msgstr "Het lijkt erop dat hier niets meer te doen is"
+
 #, c-format
-msgid "Task list <b>%s</b> removed"
-msgstr "Takenlijst <b>%s</b> verwijderd"
+#~ msgid "%d task for today"
+#~ msgid_plural "%d tasks for today"
+#~ msgstr[0] "%d taak voor vandaag"
+#~ msgstr[1] "%d taken voor vandaag"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Laden…"
-
-#. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Gearchiveerd"
-
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Geen gearchiveerde lijsten"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-msgid "Unarchive"
-msgstr "Dearchiveren"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
-msgid "Archive"
-msgstr "Archiveren"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.c:233
-msgid "An error occurred while updating a task"
-msgstr "Er is een fout opgetreden bij het bijwerken van een taak"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
-msgid "Rename"
-msgstr "Hernoemen"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
-msgid "Clear completed tasks…"
-msgstr "Voltooide taken wissen…"
-
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
-msgid "Delete"
-msgstr "Verwijderen"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:407
-msgid "Close"
-msgstr "Sluiten"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:444
-msgid "Details"
-msgstr "Details"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:469
-msgid "Task Lists"
-msgstr "Takenlijsten"
-
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:32
-msgid "New List"
-msgstr "Nieuwe lijst"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:53
-msgid "No more tasks left"
-msgstr "Geen taken meer"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:54
-msgid "Nothing else to do here"
-msgstr "Niets meer te doen hier"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:55
-msgid "You made it!"
-msgstr "Gelukt!"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:56
-msgid "Looks like there’s nothing else left here"
-msgstr "Het lijkt erop dat hier niets meer te doen is"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:94
-#, c-format
-msgid "%d task for today"
-msgid_plural "%d tasks for today"
-msgstr[0] "%d taak voor vandaag"
-msgstr[1] "%d taken voor vandaag"
-
-#: src/plugins/today-panel/gtd-today-omni-area-addin.c:109
-msgid "No tasks scheduled for today"
-msgstr "Vandaag geen taken gepland"
+#~ msgid "No tasks scheduled for today"
+#~ msgstr "Vandaag geen taken gepland"
 
 #~ msgid "To Do"
 #~ msgstr "Taken"
@@ -583,12 +573,6 @@ msgstr "Vandaag geen taken gepland"
 # De liefde verspreiden is wel erg theatraal.
 #~ msgid "Meanwhile, spread the love"
 #~ msgstr "Doe intussen iets leuks"
-
-#~ msgid "Tasks Will Appear Here"
-#~ msgstr "Taken zullen hier verschijnen"
-
-#~ msgid "Add Tasks…"
-#~ msgstr "Taken toevoegen…"
 
 #~ msgid "Add More Tasks…"
 #~ msgstr "Meer taken toevoegen…"
@@ -706,9 +690,6 @@ msgstr "Vandaag geen taken gepland"
 
 #~ msgid "Select a Todo.txt-formatted file:"
 #~ msgstr "Kies een bestand geformatteerd als Todo.txt:"
-
-#~ msgid "Select a file"
-#~ msgstr "Kies een bestand"
 
 #~ msgid "Error opening Todo.txt file"
 #~ msgstr "Kan bestand Todo.txt niet openen"
