@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-09-07 00:23+0000\n"
-"PO-Revision-Date: 2025-09-07 08:34+0800\n"
+"POT-Creation-Date: 2025-10-23 20:38+0000\n"
+"PO-Revision-Date: 2025-10-24 07:44+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Gtranslator 48.0\n"
+"X-Generator: Gtranslator 49.0\n"
 "X-DamnedLies-Scope: partial\n"
 
 #: data/org.gnome.Todo.desktop.in.in:2
@@ -35,8 +35,8 @@ msgstr "管理您的任务"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:12
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "Task;Productivity;Todo;Endeavor;待办事项;生产力;任务;努力;奋斗;"
+msgid "Tasks;Productivity;Todo;Endeavor;"
+msgstr "Tasks;Productivity;Todo;Endeavor;待办事项;生产力;任务;努力;奋斗;"
 
 #: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
