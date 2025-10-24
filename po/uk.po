@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-09-07 11:51+0000\n"
-"PO-Revision-Date: 2025-09-07 19:24+0300\n"
+"POT-Creation-Date: 2025-10-23 23:45+0000\n"
+"PO-Revision-Date: 2025-10-24 20:46+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -35,8 +35,9 @@ msgstr "Керування вашими завданнями"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:12
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "Задача;Продуктивність;Зробити;;Endeavor;Індевор;"
+#| msgid "Task;Productivity;Todo;Endeavor;"
+msgid "Tasks;Productivity;Todo;Endeavor;"
+msgstr "Завдання;Задача;Продуктивність;Зробити;;Endeavor;Індевор;"
 
 #: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
@@ -205,7 +206,6 @@ msgstr "Під час створення списку завдань стала�
 
 #: src/gui/gtd-new-task-row.c:90
 #, c-format
-#| msgid "Select a file"
 msgid "Select list"
 msgstr "Вибрати список"
 
