@@ -11,90 +11,78 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-01-12 11:03+0000\n"
-"PO-Revision-Date: 2025-01-21 21:52+0100\n"
+"POT-Creation-Date: 2025-10-29 10:59+0000\n"
+"PO-Revision-Date: 2025-11-08 08:28+0100\n"
 "Last-Translator: Мирослав Николић <miroslavnikolic@rocketmail.com>\n"
 "Language-Team: Serbian <српски <gnome-sr@googlegroups.org>>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : "
-"n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || "
+"n%100>=20) ? 1 : 2;\n"
 "X-Project-Style: gnome\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.6\n"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:6
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:115
-#: src/gui/gtd-window.ui:119 src/main.c:37
+#: data/org.gnome.Todo.desktop.in.in:2 src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
+#: src/main.c:37
 msgid "Endeavour"
 msgstr "Роковник"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:4
+#: data/org.gnome.Todo.desktop.in.in:3 src/appdata/org.gnome.Todo.appdata.xml.in.in:14
 msgid "Manage your tasks"
 msgstr "Управљајте вашим задацима"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:10
-msgid ""
-"Endeavour is a task management application designed for simplicity. Save and "
-"order your todos. Manage multiple todo lists. And more"
-msgstr ""
-"Роковник је програм за управљање задацима осмишљен да буде једноставан. "
-"Сачувајте и средите ваше обавезе. Управљајте многоструким списковима "
-"обавеза. И још тога"
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Todo.desktop.in.in:12
+msgid "Tasks;Productivity;Todo;Endeavor;"
+msgstr "задатак;продуктивност;заказано;ендеавор;zadaci;produktivnost;zakazano;endeavor;Task;Productivity;Todo;"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:23
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
+msgid ""
+"Endeavour is a task management application designed for simplicity. Save and order your todos. Manage "
+"multiple todo lists. And more"
+msgstr ""
+"Роковник је програм за управљање задацима осмишљен да буде једноставан. Сачувајте и средите ваше обавезе. "
+"Управљајте многоструким списковима обавеза. И још тога"
+
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:35
 msgid "Empty state"
 msgstr "Празно стање"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:27
+#: src/appdata/org.gnome.Todo.appdata.xml.in.in:39
 msgid "Task lists"
 msgstr "Спискови задатака"
 
-#: data/appdata/org.gnome.Todo.appdata.xml.in.in:159
-msgid "Jamie Murphy"
-msgstr "Џами Марфи"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Todo.desktop.in.in:13
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr ""
-"задатак;продуктивност;заказано;ендеавор;zadaci;produktivnost;zakazano;"
-"endeavor;Task;Productivity;Todo;"
-
-#: data/org.gnome.todo.gschema.xml:6
+#: data/org.gnome.todo.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Увећан прозор"
 
-#: data/org.gnome.todo.gschema.xml:7
+#: data/org.gnome.todo.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Стање увећања прозора"
 
-#: data/org.gnome.todo.gschema.xml:11
+#: data/org.gnome.todo.gschema.xml.in:11
 msgid "Window size"
 msgstr "Величина прозора"
 
-#: data/org.gnome.todo.gschema.xml:12
+#: data/org.gnome.todo.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Величина прозора (ширина и висина)."
 
-#: data/org.gnome.todo.gschema.xml:16
+#: data/org.gnome.todo.gschema.xml.in:16
 msgid "First run of Endeavour"
 msgstr "Прво покретање Роковника"
 
-#: data/org.gnome.todo.gschema.xml:17
-msgid ""
-"Whether it’s the first run of Endeavour (to run the initial setup) or not"
-msgstr ""
-"Да ли је Роковник први пут покренут или не (зарад покретања почетног "
-"подешавања)"
+#: data/org.gnome.todo.gschema.xml.in:17
+msgid "Whether it’s the first run of Endeavour (to run the initial setup) or not"
+msgstr "Да ли је Роковник први пут покренут или не (зарад покретања почетног подешавања)"
 
-#: data/org.gnome.todo.gschema.xml:21
+#: data/org.gnome.todo.gschema.xml.in:21
 msgid "Default provider to add new lists to"
 msgstr "Подразумевана путања за смештај нових спискова"
 
-#: data/org.gnome.todo.gschema.xml:22
+#: data/org.gnome.todo.gschema.xml.in:22
 msgid "The identifier of the default provider to add new lists to"
 msgstr "Одређује место подразумеване путање за смештај нових спискова"
 
@@ -114,32 +102,33 @@ msgstr "На овом рачунару"
 msgid "Local"
 msgstr "Локално"
 
-#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434
-#: src/engine/gtd-task-list-eds.c:458
+#: src/engine/gtd-task-list-eds.c:407 src/engine/gtd-task-list-eds.c:434 src/engine/gtd-task-list-eds.c:458
 msgid "Error fetching tasks from list"
 msgstr "Грешка приликом преузимања задатака из списка"
 
-#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:116
+#: src/engine/gtd-task-list-eds.c:828 src/gui/gtd-panel-inbox.c:113
 msgid "Inbox"
 msgstr "Сандуче"
 
-#: src/gui/gtd-application.c:65
+#. FIXME: This is only really useful if Endeavour is ran as a service. Is that desired functionality?
+#: src/gui/gtd-application.c:63
 msgid "Quit Endeavour"
 msgstr "Затвори Роковник"
 
-#: src/gui/gtd-application.c:66
+#: src/gui/gtd-application.c:64
 msgid "Enable debug messages"
 msgstr "Омогући поруке за прочишћавање"
 
-#: src/gui/gtd-application.c:67
-msgid "Print version information and exit"
-msgstr "Испиши податке о издању и изађи"
+#: src/gui/gtd-application.c:65
+msgid "Print version information"
+msgstr "Исписује податке о издању"
 
-#: src/gui/gtd-application.c:118
-msgid "Copyright © 2015–2022 The Endeavour authors"
-msgstr "Ауторска права © 2015–2022 аутори Роковника"
+#: src/gui/gtd-application.c:82
+#, c-format
+msgid "Copyright © 2015–%d The Endeavour authors"
+msgstr "Ауторска права © 2015–%d аутори Роковника"
 
-#: src/gui/gtd-application.c:125
+#: src/gui/gtd-application.c:176
 msgid "translator-credits"
 msgstr ""
 "Милош Поповић <gpopac@gmail.com>\n"
@@ -149,8 +138,7 @@ msgstr ""
 "\n"
 "http://prevod.org — превод на српски језик"
 
-#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:113
-#: src/gui/gtd-panel-next-week.c:116
+#: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:110 src/gui/gtd-panel-next-week.c:113
 msgid "No date set"
 msgstr "Није постављен датум"
 
@@ -179,13 +167,54 @@ msgctxt "taskdate"
 msgid "None"
 msgstr "Ништа"
 
-#. Translators: %1$s is the task list name, %2$s is the provider name
+#: src/gui/gtd-new-task-list-dialog.blp:5
+msgid "New Task List"
+msgstr "Нови списак задатака"
+
+#: src/gui/gtd-new-task-list-dialog.blp:16
+msgid "Create a Task List"
+msgstr "Направи списак задатака"
+
+#: src/gui/gtd-new-task-list-dialog.blp:19
+msgid "Task List Name"
+msgstr "Назив списка задатака"
+
+#: src/gui/gtd-new-task-list-dialog.blp:25
+msgid "Color"
+msgstr "Боја"
+
+#: src/gui/gtd-new-task-list-dialog.blp:33
+msgid "Connect to an Online Task List"
+msgstr "Повежи се на списак задатака на мрежи"
+
+#: src/gui/gtd-new-task-list-dialog.blp:36
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it through the <a href=\"GOA\">online "
+"account settings</a>."
+msgstr ""
+"Ако календар припада једном од ваших налога на мрежи, можете да га додате у <a href=\"GOA\">поставкама "
+"налога на мрежи</a>."
+
+#: src/gui/gtd-new-task-list-dialog.blp:53
+msgid "Create _List"
+msgstr "Н_аправи списак"
+
+#: src/gui/gtd-new-task-list-dialog.c:69
+msgid "An error occurred while creating a task list"
+msgstr "Јавила се грешка приликом прављења списка задатака"
+
 #: src/gui/gtd-new-task-row.c:90
+#, c-format
+msgid "Select list"
+msgstr "Изаберите списак"
+
+#. Translators: %1$s is the task list name, %2$s is the provider name
+#: src/gui/gtd-new-task-row.c:102
 #, c-format
 msgid "%1$s \t <small>%2$s</small>"
 msgstr "%1$s \t <small>%2$s</small>"
 
-#: src/gui/gtd-new-task-row.c:127
+#: src/gui/gtd-new-task-row.c:139
 msgid "An error occurred while creating a task"
 msgstr "Јавила се грешка приликом прављења задатка"
 
@@ -198,7 +227,7 @@ msgstr "Нови задатак…"
 #. * have plurals, some languages reuse the singular form for numbers
 #. * like 21, 31, 41, etc.
 #.
-#: src/gui/gtd-panel-all-tasks.c:126
+#: src/gui/gtd-panel-all-tasks.c:123
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -207,47 +236,44 @@ msgstr[1] "пре %d дана"
 msgstr[2] "пре %d дана"
 msgstr[3] "јуче"
 
-#: src/gui/gtd-panel-all-tasks.c:130 src/gui/gtd-task-row.c:133
+#: src/gui/gtd-panel-all-tasks.c:127 src/gui/gtd-task-row.c:133
 msgid "Yesterday"
 msgstr "Јуче"
 
-#: src/gui/gtd-panel-all-tasks.c:134 src/gui/gtd-panel-next-week.c:128
-#: src/gui/gtd-panel-today.c:152 src/gui/gtd-panel-today.c:270
-#: src/gui/gtd-task-row.c:125
+#: src/gui/gtd-panel-all-tasks.c:131 src/gui/gtd-panel-next-week.c:125 src/gui/gtd-panel-today.c:149
+#: src/gui/gtd-panel-today.c:267 src/gui/gtd-task-row.c:125
 msgid "Today"
 msgstr "Данас"
 
-#: src/gui/gtd-panel-all-tasks.c:138 src/gui/gtd-panel-next-week.c:132
-#: src/gui/gtd-task-row.c:129
+#: src/gui/gtd-panel-all-tasks.c:135 src/gui/gtd-panel-next-week.c:129 src/gui/gtd-task-row.c:129
 msgid "Tomorrow"
 msgstr "Сутра"
 
-#: src/gui/gtd-panel-all-tasks.c:322
+#: src/gui/gtd-panel-all-tasks.c:319
 msgid "All"
 msgstr "Све"
 
-#: src/gui/gtd-panel-next-week.c:124 src/gui/gtd-panel-today.c:143
+#: src/gui/gtd-panel-next-week.c:121 src/gui/gtd-panel-today.c:140
 msgid "Overdue"
 msgstr "Прекорачени"
 
-#: src/gui/gtd-panel-next-week.c:362
+#: src/gui/gtd-panel-next-week.c:359
 msgid "Next 7 Days"
 msgstr "У следећих 7 дана"
 
-#: src/gui/gtd-panel-task-list.c:208
+#: src/gui/gtd-panel-task-list.c:206
 msgid "Unarchive"
 msgstr "Распакуј"
 
-#: src/gui/gtd-panel-task-list.c:208 src/gui/gtd-panel-task-list.ui:52
+#: src/gui/gtd-panel-task-list.c:206 src/gui/gtd-panel-task-list.ui:52
 msgid "Archive"
 msgstr "Запакуј"
 
-#: src/gui/gtd-panel-task-list.c:233
+#: src/gui/gtd-panel-task-list.c:237
 msgid "An error occurred while updating a task"
 msgstr "Дошло је до грешке приликом освежавања задатка"
 
-#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81
-#: src/gui/gtd-panel-task-list.ui:96
+#: src/gui/gtd-panel-task-list.ui:37 src/gui/gtd-panel-task-list.ui:81 src/gui/gtd-panel-task-list.ui:96
 msgid "Rename"
 msgstr "Преименуј"
 
@@ -259,124 +285,76 @@ msgstr "Очисти завршене задатке…"
 msgid "Delete"
 msgstr "Обриши"
 
-#: src/gui/gtd-provider-popover.c:97
-msgid "An error occurred while creating a task list"
-msgstr "Јавила се грешка приликом прављења списка задатака"
+#: src/gui/gtd-sidebar.blp:31
+msgid "Lists"
+msgstr "Спискови"
 
-#: src/gui/gtd-provider-popover.ui:25
-msgid "Create _List"
-msgstr "Н_аправи списак"
+#: src/gui/gtd-sidebar.blp:51
+msgctxt "Translators: 'archived' as in 'archived task lists'"
+msgid "Archived"
+msgstr "Архивирани"
 
-#: src/gui/gtd-provider-popover.ui:42
-msgid "_Cancel"
-msgstr "От_кажи"
+#: src/gui/gtd-sidebar.blp:90
+msgid "Archived"
+msgstr "Архивирани"
 
-#: src/gui/gtd-provider-popover.ui:55
-msgid "List Name"
-msgstr "Назив списка"
+#: src/gui/gtd-sidebar.blp:106
+msgid "No Archived Lists"
+msgstr "Нема спискова архивираних"
 
-#: src/gui/gtd-provider-popover.ui:116
-msgid "Select a storage location"
-msgstr "Изаберите место складишта"
-
-#: src/gui/gtd-provider-row.ui:60
-msgid "Off"
-msgstr "Искључено"
-
-#: src/gui/gtd-provider-selector.ui:22
-msgid "Click to add a new Google account"
-msgstr "Притисните да додате нови Гугл налог"
-
-#: src/gui/gtd-provider-selector.ui:38
-msgid "Google"
-msgstr "Гугл"
-
-#: src/gui/gtd-provider-selector.ui:48
-msgid "Click to add a new ownCloud account"
-msgstr "Притисните да додате нови налог за мојОблак"
-
-#: src/gui/gtd-provider-selector.ui:64
-msgid "ownCloud"
-msgstr "мојОблак"
-
-#: src/gui/gtd-provider-selector.ui:74
-msgid "Click to add a new Microsoft Exchange account"
-msgstr "Притисните да додате нови налог Мајкрософтове размене"
-
-#: src/gui/gtd-provider-selector.ui:90
-msgid "Microsoft Exchange"
-msgstr "Мајкрософтова размена"
-
-#: src/gui/gtd-provider-selector.ui:103
-msgid "Or you can just store your tasks on this computer"
-msgstr "Или само чувајте ваше задатке на овом рачунару"
-
-#: src/gui/gtd-sidebar-provider-row.ui:64
-msgid "Loading…"
-msgstr "Учитавам…"
-
-#: src/gui/gtd-sidebar.c:419
+#: src/gui/gtd-sidebar.c:347
 #, c-format
 msgid "Task list <b>%s</b> removed"
 msgstr "Списак задатака <b>„%s“</b> је уклоњен"
 
-#: src/gui/gtd-sidebar.c:422 src/gui/gtd-task-list-view.c:454
+#: src/gui/gtd-sidebar.c:350 src/gui/gtd-task-list-view.c:455
 msgid "Undo"
 msgstr "Опозови"
 
-#. Translators: 'archived' as in 'archived task lists'
-#: src/gui/gtd-sidebar.ui:90
-msgid "Archived"
-msgstr "Архивирани"
+#: src/gui/gtd-sidebar-provider-group.blp:17
+msgid "Add New List to This Provider"
+msgstr "Додај нови списак овом достављачу"
 
-#: src/gui/gtd-sidebar.ui:127
-msgid "No Archived Lists"
-msgstr "Нема спискова архивираних"
-
-#: src/gui/gtd-task-list-view.c:436
+#: src/gui/gtd-task-list-view.c:437
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Задатак <b>%s</b> уклоњен"
 
-#: src/gui/gtd-task-list-view.ui:69
+#: src/gui/gtd-task-list-view.ui:65
 msgid "Tasks Will Appear Here"
 msgstr "Задаци биће приказани овде"
 
-#: src/gui/gtd-task-list-view.ui:78
+#: src/gui/gtd-task-list-view.ui:74
 msgid "Add Tasks..."
 msgstr "Додај задатке…"
 
-#: src/gui/gtd-window.c:104
-msgid ""
-"This is a development build of Endeavour. You may experience errors, wrong "
-"behaviors, and data loss."
-msgstr ""
-"Ово је развојно издање Роковника. Можете наићи на грешке, лоше понашање и "
-"губитак података."
+#: src/gui/gtd-window.blp:48
+msgid "Main Menu"
+msgstr "Главни изборник"
 
-#: src/gui/gtd-window.c:363
-msgid "Close"
-msgstr "Затвори"
-
-#: src/gui/gtd-window.c:400
-msgid "Details"
-msgstr "Појединости"
-
-#: src/gui/gtd-window.ui:45
-msgid "New List"
-msgstr "Нови списак"
-
-#: src/gui/menus.ui:7
+#: src/gui/gtd-window.blp:70 src/gui/menus.ui:7
 msgid "_Help"
 msgstr "По_моћ"
 
-#: src/gui/menus.ui:11
+#: src/gui/gtd-window.blp:75 src/gui/menus.ui:11
 msgid "_Keyboard Shortcuts"
 msgstr "_Пречице тастатуре"
 
-#: src/gui/menus.ui:15
+#: src/gui/gtd-window.blp:80 src/gui/menus.ui:15
 msgid "_About Endeavour"
 msgstr "_О Роковнику"
+
+#: src/gui/gtd-window.c:96
+msgid "This is a development build of Endeavour. You may experience errors, wrong behaviors, and data loss."
+msgstr "Ово је развојно издање Роковника. Можете наићи на грешке, лоше понашање и губитак података."
+
+#: src/gui/gtd-window.c:264
+msgid "Close"
+msgstr "Затвори"
+
+#: src/gui/gtd-window.c:300
+msgid "Details"
+msgstr "Појединости"
 
 #: src/gui/shortcuts-dialog.ui:14
 msgctxt "shortcut window"
@@ -402,6 +380,45 @@ msgstr "Премешта панел/преглед горе"
 msgctxt "shortcut window"
 msgid "Move to the panel/view below"
 msgstr "Премешта панел/преглед доле"
+
+#~ msgid "Jamie Murphy"
+#~ msgstr "Џами Марфи"
+
+#~ msgid "_Cancel"
+#~ msgstr "От_кажи"
+
+#~ msgid "Select a storage location"
+#~ msgstr "Изаберите место складишта"
+
+#~ msgid "Off"
+#~ msgstr "Искључено"
+
+#~ msgid "Click to add a new Google account"
+#~ msgstr "Притисните да додате нови Гугл налог"
+
+#~ msgid "Google"
+#~ msgstr "Гугл"
+
+#~ msgid "Click to add a new ownCloud account"
+#~ msgstr "Притисните да додате нови налог за мојОблак"
+
+#~ msgid "ownCloud"
+#~ msgstr "мојОблак"
+
+#~ msgid "Click to add a new Microsoft Exchange account"
+#~ msgstr "Притисните да додате нови налог Мајкрософтове размене"
+
+#~ msgid "Microsoft Exchange"
+#~ msgstr "Мајкрософтова размена"
+
+#~ msgid "Or you can just store your tasks on this computer"
+#~ msgstr "Или само чувајте ваше задатке на овом рачунару"
+
+#~ msgid "Loading…"
+#~ msgstr "Учитавам…"
+
+#~ msgid "New List"
+#~ msgstr "Нови списак"
 
 #~ msgid "Manage your personal tasks"
 #~ msgstr "Управљајте личним задацима"
@@ -487,9 +504,6 @@ msgstr "Премешта панел/преглед доле"
 #~ msgid "Scheduled"
 #~ msgstr "Заказано"
 
-#~ msgid "Task Lists"
-#~ msgstr "Спискови задатака"
-
 #~ msgid "No more tasks left"
 #~ msgstr "Нема више задатака"
 
@@ -522,12 +536,8 @@ msgstr "Премешта панел/преглед доле"
 #~ msgid "Style Variant"
 #~ msgstr "Варијанта стила"
 
-#~ msgid ""
-#~ "Use the light or dark variant of the GTK theme and/or GtkSourceView style "
-#~ "scheme."
-#~ msgstr ""
-#~ "Користи светлу или тамну варијацију Гтк теме и/или стилске шеме "
-#~ "„GtkSourceView“-а."
+#~ msgid "Use the light or dark variant of the GTK theme and/or GtkSourceView style scheme."
+#~ msgstr "Користи светлу или тамну варијацију Гтк теме и/или стилске шеме „GtkSourceView“-а."
 
 #~ msgid "Get some rest now"
 #~ msgstr "Одморите се малко, попијте кафицу"
@@ -600,11 +610,8 @@ msgstr "Премешта панел/преглед доле"
 #~ msgid "Endeavour cannot connect to Todoist due to network issue"
 #~ msgstr "Роковник не може да се повеже на „Todoist“ због проблема у мрежи"
 
-#~ msgid ""
-#~ "Not able to communicate with Todoist. Please check your internet "
-#~ "connectivity."
-#~ msgstr ""
-#~ "Не могу да комуницирам са „Todoist“-ом. Проверите повезаност на Интернет."
+#~ msgid "Not able to communicate with Todoist. Please check your internet connectivity."
+#~ msgstr "Не могу да комуницирам са „Todoist“-ом. Проверите повезаност на Интернет."
 
 #~ msgid "Error fetching Todoist account key"
 #~ msgstr "Грешка добављања кључа налога Роковника"
@@ -612,22 +619,13 @@ msgstr "Премешта панел/преглед доле"
 #~ msgid "Please ensure that Todoist account is correctly configured."
 #~ msgstr "Проверите да ли је налог Роковника исправно подешен."
 
-#~| msgid ""
-#~| "GNOME To Do doesn’t have the necessary permissions to perform this "
-#~| "action: %s"
-#~ msgid ""
-#~ "Endeavour doesn’t have the necessary permissions to perform this action: "
-#~ "%s"
+#~| msgid "GNOME To Do doesn’t have the necessary permissions to perform this action: %s"
+#~ msgid "Endeavour doesn’t have the necessary permissions to perform this action: %s"
 #~ msgstr "Роковник нема потребна овлашћења за извршавање ове радње: %s"
 
-#~| msgid ""
-#~| "Invalid response received from Todoist servers. Please reload GNOME To "
-#~| "Do."
-#~ msgid ""
-#~ "Invalid response received from Todoist servers. Please reload Endeavour."
-#~ msgstr ""
-#~ "Добијен је неисправан одговор са сервера „Todoist“. Поново учитајте "
-#~ "Роковник."
+#~| msgid "Invalid response received from Todoist servers. Please reload GNOME To Do."
+#~ msgid "Invalid response received from Todoist servers. Please reload Endeavour."
+#~ msgstr "Добијен је неисправан одговор са сервера „Todoist“. Поново учитајте Роковник."
 
 #~ msgid "An error occurred while updating a Todoist task"
 #~ msgstr "Јавила се грешка приликом ажурирања списка на серверу Роковника"
@@ -656,25 +654,19 @@ msgstr "Премешта панел/преглед доле"
 #~ msgid "Select a Todo.txt-formatted file:"
 #~ msgstr "Изаберите датотеку обликовану као „Роковник.txt“:"
 
-#~ msgid "Select a file"
-#~ msgstr "Изаберите датотеку"
-
 #~ msgid "Error opening Todo.txt file"
 #~ msgstr "Грешка при отварању Todo.txt датотеке"
 
 # Изгледа да је у питању формат. https://github.com/todotxt/todo.txt/blob/master/README.md
 #~ msgid ""
-#~ "<b>Warning!</b> Todo.txt support is experimental and unstable. You may "
-#~ "experience instability, errors and eventually data loss. It is not "
-#~ "recommended to use Todo.txt integration on production systems."
+#~ "<b>Warning!</b> Todo.txt support is experimental and unstable. You may experience instability, errors and "
+#~ "eventually data loss. It is not recommended to use Todo.txt integration on production systems."
 #~ msgstr ""
-#~ "<b>Упозорење!</b> Подршка за Todo.txt је у пробној фази и може бити "
-#~ "нестабилна. Могуће су грешке и губитак података. Не препоручујемо "
-#~ "коришћење Todo.txt подршке на продукционим системима."
+#~ "<b>Упозорење!</b> Подршка за Todo.txt је у пробној фази и може бити нестабилна. Могуће су грешке и "
+#~ "губитак података. Не препоручујемо коришћење Todo.txt подршке на продукционим системима."
 
 #~ msgid "Error while opening the file monitor. Todo.txt will not be monitored"
-#~ msgstr ""
-#~ "Грешка отварања пратиоца датотека. Датотека Роковника се неће пратити"
+#~ msgstr "Грешка отварања пратиоца датотека. Датотека Роковника се неће пратити"
 
 #~ msgid "Todo.txt"
 #~ msgstr "Роковник.txt"
@@ -767,8 +759,7 @@ msgstr "Премешта панел/преглед доле"
 #~ msgstr "Избирач текућег списка"
 
 #~ msgid "The current list selector. Can be “grid” or “list”."
-#~ msgstr ""
-#~ "Избирач текућег списка. Може бити „grid“ (мрежа) или „list“ (списак)."
+#~ msgstr "Избирач текућег списка. Може бити „grid“ (мрежа) или „list“ (списак)."
 
 #~ msgid "_Priority"
 #~ msgstr "_Важност"
@@ -811,8 +802,7 @@ msgstr "Премешта панел/преглед доле"
 #~ msgstr "Ауторска права © %1$d аутори Роковника"
 
 #~ msgid "Removing this task will also remove its subtasks. Remove anyway?"
-#~ msgstr ""
-#~ "Уклањање овог задатка уклониће и све његове подзадатке. Да уклоним ипак?"
+#~ msgstr "Уклањање овог задатка уклониће и све његове подзадатке. Да уклоним ипак?"
 
 #~ msgid "Once removed, the tasks cannot be recovered."
 #~ msgstr "Након уклањања, задатак не може да се поврати."
@@ -910,23 +900,18 @@ msgstr "Премешта панел/преглед доле"
 #~ msgid "Unrecognized token in a Todo.txt line"
 #~ msgstr "Непознат симбол у реду датотеке Роковника"
 
-#~ msgid ""
-#~ "To Do cannot recognize some tags in your Todo.txt file. Some tasks may "
-#~ "not be loaded"
-#~ msgstr ""
-#~ "Роковник не може да препозна неке ознаке у вашој датотеци Роковника. Неки "
-#~ "задаци неће бити учитани"
+#~ msgid "To Do cannot recognize some tags in your Todo.txt file. Some tasks may not be loaded"
+#~ msgstr "Роковник не може да препозна неке ознаке у вашој датотеци Роковника. Неки задаци неће бити учитани"
 
 #~ msgid "No task list found for some tasks"
 #~ msgstr "Нисам нашао списак задатака за неке задатке"
 
 #~ msgid ""
-#~ "Some of the tasks in your Todo.txt file do not have a task list. To Do "
-#~ "supports tasks with a task list. Please add a list to all your tasks"
+#~ "Some of the tasks in your Todo.txt file do not have a task list. To Do supports tasks with a task list. "
+#~ "Please add a list to all your tasks"
 #~ msgstr ""
-#~ "Неки од задатака у вашој датотеци Роковника немају списак задатака. "
-#~ "Роковник подржава задатке са списком задатака. Додајте списак свим вашим "
-#~ "задацима"
+#~ "Неки од задатака у вашој датотеци Роковника немају списак задатака. Роковник подржава задатке са списком "
+#~ "задатака. Додајте списак свим вашим задацима"
 
 #~ msgid "Setting new color for task list"
 #~ msgstr "Постављам нову боју списка са задацима"
