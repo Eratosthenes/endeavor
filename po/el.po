@@ -8,10 +8,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-08-24 15:54+0000\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
+"POT-Creation-Date: 2023-01-25 16:08+0000\n"
 "PO-Revision-Date: 2021-09-03 11:02+0300\n"
-"Last-Translator: Efstathios Iosifidis <eiosifidis@gnome.org>\n"
+"Last-Translator: Giannis Antypas <gianni.antypas@gmail.com>\n"
 "Language-Team: Greek, Modern (1453-) <gnome-el-list@gnome.org>\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
@@ -22,21 +22,27 @@ msgstr ""
 "X-Project-Style: gnome\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:130
-#: src/gui/gtd-omni-area.ui:44 src/main.c:38
-msgid "To Do"
-msgstr "Εργασίες"
+#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:133
+#: src/gui/gtd-omni-area.ui:45 src/main.c:37
+msgid "Endeavour"
+msgstr "Endeavour"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:8
 msgid "Task manager for GNOME"
 msgstr "Διαχειριστής εργασιών για το GNOME"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:11
+#, fuzzy
+#| msgid ""
+#| "GNOME To Do is a task management application designed to integrate with "
+#| "GNOME. Save and order your todos. Manage multiple todo lists. Keep your "
+#| "todos on your computer or sync them with cloud providers. Customize your "
+#| "experience with plugins."
 msgid ""
-"GNOME To Do is a task management application designed to integrate with "
-"GNOME. Save and order your todos. Manage multiple todo lists. Keep your "
-"todos on your computer or sync them with cloud providers. Customize your "
-"experience with plugins."
+"Endeavour is a task management application designed to integrate with GNOME. "
+"Save and order your todos. Manage multiple todo lists. Keep your todos on "
+"your computer or sync them with cloud providers. Customize your experience "
+"with plugins."
 msgstr ""
 "Οι «Εργασίες GNOME» μια απλή εφαρμογή διαχείρισης εργασιών σχεδιασμένη ώστε "
 "να ενσωματώνεται στο GNOME. Αποθηκεύστε και τοποθετήστε στη σειρά τις "
@@ -55,6 +61,10 @@ msgstr "Κενή κατάσταση"
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:33
 msgid "Task lists"
 msgstr "Λίστα εργασιών"
+
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:146
+msgid "Jamie Murphy"
+msgstr "Jamie Murphy"
 
 #: data/org.gnome.Todo.desktop.in.in:4
 msgid "Manage your personal tasks"
@@ -82,12 +92,18 @@ msgid "Window size (width and height)."
 msgstr "Μέγεθος παραθύρου (πλάτος και ύψος)."
 
 #: data/org.gnome.todo.gschema.xml:16
-msgid "First run of GNOME To Do"
+#, fuzzy
+#| msgid "First run of GNOME To Do"
+msgid "First run of Endeavour"
 msgstr "Πρώτη εκτέλεση του Εργασίες GNOME"
 
 #: data/org.gnome.todo.gschema.xml:17
+#, fuzzy
+#| msgid ""
+#| "Whether it’s the first run of GNOME To Do (to run the initial setup) or "
+#| "not"
 msgid ""
-"Whether it’s the first run of GNOME To Do (to run the initial setup) or not"
+"Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr ""
 "Εάν είναι η πρώτη εκτέλεση του Εργασίες GNOME (να εκτελεστεί η αρχική "
 "διαμόρφωση) ή όχι"
@@ -116,11 +132,11 @@ msgstr "Αποκαλύφθηκε η μπάρα εργασίας"
 msgid "Whether the sidebar is revealed or not"
 msgstr "Αν η μπάρα εργασίας θα αποκαλύπτεται ή όχι"
 
-#: data/org.gnome.todo.gschema.xml:40
+#: data/org.gnome.todo.gschema.xml:41
 msgid "Style Variant"
 msgstr "Παραλλαγή στυλ"
 
-#: data/org.gnome.todo.gschema.xml:41
+#: data/org.gnome.todo.gschema.xml:42
 msgid ""
 "Use the light or dark variant of the GTK theme and/or GtkSourceView style "
 "scheme."
@@ -129,18 +145,24 @@ msgstr ""
 "GtkSourceView."
 
 #: src/gui/gtd-application.c:73
-msgid "Quit GNOME To Do"
-msgstr "Έξοδος από το Εργασίες του GNOME"
+msgid "Quit Endeavour"
+msgstr "Κλείσιμο του Endeavour"
 
 #: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Ενεργοποίηση μηνυμάτων αποσφαλμάτωσης"
 
-#: src/gui/gtd-application.c:134
-msgid "Copyright © 2015–2020 The To Do authors"
+#: src/gui/gtd-application.c:75
+msgid "Print version information and exit"
+msgstr "Εκτύπωση πληροφοριών έκδοσης και έξοδος"
+
+#: src/gui/gtd-application.c:136
+#, fuzzy
+#| msgid "Copyright © 2015–2020 The To Do authors"
+msgid "Copyright © 2015–2022 The Endeavour authors"
 msgstr "Πνευματικά δικαιώματα © 2015–2020 Οι συγγραφείς του Εργασίες"
 
-#: src/gui/gtd-application.c:139
+#: src/gui/gtd-application.c:142
 msgid "translator-credits"
 msgstr ""
 "Ελληνική μεταφραστική ομάδα του GNOME\n"
@@ -248,8 +270,8 @@ msgstr ""
 "σας"
 
 #: src/gui/gtd-initial-setup-window.ui:53
-msgid "To Do Setup"
-msgstr "Ρύθμιση εφαρμογής Εργασίες"
+msgid "Endeavour Setup"
+msgstr "Στήσιμο του Endeavour"
 
 #: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
 msgid "_Cancel"
@@ -269,7 +291,7 @@ msgstr "%1$s \t <small>%2$s</small>"
 msgid "An error occurred while creating a task"
 msgstr "Παρουσιάστηκε σφάλμα κατά τη δημιουργία εργασίας"
 
-#: src/gui/gtd-new-task-row.ui:13
+#: src/gui/gtd-new-task-row.ui:14
 msgid "New task…"
 msgstr "Νέα εργασία…"
 
@@ -322,12 +344,12 @@ msgid "Or you can just store your tasks on this computer"
 msgstr ""
 "Ή μπορείτε απλώς να αποθηκεύσετε τις εργασίες σας σε αυτόν τον υπολογιστή"
 
-#: src/gui/gtd-task-list-view.c:463
+#: src/gui/gtd-task-list-view.c:438
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "Η εργασία <b>%s</b> αφαιρέθηκε"
 
-#: src/gui/gtd-task-list-view.c:482
+#: src/gui/gtd-task-list-view.c:457
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Αναίρεση"
@@ -338,7 +360,7 @@ msgstr "Αναίρεση"
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:124
 #: src/plugins/today-panel/gtd-panel-today.c:177
 #: src/plugins/today-panel/gtd-panel-today.c:295
-#: src/plugins/welcome/gtd-welcome-workspace.ui:56
+#: src/plugins/welcome/gtd-welcome-workspace.ui:64
 msgid "Today"
 msgstr "Σήμερα"
 
@@ -355,23 +377,35 @@ msgstr "Αύριο"
 msgid "Yesterday"
 msgstr "Χθες"
 
-#: src/gui/gtd-theme-selector.ui:21
+#: src/gui/gtd-theme-selector.ui:22
+msgid "Use system style"
+msgstr "Χρήση στυλ συστήματος"
+
+#: src/gui/gtd-theme-selector.ui:35
 msgid "Light style"
 msgstr "Φωτεινό στυλ"
 
-#: src/gui/gtd-theme-selector.ui:34
+#: src/gui/gtd-theme-selector.ui:49
 msgid "Dark style"
 msgstr "Σκούρο στυλ"
 
-#: src/gui/gtd-window.c:111
+#: src/gui/gtd-window.c:99
+#, fuzzy
+#| msgid ""
+#| "This is a development build of To Do. You may experience errors, wrong "
+#| "behaviors, and data loss."
 msgid ""
-"This is a development build of To Do. You may experience errors, wrong "
+"This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
 "Αυτή είναι μια έκδοση προς ανάπτυξη της εφαρμογής Εργασίες. Μπορεί να "
 "αντιμετωπίσετε σφάλματα, εσφαλμένες συμπεριφορές και απώλεια δεδομένων."
 
-#: src/gui/gtd-window.c:340
+#: src/gui/gtd-window.c:148
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: src/gui/gtd-window.c:297
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
@@ -380,8 +414,8 @@ msgid "_Help"
 msgstr "_Βοήθεια"
 
 #: src/gui/menus.ui:17
-msgid "_About To Do"
-msgstr "Περί του Εργασίες"
+msgid "_About Endeavour"
+msgstr "_Περί του Endeavour"
 
 #. Translators: This message will never be used with '1 day ago'
 #. * but the singular form is required because some languages do not
@@ -415,11 +449,15 @@ msgstr[0] "Έχετε %d εργασία για σήμερα"
 msgstr[1] "Έχετε %d εργασίες για σήμερα"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:6
-msgid "Run To Do on startup"
+#, fuzzy
+#| msgid "Run To Do on startup"
+msgid "Run Endeavour on startup"
 msgstr "Να εκτελείται η εφαρμογή Εργασίες κατά την εκκίνηση"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:7
-msgid "Whether GNOME To Do should run on startup"
+#, fuzzy
+#| msgid "Whether GNOME To Do should run on startup"
+msgid "Whether Endeavour should run on startup"
 msgstr "Εάν η εφαρμογή Εργασίες του GNOME θα εκτελείται κατά την εκκίνηση"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:11
@@ -427,7 +465,9 @@ msgid "Show notifications on startup"
 msgstr "Να εμφανίζονται ειδοποιήσεις κατά την εκκίνηση"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:12
-msgid "Whether GNOME To Do should show notifications or not"
+#, fuzzy
+#| msgid "Whether GNOME To Do should show notifications or not"
+msgid "Whether Endeavour should show notifications or not"
 msgstr "Εάν η εφαρμογή Εργασίες του GNOME θα εμφανίζει ειδοποιήσεις ή όχι"
 
 #: src/plugins/background/ui/preferences.ui:41
@@ -435,7 +475,9 @@ msgid "Run on Startup"
 msgstr "Εκτέλεση κατά την εκκίνηση"
 
 #: src/plugins/background/ui/preferences.ui:52
-msgid "Run To Do automatically when you log in"
+#, fuzzy
+#| msgid "Run To Do automatically when you log in"
+msgid "Run Endeavour automatically when you log in"
 msgstr "Να εκτελείται η εφαρμογή Εργασίες αυτόματα κατά την είσοδό σας"
 
 #: src/plugins/background/ui/preferences.ui:101
@@ -443,7 +485,9 @@ msgid "Show Notifications"
 msgstr "Εμφάνιση ειδοποιήσεων"
 
 #: src/plugins/background/ui/preferences.ui:112
-msgid "When To Do runs, show a startup notification"
+#, fuzzy
+#| msgid "When To Do runs, show a startup notification"
+msgid "When Endeavour runs, show a startup notification"
 msgstr ""
 "Όταν η εφαρμογή Εργασίες εκτελείται, να εμφανίζεται ειδοποίηση κατά την "
 "εκκίνηση"
@@ -472,7 +516,7 @@ msgstr "Σφάλμα κατά την προσκόμιση εργασιών απ�
 
 #: src/plugins/eds/gtd-task-list-eds.c:828
 #: src/plugins/inbox-panel/gtd-inbox-panel.c:111
-#: src/plugins/welcome/gtd-welcome-workspace.ui:47
+#: src/plugins/welcome/gtd-welcome-workspace.ui:55
 msgid "Inbox"
 msgstr "Εισερχόμενα"
 
@@ -562,17 +606,19 @@ msgstr "Προγραμματισμένο"
 msgid "Task list <b>%s</b> removed"
 msgstr "Η λίστα εργασιών <b>%s</b> αφαιρέθηκε"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:69
+#: src/plugins/task-lists-workspace/gtd-sidebar-provider-row.ui:64
 msgid "Loading…"
 msgstr "Γίνεται φόρτωση…"
 
 #. Translators: 'archived' as in 'archived task lists'
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:94
+#: src/plugins/task-lists-workspace/gtd-sidebar.ui:90
 msgid "Archived"
 msgstr "Αρχειοθετήθηκε"
 
-#: src/plugins/task-lists-workspace/gtd-sidebar.ui:146
-msgid "No archived lists"
+#: src/plugins/task-lists-workspace/gtd-sidebar.ui:127
+#, fuzzy
+#| msgid "No archived lists"
+msgid "No Archived Lists"
 msgstr "Μη αρχειοθετημένες λίστες"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
@@ -580,7 +626,7 @@ msgid "Unarchive"
 msgstr "Αναίρεση μεταφοράς στην αρχειοθήκη"
 
 #: src/plugins/task-lists-workspace/gtd-task-list-panel.c:208
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:48
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:52
 msgid "Archive"
 msgstr "Μεταφορά στην αρχειοθήκη"
 
@@ -588,26 +634,26 @@ msgstr "Μεταφορά στην αρχειοθήκη"
 msgid "An error occurred while updating a task"
 msgstr "Παρουσιάστηκε σφάλμα κατά την ενημέρωση της εργασίας"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:33
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:77
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:92
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:37
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:81
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:96
 msgid "Rename"
 msgstr "Μετονομασία"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:39
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:43
 #: src/plugins/unscheduled-panel/unscheduled-panel/__init__.py:62
 msgid "Clear completed tasks…"
 msgstr "Εκκαθάριση ολοκληρωμένων εργασιών…"
 
-#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:54
+#: src/plugins/task-lists-workspace/gtd-task-list-panel.ui:58
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:303
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.c:313
 msgid "Task Lists"
 msgstr "Λίστα εργασιών"
 
-#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:48
+#: src/plugins/task-lists-workspace/gtd-task-lists-workspace.ui:26
 msgid "New List"
 msgstr "Νέα λίστα"
 
@@ -623,7 +669,9 @@ msgid "No tasks scheduled for today"
 msgstr "Δεν υπάρχει καμία εργασία σήμερα"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:109
-msgid "GNOME To Do cannot connect to Todoist due to network issue"
+#, fuzzy
+#| msgid "GNOME To Do cannot connect to Todoist due to network issue"
+msgid "Endeavour cannot connect to Todoist due to network issue"
 msgstr ""
 "Η εφαρμογή Εργασίες του GNOME δεν μπορεί να συνδεθεί με το Todoist λόγω "
 "προβλήματος δικτύου"
@@ -643,17 +691,22 @@ msgid "Please ensure that Todoist account is correctly configured."
 msgstr "Βεβαιωθείτε ότι ο λογαριασμός Todoist έχει ρυθμιστεί σωστά."
 
 #: src/plugins/todoist/gtd-provider-todoist.c:555
-#, c-format
+#, fuzzy, c-format
+#| msgid ""
+#| "GNOME To Do doesn’t have the necessary permissions to perform this "
+#| "action: %s"
 msgid ""
-"GNOME To Do doesn’t have the necessary permissions to perform this action: %s"
+"Endeavour doesn’t have the necessary permissions to perform this action: %s"
 msgstr ""
 "Η εφαρμογή Εργασίες του GNOME δεν διαθέτει τα απαραίτητα δικαιώματα για την "
 "εκτέλεση αυτής της ενέργειας: %s"
 
 #: src/plugins/todoist/gtd-provider-todoist.c:563
-#, c-format
+#, fuzzy, c-format
+#| msgid ""
+#| "Invalid response received from Todoist servers. Please reload GNOME To Do."
 msgid ""
-"Invalid response received from Todoist servers. Please reload GNOME To Do."
+"Invalid response received from Todoist servers. Please reload Endeavour."
 msgstr ""
 "Λήφθηκε μη έγκυρη απόκριση από τους διακομιστές Todoist. Παρακαλούμε "
 "επαναφορτώστε τις Εργασίες του GNOME."
@@ -767,6 +820,18 @@ msgstr "Καλό απόγευμα, %s"
 #: src/plugins/welcome/gtd-welcome-workspace.c:206
 msgid "Home"
 msgstr "Αρχή"
+
+#~ msgid "To Do"
+#~ msgstr "Εργασίες"
+
+#~ msgid "Quit GNOME To Do"
+#~ msgstr "Έξοδος από το Εργασίες του GNOME"
+
+#~ msgid "To Do Setup"
+#~ msgstr "Ρύθμιση εφαρμογής Εργασίες"
+
+#~ msgid "_About To Do"
+#~ msgstr "Περί του Εργασίες"
 
 #~ msgid "GNOME To Do with the dark theme variant"
 #~ msgstr "Εργασίες GNOME με την παραλλαγή σκούρου θέματος"
