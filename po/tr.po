@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-09-22 17:04+0000\n"
-"PO-Revision-Date: 2025-10-08 16:58+0300\n"
+"POT-Creation-Date: 2025-11-10 11:45+0000\n"
+"PO-Revision-Date: 2025-11-15 20:21+0300\n"
 "Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.7\n"
+"X-Generator: Poedit 3.8\n"
 
 #: data/org.gnome.Todo.desktop.in.in:2
 #: src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
@@ -40,8 +40,9 @@ msgstr "Görevlerinizi yönetin"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:12
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "Görev;Verimlilik;Üretkenlik;Yapılacaklar;Endeavor;"
+#| msgid "Task;Productivity;Todo;Endeavor;"
+msgid "Tasks;Productivity;Todo;Endeavor;"
+msgstr "Tasks;Productivity;Todo;Endeavor;Görev;Verimlilik;Üretkenlik;Yapılacaklar;"
 
 #: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
