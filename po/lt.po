@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-09-13 17:39+0000\n"
-"PO-Revision-Date: 2025-09-13 21:09+0300\n"
+"POT-Creation-Date: 2025-11-29 16:00+0000\n"
+"PO-Revision-Date: 2025-12-02 23:15+0200\n"
 "Last-Translator: Aurimas Černius <aurimas.cernius@mailo.com>\n"
 "Language-Team: Lietuvių <gnome-lt@lists.akl.lt>\n"
 "Language: lt\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "(n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.7\n"
+"X-Generator: Poedit 3.8\n"
 
 #: data/org.gnome.Todo.desktop.in.in:2
 #: src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
@@ -32,8 +32,8 @@ msgstr "Tvarkykite savo užduotis"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:12
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "Užduotis;Darbas;Produktyvumas;Endeavor;"
+msgid "Tasks;Productivity;Todo;Endeavor;"
+msgstr "Užduotys;Produktyvumas;Užduotis;Darbas;Endeavor;"
 
 #: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
@@ -130,9 +130,7 @@ msgstr "Autorinės teisės © priklauso 2015–%d Endeavour autoriams"
 
 #: src/gui/gtd-application.c:176
 msgid "translator-credits"
-msgstr ""
-"Išvertė:\n"
-"Aurimas Černius <aurimas.cernius@mailo.com>"
+msgstr "Aurimas Černius <aurimas.cernius@mailo.com>"
 
 #: src/gui/gtd-edit-pane.c:93 src/gui/gtd-panel-all-tasks.c:110
 #: src/gui/gtd-panel-next-week.c:113
