@@ -1,16 +1,16 @@
 # Hungarian translation for Endeavour.
-# Copyright (C) 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2025 Free Software Foundation, Inc.
+# Copyright (C) 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2025, 2026 Free Software Foundation, Inc.
 # This file is distributed under the same license as the endeavour package.
 #
 # Balázs Meskó <mesko.balazs at fsf dot hu>, 2015, 2020, 2021.
 # Gabor Kelemen <kelemeng at ubuntu dot com>, 2015, 2016, 2017.
-# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2025.
+# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: endeavour master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
-"POT-Creation-Date: 2025-09-07 16:25+0000\n"
-"PO-Revision-Date: 2025-09-09 16:59+0200\n"
+"POT-Creation-Date: 2025-10-23 20:35+0000\n"
+"PO-Revision-Date: 2026-02-21 18:30+0100\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <openscope at fsf dot hu>\n"
 "Language: hu\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 24.12.3\n"
+"X-Generator: Lokalize 25.08.1\n"
 
 #: data/org.gnome.Todo.desktop.in.in:2
 #: src/appdata/org.gnome.Todo.appdata.xml.in.in:13 src/gui/gtd-window.blp:7
@@ -33,8 +33,9 @@ msgstr "Feladatok kezelése"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Todo.desktop.in.in:12
-msgid "Task;Productivity;Todo;Endeavor;"
-msgstr "Feladat;Produktivitás;Teendő;Tennivaló;Endeavor;"
+#| msgid "Task;Productivity;Todo;Endeavor;"
+msgid "Tasks;Productivity;Todo;Endeavor;"
+msgstr "Feladatok;Produktivitás;Teendő;Tennivaló;Endeavor;"
 
 #: src/appdata/org.gnome.Todo.appdata.xml.in.in:17
 msgid ""
@@ -122,13 +123,11 @@ msgid "Enable debug messages"
 msgstr "Hibakeresési üzenetek engedélyezése"
 
 #: src/gui/gtd-application.c:65
-#| msgid "Print version information and exit"
 msgid "Print version information"
 msgstr "Verzióinformációk kiírása"
 
 #: src/gui/gtd-application.c:82
 #, c-format
-#| msgid "Copyright © 2015–2022 The Endeavour authors"
 msgid "Copyright © 2015–%d The Endeavour authors"
 msgstr "Copyright © 2015–%d Az Endeavour szerzői"
 
@@ -167,17 +166,14 @@ msgid "None"
 msgstr "Nincs"
 
 #: src/gui/gtd-new-task-list-dialog.blp:5
-#| msgid "New List"
 msgid "New Task List"
 msgstr "Új feladatlista"
 
 #: src/gui/gtd-new-task-list-dialog.blp:16
-#| msgid "Create _List"
 msgid "Create a Task List"
 msgstr "Feladatlista létrehozása"
 
 #: src/gui/gtd-new-task-list-dialog.blp:19
-#| msgid "List Name"
 msgid "Task List Name"
 msgstr "Feladatlista neve"
 
@@ -194,8 +190,8 @@ msgid ""
 "If the calendar belongs to one of your online accounts, you can add it "
 "through the <a href=\"GOA\">online account settings</a>."
 msgstr ""
-"Ha a naptár az internetes fiókjai egyikéhez tartozik, akkor az <a href=\"GOA\""
-">internetes fiók beállításain</a> keresztül is hozzáadhatja."
+"Ha a naptár az internetes fiókjai egyikéhez tartozik, akkor az <a "
+"href=\"GOA\">internetes fiók beállításain</a> keresztül is hozzáadhatja."
 
 #: src/gui/gtd-new-task-list-dialog.blp:53
 msgid "Create _List"
@@ -289,12 +285,10 @@ msgid "Delete"
 msgstr "Törlés"
 
 #: src/gui/gtd-sidebar.blp:31
-#| msgid "New List"
 msgid "Lists"
 msgstr "Listák"
 
 #: src/gui/gtd-sidebar.blp:51
-#| msgid "Archived"
 msgctxt "Translators: 'archived' as in 'archived task lists'"
 msgid "Archived"
 msgstr "Archiválva"
