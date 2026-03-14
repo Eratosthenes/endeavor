@@ -6,9 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-todo master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-todo/issues\n"
-"POT-Creation-Date: 2021-11-04 22:30+0000\n"
-"PO-Revision-Date: 2022-03-12 17:01+0500\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Endeavour/-/issues\n"
+"POT-Creation-Date: 2022-07-27 09:05+0000\n"
+"PO-Revision-Date: 2026-03-14 23:07+0500\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
 "Language-Team: Kazakh <kk_KZ@googlegroups.com>\n"
 "Language: kk\n"
@@ -16,13 +16,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.9\n"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:7
-#: data/org.gnome.Todo.desktop.in.in:3 src/gui/gtd-application.c:131
-#: src/gui/gtd-omni-area.ui:44 src/main.c:37
-msgid "To Do"
-msgstr "To Do"
+#: data/org.gnome.Todo.desktop.in.in:2 src/gui/gtd-application.c:133
+#: src/gui/gtd-omni-area.ui:45 src/main.c:37
+msgid "Endeavour"
+msgstr "Endeavour"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:8
 msgid "Task manager for GNOME"
@@ -30,15 +30,15 @@ msgstr "GNOME үшін тапсырмалар басқарушысы"
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:11
 msgid ""
-"GNOME To Do is a task management application designed to integrate with "
-"GNOME. Save and order your todos. Manage multiple todo lists. Keep your "
-"todos on your computer or sync them with cloud providers. Customize your "
-"experience with plugins."
+"Endeavour is a task management application designed to integrate with GNOME. "
+"Save and order your todos. Manage multiple todo lists. Keep your todos on your "
+"computer or sync them with cloud providers. Customize your experience with "
+"plugins."
 msgstr ""
-"GNOME To Do - GNOME ішіне үйлесуге жасалған тапсырмаларды басқарудың "
-"қолданбасы. Тапсырмаларды сақтаңыз және реттеңіз. Көптеген тапсырмалар "
-"тізімдерін басқарыңыз. Тапсырмалар тізімдерін компьютерде сақтаңыз немесе "
-"онлайн қызметтермен синхрондаңыз. Плагиндер көмегімен жұмысты жақсартыңыз."
+"Endeavour — GNOME-мен бірігуге арналған тапсырмаларды басқару бағдарламасы. "
+"Тапсырмаларыңызды сақтаңыз және реттеңіз. Бірнеше тапсырмалар тізімін "
+"басқарыңыз. Тапсырмаларыңызды компьютерде сақтаңыз немесе бұлттық "
+"провайдерлермен синхрондаңыз. Тәжірибеңізді плагиндер арқылы теңшеңіз."
 
 #: data/appdata/org.gnome.Todo.appdata.xml.in.in:25
 msgid "Welcome screen"
@@ -52,14 +52,19 @@ msgstr "Бос күй"
 msgid "Task lists"
 msgstr "Тапсырмалар тізімдері"
 
-#: data/org.gnome.Todo.desktop.in.in:4
+#: data/appdata/org.gnome.Todo.appdata.xml.in.in:146
+msgid "Jamie Murphy"
+msgstr "Jamie Murphy"
+
+#: data/org.gnome.Todo.desktop.in.in:3
 msgid "Manage your personal tasks"
 msgstr "Жеке тапсырмаларыңызды басқару"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Todo.desktop.in.in:13
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Todo.desktop.in.in:12
 msgid "Task;Productivity;Todo;"
-msgstr "Task;Productivity;Todo;Тапсырма;Өнімділік;Жасау үшін;"
+msgstr "Тапсырма;Өнімділік;Todo;"
 
 #: data/org.gnome.todo.gschema.xml:6
 msgid "Window maximized"
@@ -78,15 +83,14 @@ msgid "Window size (width and height)."
 msgstr "Терезе өлшемі (ені мен биіктігі)."
 
 #: data/org.gnome.todo.gschema.xml:16
-msgid "First run of GNOME To Do"
-msgstr "GNOME To Do бірінші жөнелтілуі"
+msgid "First run of Endeavour"
+msgstr "Endeavour бірінші жөнелтілуі"
 
 #: data/org.gnome.todo.gschema.xml:17
-msgid ""
-"Whether it’s the first run of GNOME To Do (to run the initial setup) or not"
+msgid "Whether it’s the first run of Endeavour (to run the initial setup) or not"
 msgstr ""
-"GNOME To Do қолданбасының бірінші жөнелтілуі ме (бастапқы баптауды жасау "
-"үшін), әлде жоқ па"
+"Endeavour қолданбасының бірінші жөнелтілуі ме (бастапқы баптауды жасау үшін), "
+"әлде жоқ па"
 
 #: data/org.gnome.todo.gschema.xml:21
 msgid "Default provider to add new lists to"
@@ -126,18 +130,22 @@ msgstr ""
 "түсті нұсқаларын қолданыңыз."
 
 #: src/gui/gtd-application.c:73
-msgid "Quit GNOME To Do"
-msgstr "GNOME To Do жұмысын аяқтау"
+msgid "Quit Endeavour"
+msgstr "Endeavour жұмысын аяқтау"
 
 #: src/gui/gtd-application.c:74
 msgid "Enable debug messages"
 msgstr "Жөндеу хабарламаларын іске қосу"
 
-#: src/gui/gtd-application.c:133
-msgid "Copyright © 2015–2020 The To Do authors"
-msgstr "Copyright © 2015–2020 The To Do авторлары"
+#: src/gui/gtd-application.c:75
+msgid "Print version information and exit"
+msgstr "Нұсқа туралы ақпаратты шығару және шығу"
 
-#: src/gui/gtd-application.c:138
+#: src/gui/gtd-application.c:136
+msgid "Copyright © 2015–2022 The Endeavour authors"
+msgstr "Авторлық құқық © 2015–2022 Endeavour авторлары"
+
+#: src/gui/gtd-application.c:142
 msgid "translator-credits"
 msgstr "Baurzhan Muftakhidinov <baurthefirst@gmail.com>"
 
@@ -235,8 +243,8 @@ msgid "Log in to online accounts to access your tasks"
 msgstr "Тапсырмаларыңызға қатынау үшін желілік тіркелгілерге кіріңіз"
 
 #: src/gui/gtd-initial-setup-window.ui:53
-msgid "To Do Setup"
-msgstr "To Do баптауы"
+msgid "Endeavour Setup"
+msgstr "Endeavour баптау"
 
 #: src/gui/gtd-initial-setup-window.ui:56 src/gui/gtd-provider-popover.ui:42
 msgid "_Cancel"
@@ -256,7 +264,7 @@ msgstr "%1$s \t <small>%2$s</small>"
 msgid "An error occurred while creating a task"
 msgstr "Тапсырманы жасау кезінде қате орын алды"
 
-#: src/gui/gtd-new-task-row.ui:13
+#: src/gui/gtd-new-task-row.ui:14
 msgid "New task…"
 msgstr "Жаңа тапсырма…"
 
@@ -270,7 +278,7 @@ msgstr "Ті_зімді жасау"
 
 #: src/gui/gtd-provider-popover.ui:55
 msgid "List Name"
-msgstr "Тізім атауы"
+msgstr "Тізім аты"
 
 #: src/gui/gtd-provider-popover.ui:115
 msgid "Select a storage location"
@@ -278,7 +286,7 @@ msgstr "Сақтау жерін таңдаңыз"
 
 #: src/gui/gtd-provider-row.ui:60
 msgid "Off"
-msgstr "Сөнд."
+msgstr "Сөнд"
 
 #: src/gui/gtd-provider-selector.ui:19
 msgid "Click to add a new Google account"
@@ -308,12 +316,12 @@ msgstr "Microsoft Exchange"
 msgid "Or you can just store your tasks on this computer"
 msgstr "Немесе, тапсырмаларды компьютеріңізде сақтай аласыз"
 
-#: src/gui/gtd-task-list-view.c:463
+#: src/gui/gtd-task-list-view.c:438
 #, c-format
 msgid "Task <b>%s</b> removed"
 msgstr "<b>%s</b> тапсырмасы өшірілген"
 
-#: src/gui/gtd-task-list-view.c:482
+#: src/gui/gtd-task-list-view.c:457
 #: src/plugins/task-lists-workspace/gtd-sidebar.c:422
 msgid "Undo"
 msgstr "Болдырмау"
@@ -345,23 +353,27 @@ msgstr "Кеше"
 msgid "Use system style"
 msgstr "Жүйелік стильді қолдану"
 
-#: src/gui/gtd-theme-selector.ui:41
+#: src/gui/gtd-theme-selector.ui:35
 msgid "Light style"
 msgstr "Ашық түсті"
 
-#: src/gui/gtd-theme-selector.ui:61
+#: src/gui/gtd-theme-selector.ui:49
 msgid "Dark style"
 msgstr "Күңгірт"
 
 #: src/gui/gtd-window.c:99
 msgid ""
-"This is a development build of To Do. You may experience errors, wrong "
+"This is a development build of Endeavour. You may experience errors, wrong "
 "behaviors, and data loss."
 msgstr ""
-"Бұл - To Do қолданбасының әзірлеуші нұсқасы. Қателер, қате мінез-құлығы және "
-"деректер жоғалуы орын алуы мүмкін."
+"Бұл - Endeavour қолданбасының әзірлеуші нұсқасы. Қателер, қате мінез-құлығы "
+"және деректер жоғалуы орын алуы мүмкін."
 
-#: src/gui/gtd-window.c:298
+#: src/gui/gtd-window.c:148
+msgid "Close"
+msgstr "Жабу"
+
+#: src/gui/gtd-window.c:297
 msgid "Details"
 msgstr "Ақпараты"
 
@@ -370,14 +382,13 @@ msgid "_Help"
 msgstr "_Көмек"
 
 #: src/gui/menus.ui:17
-msgid "_About To Do"
-msgstr "To Do тур_алы"
+msgid "_About Endeavour"
+msgstr "Endeavour тур_алы"
 
 #. Translators: This message will never be used with '1 day ago'
 #. * but the singular form is required because some languages do not
 #. * have plurals, some languages reuse the singular form for numbers
 #. * like 21, 31, 41, etc.
-#.
 #: src/plugins/all-tasks-panel/gtd-all-tasks-panel.c:125
 #: src/plugins/scheduled-panel/gtd-panel-scheduled.c:116
 #, c-format
@@ -402,36 +413,36 @@ msgid_plural "You have %d tasks for today"
 msgstr[0] "Сізде бүгінге %d тапсырма бар"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:6
-msgid "Run To Do on startup"
-msgstr "Іске қосылған кезде To Do қолданбасын жөнелту"
+msgid "Run Endeavour on startup"
+msgstr "Endeavour-ды жүйе іске қосылғанда іске қосу"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:7
-msgid "Whether GNOME To Do should run on startup"
-msgstr "GNOME To Do қолданбасы жүйеге кірген кезде жөнелтілуі керек пе"
+msgid "Whether Endeavour should run on startup"
+msgstr "Endeavour жүйе іске қосылғанда орындалуы тиіс пе"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:11
 msgid "Show notifications on startup"
 msgstr "Іске қосылған кезде хабарламаларды көрсету"
 
 #: src/plugins/background/org.gnome.todo.background.gschema.xml:12
-msgid "Whether GNOME To Do should show notifications or not"
-msgstr "GNOME To Do қолданбасы хабарламаларды көрсетуі керек пе"
+msgid "Whether Endeavour should show notifications or not"
+msgstr "Endeavour хабарландыруларды көрсетуі тиіс пе"
 
 #: src/plugins/background/ui/preferences.ui:41
 msgid "Run on Startup"
 msgstr "Жүйеге кірген кезде автожөнелту"
 
 #: src/plugins/background/ui/preferences.ui:52
-msgid "Run To Do automatically when you log in"
-msgstr "Жүйеге кірген кезде To Do қолданбасы автожөнелту"
+msgid "Run Endeavour automatically when you log in"
+msgstr "Жүйеге кірген кезде Endeavour-ды автоматты түрде іске қосу"
 
 #: src/plugins/background/ui/preferences.ui:101
 msgid "Show Notifications"
 msgstr "Хабарламаларды көрсету"
 
 #: src/plugins/background/ui/preferences.ui:112
-msgid "When To Do runs, show a startup notification"
-msgstr "To Do жөнелтілген кезде, іске қосылу хабарламасын көрсету"
+msgid "When Endeavour runs, show a startup notification"
+msgstr "Endeavour орындалған кезде, іске қосу хабарландыруын көрсету"
 
 #: src/plugins/eds/gtd-plugin-eds.c:181
 msgid "Error loading GNOME Online Accounts"
@@ -607,15 +618,12 @@ msgid "No tasks scheduled for today"
 msgstr "Бүгінге жоспарланған тапсырмалар жоқ"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:109
-msgid "GNOME To Do cannot connect to Todoist due to network issue"
-msgstr ""
-"GNOME To Do қолданбасы Todoist қызметіне желілік мәселе салдарынан байланыса "
-"алмады"
+msgid "Endeavour cannot connect to Todoist due to network issue"
+msgstr "Желілік мәселеге байланысты Endeavour Todoist қызметіне қосыла алмайды"
 
 #: src/plugins/todoist/gtd-plugin-todoist.c:110
 msgid ""
-"Not able to communicate with Todoist. Please check your internet "
-"connectivity."
+"Not able to communicate with Todoist. Please check your internet connectivity."
 msgstr ""
 "Todoist қызметіне байланысу мүмкін емес. Интернетпен байланысты тексеріңіз."
 
@@ -630,16 +638,14 @@ msgstr "Todoist тіркелгісінің дұрыс бапталғанын т�
 #: src/plugins/todoist/gtd-provider-todoist.c:555
 #, c-format
 msgid ""
-"GNOME To Do doesn’t have the necessary permissions to perform this action: %s"
-msgstr ""
-"GNOME To Do қолданбасының бұл әрекетті орындауға керек рұқсаттары жоқ: %s"
+"Endeavour doesn’t have the necessary permissions to perform this action: %s"
+msgstr "Endeavour-да бұл әрекетті орындау үшін қажетті рұқсаттар жоқ: %s"
 
 #: src/plugins/todoist/gtd-provider-todoist.c:563
 #, c-format
-msgid ""
-"Invalid response received from Todoist servers. Please reload GNOME To Do."
+msgid "Invalid response received from Todoist servers. Please reload Endeavour."
 msgstr ""
-"Todoist серверлерінен жарамсыз жауап алынды. GNOME To Do қайта жүктеңіз."
+"Todoist серверлерінен жарамсыз жауап алынды. Endeavour-ды қайта жүктеңіз."
 
 #: src/plugins/todoist/gtd-provider-todoist.c:850
 msgid "An error occurred while updating a Todoist task"
@@ -691,8 +697,8 @@ msgstr "Todo.txt файлын ашу қатесі"
 #: src/plugins/todo-txt/gtd-plugin-todo-txt.c:201
 msgid ""
 "<b>Warning!</b> Todo.txt support is experimental and unstable. You may "
-"experience instability, errors and eventually data loss. It is not "
-"recommended to use Todo.txt integration on production systems."
+"experience instability, errors and eventually data loss. It is not recommended "
+"to use Todo.txt integration on production systems."
 msgstr ""
 "<b>Ескерту!</b> Todo.txt қолдауы сынамалы түрде және тұрақсыз. Сіз "
 "тұрақсыздықты, қателерді және деректердің жоғалуын көруіңіз мүмкін. Todo.txt "
@@ -749,6 +755,76 @@ msgstr "Кеш жарық, %s"
 msgid "Home"
 msgstr "Үй"
 
+#~ msgid "New Task List"
+#~ msgstr "Жаңа тапсырмалар тізімі"
+
+#~ msgid "Create a Task List"
+#~ msgstr "Тапсырмалар тізімін жасау"
+
+#~ msgid "Color"
+#~ msgstr "Түсі"
+
+#~ msgid "Connect to an Online Task List"
+#~ msgstr "Желідегі тапсырмалар тізіміне қосылу"
+
+#~ msgid ""
+#~ "If the calendar belongs to one of your online accounts, you can add it "
+#~ "through the <a href=\"GOA\">online account settings</a>."
+#~ msgstr ""
+#~ "Егер күнтізбе сіздің онлайн тіркелгілеріңіздің біреуіне тиесілі болса, оны "
+#~ "<a href=\"GOA\">желілік тіркелгілер баптаулары</a> арқылы қосуға болады."
+
+#~ msgid "Lists"
+#~ msgstr "Тізімдер"
+
+#~ msgctxt "Translators: 'archived' as in 'archived task lists'"
+#~ msgid "Archived"
+#~ msgstr "Архивтелген"
+
+#~ msgid "Add New List to This Provider"
+#~ msgstr "Бұл провайдерге жаңа тізім қосу"
+
+#~ msgid "Add Tasks..."
+#~ msgstr "Тапсырмаларды қосу..."
+
+#~ msgid "Main Menu"
+#~ msgstr "Басты мәзір"
+
+#~ msgid "_Keyboard Shortcuts"
+#~ msgstr "_Пернетақта жарлықтары"
+
+#~ msgctxt "shortcut window"
+#~ msgid "General"
+#~ msgstr "Жалпы"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Quit"
+#~ msgstr "Шығу"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Help"
+#~ msgstr "Көмек"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Move to the panel/view up"
+#~ msgstr "Жоғарыдағы панель/көрініске жылжыту"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Move to the panel/view below"
+#~ msgstr "Төмендегі панель/көрініске жылжыту"
+
+#~ msgid "To Do"
+#~ msgstr "To Do"
+
+#~ msgid "Quit GNOME To Do"
+#~ msgstr "GNOME To Do жұмысын аяқтау"
+
+#~ msgid "To Do Setup"
+#~ msgstr "To Do баптауы"
+
+#~ msgid "_About To Do"
+#~ msgstr "To Do тур_алы"
+
 #~ msgid "GNOME To Do with the dark theme variant"
 #~ msgstr "GNOME To Do, күңгірт тема нұсқасымен"
 
@@ -784,9 +860,6 @@ msgstr "Үй"
 
 #~ msgid "No extensions found"
 #~ msgstr "Кеңейтулер табылмады"
-
-#~ msgid "_Quit"
-#~ msgstr "_Шығу"
 
 #~ msgid "org.gnome.Todo"
 #~ msgstr "org.gnome.Todo"
@@ -951,8 +1024,8 @@ msgstr "Үй"
 #~ msgstr "Todo.txt файлындағы белгісіз токен"
 
 #~ msgid ""
-#~ "To Do cannot recognize some tags in your Todo.txt file. Some tasks may "
-#~ "not be loaded"
+#~ "To Do cannot recognize some tags in your Todo.txt file. Some tasks may not "
+#~ "be loaded"
 #~ msgstr ""
 #~ "To Do сіздің Todo.txt файлындағы кейбір тегтерді тани алмады. Кейбір "
 #~ "тапсырмалар жүктелмеуі мүмкін"
@@ -964,9 +1037,9 @@ msgstr "Үй"
 #~ "Some of the tasks in your Todo.txt file do not have a task list. To Do "
 #~ "supports tasks with a task list. Please add a list to all your tasks"
 #~ msgstr ""
-#~ "Сіздің Todo.txt файлындағы кейбір тапсырмаларда тапсырма тізімі жоқ. To "
-#~ "Do тапсырма тізімі бар тапсырмаларды қолдайды. Тапсырмаларыңыздың "
-#~ "барлығына тізімді қосыңыз"
+#~ "Сіздің Todo.txt файлындағы кейбір тапсырмаларда тапсырма тізімі жоқ. To Do "
+#~ "тапсырма тізімі бар тапсырмаларды қолдайды. Тапсырмаларыңыздың барлығына "
+#~ "тізімді қосыңыз"
 
 #~ msgid "Setting new color for task list"
 #~ msgstr "Тапсырмалар тізімін үшін жаңа түсті орнату"
@@ -1002,7 +1075,6 @@ msgstr "Үй"
 #~ msgid "Default storage location"
 #~ msgstr "Үнсіз келісім бойынша сақтау жері"
 
-#~| msgid "Scheduled"
 #~ msgid "unscheduled-panel"
 #~ msgstr "unscheduled-panel"
 
