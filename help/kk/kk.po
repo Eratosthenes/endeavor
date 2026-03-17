@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Endeavour gnome-42\n"
-"POT-Creation-Date: 2026-03-14 18:08+0000\n"
-"PO-Revision-Date: 2026-03-17 22:44+0500\n"
+"POT-Creation-Date: 2026-03-17 17:47+0000\n"
+"PO-Revision-Date: 2026-03-17 22:57+0500\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
 "Language-Team: Kazakh <Kazakh>\n"
 "Language: kk\n"
@@ -103,9 +103,10 @@ msgid "Navigate to your task list."
 msgstr "Тапсырмалар тізіміне өтіңіз."
 
 #. (itstool) path: item/p
-#: C/archive.page:15 C/archive.page:23 C/switch-theme.page:15
-msgid "Open the menu ( <_:media-1/> ) on the right side of the headerbar."
-msgstr "Тақырып жолағының оң жағындағы мәзірді ( <_:media-1/> ) ашыңыз."
+#: C/archive.page:15 C/archive.page:23 C/assign-color.page:14
+#: C/delete-tasklist.page:20 C/rename-tasklist.page:14 C/switch-theme.page:15
+msgid "Open the menu (<_:media-1/>) on the right side of the headerbar."
+msgstr "Тақырып жолағының оң жағындағы мәзірді (<_:media-1/>) ашыңыз."
 
 #. (itstool) path: item/p
 #: C/archive.page:16
@@ -143,11 +144,6 @@ msgstr ""
 #: C/assign-color.page:10
 msgid "Assign a color to a task list"
 msgstr "Тапсырмалар тізіміне түс тағайындау"
-
-#. (itstool) path: item/p
-#: C/assign-color.page:14 C/delete-tasklist.page:20 C/rename-tasklist.page:14
-msgid "Open the menu (<_:media-1/>) on the right side of the headerbar."
-msgstr "Тақырып жолағының оң жағындағы мәзірді (<_:media-1/>) ашыңыз."
 
 #. (itstool) path: item/p
 #: C/assign-color.page:15
@@ -216,10 +212,10 @@ msgstr ""
 #: C/contributing.page:19
 msgid ""
 "And for contributing code or translations go to the <link href=\"https://"
-"wiki.gnome.org/action/show/Newcomers\">newcomers guide</link>."
+"welcome.gnome.org/\">welcome guide</link>."
 msgstr ""
-"Код немесе аудармалармен үлес қосу үшін <link href=\"https://wiki.gnome.org/"
-"action/show/Newcomers\">жаңадан бастаушылар нұсқаулығына</link> өтіңіз."
+"Сондай-ақ код немесе аударымдар арқылы үлес қосу үшін <link href=\"https://"
+"welcome.gnome.org/\">қарсы алу нұсқаулығына</link> өтіңіз."
 
 #. (itstool) path: page/title
 #: C/create-tasklists.page:9
@@ -373,23 +369,39 @@ msgstr "Шолу"
 msgid ""
 "The user interface of Endeavour is composed of the utility pane on the left and "
 "the tasks in lists on the right. You can let you show your tasks in different "
-"modes. They can be selected through the utility pane. <gui>Inbox</gui> contains "
-"all tasks which have no date assigned to them and are not in a task list, "
-"<gui>Today</gui> all tasks with the date of today and <gui>Next 7 Days</gui> "
-"all tasks assigned to one of the next seven days. <gui>All</gui> shows all "
-"tasks in a chronological order and <gui>Archived</gui> archived task lists. At "
-"least there are also your custom task lists"
+"modes. They can be selected through the utility pane."
 msgstr ""
-"Endeavour интерфейсі сол жақтағы бүйірлік панельден және оң жақтағы "
-"тізімдердегі тапсырмалардан тұрады. Тапсырмаларды әртүрлі режимдерде көрсетуге "
-"болады. Оларды бүйірлік панель арқылы таңдауға болады. <gui>Кіріс</gui> "
-"қалтасында ешқандай мерзім тағайындалмаған және тапсырмалар тізімінде жоқ "
-"барлық тапсырмалар болады, <gui>Бүгін</gui> — бүгінгі күнге белгіленген барлық "
-"тапсырмалар, ал <gui>Келесі 7 күн</gui> — келесі жеті күннің біріне "
-"тағайындалған барлық тапсырмалар. <gui>Барлығы</gui> бөлімі барлық "
-"тапсырмаларды хронологиялық ретпен көрсетеді, ал <gui>Архивтелген</gui> — "
-"архивтелген тапсырмалар тізімдерін көрсетеді. Сонымен қатар, сіздің жеке "
-"тапсырмалар тізімдеріңіз де бар"
+"Endeavour пайдаланушы интерфейсі сол жақтағы қызметтік панельден және оң "
+"жақтағы тізімдердегі тапсырмалардан тұрады. Тапсырмаларды әртүрлі режимдерде "
+"көрсетуге болады. Оларды қызметтік панель арқылы таңдауға болады."
+
+#. (itstool) path: page/p
+#: C/overview.page:15
+msgid ""
+"<gui>Inbox</gui> contains all tasks which have no date assigned to them and are "
+"not in a task list,"
+msgstr ""
+"<gui>Кіріс</gui> ішінде ешқандай күн тағайындалмаған және тапсырмалар тізіміне "
+"кірмейтін барлық тапсырмалар бар,"
+
+#. (itstool) path: page/p
+#: C/overview.page:17
+msgid ""
+"<gui>Today</gui> all tasks with the date of today and <gui>Next 7 Days</gui> "
+"all tasks assigned to one of the next seven days."
+msgstr ""
+"<gui>Бүгін</gui> — бүгінгі күн мерзімімен барлық тапсырмалар, ал <gui>Келесі 7 "
+"күн</gui> — келесі жеті күннің біріне тағайындалған барлық тапсырмалар."
+
+#. (itstool) path: page/p
+#: C/overview.page:19
+msgid ""
+"<gui>All</gui> shows all tasks in a chronological order and <gui>Archived</gui> "
+"archived task lists. At last there are also your custom task lists"
+msgstr ""
+"<gui>Барлығы</gui> барлық тапсырмаларды хронологиялық ретпен көрсетеді, ал "
+"<gui>Архивтелген</gui> — архивтелген тапсырмалар тізімдерін. Соңында, сіздің "
+"жеке тапсырмалар тізімдеріңіз де бар"
 
 #. (itstool) path: page/title
 #: C/rename-tasks.page:9
@@ -443,15 +455,6 @@ msgstr "Қолдау алу"
 #. (itstool) path: page/p
 #: C/support.page:11
 msgid ""
-"In the <link href=\"https://wiki.gnome.org/apps/todo\">wiki</link> of Endeavour "
-"you can read more."
-msgstr ""
-"Endeavour <link href=\"https://wiki.gnome.org/apps/todo\">вики</link> бетінен "
-"көбірек біле аласыз."
-
-#. (itstool) path: page/p
-#: C/support.page:12
-msgid ""
 "When you have questions, ask them on <link href=\"https://discourse.gnome.org/"
 "tag/todo\">gnome discourse</link>."
 msgstr ""
@@ -459,7 +462,7 @@ msgstr ""
 "todo\">gnome discourse</link> платформасында қойыңыз."
 
 #. (itstool) path: page/p
-#: C/support.page:13
+#: C/support.page:12
 msgid ""
 "You can also get in conversation with the developers of Endeavour by joining "
 "the <link href=\"https://gnome.element.io/#/room/#gnome-todo:gnome.org\">matrix "
@@ -592,3 +595,34 @@ msgstr "3. Орындау"
 #: C/workflow.page:40
 msgid "Executing a task is what leads the task to its conclusion."
 msgstr "Тапсырманы орындау оны аяқтауға әкеледі."
+
+#~ msgid "Open the menu ( <_:media-1/> ) on the right side of the headerbar."
+#~ msgstr "Тақырып жолағының оң жағындағы мәзірді ( <_:media-1/> ) ашыңыз."
+
+#~ msgid ""
+#~ "The user interface of Endeavour is composed of the utility pane on the left "
+#~ "and the tasks in lists on the right. You can let you show your tasks in "
+#~ "different modes. They can be selected through the utility pane. <gui>Inbox</"
+#~ "gui> contains all tasks which have no date assigned to them and are not in a "
+#~ "task list, <gui>Today</gui> all tasks with the date of today and <gui>Next 7 "
+#~ "Days</gui> all tasks assigned to one of the next seven days. <gui>All</gui> "
+#~ "shows all tasks in a chronological order and <gui>Archived</gui> archived "
+#~ "task lists. At least there are also your custom task lists"
+#~ msgstr ""
+#~ "Endeavour интерфейсі сол жақтағы бүйірлік панельден және оң жақтағы "
+#~ "тізімдердегі тапсырмалардан тұрады. Тапсырмаларды әртүрлі режимдерде "
+#~ "көрсетуге болады. Оларды бүйірлік панель арқылы таңдауға болады. <gui>Кіріс</"
+#~ "gui> қалтасында ешқандай мерзім тағайындалмаған және тапсырмалар тізімінде "
+#~ "жоқ барлық тапсырмалар болады, <gui>Бүгін</gui> — бүгінгі күнге белгіленген "
+#~ "барлық тапсырмалар, ал <gui>Келесі 7 күн</gui> — келесі жеті күннің біріне "
+#~ "тағайындалған барлық тапсырмалар. <gui>Барлығы</gui> бөлімі барлық "
+#~ "тапсырмаларды хронологиялық ретпен көрсетеді, ал <gui>Архивтелген</gui> — "
+#~ "архивтелген тапсырмалар тізімдерін көрсетеді. Сонымен қатар, сіздің жеке "
+#~ "тапсырмалар тізімдеріңіз де бар"
+
+#~ msgid ""
+#~ "In the <link href=\"https://wiki.gnome.org/apps/todo\">wiki</link> of "
+#~ "Endeavour you can read more."
+#~ msgstr ""
+#~ "Endeavour <link href=\"https://wiki.gnome.org/apps/todo\">вики</link> "
+#~ "бетінен көбірек біле аласыз."
