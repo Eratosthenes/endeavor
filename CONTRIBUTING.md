@@ -89,6 +89,10 @@ This is how it would look with a maximum width of 650px:
 
 ---
 
+# Working on the Code Base
+
+The recommended way to start editing the code and to compile it is using [GNOME Builder](https://developer.gnome.org/documentation/introduction/builder.html). It's an integrated development environment (IDE) that will take care of managing necessary dependencies and uses Flatpak Builder to build and run the project.
+
 # Pull Request Process
 
 1. Ensure your code compiles. Run `make` before creating the pull request.
