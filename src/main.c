@@ -22,23 +22,22 @@
 #include <config.h>
 #include <glib/gi18n.h>
 
-gint
-main (gint    argc,
-      gchar **argv)
+gint main(gint argc,
+          gchar **argv)
 {
-  g_autoptr (GtdApplication) app = NULL;
+  g_print("DEBUG BUILD RUNNING\n");
+  g_autoptr(GtdApplication) app = NULL;
 
-  gtd_ensure_types ();
+  gtd_ensure_types();
 
-  bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
-  bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
-  textdomain (GETTEXT_PACKAGE);
+  bindtextdomain(GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
+  bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
+  textdomain(GETTEXT_PACKAGE);
 
-  g_set_application_name (_("Endeavour"));
+  g_set_application_name(_("Endeavour"));
 
-  app = gtd_application_new ();
-  g_application_set_default (G_APPLICATION (app));
+  app = gtd_application_new();
+  g_application_set_default(G_APPLICATION(app));
 
-  return g_application_run (G_APPLICATION (app), argc, argv);
+  return g_application_run(G_APPLICATION(app), argc, argv);
 }
-

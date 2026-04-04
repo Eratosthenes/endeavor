@@ -99,17 +99,6 @@
                       </object>
                     </child>
 
-                    <!-- Star Widget -->
-                    <child>
-                      <object class="GtkBox">
-                        <property name="margin-start">6</property>
-                        <child>
-                          <object class="GtdStarWidget" id="star_widget">
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-
                   </object>
                 </child>
               </object>
